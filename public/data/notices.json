@@ -1,6 +1,516 @@
 {
- "at": "2027-01-02T00:06+09:00",
+ "at": "2027-01-02T00:17+09:00",
  "notices": [
+  {
+   "id": "LH-2015122300021246",
+   "org": "LH",
+   "title": "[경기남부] 신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021246&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-30",
+   "start": "2027-01-11T10:00",
+   "end": "2027-01-13T16:10",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": "2027-03-31",
+   "contractStart": "2027-04-01",
+   "contractEnd": "2027-05-31",
+   "docStart": "2027-01-18",
+   "docEnd": "2027-01-20",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "newlywed_buy",
+   "tier": "near",
+   "basis": "address",
+   "basisText": "경기도 오산시",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "place": "경기도 오산시",
+     "supply": 104,
+     "recruit": 200,
+     "address": "경기도 오산시 오산",
+     "tier": "near"
+    },
+    {
+     "place": "경기도 군포시",
+     "supply": 152,
+     "recruit": 300,
+     "address": "경기도 군포시 금정",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 104,
+   "recruit": 200,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 군포",
+    "경기 오산"
+   ],
+   "attachments": [
+    {
+     "name": "1.신혼·신생아Ⅱ(전세형)입주자모집공고문(2026.12.30공고).hwpx",
+     "url": null
+    },
+    {
+     "name": "2.신혼·신생아Ⅱ(전세형)입주자모집공고문(2026.12.30공고).pdf",
+     "url": null
+    },
+    {
+     "name": "3.신혼신생아매입임대Ⅱ(전세형)_QnA.pdf",
+     "url": null
+    },
+    {
+     "name": "(게시용)신혼·신생아Ⅱ주택목록(2026.12.30.공고).xlsx",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021246&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21728"
+    }
+   ],
+   "warn": [],
+   "quotes": [
+    "예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람",
+    "1순위가 아닌, 미성년 자녀가 있는 신혼부부 및 예비신혼부부, 6세 이하 자녀가 있는 한부모가족",
+    "미성년 자녀가 없는 신혼부부 및 예비신혼부부"
+   ],
+   "conditions": {
+    "income": "전년도 도시근로자 가구당 월평균소득의 130% 이하(본인 및 배우자 모두 소득 있는 경우 200% 이하)"
+   },
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": true,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-02T00:17+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.1499,
+     "lng": 127.0775,
+     "label": "오산시",
+     "level": "city",
+     "homes": 104
+    },
+    {
+     "lat": 37.3617,
+     "lng": 126.9352,
+     "label": "군포시",
+     "level": "city",
+     "homes": 152
+    }
+   ]
+  },
+  {
+   "id": "LH-2015122300021245",
+   "org": "LH",
+   "title": "[경기남부] 신혼·신생아 매입임대주택Ⅰ 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021245&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-30",
+   "start": "2027-01-11T10:00",
+   "end": "2027-01-13T16:10",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": "2027-03-31",
+   "contractStart": "2027-04-01",
+   "contractEnd": "2027-05-31",
+   "docStart": "2027-01-18",
+   "docEnd": "2027-01-20",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "newlywed_buy",
+   "tier": "near",
+   "basis": "address",
+   "basisText": "경기도 화성시",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "place": "경기도 화성시 만세구",
+     "supply": 16,
+     "recruit": 50,
+     "address": "경기도 화성시 병점",
+     "tier": "near"
+    },
+    {
+     "place": "경기도 수원시 팔달구",
+     "supply": 72,
+     "recruit": 180,
+     "address": "경기도 수원시 세류",
+     "tier": "extend"
+    },
+    {
+     "place": "경기도 안양시",
+     "supply": 9,
+     "recruit": 30,
+     "address": "경기도 안양시 안양",
+     "tier": "gyeonggi"
+    },
+    {
+     "place": "경기도 군포시",
+     "supply": 45,
+     "recruit": 120,
+     "address": "경기도 군포시 금정",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 16,
+   "recruit": 50,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 군포",
+    "경기 수원",
+    "경기 안양",
+    "경기 화성"
+   ],
+   "attachments": [
+    {
+     "name": "1.신혼·신생아Ⅰ입주자모집공고문(2026.12.30공고).hwpx",
+     "url": null
+    },
+    {
+     "name": "2.신혼·신생아Ⅰ입주자모집공고문(2026.12.30공고).pdf",
+     "url": null
+    },
+    {
+     "name": "3.신혼신생아매입임대Ⅰ_QnA.pdf",
+     "url": null
+    },
+    {
+     "name": "(게시용)신혼·신생아Ⅰ주택목록(2026.12.30.공고).xlsx",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021245&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21729"
+    }
+   ],
+   "warn": [],
+   "quotes": [
+    "예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람",
+    "1순위가 아닌, 미성년 자녀가 있는 신혼부부 및 예비신혼부부, 6세 이하 자녀가 있는 한부모가족",
+    "미성년 자녀가 없는 신혼부부 및 예비신혼부부"
+   ],
+   "conditions": {
+    "income": "전년도 도시근로자 가구당 월평균소득의 70% 이하(본인 및 배우자 모두 소득 있는 경우 90% 이하)",
+    "asset": "총자산 34,500만원이하, 자동차 4,542만원 이하"
+   },
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": true,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-02T00:17+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.207,
+     "lng": 127.033,
+     "label": "병점",
+     "level": "city",
+     "homes": 16
+    },
+    {
+     "lat": 37.2636,
+     "lng": 127.0286,
+     "label": "수원시",
+     "level": "city",
+     "homes": 72
+    },
+    {
+     "lat": 37.3943,
+     "lng": 126.9568,
+     "label": "안양시",
+     "level": "city",
+     "homes": 9
+    },
+    {
+     "lat": 37.3617,
+     "lng": 126.9352,
+     "label": "군포시",
+     "level": "city",
+     "homes": 45
+    }
+   ]
+  },
+  {
+   "id": "LH-2015122300021250",
+   "org": "LH",
+   "title": "[경기남부] 수원시 청년 매입임대주택 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021250&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-30",
+   "start": "2027-01-11T10:00",
+   "end": "2027-01-13T16:10",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": "2027-03-31",
+   "contractStart": "2027-03-31",
+   "contractEnd": "2027-05-31",
+   "docStart": "2027-01-18",
+   "docEnd": "2027-01-20",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "youth",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기 수원시",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "complex": "수원평동",
+     "supply": 168,
+     "place": "경기도",
+     "recruit": 420,
+     "address": "경기도 수원평동",
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 168,
+   "recruit": 420,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 수원시"
+   ],
+   "attachments": [
+    {
+     "name": "경기남부지역본부수원시청년매입임대주택예비입주자모집공고문.hwpx",
+     "url": null
+    },
+    {
+     "name": "경기남부지역본부수원시청년매입임대주택예비입주자모집공고문.pdf",
+     "url": null
+    },
+    {
+     "name": "'26년수원시청년매입임대공고주택내역_게시용.xlsx",
+     "url": null
+    },
+    {
+     "name": "청년매입임대_QnA.hwpx",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021250&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21735"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {
+    "income": "전년도 도시근로자 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자 3"
+   },
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": true,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-02T00:17+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [
+    {
+     "at": "2027-01-01T22:22+09:00",
+     "field": "end",
+     "label": "접수 마감",
+     "from": "2027-01-13",
+     "to": "2027-01-13T16:10"
+    }
+   ],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.2636,
+     "lng": 127.0286,
+     "label": "수원시",
+     "level": "city",
+     "homes": 168
+    }
+   ]
+  },
+  {
+   "id": "LH-2015122300021260",
+   "org": "LH",
+   "title": "[경기 군포·안산시] 26년 3차 기숙사형 청년주택 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-30",
+   "start": "2027-01-11T10:00",
+   "end": "2027-01-13T16:10",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": "2027-03-19",
+   "contractStart": "2027-03-19",
+   "contractEnd": "2027-09-19",
+   "docStart": "2027-01-18",
+   "docEnd": "2027-01-20",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "youth",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기 군포·안산시",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "complex": "안산(남성)",
+     "supply": 1,
+     "place": "경기도",
+     "recruit": 3,
+     "address": "경기도 안산(남성)",
+     "tier": "gyeonggi"
+    },
+    {
+     "complex": "안산(여성)",
+     "supply": 1,
+     "place": "경기도",
+     "recruit": 3,
+     "address": "경기도 안산(여성)",
+     "tier": "gyeonggi"
+    },
+    {
+     "complex": "군포(한림에스타워)",
+     "supply": 8,
+     "place": "경기도",
+     "recruit": 24,
+     "address": "경기도 군포(한림에스타워)",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 10,
+   "recruit": 30,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 군포·안산시"
+   ],
+   "attachments": [
+    {
+     "name": "26년3차경기남부지역본부기숙사형청년주택예비입주자모집공고문.hwpx",
+     "url": null
+    },
+    {
+     "name": "26년3차경기남부지역본부기숙사형청년주택예비입주자모집공고문.pdf",
+     "url": null
+    },
+    {
+     "name": "26년3차기숙사형공고주택내역_게시용.xlsx",
+     "url": null
+    },
+    {
+     "name": "기숙사형청년주택_QnA.hwpx",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21739"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {
+    "income": "전년도 도시근로자 가구당 월평균소득 100% 이하인 대학생·대학원생"
+   },
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": true,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-02T00:17+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.3219,
+     "lng": 126.8309,
+     "label": "안산시",
+     "level": "city",
+     "homes": 2
+    },
+    {
+     "lat": 37.3617,
+     "lng": 126.9352,
+     "label": "군포시",
+     "level": "city",
+     "homes": 8
+    }
+   ]
+  },
   {
    "id": "LH-2015122300021249",
    "org": "LH",
@@ -22,7 +532,7 @@
    "type": "integrated",
    "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "의왕초평 A-4블록 통합공공임대주택",
+   "basisText": "경기도 의왕시 초평동 71-3",
    "vacancy": {
     "kind": null,
     "words": [],
@@ -31,72 +541,56 @@
    },
    "units": [
     {
-     "supply": 73,
-     "total": 146,
      "type": "26A",
-     "complex": "의왕초평 A-4블록 통합공공임대주택",
      "area": 26.04,
+     "total": 146,
+     "supply": 73,
      "tier": "gyeonggi"
     },
     {
-     "supply": 15,
-     "total": 31,
      "type": "26AS",
-     "complex": "의왕초평 A-4블록 통합공공임대주택",
      "area": 26.04,
+     "total": 31,
+     "supply": 15,
      "tier": "gyeonggi"
     },
     {
-     "supply": 44,
-     "total": 87,
      "type": "36A",
-     "complex": "의왕초평 A-4블록 통합공공임대주택",
      "area": 36.19,
+     "total": 87,
+     "supply": 44,
      "tier": "gyeonggi"
     },
     {
-     "supply": 10,
-     "total": 21,
      "type": "36B",
-     "complex": "의왕초평 A-4블록 통합공공임대주택",
      "area": 36.07,
+     "total": 21,
+     "supply": 10,
      "tier": "gyeonggi"
     },
     {
-     "supply": 32,
-     "total": 64,
      "type": "46A",
-     "complex": "의왕초평 A-4블록 통합공공임대주택",
      "area": 46.44,
+     "total": 64,
+     "supply": 32,
      "tier": "gyeonggi"
     },
     {
-     "supply": 8,
-     "total": 15,
      "type": "46B",
-     "complex": "의왕초평 A-4블록 통합공공임대주택",
      "area": 46.32,
+     "total": 15,
+     "supply": 8,
      "tier": "gyeonggi"
     },
     {
-     "supply": 9,
-     "total": 17,
      "type": "46C",
-     "complex": "의왕초평 A-4블록 통합공공임대주택",
      "area": 46.32,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 의왕시 초평동 71-3 ",
-     "complex": "의왕초평 A-4블록",
-     "supply": 191,
-     "deposit": 19087000,
-     "rent": 144740,
-     "from": "마이홈포털",
+     "total": 17,
+     "supply": 9,
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 8,
+   "unitRows": 7,
    "unitCount": 191,
    "recruit": null,
    "deposit": [
@@ -109,55 +603,50 @@
    ],
    "price": null,
    "places": [
-    "경기도 의왕시 초평동",
-    "71-3",
+    "경기도 의왕시 초평동 71-3",
     "경기 의왕시"
    ],
    "attachments": [
     {
-     "name": "[양식1]개인정보수집이용및제3자제공동의서(필수).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70220462"
-    },
-    {
-     "name": "[양식2]금융정보등제공동의서(필수).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70220467"
-    },
-    {
-     "name": "[양식3]자산보유사실확인서(필수).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70220472"
-    },
-    {
-     "name": "[양식4]예비입주자중복선정불가사항확인서(필수).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221328"
-    },
-    {
-     "name": "[양식5]예비신혼부부신청확인서및세대구성확인서(해당자).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70220478"
-    },
-    {
-     "name": "위임장(양식).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70216080"
-    },
-    {
      "name": "의왕초평A-4블록통합공공임대입주자모집공고문.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70220790"
+     "url": null
     },
     {
      "name": "의왕초평A-4블록통합공공임대입주자모집공고문.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70220793"
+     "url": null
     },
     {
      "name": "의왕초평A-4블록통합공공임대팸플릿.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70215608"
+     "url": null
+    },
+    {
+     "name": "[양식1]개인정보수집이용및제3자제공동의서(필수).hwpx",
+     "url": null
+    },
+    {
+     "name": "[양식2]금융정보등제공동의서(필수).hwpx",
+     "url": null
+    },
+    {
+     "name": "[양식3]자산보유사실확인서(필수).hwpx",
+     "url": null
+    },
+    {
+     "name": "[양식4]예비입주자중복선정불가사항확인서(필수).hwpx",
+     "url": null
+    },
+    {
+     "name": "[양식5]예비신혼부부신청확인서및세대구성확인서(해당자).hwpx",
+     "url": null
+    },
+    {
+     "name": "위임장(양식).hwpx",
+     "url": null
     }
    ],
    "sources": [
     {
      "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021249&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026"
-    },
-    {
-     "name": "마이홈포털",
      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021249&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026"
     },
     {
@@ -171,15 +660,12 @@
    "correction": false,
    "cancelled": false,
    "superseded": null,
-   "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
-   ],
+   "checks": [],
    "conflict": [],
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -214,7 +700,7 @@
    "type": "public_rent",
    "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 파주시 문산읍 방촌로 1660 ",
+   "basisText": "경기도 파주시 문산읍 방촌로 1660(주공아파트)",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -223,24 +709,14 @@
    },
    "units": [
     {
-     "supply": 30,
-     "total": 178,
      "type": "39",
-     "complex": "문산당동1단지",
      "area": 39.64,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 파주시 문산읍 방촌로 1660 ",
-     "complex": "문산당동1단지",
+     "total": 178,
      "supply": 30,
-     "deposit": 26744000,
-     "rent": 68100,
-     "from": "마이홈포털",
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 1,
    "unitCount": 30,
    "recruit": null,
    "deposit": [
@@ -259,28 +735,24 @@
    "attachments": [
     {
      "name": "2026000663문산당동1단지50년공공임대주택예비입주자모집입주자모집공고문.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70188773"
+     "url": null
     },
     {
      "name": "2026000663문산당동1단지50년공공임대주택예비입주자모집입주자모집공고문.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70188775"
+     "url": null
     },
     {
      "name": "39.64(평면도).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70054395"
+     "url": null
     },
     {
      "name": "39.94(평면도).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70054396"
+     "url": null
     }
    ],
    "sources": [
     {
      "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021232&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=08&mi=1026"
-    },
-    {
-     "name": "마이홈포털",
      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021232&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=08&mi=1026"
     },
     {
@@ -294,15 +766,12 @@
    "correction": false,
    "cancelled": false,
    "superseded": null,
-   "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
-   ],
+   "checks": [],
    "conflict": [],
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-29T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -359,7 +828,7 @@
    "type": "permanent",
    "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 군포시 곡란로 26 ",
+   "basisText": "경기도 군포시 번영로 353(산본동,가야(주공)아파트)",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -368,57 +837,35 @@
    },
    "units": [
     {
-     "supply": 60,
-     "total": 540,
      "type": "42.68",
-     "complex": "산본가야2단지 영구임대주택",
      "area": 26.37,
-     "tier": "gyeonggi"
-    },
-    {
-     "supply": 20,
-     "total": 360,
-     "type": "51.14",
-     "complex": "산본가야2단지 영구임대주택",
-     "area": 31.59,
-     "tier": "gyeonggi"
-    },
-    {
+     "total": 540,
      "supply": 60,
-     "total": 745,
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "51.14",
+     "area": 31.59,
+     "total": 360,
+     "supply": 20,
+     "tier": "gyeonggi"
+    },
+    {
      "type": "41.74",
-     "complex": "산본매화1단지 영구임대주택",
      "area": 26.37,
+     "total": 745,
+     "supply": 60,
      "tier": "gyeonggi"
     },
     {
-     "supply": 30,
-     "total": 595,
      "type": "49.19",
-     "complex": "산본매화1단지 영구임대주택",
      "area": 31.32,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 군포시 곡란로 26 ",
-     "complex": "산본매화1",
-     "supply": 90,
-     "deposit": 2801000,
-     "rent": 55750,
-     "from": "마이홈포털",
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 군포시 번영로 353 ",
-     "complex": "산본가야2",
-     "supply": 80,
-     "deposit": 2808000,
-     "rent": 55850,
-     "from": "마이홈포털",
+     "total": 595,
+     "supply": 30,
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 6,
+   "unitRows": 4,
    "unitCount": 170,
    "recruit": null,
    "deposit": [
@@ -438,20 +885,16 @@
    "attachments": [
     {
      "name": "군포시영구임대예비입주자모집공고문(2026.12.28.).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70145499"
+     "url": null
     },
     {
      "name": "군포시영구임대예비입주자모집공고문(2026.12.28.).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70145500"
+     "url": null
     }
    ],
    "sources": [
     {
      "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021242&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026"
-    },
-    {
-     "name": "마이홈포털",
      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021242&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026"
     },
     {
@@ -465,15 +908,12 @@
    "correction": false,
    "cancelled": false,
    "superseded": null,
-   "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
-   ],
+   "checks": [],
    "conflict": [],
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-28T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -484,724 +924,6 @@
      "lng": 126.9352,
      "label": "군포시",
      "level": "city"
-    }
-   ]
-  },
-  {
-   "id": "LH-0000061241",
-   "org": "LH",
-   "title": "병점복합타운 주복1블록 오피스텔 분양광고",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061241&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
-   "typeRaw": "분양주택",
-   "posted": "2026-12-30",
-   "start": "2027-01-14T10:00",
-   "end": "2027-01-15T17:00",
-   "officialStatus": "공고중",
-   "moveIn": "2030-06",
-   "announce": "2027-01-20",
-   "contractStart": "2027-02-02",
-   "contractEnd": "2027-02-03",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "LH 콜센터 1600-1004",
-   "prevId": null,
-   "type": "officetel",
-   "tier": "near",
-   "basis": "address",
-   "basisText": "병점복합타운(주상복합) 주복1",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "area": 84.99,
-     "complex": "병점복합타운(주상복합) 주복1",
-     "supply": 54,
-     "type": "84.9900O",
-     "price": 500759000,
-     "total": 54,
-     "tier": "near"
-    }
-   ],
-   "unitRows": 1,
-   "unitCount": 54,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    500759000,
-    500759000
-   ],
-   "places": [
-    "(병점동) 병점복합타운 주복1BL",
-    "경기도 화성시 병점구 병점노을2로 13"
-   ],
-   "attachments": [
-    {
-     "name": "(양식)위임장(병점복합타운주복1블록오피스텔).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221852"
-    },
-    {
-     "name": "☆병점복합타운_주복1블록_오피스텔_분양광고문(최종).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221832"
-    },
-    {
-     "name": "☆병점복합타운_주복1블록_오피스텔_분양광고문(최종).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221837"
-    },
-    {
-     "name": "☆병점복합타운_주복1블록_오피스텔_팸플릿(최종).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221848"
-    }
-   ],
-   "sources": [
-    {
-     "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061241&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
-    },
-    {
-     "name": "마이홈포털",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061241&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.207,
-     "lng": 127.033,
-     "label": "병점",
-     "level": "city"
-    }
-   ]
-  },
-  {
-   "id": "LH-0000061244",
-   "org": "LH",
-   "title": "고양창릉 S-2블록 공공분양주택 입주자모집공고",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061244&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
-   "typeRaw": "분양주택",
-   "posted": "2026-12-30",
-   "start": "2027-01-25T10:00",
-   "end": "2027-01-27T17:00",
-   "officialStatus": "공고중",
-   "moveIn": "2030-01",
-   "announce": "2027-02-17",
-   "contractStart": "2027-05-17",
-   "contractEnd": "2027-05-22",
-   "docStart": "2027-02-21",
-   "docEnd": "2027-02-27",
-   "contact": "LH 콜센터 1600-1004",
-   "prevId": null,
-   "type": "public_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "고양창릉 S-02",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "area": 59.93,
-     "complex": "고양창릉 S-02",
-     "supply": 424,
-     "type": "59.9300D",
-     "price": 597695000,
-     "total": 424,
-     "tier": "gyeonggi"
-    },
-    {
-     "area": 59.44,
-     "complex": "고양창릉 S-02",
-     "supply": 102,
-     "type": "59.4400E",
-     "price": 593165000,
-     "total": 102,
-     "tier": "gyeonggi"
-    },
-    {
-     "area": 84.51,
-     "complex": "고양창릉 S-02",
-     "supply": 95,
-     "type": "84.5100B",
-     "price": 832013000,
-     "total": 95,
-     "tier": "gyeonggi"
-    },
-    {
-     "area": 84.95,
-     "complex": "고양창릉 S-02",
-     "supply": 35,
-     "type": "84.9500C",
-     "price": 853057000,
-     "total": 35,
-     "tier": "gyeonggi"
-    },
-    {
-     "area": 84.96,
-     "complex": "고양창릉 S-02",
-     "supply": 117,
-     "type": "84.9600D",
-     "price": 834617000,
-     "total": 117,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 5,
-   "unitCount": 773,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    593165000,
-    853057000
-   ],
-   "places": [
-    "고양창릉 공공주택지구내 S-2블록",
-    "경기도 고양시 덕양구 도내동"
-   ],
-   "attachments": [
-    {
-     "name": "1.위임장.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70219760"
-    },
-    {
-     "name": "2.개인정보수집이용및제3자제공동의서.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70219804"
-    },
-    {
-     "name": "3.주택취득자금조달및입주계획서.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70219810"
-    },
-    {
-     "name": "고양창릉S-2블록공공분양주택입주자모집공고문(261230).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70220457"
-    },
-    {
-     "name": "고양창릉S-2블록공공분양주택입주자모집공고문(261230).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70220456"
-    },
-    {
-     "name": "고양창릉S-2블록공공분양주택팸플릿.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70219723"
-    }
-   ],
-   "sources": [
-    {
-     "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061244&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
-    },
-    {
-     "name": "마이홈포털",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061244&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [
-    {
-     "at": "2027-01-01T22:38+09:00",
-     "field": "start",
-     "label": "접수 시작",
-     "from": "2027-01-25T10:00",
-     "to": "2027-01-25"
-    },
-    {
-     "at": "2027-01-01T23:02+09:00",
-     "field": "start",
-     "label": "접수 시작",
-     "from": "2027-01-25",
-     "to": "2027-01-25T10:00"
-    }
-   ],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.62669,
-     "lng": 126.86185,
-     "label": "고양시 덕양구 도내동",
-     "level": "dong"
-    }
-   ]
-  },
-  {
-   "id": "LH-0000061230",
-   "org": "LH",
-   "title": "[정정공고]시흥거모 A-10블록 공공분양주택 입주자모집공고",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061230&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
-   "typeRaw": "분양주택",
-   "posted": "2026-12-14",
-   "start": "2026-12-21T10:00",
-   "end": "2027-01-05T17:00",
-   "officialStatus": "접수중",
-   "moveIn": "2030-04",
-   "announce": "2027-01-15",
-   "contractStart": "2027-04-06",
-   "contractEnd": "2027-04-08",
-   "docStart": "2027-01-22",
-   "docEnd": "2027-01-26",
-   "contact": "LH 콜센터 1600-1004",
-   "prevId": "1533",
-   "type": "public_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "시흥거모(공공주택) A10",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "area": 51.97,
-     "complex": "시흥거모(공공주택) A10",
-     "supply": 56,
-     "type": "51.0000A",
-     "price": 398604000,
-     "total": 56,
-     "tier": "gyeonggi"
-    },
-    {
-     "area": 59.83,
-     "complex": "시흥거모(공공주택) A10",
-     "supply": 127,
-     "type": "59.0000A",
-     "price": 461839000,
-     "total": 127,
-     "tier": "gyeonggi"
-    },
-    {
-     "area": 59.73,
-     "complex": "시흥거모(공공주택) A10",
-     "supply": 118,
-     "type": "59.0000B",
-     "price": 463370000,
-     "total": 118,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 3,
-   "unitCount": 301,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    398604000,
-    463370000
-   ],
-   "places": [
-    "시흥거모지구 내 A-10블록",
-    "경기도 시흥시 거모동"
-   ],
-   "attachments": [
-    {
-     "name": "1.위임장.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69922008"
-    },
-    {
-     "name": "2-1.개인정보수집이용및제3자제공동의서(사전청약당첨자용).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69922016"
-    },
-    {
-     "name": "2-2.개인정보수집이용및제3자제공동의서(본청약자용).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69922019"
-    },
-    {
-     "name": "3.서약서(주택공급에관한규칙_별지제6호서식).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69922031"
-    },
-    {
-     "name": "★시흥거모A-10블록공공분양주택입주자모집공고문(최종)(정정).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69923913"
-    },
-    {
-     "name": "★시흥거모A-10블록공공분양주택입주자모집공고문(최종)(정정).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69923907"
-    },
-    {
-     "name": "팸플릿(시흥거모A-10블록공공분양주택).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69921996"
-    }
-   ],
-   "sources": [
-    {
-     "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061230&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
-    },
-    {
-     "name": "마이홈포털",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061230&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": true,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-14T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.3553,
-     "lng": 126.77519,
-     "label": "시흥시 거모동",
-     "level": "dong"
-    }
-   ]
-  },
-  {
-   "id": "LH-0000061220",
-   "org": "LH",
-   "title": "시흥거모 A-10블록 공공분양주택 입주자모집공고",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061220&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
-   "typeRaw": "분양주택",
-   "posted": "2026-12-11",
-   "start": "2026-12-21T10:00",
-   "end": "2027-01-05T17:00",
-   "officialStatus": "정정공고중",
-   "moveIn": "2030-04",
-   "announce": "2027-01-15",
-   "contractStart": "2027-04-06",
-   "contractEnd": "2027-04-08",
-   "docStart": "2027-01-22",
-   "docEnd": "2027-01-26",
-   "contact": "LH 콜센터 1600-1004",
-   "prevId": null,
-   "type": "public_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "시흥거모(공공주택) A10",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "area": 51.97,
-     "complex": "시흥거모(공공주택) A10",
-     "supply": 56,
-     "type": "51.0000A",
-     "price": 398604000,
-     "total": 56,
-     "tier": "gyeonggi"
-    },
-    {
-     "area": 59.83,
-     "complex": "시흥거모(공공주택) A10",
-     "supply": 127,
-     "type": "59.0000A",
-     "price": 461839000,
-     "total": 127,
-     "tier": "gyeonggi"
-    },
-    {
-     "area": 59.73,
-     "complex": "시흥거모(공공주택) A10",
-     "supply": 118,
-     "type": "59.0000B",
-     "price": 463370000,
-     "total": 118,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 3,
-   "unitCount": 301,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    398604000,
-    463370000
-   ],
-   "places": [
-    "시흥거모지구 내 A-10블록",
-    "경기도 시흥시 거모동"
-   ],
-   "attachments": [
-    {
-     "name": "1.위임장.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69890774"
-    },
-    {
-     "name": "2-1.개인정보수집이용및제3자제공동의서(사전청약당첨자용).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69890780"
-    },
-    {
-     "name": "2-2.개인정보수집이용및제3자제공동의서(본청약자용).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69890785"
-    },
-    {
-     "name": "3.서약서(주택공급에관한규칙_별지제6호서식).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69890794"
-    },
-    {
-     "name": "★시흥거모A-10블록공공분양주택입주자모집공고문(최종).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69899823"
-    },
-    {
-     "name": "★시흥거모A-10블록공공분양주택입주자모집공고문(최종).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69899821"
-    },
-    {
-     "name": "팸플릿(시흥거모A-10블록공공분양주택).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69891861"
-    }
-   ],
-   "sources": [
-    {
-     "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061220&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
-    },
-    {
-     "name": "마이홈포털",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061220&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": "LH-0000061230",
-   "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [
-    {
-     "at": "2027-01-01T22:38+09:00",
-     "field": "start",
-     "label": "접수 시작",
-     "from": "2026-12-21T10:00",
-     "to": "2026-12-21"
-    },
-    {
-     "at": "2027-01-01T23:02+09:00",
-     "field": "start",
-     "label": "접수 시작",
-     "from": "2026-12-21",
-     "to": "2026-12-21T10:00"
-    }
-   ],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.3553,
-     "lng": 126.77519,
-     "label": "시흥시 거모동",
-     "level": "dong"
-    }
-   ]
-  },
-  {
-   "id": "LH-0000061243",
-   "org": "LH",
-   "title": "안산신길2 A-1블록 신혼희망타운(공공분양) 입주자모집공고",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061243&ccrCnntSysDsCd=02&uppAisTpCd=39&aisTpCd=39&mi=1027",
-   "typeRaw": "공공분양(신혼희망)",
-   "posted": "2026-12-30",
-   "start": "2027-01-11T10:00",
-   "end": "2027-01-19T17:00",
-   "officialStatus": "공고중",
-   "moveIn": "2030-04",
-   "announce": "2027-01-29",
-   "contractStart": "2027-05-19",
-   "contractEnd": "2027-05-21",
-   "docStart": "2027-02-12",
-   "docEnd": "2027-02-14",
-   "contact": "LH 콜센터 1600-1004",
-   "prevId": null,
-   "type": "hope",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "안산신길2 A-1,3",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "area": 55.98,
-     "complex": "안산신길2 A-1,3",
-     "supply": 274,
-     "type": "55.0000A",
-     "price": 454918000,
-     "total": 387,
-     "tier": "gyeonggi"
-    },
-    {
-     "area": 55.82,
-     "complex": "안산신길2 A-1,3",
-     "supply": 83,
-     "type": "55.0000B",
-     "price": 451338000,
-     "total": 149,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 2,
-   "unitCount": 357,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    451338000,
-    454918000
-   ],
-   "places": [
-    "일원 안산신길2 공공주택지구 내 A-1블록",
-    "경기도 안산시 단원구 신길동"
-   ],
-   "attachments": [
-    {
-     "name": "1.위임장.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70156655"
-    },
-    {
-     "name": "2-1.개인정보수집이용및제3자제공동의서(사전청약당첨자용).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70156656"
-    },
-    {
-     "name": "2-2.개인정보수집이용및제3자제공동의서(본청약자용).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70156657"
-    },
-    {
-     "name": "3-1.금융정보등(금융·신용·보험정보)제공동의서.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70156662"
-    },
-    {
-     "name": "3-2.금융정보등(금융·신용·보험정보)제공동의서-작성방법.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70156663"
-    },
-    {
-     "name": "4.자산보유사실확인서.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70156664"
-    },
-    {
-     "name": "안산신길2A-1블록신혼희망타운(공공분양)입주자모집공고문(최종).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70216206"
-    },
-    {
-     "name": "안산신길2A-1블록신혼희망타운(공공분양)입주자모집공고문(최종).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70216201"
-    },
-    {
-     "name": "안산신길2A-1블록팸플릿(최종).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70215677"
-    }
-   ],
-   "sources": [
-    {
-     "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061243&ccrCnntSysDsCd=02&uppAisTpCd=39&aisTpCd=39&mi=1027"
-    },
-    {
-     "name": "마이홈포털",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061243&ccrCnntSysDsCd=02&uppAisTpCd=39&aisTpCd=39&mi=1027"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [
-    {
-     "at": "2027-01-01T22:38+09:00",
-     "field": "start",
-     "label": "접수 시작",
-     "from": "2027-01-11T10:00",
-     "to": "2027-01-11"
-    },
-    {
-     "at": "2027-01-01T23:02+09:00",
-     "field": "start",
-     "label": "접수 시작",
-     "from": "2027-01-11",
-     "to": "2027-01-11T10:00"
-    }
-   ],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.33352,
-     "lng": 126.77378,
-     "label": "안산시 단원구 신길동",
-     "level": "dong"
     }
    ]
   },
@@ -1226,7 +948,7 @@
    "type": "hope",
    "tier": "extend",
    "basis": "address",
-   "basisText": "수원당수 A-5블록 신혼희망타운 행복주택",
+   "basisText": "경기도 수원시 권선구 당수동 388-19",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -1237,64 +959,43 @@
    },
    "units": [
     {
-     "supply": 20,
-     "total": 5,
      "type": "46A-s(주거약자용)",
-     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
      "area": 46.9,
+     "supply": 20,
      "tier": "extend"
     },
     {
-     "supply": 10,
-     "total": 6,
      "type": "46B",
-     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
      "area": 46.75,
+     "supply": 10,
      "tier": "extend"
     },
     {
-     "supply": 20,
-     "total": 5,
      "type": "55A-s(주거약자용)",
-     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
      "area": 55.87,
+     "supply": 20,
      "tier": "extend"
     },
     {
-     "supply": 20,
-     "total": 5,
      "type": "55B-s(주거약자용)",
-     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
      "area": 55.91,
-     "tier": "extend"
-    },
-    {
-     "supply": 30,
-     "total": 42,
-     "type": "55D",
-     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
-     "area": 55.75,
-     "tier": "extend"
-    },
-    {
      "supply": 20,
-     "total": 5,
-     "type": "55D-s(주거약자용)",
-     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
-     "area": 55.75,
      "tier": "extend"
     },
     {
-     "address": "경기도 수원시 권선구 당수로 178 ",
-     "complex": "수원당수 A-5블록",
-     "supply": 120,
-     "deposit": 87600000,
-     "rent": 372300,
-     "from": "마이홈포털",
+     "type": "55D",
+     "area": 55.75,
+     "supply": 30,
+     "tier": "extend"
+    },
+    {
+     "type": "55D-s(주거약자용)",
+     "area": 55.75,
+     "supply": 20,
      "tier": "extend"
     }
    ],
-   "unitRows": 7,
+   "unitRows": 6,
    "unitCount": 120,
    "recruit": null,
    "deposit": [
@@ -1307,47 +1008,42 @@
    ],
    "price": null,
    "places": [
-    "경기도 수원시 권선구 당수동",
-    "388-19",
+    "경기도 수원시 권선구 당수동 388-19",
     "경기 수원시 권선구"
    ],
    "attachments": [
     {
-     "name": "별첨1.(필수)개인정보수집이용및제3자제공동의서등.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70078112"
-    },
-    {
-     "name": "별첨2.예비신혼부부신청확인서,세대구성확인서.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70078113"
-    },
-    {
-     "name": "별첨3.본인행정정보제공요구서.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70078114"
-    },
-    {
-     "name": "별첨4.위임장(양식).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70078115"
-    },
-    {
      "name": "수원당수A-5블록신혼희망타운행복주택예비입주자공고문.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70119375"
+     "url": null
     },
     {
      "name": "수원당수A-5블록신혼희망타운행복주택예비입주자공고문.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70119381"
+     "url": null
     },
     {
      "name": "수원당수A-5블록행복주택_카다로그Fn(웹용).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70078116"
+     "url": null
+    },
+    {
+     "name": "별첨1.(필수)개인정보수집이용및제3자제공동의서등.hwpx",
+     "url": null
+    },
+    {
+     "name": "별첨2.예비신혼부부신청확인서,세대구성확인서.hwpx",
+     "url": null
+    },
+    {
+     "name": "별첨3.본인행정정보제공요구서.hwpx",
+     "url": null
+    },
+    {
+     "name": "별첨4.위임장(양식).hwpx",
+     "url": null
     }
    ],
    "sources": [
     {
      "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021238&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026"
-    },
-    {
-     "name": "마이홈포털",
      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021238&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026"
     },
     {
@@ -1361,15 +1057,12 @@
    "correction": false,
    "cancelled": false,
    "superseded": null,
-   "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
-   ],
+   "checks": [],
    "conflict": [],
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1406,496 +1099,93 @@
    ]
   },
   {
-   "id": "LH-2015122300021260",
+   "id": "LH-0000061241",
    "org": "LH",
-   "title": "[경기 군포·안산시] 26년 3차 기숙사형 청년주택 예비입주자 모집공고",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "typeRaw": "매입임대",
+   "title": "병점복합타운 주복1블록 오피스텔 분양광고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061241&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
    "posted": "2026-12-30",
-   "start": "2027-01-11T10:00",
-   "end": "2027-01-13T16:10",
+   "start": "2027-01-14T10:00",
+   "end": "2027-01-15T17:00",
    "officialStatus": "공고중",
-   "moveIn": null,
-   "announce": "2027-03-19",
-   "contractStart": "2027-03-19",
-   "contractEnd": "2027-09-19",
-   "docStart": "2027-01-18",
-   "docEnd": "2027-01-20",
+   "moveIn": "2030-06",
+   "announce": "2027-01-20",
+   "contractStart": "2027-02-02",
+   "contractEnd": "2027-02-03",
+   "docStart": null,
+   "docEnd": null,
    "contact": "LH 콜센터 1600-1004",
    "prevId": null,
-   "type": "youth",
-   "tier": "gyeonggi",
+   "type": "officetel",
+   "tier": "near",
    "basis": "address",
-   "basisText": "경기도 안산(남성)",
+   "basisText": "경기도 화성시 병점구 병점노을2로 13 (병점동) 병점복합타운 주복1BL",
    "vacancy": {
-    "kind": "wait",
+    "kind": null,
     "words": [],
-    "bodyWords": [],
+    "bodyWords": [
+     "무순위"
+    ],
     "immediate": false
    },
    "units": [
     {
-     "complex": "안산(남성)",
-     "supply": 1,
-     "place": "경기도",
-     "recruit": 3,
-     "address": "경기도 안산(남성)",
-     "tier": "gyeonggi"
-    },
-    {
-     "complex": "안산(여성)",
-     "supply": 1,
-     "place": "경기도",
-     "recruit": 3,
-     "address": "경기도 안산(여성)",
-     "tier": "gyeonggi"
-    },
-    {
-     "complex": "군포(한림에스타워)",
-     "supply": 8,
-     "place": "경기도",
-     "recruit": 24,
-     "address": "경기도 군포(한림에스타워)",
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 3,
-   "unitCount": 10,
-   "recruit": 30,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [],
-   "attachments": [
-    {
-     "name": "26년3차경기남부지역본부기숙사형청년주택예비입주자모집공고문.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209261"
-    },
-    {
-     "name": "26년3차경기남부지역본부기숙사형청년주택예비입주자모집공고문.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209262"
-    },
-    {
-     "name": "26년3차기숙사형공고주택내역_게시용.xlsx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209319"
-    },
-    {
-     "name": "기숙사형청년주택_QnA.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70205476"
-    }
-   ],
-   "sources": [
-    {
-     "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-     "name": "마이홈포털",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-     "name": "경기주거복지포털",
-     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21739"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {
-    "income": "전년도 도시근로자 가구당 월평균소득 100% 이하인 대학생·대학원생"
-   },
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": true,
-   "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.3219,
-     "lng": 126.8309,
-     "label": "안산시",
-     "level": "city",
-     "homes": 2
-    },
-    {
-     "lat": 37.3617,
-     "lng": 126.9352,
-     "label": "군포시",
-     "level": "city",
-     "homes": 8
-    }
-   ]
-  },
-  {
-   "id": "LH-2015122300021250",
-   "org": "LH",
-   "title": "[경기남부] 수원시 청년 매입임대주택 예비입주자 모집공고",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021250&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "typeRaw": "매입임대",
-   "posted": "2026-12-30",
-   "start": "2027-01-11T10:00",
-   "end": "2027-01-13T16:10",
-   "officialStatus": "공고중",
-   "moveIn": null,
-   "announce": "2027-03-31",
-   "contractStart": "2027-03-31",
-   "contractEnd": "2027-05-31",
-   "docStart": "2027-01-18",
-   "docEnd": "2027-01-20",
-   "contact": "LH 콜센터 1600-1004",
-   "prevId": null,
-   "type": "youth",
-   "tier": "extend",
-   "basis": "address",
-   "basisText": "경기도 수원평동",
-   "vacancy": {
-    "kind": "wait",
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "complex": "수원평동",
-     "supply": 168,
-     "place": "경기도",
-     "recruit": 420,
-     "address": "경기도 수원평동",
-     "tier": "extend"
+     "type": "84.9900O",
+     "area": 84.99,
+     "total": 54,
+     "supply": 54,
+     "price": 500759000,
+     "tier": "near"
     }
    ],
    "unitRows": 1,
-   "unitCount": 168,
-   "recruit": 420,
+   "unitCount": 54,
+   "recruit": null,
    "deposit": null,
    "rent": null,
-   "price": null,
-   "places": [],
+   "price": [
+    500759000,
+    500759000
+   ],
+   "places": [
+    "경기도 화성시 병점구 병점노을2로 13 (병점동) 병점복합타운 주복1BL"
+   ],
    "attachments": [
     {
-     "name": "'26년수원시청년매입임대공고주택내역_게시용.xlsx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209227"
+     "name": "☆병점복합타운_주복1블록_오피스텔_분양광고문(최종).hwpx",
+     "url": null
     },
     {
-     "name": "경기남부지역본부수원시청년매입임대주택예비입주자모집공고문.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207829"
+     "name": "☆병점복합타운_주복1블록_오피스텔_분양광고문(최종).pdf",
+     "url": null
     },
     {
-     "name": "경기남부지역본부수원시청년매입임대주택예비입주자모집공고문.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207830"
+     "name": "☆병점복합타운_주복1블록_오피스텔_팸플릿(최종).pdf",
+     "url": null
     },
     {
-     "name": "청년매입임대_QnA.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207831"
+     "name": "(양식)위임장(병점복합타운주복1블록오피스텔).hwpx",
+     "url": null
     }
    ],
    "sources": [
     {
      "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021250&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-     "name": "마이홈포털",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021250&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-     "name": "경기주거복지포털",
-     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21735"
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061241&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
     }
    ],
    "warn": [],
    "quotes": [],
-   "conditions": {
-    "income": "전년도 도시근로자 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자 2"
-   },
+   "conditions": {},
    "correction": false,
    "cancelled": false,
    "superseded": null,
-   "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
-   ],
+   "checks": [],
    "conflict": [],
    "repPrice": false,
-   "listFile": true,
+   "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [
-    {
-     "at": "2027-01-01T22:22+09:00",
-     "field": "end",
-     "label": "접수 마감",
-     "from": "2027-01-13",
-     "to": "2027-01-13T16:10"
-    }
-   ],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.2636,
-     "lng": 127.0286,
-     "label": "수원시",
-     "level": "city",
-     "homes": 168
-    }
-   ]
-  },
-  {
-   "id": "LH-2015122300021246",
-   "org": "LH",
-   "title": "[경기남부] 신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021246&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "typeRaw": "매입임대",
-   "posted": "2026-12-30",
-   "start": "2027-01-11T10:00",
-   "end": "2027-01-13T16:10",
-   "officialStatus": "공고중",
-   "moveIn": null,
-   "announce": "2027-03-31",
-   "contractStart": "2027-04-01",
-   "contractEnd": "2027-05-31",
-   "docStart": "2027-01-18",
-   "docEnd": "2027-01-20",
-   "contact": "LH 콜센터 1600-1004",
-   "prevId": null,
-   "type": "newlywed_buy",
-   "tier": "near",
-   "basis": "address",
-   "basisText": "경기도 오산시 오산",
-   "vacancy": {
-    "kind": "wait",
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "place": "경기도 오산시",
-     "supply": 104,
-     "recruit": 200,
-     "address": "경기도 오산시 오산",
-     "tier": "near"
-    },
-    {
-     "place": "경기도 군포시",
-     "supply": 152,
-     "recruit": 300,
-     "address": "경기도 군포시 금정",
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 2,
-   "unitCount": 104,
-   "recruit": 200,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [],
-   "attachments": [
-    {
-     "name": "(게시용)신혼·신생아Ⅱ주택목록(2026.12.30.공고).xlsx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70222874"
-    },
-    {
-     "name": "1.신혼·신생아Ⅱ(전세형)입주자모집공고문(2026.12.30공고).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70222861"
-    },
-    {
-     "name": "2.신혼·신생아Ⅱ(전세형)입주자모집공고문(2026.12.30공고).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70222865"
-    },
-    {
-     "name": "3.신혼신생아매입임대Ⅱ(전세형)_QnA.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70222867"
-    }
-   ],
-   "sources": [
-    {
-     "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021246&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-     "name": "마이홈포털",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021246&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-     "name": "경기주거복지포털",
-     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21728"
-    }
-   ],
-   "warn": [],
-   "quotes": [
-    "예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람",
-    "1순위가 아닌, 미성년 자녀가 있는 신혼부부 및 예비신혼부부, 6세 이하 자녀가 있는 한부모가족",
-    "미성년 자녀가 없는 신혼부부 및 예비신혼부부"
-   ],
-   "conditions": {
-    "income": "전년도 도시근로자 가구당 월평균소득의 130% 이하(본인 및 배우자 모두 소득 있는 경우 200% 이하)"
-   },
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": true,
-   "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.1499,
-     "lng": 127.0775,
-     "label": "오산시",
-     "level": "city",
-     "homes": 104
-    },
-    {
-     "lat": 37.3617,
-     "lng": 126.9352,
-     "label": "군포시",
-     "level": "city",
-     "homes": 152
-    }
-   ]
-  },
-  {
-   "id": "LH-2015122300021245",
-   "org": "LH",
-   "title": "[경기남부] 신혼·신생아 매입임대주택Ⅰ 예비입주자 모집공고",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021245&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "typeRaw": "매입임대",
-   "posted": "2026-12-30",
-   "start": "2027-01-11T10:00",
-   "end": "2027-01-13T16:10",
-   "officialStatus": "공고중",
-   "moveIn": null,
-   "announce": "2027-03-31",
-   "contractStart": "2027-04-01",
-   "contractEnd": "2027-05-31",
-   "docStart": "2027-01-18",
-   "docEnd": "2027-01-20",
-   "contact": "LH 콜센터 1600-1004",
-   "prevId": null,
-   "type": "newlywed_buy",
-   "tier": "near",
-   "basis": "address",
-   "basisText": "경기도 화성시 병점",
-   "vacancy": {
-    "kind": "wait",
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "place": "경기도 화성시 만세구",
-     "supply": 16,
-     "recruit": 50,
-     "address": "경기도 화성시 병점",
-     "tier": "near"
-    },
-    {
-     "place": "경기도 수원시 팔달구",
-     "supply": 72,
-     "recruit": 180,
-     "address": "경기도 수원시 세류",
-     "tier": "extend"
-    },
-    {
-     "place": "경기도 안양시",
-     "supply": 9,
-     "recruit": 30,
-     "address": "경기도 안양시 안양",
-     "tier": "gyeonggi"
-    },
-    {
-     "place": "경기도 군포시",
-     "supply": 45,
-     "recruit": 120,
-     "address": "경기도 군포시 금정",
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 4,
-   "unitCount": 16,
-   "recruit": 50,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [],
-   "attachments": [
-    {
-     "name": "(게시용)신혼·신생아Ⅰ주택목록(2026.12.30.공고).xlsx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221995"
-    },
-    {
-     "name": "1.신혼·신생아Ⅰ입주자모집공고문(2026.12.30공고).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221982"
-    },
-    {
-     "name": "2.신혼·신생아Ⅰ입주자모집공고문(2026.12.30공고).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221985"
-    },
-    {
-     "name": "3.신혼신생아매입임대Ⅰ_QnA.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70222491"
-    }
-   ],
-   "sources": [
-    {
-     "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021245&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-     "name": "마이홈포털",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021245&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-     "name": "경기주거복지포털",
-     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21729"
-    }
-   ],
-   "warn": [],
-   "quotes": [
-    "예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람",
-    "1순위가 아닌, 미성년 자녀가 있는 신혼부부 및 예비신혼부부, 6세 이하 자녀가 있는 한부모가족",
-    "미성년 자녀가 없는 신혼부부 및 예비신혼부부"
-   ],
-   "conditions": {
-    "income": "전년도 도시근로자 가구당 월평균소득의 70% 이하(본인 및 배우자 모두 소득 있는 경우 90% 이하)",
-    "asset": "총자산 34,500만원이하, 자동차 4,542만원 이하) 공통신청자격"
-   },
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": true,
-   "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1905,29 +1195,715 @@
      "lat": 37.207,
      "lng": 127.033,
      "label": "병점",
-     "level": "city",
-     "homes": 16
+     "level": "city"
+    }
+   ]
+  },
+  {
+   "id": "LH-0000061242",
+   "org": "LH",
+   "title": "고양창릉 S-2블록 지분적립형 분양주택 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061242&ccrCnntSysDsCd=02&uppAisTpCd=55&aisTpCd=55&mi=1027",
+   "typeRaw": "공공분양(지분적립형)",
+   "posted": "2026-12-30",
+   "start": "2027-01-25",
+   "end": "2027-01-27",
+   "officialStatus": "공고중",
+   "moveIn": "2030-01",
+   "announce": "2027-02-18",
+   "contractStart": "2027-06-16",
+   "contractEnd": "2027-06-18",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 고양시 덕양구 도내동 고양창릉 공공주택지구내 S-2블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "type": "59.9300A",
+     "area": 59.93,
+     "total": 131,
+     "supply": 131,
+     "price": 592767000,
+     "tier": "gyeonggi"
     },
     {
-     "lat": 37.2636,
-     "lng": 127.0286,
-     "label": "수원시",
-     "level": "city",
-     "homes": 72
+     "type": "59.4100B",
+     "area": 59.41,
+     "total": 24,
+     "supply": 24,
+     "price": 587335000,
+     "tier": "gyeonggi"
     },
     {
-     "lat": 37.3943,
-     "lng": 126.9568,
-     "label": "안양시",
-     "level": "city",
-     "homes": 9
+     "type": "59.9200C",
+     "area": 59.92,
+     "total": 75,
+     "supply": 75,
+     "price": 590847000,
+     "tier": "gyeonggi"
     },
     {
-     "lat": 37.3617,
-     "lng": 126.9352,
-     "label": "군포시",
-     "level": "city",
-     "homes": 45
+     "type": "84.9800A",
+     "area": 84.98,
+     "total": 54,
+     "supply": 54,
+     "price": 830347000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 284,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    587335000,
+    830347000
+   ],
+   "places": [
+    "경기도 고양시 덕양구 도내동 고양창릉 공공주택지구내 S-2블록"
+   ],
+   "attachments": [
+    {
+     "name": "고양창릉S-2BL_지분적립형분양주택_입주자모집공고문_20261230.hwpx",
+     "url": null
+    },
+    {
+     "name": "고양창릉S-2BL_지분적립형분양주택_입주자모집공고문_20261230.pdf",
+     "url": null
+    },
+    {
+     "name": "고양창릉S-2블록팸플릿_20261230.pdf",
+     "url": null
+    },
+    {
+     "name": "1.위임장.hwpx",
+     "url": null
+    },
+    {
+     "name": "2.개인정보수집이용및제3자제공동의서.hwpx",
+     "url": null
+    },
+    {
+     "name": "3-1.금융정보등(금융ㆍ신용ㆍ보험정보)제공동의서.hwpx",
+     "url": null
+    },
+    {
+     "name": "3-2.금융정보등(금융ㆍ신용ㆍ보험정보)제공동의서-작성방법.pdf",
+     "url": null
+    },
+    {
+     "name": "4.자산보유사실확인서.hwpx",
+     "url": null
+    },
+    {
+     "name": "5.주택취득자금조달및입주계획서.hwpx",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061242&ccrCnntSysDsCd=02&uppAisTpCd=55&aisTpCd=55&mi=1027"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-02T00:17+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.62669,
+     "lng": 126.86185,
+     "label": "고양시 덕양구 도내동",
+     "level": "dong"
+    }
+   ]
+  },
+  {
+   "id": "LH-0000061244",
+   "org": "LH",
+   "title": "고양창릉 S-2블록 공공분양주택 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061244&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
+   "posted": "2026-12-30",
+   "start": "2027-01-25T10:00",
+   "end": "2027-01-27T17:00",
+   "officialStatus": "공고중",
+   "moveIn": "2030-01",
+   "announce": "2027-02-17",
+   "contractStart": "2027-05-17",
+   "contractEnd": "2027-05-22",
+   "docStart": "2027-02-21",
+   "docEnd": "2027-02-27",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 고양시 덕양구 도내동 고양창릉 공공주택지구내 S-2블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "type": "59.9300D",
+     "area": 59.93,
+     "total": 424,
+     "supply": 424,
+     "price": 597695000,
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "59.4400E",
+     "area": 59.44,
+     "total": 102,
+     "supply": 102,
+     "price": 593165000,
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "84.5100B",
+     "area": 84.51,
+     "total": 95,
+     "supply": 95,
+     "price": 832013000,
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "84.9500C",
+     "area": 84.95,
+     "total": 35,
+     "supply": 35,
+     "price": 853057000,
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "84.9600D",
+     "area": 84.96,
+     "total": 117,
+     "supply": 117,
+     "price": 834617000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 5,
+   "unitCount": 773,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    593165000,
+    853057000
+   ],
+   "places": [
+    "경기도 고양시 덕양구 도내동 고양창릉 공공주택지구내 S-2블록"
+   ],
+   "attachments": [
+    {
+     "name": "고양창릉S-2블록공공분양주택입주자모집공고문(261230).hwpx",
+     "url": null
+    },
+    {
+     "name": "고양창릉S-2블록공공분양주택입주자모집공고문(261230).pdf",
+     "url": null
+    },
+    {
+     "name": "고양창릉S-2블록공공분양주택팸플릿.pdf",
+     "url": null
+    },
+    {
+     "name": "1.위임장.hwpx",
+     "url": null
+    },
+    {
+     "name": "2.개인정보수집이용및제3자제공동의서.hwpx",
+     "url": null
+    },
+    {
+     "name": "3.주택취득자금조달및입주계획서.hwpx",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061244&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-02T00:17+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [
+    {
+     "at": "2027-01-01T22:38+09:00",
+     "field": "start",
+     "label": "접수 시작",
+     "from": "2027-01-25T10:00",
+     "to": "2027-01-25"
+    },
+    {
+     "at": "2027-01-01T23:02+09:00",
+     "field": "start",
+     "label": "접수 시작",
+     "from": "2027-01-25",
+     "to": "2027-01-25T10:00"
+    }
+   ],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.62669,
+     "lng": 126.86185,
+     "label": "고양시 덕양구 도내동",
+     "level": "dong"
+    }
+   ]
+  },
+  {
+   "id": "LH-0000061243",
+   "org": "LH",
+   "title": "안산신길2 A-1블록 신혼희망타운(공공분양) 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061243&ccrCnntSysDsCd=02&uppAisTpCd=39&aisTpCd=39&mi=1027",
+   "typeRaw": "공공분양(신혼희망)",
+   "posted": "2026-12-30",
+   "start": "2027-01-11T10:00",
+   "end": "2027-01-19T17:00",
+   "officialStatus": "공고중",
+   "moveIn": "2030-04",
+   "announce": "2027-01-29",
+   "contractStart": "2027-05-19",
+   "contractEnd": "2027-05-21",
+   "docStart": "2027-02-12",
+   "docEnd": "2027-02-14",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "hope",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 안산시 단원구 신길동 일원 안산신길2 공공주택지구 내 A-1블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "type": "55.0000A",
+     "area": 55.98,
+     "total": 387,
+     "supply": 274,
+     "price": 454918000,
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "55.0000B",
+     "area": 55.82,
+     "total": 149,
+     "supply": 83,
+     "price": 451338000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 357,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    451338000,
+    454918000
+   ],
+   "places": [
+    "경기도 안산시 단원구 신길동 일원 안산신길2 공공주택지구 내 A-1블록"
+   ],
+   "attachments": [
+    {
+     "name": "안산신길2A-1블록신혼희망타운(공공분양)입주자모집공고문(최종).hwpx",
+     "url": null
+    },
+    {
+     "name": "안산신길2A-1블록신혼희망타운(공공분양)입주자모집공고문(최종).pdf",
+     "url": null
+    },
+    {
+     "name": "안산신길2A-1블록팸플릿(최종).pdf",
+     "url": null
+    },
+    {
+     "name": "1.위임장.hwpx",
+     "url": null
+    },
+    {
+     "name": "2-1.개인정보수집이용및제3자제공동의서(사전청약당첨자용).hwpx",
+     "url": null
+    },
+    {
+     "name": "2-2.개인정보수집이용및제3자제공동의서(본청약자용).hwpx",
+     "url": null
+    },
+    {
+     "name": "3-1.금융정보등(금융·신용·보험정보)제공동의서.hwpx",
+     "url": null
+    },
+    {
+     "name": "3-2.금융정보등(금융·신용·보험정보)제공동의서-작성방법.pdf",
+     "url": null
+    },
+    {
+     "name": "4.자산보유사실확인서.hwpx",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061243&ccrCnntSysDsCd=02&uppAisTpCd=39&aisTpCd=39&mi=1027"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-02T00:17+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [
+    {
+     "at": "2027-01-01T22:38+09:00",
+     "field": "start",
+     "label": "접수 시작",
+     "from": "2027-01-11T10:00",
+     "to": "2027-01-11"
+    },
+    {
+     "at": "2027-01-01T23:02+09:00",
+     "field": "start",
+     "label": "접수 시작",
+     "from": "2027-01-11",
+     "to": "2027-01-11T10:00"
+    }
+   ],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.33352,
+     "lng": 126.77378,
+     "label": "안산시 단원구 신길동",
+     "level": "dong"
+    }
+   ]
+  },
+  {
+   "id": "LH-0000061230",
+   "org": "LH",
+   "title": "[정정공고]시흥거모 A-10블록 공공분양주택 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061230&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
+   "posted": "2026-12-14",
+   "start": "2026-12-21T10:00",
+   "end": "2027-01-05T17:00",
+   "officialStatus": "접수중",
+   "moveIn": "2030-04",
+   "announce": "2027-01-15",
+   "contractStart": "2027-04-06",
+   "contractEnd": "2027-04-08",
+   "docStart": "2027-01-22",
+   "docEnd": "2027-01-26",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 시흥시 거모동 시흥거모지구 내 A-10블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "type": "51.0000A",
+     "area": 51.97,
+     "total": 56,
+     "supply": 56,
+     "price": 398604000,
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "59.0000A",
+     "area": 59.83,
+     "total": 127,
+     "supply": 127,
+     "price": 461839000,
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "59.0000B",
+     "area": 59.73,
+     "total": 118,
+     "supply": 118,
+     "price": 463370000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 301,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    398604000,
+    463370000
+   ],
+   "places": [
+    "경기도 시흥시 거모동 시흥거모지구 내 A-10블록"
+   ],
+   "attachments": [
+    {
+     "name": "★시흥거모A-10블록공공분양주택입주자모집공고문(최종)(정정).hwpx",
+     "url": null
+    },
+    {
+     "name": "★시흥거모A-10블록공공분양주택입주자모집공고문(최종)(정정).pdf",
+     "url": null
+    },
+    {
+     "name": "팸플릿(시흥거모A-10블록공공분양주택).pdf",
+     "url": null
+    },
+    {
+     "name": "1.위임장.hwpx",
+     "url": null
+    },
+    {
+     "name": "2-1.개인정보수집이용및제3자제공동의서(사전청약당첨자용).hwpx",
+     "url": null
+    },
+    {
+     "name": "2-2.개인정보수집이용및제3자제공동의서(본청약자용).hwpx",
+     "url": null
+    },
+    {
+     "name": "3.서약서(주택공급에관한규칙_별지제6호서식).pdf",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061230&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": true,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-14T00:00+09:00",
+   "checked": "2027-01-02T00:17+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.3553,
+     "lng": 126.77519,
+     "label": "시흥시 거모동",
+     "level": "dong"
+    }
+   ]
+  },
+  {
+   "id": "LH-0000061220",
+   "org": "LH",
+   "title": "시흥거모 A-10블록 공공분양주택 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061220&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
+   "posted": "2026-12-11",
+   "start": "2026-12-21T10:00",
+   "end": "2027-01-05T17:00",
+   "officialStatus": "정정공고중",
+   "moveIn": "2030-04",
+   "announce": "2027-01-15",
+   "contractStart": "2027-04-06",
+   "contractEnd": "2027-04-08",
+   "docStart": "2027-01-22",
+   "docEnd": "2027-01-26",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 시흥시 거모동 시흥거모지구 내 A-10블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "type": "51.0000A",
+     "area": 51.97,
+     "total": 56,
+     "supply": 56,
+     "price": 398604000,
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "59.0000A",
+     "area": 59.83,
+     "total": 127,
+     "supply": 127,
+     "price": 461839000,
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "59.0000B",
+     "area": 59.73,
+     "total": 118,
+     "supply": 118,
+     "price": 463370000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 301,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    398604000,
+    463370000
+   ],
+   "places": [
+    "경기도 시흥시 거모동 시흥거모지구 내 A-10블록"
+   ],
+   "attachments": [
+    {
+     "name": "★시흥거모A-10블록공공분양주택입주자모집공고문(최종).hwpx",
+     "url": null
+    },
+    {
+     "name": "★시흥거모A-10블록공공분양주택입주자모집공고문(최종).pdf",
+     "url": null
+    },
+    {
+     "name": "팸플릿(시흥거모A-10블록공공분양주택).pdf",
+     "url": null
+    },
+    {
+     "name": "1.위임장.hwpx",
+     "url": null
+    },
+    {
+     "name": "2-1.개인정보수집이용및제3자제공동의서(사전청약당첨자용).hwpx",
+     "url": null
+    },
+    {
+     "name": "2-2.개인정보수집이용및제3자제공동의서(본청약자용).hwpx",
+     "url": null
+    },
+    {
+     "name": "3.서약서(주택공급에관한규칙_별지제6호서식).pdf",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061220&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": "LH-0000061230",
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-11T00:00+09:00",
+   "checked": "2027-01-02T00:17+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [
+    {
+     "at": "2027-01-01T22:38+09:00",
+     "field": "start",
+     "label": "접수 시작",
+     "from": "2026-12-21T10:00",
+     "to": "2026-12-21"
+    },
+    {
+     "at": "2027-01-01T23:02+09:00",
+     "field": "start",
+     "label": "접수 시작",
+     "from": "2026-12-21",
+     "to": "2026-12-21T10:00"
+    }
+   ],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.3553,
+     "lng": 126.77519,
+     "label": "시흥시 거모동",
+     "level": "dong"
     }
    ]
   },
@@ -2006,7 +1982,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2096,7 +2072,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2186,7 +2162,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2276,7 +2252,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2366,7 +2342,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2456,7 +2432,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2570,7 +2546,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2676,7 +2652,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2766,7 +2742,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2852,7 +2828,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-31T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2924,7 +2900,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3006,7 +2982,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3078,7 +3054,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3191,7 +3167,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3305,7 +3281,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3405,7 +3381,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3512,7 +3488,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3619,7 +3595,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3740,7 +3716,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3840,7 +3816,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3961,7 +3937,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4061,7 +4037,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4189,7 +4165,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4310,7 +4286,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4410,7 +4386,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4517,7 +4493,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4645,7 +4621,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4731,7 +4707,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4845,7 +4821,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4952,7 +4928,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5031,7 +5007,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5145,7 +5121,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5266,7 +5242,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5368,7 +5344,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-21T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -5454,7 +5430,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5548,7 +5524,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5658,7 +5634,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5744,7 +5720,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5838,7 +5814,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5932,7 +5908,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6034,7 +6010,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6136,7 +6112,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6230,7 +6206,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6332,7 +6308,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6427,7 +6403,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6513,7 +6489,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6615,7 +6591,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6725,7 +6701,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6811,7 +6787,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6897,7 +6873,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6983,7 +6959,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7093,7 +7069,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7195,7 +7171,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7297,7 +7273,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7399,7 +7375,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7493,7 +7469,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7587,7 +7563,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7673,7 +7649,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7775,7 +7751,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7861,7 +7837,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7971,7 +7947,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8065,7 +8041,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8175,7 +8151,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8285,7 +8261,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8379,7 +8355,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8473,7 +8449,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8583,7 +8559,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8677,7 +8653,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8763,7 +8739,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8873,7 +8849,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8967,7 +8943,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9077,7 +9053,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9195,7 +9171,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9297,7 +9273,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9391,7 +9367,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9485,7 +9461,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9595,7 +9571,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9705,7 +9681,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9807,7 +9783,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9901,7 +9877,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10004,7 +9980,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10106,7 +10082,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10200,7 +10176,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10302,7 +10278,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10396,7 +10372,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10506,7 +10482,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10600,7 +10576,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10702,7 +10678,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10796,7 +10772,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10890,7 +10866,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11000,7 +10976,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11102,7 +11078,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11252,7 +11228,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11354,7 +11330,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11456,7 +11432,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11550,7 +11526,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11652,7 +11628,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11762,7 +11738,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11856,7 +11832,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11950,7 +11926,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12052,7 +12028,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12162,7 +12138,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12272,7 +12248,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12366,7 +12342,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12468,7 +12444,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12578,7 +12554,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12688,7 +12664,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12774,7 +12750,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12892,7 +12868,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12978,7 +12954,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13064,7 +13040,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13166,7 +13142,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13268,7 +13244,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13370,7 +13346,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13480,7 +13456,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13574,7 +13550,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13668,7 +13644,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13762,7 +13738,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13904,7 +13880,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14006,7 +13982,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14108,7 +14084,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14194,7 +14170,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14304,7 +14280,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14406,7 +14382,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14516,7 +14492,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14618,7 +14594,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14720,7 +14696,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14806,7 +14782,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14916,7 +14892,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15018,7 +14994,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15160,7 +15136,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15262,7 +15238,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15396,7 +15372,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15482,7 +15458,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15592,7 +15568,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15686,7 +15662,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15772,7 +15748,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15866,7 +15842,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15952,7 +15928,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16094,7 +16070,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16196,7 +16172,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16282,7 +16258,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16384,7 +16360,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16518,7 +16494,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16636,7 +16612,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16738,7 +16714,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16824,7 +16800,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16934,7 +16910,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17020,7 +16996,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17106,7 +17082,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17256,7 +17232,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17350,7 +17326,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17452,7 +17428,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17538,7 +17514,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17632,7 +17608,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17750,7 +17726,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17868,7 +17844,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17962,7 +17938,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18048,7 +18024,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18134,7 +18110,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18244,7 +18220,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18346,7 +18322,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18432,7 +18408,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18590,7 +18566,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18700,7 +18676,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18802,7 +18778,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18888,7 +18864,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18990,7 +18966,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19084,7 +19060,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19170,7 +19146,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19264,7 +19240,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19358,7 +19334,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19460,7 +19436,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19562,7 +19538,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19704,7 +19680,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19790,7 +19766,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19876,7 +19852,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19970,7 +19946,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20056,7 +20032,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20142,7 +20118,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20244,7 +20220,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20330,7 +20306,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20424,7 +20400,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20526,7 +20502,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20628,7 +20604,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20730,7 +20706,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20754,7 +20730,7 @@
    "posted": "2026-12-23",
    "start": "2027-01-04",
    "end": "2027-01-06",
-   "officialStatus": "일반공고",
+   "officialStatus": "공고중",
    "moveIn": null,
    "announce": "2027-04-02",
    "contractStart": null,
@@ -20766,7 +20742,7 @@
    "type": "happy",
    "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 광명시 소하동 1342-5 ",
+   "basisText": "경기 광명시",
    "vacancy": {
     "kind": "extra",
     "words": [
@@ -20785,7 +20761,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 8,
    "recruit": null,
    "deposit": [
@@ -20803,12 +20779,12 @@
    "attachments": [],
    "sources": [
     {
-     "name": "마이홈포털",
-     "url": "https://house.gmuc.co.kr/?menu=notice"
-    },
-    {
      "name": "경기주거복지포털",
      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21700&houseSn=1"
+    },
+    {
+     "name": "마이홈포털",
+     "url": "https://house.gmuc.co.kr/?menu=notice"
     }
    ],
    "warn": [],
@@ -20819,10 +20795,10 @@
    "superseded": null,
    "checks": [],
    "conflict": [],
-   "repPrice": true,
+   "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
+   "checked": "2027-01-02T00:17+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -20926,85 +20902,6 @@
      "label": "안양시",
      "level": "city",
      "homes": 13
-    }
-   ]
-  },
-  {
-   "id": "LH-0000061242",
-   "org": "LH",
-   "title": "고양창릉 S-2블록 지분적립형 분양주택 입주자모집공고",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061242&ccrCnntSysDsCd=02&uppAisTpCd=55&aisTpCd=55&mi=1027",
-   "typeRaw": "아파트",
-   "posted": "2026-12-30",
-   "start": "2027-01-25",
-   "end": "2027-01-27",
-   "officialStatus": "일반공고",
-   "moveIn": "2030-01",
-   "announce": "2027-02-18",
-   "contractStart": "2027-06-16",
-   "contractEnd": "2027-06-18",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "LH 콜센터 : 1600-1004 (평일 : 09:00 ~ 18:00)",
-   "prevId": null,
-   "type": "public_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 고양시 덕양구 도내동 865 ",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 고양시 덕양구 도내동 865 ",
-     "complex": "고양창릉지구 S-2블록",
-     "supply": 284,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 1,
-   "unitCount": 284,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    587335000,
-    830347000
-   ],
-   "places": [],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "마이홈포털",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061242&ccrCnntSysDsCd=02&uppAisTpCd=55&aisTpCd=55&mi=1027"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:06+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.62669,
-     "lng": 126.86185,
-     "label": "고양시 덕양구 도내동",
-     "level": "dong",
-     "homes": 284
     }
    ]
   },
