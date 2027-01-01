@@ -445,7 +445,7 @@
     ${n.cancelled ? '<div class="alert due"><b>취소된 공고예요</b>원문에서 취소 내용을 확인하세요.</div>' : ""}
     ${n.listed === false ? `<div class="alert due"><b>기관 목록에서 사라진 공고예요</b>${stamp(n.goneAt)} 조회부터 보이지 않았어요.</div>` : ""}
     ${s.key === "closed" ? '<div class="alert due"><b>접수가 끝난 공고예요</b>지금은 신청할 수 없어요. 어떤 집이 나왔는지 참고만 하세요.</div>' : ""}
-    ${K.first(n) && K.live(s.key) ? `<div class="alert due"><b>먼저 계약하는 사람이 임자예요</b>${full(n.posted)}에 올라온 안내라 이미 나갔을 수 있어요. 찾아가기 전에 전화로 남은 집이 있는지 물어보세요.${tel(n) ? ` <a href="tel:${tel(n).replace(/-/g, "")}">${tel(n)}에 전화하기</a>` : ""}</div>` : ""}
+    ${K.first(n) && K.live(s.key) ? `<div class="alert due"><b>먼저 계약하는 사람이 임자예요</b>${full(n.posted)}에 올라온 안내라 이미 나갔을 수 있어요. 찾아가기 전에 전화로 남은 집이 있는지 물어보세요.${tel(n) ? ` <a href="tel:${tel(n).replace(/-/g, "")}"><span class="nw">${tel(n)}</span>에 전화하기</a>` : ""}</div>` : ""}
     ${k && s.key !== "closed" ? `<div class="alert ${k}"><b>${KN[k][0]}</b>${KN[k][1]}${why(n) ? ` 공고에 적힌 말: ${esc(why(n))}.` : ""}${n.vacancy.immediate ? " 공고문에 ‘즉시입주 가능’ 문구가 있어요." : ""}</div>` : ""}
     <div class="card"><dl class="big">${sale ? `<div><dt>${plabel(n)}</dt>${dd(range(n.price))}</div>` : !n.deposit && !n.rent ? "" : `<div><dt>보증금</dt>${dd(range(n.deposit))}</div><div><dt>월 임대료</dt>${dd(k === "pick" ? "없음 (전세)" : range(n.rent))}</div>`}<div><dt>${when(n)[0]}</dt>${dd(when(n)[1])}</div></dl>
       ${!sale && !n.deposit && !n.rent ? `<p class="sub mt">보증금과 월 임대료는 <b>미확인</b>이에요. 기관이 공개한 표에 금액이 없어요.${n.listFile ? " 첨부된 주택목록에 집마다 적혀 있을 수 있어요." : " 공고문에서 확인하세요."}</p>` : ""}
