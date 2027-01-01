@@ -25,9 +25,8 @@
         const b = await g("status");
         if (!data.at || b.at !== data.seen) { const a = await g("notices"); data = a; data.seen = b.at; }
         data.notices.forEach(n => { if (n.doubt) n.start = n.end = null; });   /* 믿기 어려운 날짜는 화면 어디에도 쓰지 않습니다. */
-        /* 마감한 지 6개월이 지난 공고는 어디에도 보여 주지 않습니다. */
-        const since = K.kday(new Date(+now() - 180 * 864e5));
-        data.notices = data.notices.filter(n => !n.end || n.end.slice(0, 10) >= since);
+        /* 마감한 지 6개월이 지난 공고는 빼되, 또 나올 만한 가까운 임대 단지만 기록으로 남깁니다. */
+        data.notices = data.notices.filter(n => !n.end || n.end.slice(0, 10) >= ago(180) || again(n));
         st = b;
       }
       loadFail = false;
@@ -47,6 +46,9 @@
   const span2 = (a, b) => !a ? "" : !b || a === b ? full(a) : `<span class="nw">${full(a)}</span> ~ <span class="nw">${full(b)}</span>`;
   const range = r => !r ? null : (r[0] === r[1] ? K.won(r[0]) : `${K.won(r[0]).replace(/ /g, "\u00a0")}\u00a0~ ${K.won(r[1]).replace(/ /g, "\u00a0")}`);
   const dd = (v, c) => v ? `<dd class="${c || ""}">${v}</dd>` : `<dd class="no">미확인</dd>`;
+  const ago = d => K.kday(new Date(+now() - d * 864e5));
+  /* 가까운 임대 가운데 다시 나올 만한 곳: LH는 1년 안에 모집했던 유형, 민간임대는 아직 입주 전인 단지. */
+  const again = n => /^(dongtan|near)$/.test(n.tier) && (n.type === "private_rent" ? (n.moveIn || "") >= ago(0).slice(0, 7) : n.org === "LH" && !isSale(n) && !/영구임대|고령자|장애인/.test(n.title) && (n.end || "") >= ago(365));
   const isSale = n => /sale|officetel/.test(n.type) || n.type === "hope" && !!n.price;
   const S = n => K.status(n, now());
   const tname = t => (C.types[t] || C.types.other).n;
@@ -199,15 +201,15 @@
   }
   /* 한 번 남은 집이 나온 단지는 다시 나올 수 있어, 마감된 뒤에도 문의처와 함께 남깁니다. */
   function past() {
-    const since = K.kday(new Date(+now() - 180 * 864e5)), g = new Map(), name = n => n.title.replace(/\[[^\]]*\]/g, "").replace(/\s*\([^)]*(차|취소분|BL|블록)[^)]*\)/g, "").replace(/\s*불법행위\s*재공급/, "").trim();
-    all().filter(n => V(n) === "left" && !K.live(S(n).key) && !n.cancelled && /^(dongtan|near)$/.test(n.tier) && (n.end || "") >= since).sort((a, b) => b.end.localeCompare(a.end)).forEach(n => { const k = name(n); g.has(k) ? g.get(k).ns.push(n) : g.set(k, { k, n, ns: [n] }); });
-    return [...g.values()].sort((a, b) => TIERS.indexOf(a.n.tier) - TIERS.indexOf(b.n.tier) || b.n.end.localeCompare(a.n.end));
+    const g = new Map(), name = n => n.org === "LH" && !isSale(n) ? `LH ${n.tier === "dongtan" ? "동탄" : "병점·화성·오산"} ${tname(n.type)}` : n.title.replace(/\[[^\]]*\]/g, "").replace(/\s*\([^)]*(차|취소분|BL|블록)[^)]*\)/g, "").replace(/\s*불법행위\s*재공급/, "").trim();
+    all().filter(n => !K.live(S(n).key) && S(n).key !== "check" && !n.cancelled && !n.superseded && /^(dongtan|near)$/.test(n.tier) && (V(n) === "left" && (n.end || "") >= ago(180) || again(n))).sort((a, b) => (b.end || "").localeCompare(a.end || "")).forEach(n => { const k = name(n); g.has(k) ? g.get(k).ns.push(n) : g.set(k, { k, n, ns: [n] }); });
+    return [...g.values()].sort((a, b) => TIERS.indexOf(a.n.tier) - TIERS.indexOf(b.n.tier) || isSale(a.n) - isSale(b.n) || b.n.end.localeCompare(a.n.end));
   }
   const tel = n => (String(n.contact).match(/\d{2,4}-?\d{3,4}-?\d{4}|\d{4}-?\d{4}/) || [""])[0];
-  const prow = ({ k, n, ns }) => { const r = (n.title.match(/\((\d+)(?:회)?차\)/) || [])[1], t = tel(n); return `<div class="past"><div><a href="#/n/${encodeURIComponent(n.id)}">${esc(k)}</a><small>${esc(place(n))} · ${isSale(n) ? "분양(사는\u00a0집)" : "임대"} · ${date(n.end)}\u00a0마감${r ? ` · ${r}차 모집이었어요` : ns.length > 1 ? ` · 최근 ${ns.length}번 나왔어요` : ""}</small></div>${t ? `<a class="btn ghost" href="tel:${t.replace(/-/g, "")}" aria-label="${esc(k)}에 전화하기">전화</a>` : ""}</div>`; };
+  const prow = ({ k, n, ns }) => { const r = (n.title.match(/\((\d+)(?:회)?차\)/) || [])[1], t = tel(n); return `<div class="past"><div><a href="#/n/${encodeURIComponent(n.id)}">${esc(k)}</a><small>${esc(place(n))} · ${isSale(n) ? "분양(사는\u00a0집)" : "임대"} · ${date(n.end)}\u00a0마감${r ? ` · ${r}차 모집이었어요` : ns.length > 1 ? ` · ${[...new Set(ns.map(x => +x.end.slice(5, 7)))].reverse().join("월, ")}월에 나왔어요` : ""}${n.moveIn && n.moveIn >= ago(0).slice(0, 7) ? ` · ${ym(n.moveIn)} 입주` : ""}</small></div>${t ? `<a class="btn ghost" href="tel:${t.replace(/-/g, "")}" aria-label="${esc(k)}에 전화하기">전화</a>` : ""}</div>`; };
   function pastBox() {
     const p = past(); if (!p.length) return "";
-    return `<p class="sub">LH 동탄 행복주택은 2026년 8월과 11월에 자격을 낮춰 다시 모집했어요. 또 나오면 모집 중에 떠요.</p><p class="sub mt8">아래는 동탄·병점·화성·오산에서 6개월 안에 모집했고 <b>지금은 마감</b>됐어요. 계약이 안 된 집이 또 나오기도 해요.</p><div class="card">${p.map(prow).join("")}</div>`;
+    return `<p class="sub">동탄·병점·화성·오산에서 모집했고 <b>지금은 마감</b>된 곳이에요. 새 공고가 나오면 ‘모집 중’에 떠요.</p><p class="sub mt8">계약이 안 된 집이 남아 있거나 또 나오기도 해요. 임대부터 먼저 전화해 보세요.</p><div class="card">${p.map(prow).join("")}</div>`;
   }
   const why = n => (n.vacancy.words || []).slice(0, 3).join(", ");
   const vrow = n => { const s = S(n), go = s.key === "soon"; return `<a class="row ${go ? "start" : "end"}" href="#/n/${encodeURIComponent(n.id)}"><div class="left"><small>${go ? "시작" : n.end ? "마감" : "접수"}</small><strong>${go ? later(s.d) : n.end ? remain(s.d) : K.first(n) ? "선착순" : "미확인"}</strong></div><div><p class="clamp">${esc(n.title)}</p><small>${esc(place(n))} · ${isSale(n) ? "분양(사는\u00a0집)" : "임대"}${side(n) ? ` · <b class="who">${esc(side(n))}</b>` : V(n) === "pick" ? ` · 가까운 집 ${n.unitCount || ""}채` : why(n) ? ` · “${esc(why(n))}”` : ""}${!side(n) && who(n) ? `<br><b class="who">${esc(who(n))}만 신청</b>` : ""}</small></div></a>`; };

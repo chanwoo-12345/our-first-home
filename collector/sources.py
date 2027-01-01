@@ -171,8 +171,27 @@ def lh_api():
             pass
         return n
 
+    def past():
+        """동탄·병점·화성·오산에서 지난 1년 동안 나왔던 LH 공고. 언제 또 나오는지 가늠하고 문의할 수 있게 기록만 남깁니다(하루 한 번)."""
+        def fetch():
+            rows, since = [], (now() - timedelta(days=365)).strftime("%Y.%m.%d")
+            for upp in ("06", "05", "39", "13"):
+                for page in range(1, 11):
+                    b = blocks(get_json(LH_API + "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1", {"ServiceKey": k, "PG_SZ": 100, "PAGE": page, "UPP_AIS_TP_CD": upp, "CNP_CD": "41", "PAN_SS": "접수마감", "PAN_NT_ST_DT": since, "CLSG_DT": f"{y + 1}.12.31"})).get("dsList") or []
+                    rows += [r for r in b if place_tier(r.get("PAN_NM")) in ("dongtan", "near") and is_housing(r["PAN_NM"])]
+                    if len(b) < 100:
+                        break
+            return rows
+        try:
+            rows = saved("LH지난공고", now().date().isoformat(), 24, fetch)
+        except Exception as e:
+            print("LH 지난 공고를 읽지 못함:", type(e).__name__, flush=True)
+            return []
+        return [notice("LH 청약플러스", "LH", "LH-" + r["PAN_ID"], r["PAN_NM"], (r.get("DTL_URL") or lh_url(r)).replace("http://", "https://"), typeRaw=r.get("AIS_TP_CD_NM") or "", areaRaw=r.get("CNP_CD_NM") or "",
+                       posted=day(r.get("PAN_NT_ST_DT")), end=day(r.get("CLSG_DT")), officialStatus="접수마감", contact="LH 콜센터 1600-1004") for r in rows]
+
     got = {r["PAN_ID"]: r for rows in each(pages, [(u, st) for u in ("06", "05", "39", "13") for st in ("공고중", "접수중", "정정공고중")]) for r in rows}
-    return [n for n in each(one, got.values()) if n]
+    return [n for n in each(one, got.values()) if n] + [n for n in past() if n["id"][3:] not in got]
 
 
 def lh_parse_list(page):
@@ -518,10 +537,11 @@ ALWAYS = {"getAPTLttotPblancDetail", "getRemndrLttotPblancDetail"}
 
 def applyhome():
     k, fails = key(), []
-    since, old = (now() - timedelta(days=60)).date().isoformat(), (now() - timedelta(days=90)).date().isoformat()
+    recent, old = (now() - timedelta(days=60)).date().isoformat(), (now() - timedelta(days=90)).date().isoformat()
 
     def listing(op):
-        page, rows = 1, []
+        # 민간임대는 공고가 끝나도 입주 전까지 남은 집을 선착순으로 계약하는 곳이 있어, 2년 전 공고까지 봅니다.
+        since, page, rows = (now() - timedelta(days=730)).date().isoformat() if "PblPvtRent" in op else recent, 1, []
         try:
             while page <= 20:
                 d = get_json(AH + op, {"serviceKey": k, "page": page, "perPage": 100, "cond[RCRIT_PBLANC_DE::GTE]": since})
@@ -539,7 +559,8 @@ def applyhome():
     def one(x):
         op, r = x
         n = applyhome_notice(r, AH_OPS[op][1])
-        if not place_tier(" ".join(n["places"])):
+        where = place_tier(" ".join(n["places"]))
+        if not where or (n["posted"] or "9") < recent and where not in ("dongtan", "near"):
             return None
         if (n["end"] or n["posted"] or "9") < old:
             return n  # 오래전에 마감한 공고는 기록만 남기고 금액은 다시 묻지 않습니다.
