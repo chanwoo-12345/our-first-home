@@ -213,3 +213,6 @@ p,li,dd,small,summary,.note,.alert,.types b,.check span,td>div,.vs>div{text-wrap
 .shead>div{min-width:0}.shead h2,.shead small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;word-break:break-all}@media(max-height:480px){.shead{position:static}}
 .row .nw{display:inline;overflow-wrap:anywhere}
 .b.warn{background:var(--extra-bg);color:var(--extra)}.trust{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--extra-bg);color:#4D3500;font-size:.9375rem;line-height:1.5}.trust.ok{background:var(--new-bg);color:#00483F}.trust b{display:block}.sub .more{min-height:0;padding:4px 2px;text-decoration:underline}
+/* 지도 화면: 스크롤이 없어 오른쪽 빈 띠를 두지 않고, 안내 글 바탕을 화면 끝까지 채웁니다. */
+html:has(body.onmap){scrollbar-gutter:auto}
+.mnote{box-shadow:-50vw 0 0 var(--card),50vw 0 0 var(--card)}

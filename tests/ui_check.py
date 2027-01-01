@@ -136,6 +136,23 @@ with sync_playwright() as p:
                 check(f"단지 현황 {z} {w}px {k}쪽", not (o := q.evaluate(OVER)), o)
             if pages > 1: q.click(".pager [aria-label='1페이지']"); q.wait_for_timeout(20)
     q.set_viewport_size({"width": 390, "height": 800})
+    # 홈 숫자 = 눌러서 나온 목록 숫자, 지역 숫자의 합 = 전체
+    import re as _re
+    num = lambda t: int((_re.search(r"(\d+)\s*건", t.replace("\n", " ")) or [0, 0])[1])
+    q.goto(U + "#/"); q.wait_for_selector(".rail"); rail = [(b.get_attribute("data-v"), int(b.locator("b").inner_text())) for b in q.locator(".rail button").all()]; menu = [b.inner_text() for b in q.locator(".menu button").all()]
+    for v, n in rail:
+        q.goto(U + "#/"); q.wait_for_selector(".rail"); q.click(f".rail [data-v={v}]"); q.wait_for_selector("#res"); check(f"홈 숫자와 목록 {v}", num(q.inner_text("#res .head b")) == n)
+    for k, t in enumerate(menu):
+        q.goto(U + "#/"); q.wait_for_selector(".menu"); q.locator(".menu button").nth(k).click(); q.wait_for_timeout(120); h = q.evaluate("location.hash")
+        if "list" in h: check(f"홈 숫자와 목록 {t!r}", num(q.inner_text("#res .head b")) == num(t), q.inner_text("#res .head"))
+        if "vac" in h: check("홈 공가 숫자", f"모집 중 {num(t)}" in q.inner_text("main"))
+    q.goto(U + "#/"); q.wait_for_selector(".menu"); q.click(".menu [data-v=fresh]"); q.wait_for_selector("#res"); t = q.inner_text("#res .acts"); q.click("[data-act=clear]"); q.wait_for_timeout(80)
+    check("전체 보기 숫자", num(t) == num(q.inner_text("#res .head b")) == sum(n for _, n in rail), (t, q.inner_text("#res .head")))
+    full = num(q.inner_text("#res .head b"))
+    for o in ("near", "end", "new"): q.evaluate("s=>{const e=document.querySelector('[data-f=sort]');e.value=s;e.dispatchEvent(new Event('input',{bubbles:true}))}", o); q.wait_for_timeout(50); check(f"정렬({o})은 공고를 빼지 않음", num(q.inner_text("#res .head b")) == full)
+    q.goto(U + "#/"); q.wait_for_selector(".menu"); q.click(".menu [data-v=fresh]"); q.wait_for_timeout(80); q.evaluate("location.hash='#/fav'"); q.wait_for_timeout(80)
+    if q.locator("[data-act=find]").count(): q.click("[data-act=find]"); q.wait_for_timeout(80); check("공고 찾기는 늘 전체", num(q.inner_text("#res .head b")) == full, q.inner_text("#res .head"))
+    check("전체일 때는 전체 보기 단추 없음", q.locator("[data-act=clear]").count() == 0)
     # 넓은 화면: 두 줄이 꽉 차고, 카드 줄이 맞고, 쪽을 넘겨도 옆·위아래로 움직이지 않는다
     w2 = page(1060, 900); w2.goto(U + "#/list"); w2.wait_for_selector("#res .n"); all_n = int(w2.inner_text("#res .head b").replace("건", "")); xs, ys = set(), set()
     for k in range(1, (all_n + 7) // 8 + 1):

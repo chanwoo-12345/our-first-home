@@ -257,8 +257,8 @@
       ${sel("sort", "정렬", [["near", "동탄 가까운 순"], ["end", "마감 빠른 순"], ["new", "최근 게시 순"]].map(x => opt(x[0], x[1], f.sort)).join(""), "wide")}</div><div id="res">${results()}</div>`;
   }
   function results() {
-    const r = filtered();
-    return `<div class="head"><p class="sub"><b>${r.length}건</b> · ${esc(health().t)}</p><span class="acts"><a class="more" href="#/map">지도</a><button class="more" data-act="clear">조건 지우기</button></span></div>${r.length ? paged(r, card) : none("조건에 맞는 공고", view.list.tier === "dongtan" && past().length ? `<div><button class="btn soft" data-act="pastgo">최근 남은 집이 나왔던 단지 보기</button></div>` : "")}${skipped()}`;
+    const r = filtered(), f = view.list, cut = f.q.trim() || f.tier || f.type || f.kind || f.status !== "live", sum = lives().length;   /* 골라 본 목록인지, 전체는 몇 건인지 함께 적어 쪽수가 달라져도 헷갈리지 않게 합니다. */
+    return `<div class="head"><p class="sub"><b>${r.length}건</b> · ${cut ? "조건에 맞는 공고만" : "모집 중·예정 전체"}</p><span class="acts"><a class="more" href="#/map">지도</a>${cut ? `<button class="more" data-act="clear">전체 ${sum}건 보기</button>` : ""}</span></div>${r.length ? paged(r, card) : none("조건에 맞는 공고", view.list.tier === "dongtan" && past().length ? `<div><button class="btn soft" data-act="pastgo">최근 남은 집이 나왔던 단지 보기</button></div>` : "")}${skipped()}`;
   }
   const skipped = () => { const a = all().filter(n => S(n).key === "check"); return a.length && view.list.status === "live" ? `<p class="sub mt">날짜를 믿기 어려워 뺀 공고가 ${a.length}건 있어요. <button class="more" data-act="doubts">보기</button></p>` : ""; };
 
@@ -398,7 +398,7 @@
   const inView = () => { const b = $("#map"), W = b.clientWidth, H = b.clientHeight, ps = points(); return !ps.length || ps.some(p => { const q = map.px(p); return q.x > 30 && q.x < W - 30 && q.y > 84 && q.y < H - 80; }); };
   function lookAll() {
     const ps = points(), o = only(), near = ps.filter(p => [...p.ns].some(n => n.tier !== "gyeonggi")), fit = o || !near.length ? ps : near;
-    if (fit.length) map.fit(o || fit === ps ? fit : fit.concat([{ lat: 37.2005, lng: 127.097 }]), 90, o ? 84 : 130);
+    if (fit.length) map.fit(o || fit === ps ? fit : fit.concat([{ lat: 37.2005, lng: 127.097 }]), 124, o ? 84 : 130);
   }
   /* 글꼴이 늦게 뜨거나 주소창이 접혀 지도 크기가 바뀌면 다시 맞춥니다. 그대로 두면 공고 위치가 어긋나거나 안 보입니다. */
   let eye;
@@ -529,7 +529,7 @@
   }
   function fav() {
     const ids = Object.keys(me.fav), L = ids.map(i => all().find(n => n.id === i) || Object.assign({ gone: 1 }, me.fav[i])), ok = L.filter(n => !n.gone);
-    const mine = `${ok.length ? paged(ok.sort((a, b) => K.live(S(b).key) - K.live(S(a).key) || byEnd(a, b)), card) : '<div class="note"><b>저장한 공고가 없어요</b>공고의 하트를 누르면 여기에 모이고, 비교할 때 맨 위에 나와요.<div><a class="btn" href="#/list">공고 찾기</a></div></div>'}
+    const mine = `${ok.length ? paged(ok.sort((a, b) => K.live(S(b).key) - K.live(S(a).key) || byEnd(a, b)), card) : '<div class="note"><b>저장한 공고가 없어요</b>공고의 하트를 누르면 여기에 모이고, 비교할 때 맨 위에 나와요.<div><button class="btn" data-act="find">공고 찾기</button></div></div>'}
       ${L.filter(n => n.gone).map(n => `<div class="note"><b>${esc(n.title)}</b>보관 기간이 지나 목록에서 빠졌어요.<div><button class="btn ghost" data-act="fav" data-id="${esc(n.id)}">목록에서 지우기</button></div></div>`).join("")}`;
     return `<h1>관심·비교</h1><p class="sub">이 기기에만 저장돼요.</p>${tabs("fav", [["mine", `관심 공고 ${ok.length}`, mine], ["cmp", "한눈에 비교", compare()]])}`;
   }
@@ -741,6 +741,7 @@
     settings: () => settings(false), refresh: b => { b.disabled = true; load(true); },
     page: b => { view.page = 1; if (b.dataset.v === "vac") view.tab.vac = "now"; go("#/" + b.dataset.v); }, region: b => { reset({ tier: b.dataset.v }); go("#/list"); }, more: () => { view.more = !view.more; const y = scrollY; render(); scrollTo(0, y); },
     next: () => { const e = $(".slides"), w = e.clientWidth, i = Math.round(e.scrollLeft / w) + 1; e.scrollTo({ left: i < e.children.length ? i * w : 0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); },
+    find: () => { reset(); go("#/list"); },   /* 앞서 고른 조건이 남아 일부만 보이지 않도록 늘 전체에서 시작합니다. */
     kind: b => { reset({ kind: b.dataset.v }); go("#/list"); },
     type: b => { if ((C.types[b.dataset.v] || {}).ext) return go("#/sites"); reset({ type: b.dataset.v }); go("#/list"); },
     clear: () => { reset(); render(); },
