@@ -152,6 +152,7 @@ with sync_playwright() as p:
     for o in ("near", "end", "new"): q.evaluate("s=>{const e=document.querySelector('[data-f=sort]');e.value=s;e.dispatchEvent(new Event('input',{bubbles:true}))}", o); q.wait_for_timeout(50); check(f"정렬({o})은 공고를 빼지 않음", num(q.inner_text("#res .head b")) == full)
     q.goto(U + "#/"); q.wait_for_selector(".menu"); q.click(".menu [data-v=fresh]"); q.wait_for_timeout(80); q.evaluate("location.hash='#/fav'"); q.wait_for_timeout(80)
     if q.locator("[data-act=find]").count(): q.click("[data-act=find]"); q.wait_for_timeout(80); check("공고 찾기는 늘 전체", num(q.inner_text("#res .head b")) == full, q.inner_text("#res .head"))
+    q.goto(U + "#/"); q.wait_for_selector(".rail"); t = q.inner_text("main .head [data-act=find]"); q.click("main .head [data-act=find]"); q.wait_for_selector("#res"); check("홈의 전체 건수", num(t) == full == num(q.inner_text("#res .head b")), t)
     check("전체일 때는 전체 보기 단추 없음", q.locator("[data-act=clear]").count() == 0)
     # 넓은 화면: 두 줄이 꽉 차고, 카드 줄이 맞고, 쪽을 넘겨도 옆·위아래로 움직이지 않는다
     w2 = page(1060, 900); w2.goto(U + "#/list"); w2.wait_for_selector("#res .n"); all_n = int(w2.inner_text("#res .head b").replace("건", "")); xs, ys = set(), set()
