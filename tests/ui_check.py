@@ -95,6 +95,11 @@ with sync_playwright() as p:
     check("주소 검색", q.locator("#res .n").count() == 2, q.locator("#res .n").count())
     q.select_option("[data-f=kind]", "any"); q.fill("[data-f=q]", ""); check("남은 집 거르기", q.locator("#res .n").count() >= 1 and q.locator("#res .b.wait").count() == 0)
     q.select_option("[data-f=status]", "closed"); q.select_option("[data-f=tier]", "dongtan"); check("마감 기록 분리", "금강펜테리움" in q.inner_text("#res"))
+    q.goto(U + "#/"); q.wait_for_selector(".vacbox"); t = q.inner_text(".vacbox")
+    check("공가가 홈 맨 위", q.evaluate("()=>document.querySelector('main section').querySelector('.vacbox')!==null") and "공가·남은 집 공고" in t and "최근 남은 집이 나왔던 단지" in t and "금강펜테리움" in t, t[:400])
+    check("전화 연결", q.locator(".past a[href^='tel:']").count() >= 3)
+    q.click("[data-act=vacmap]"); q.wait_for_selector("#map .pin"); check("공가 지도", q.locator("#map .pin:not(.hot)").count() == 0)
+    q.goto(U + "#/"); q.wait_for_selector(".vacbox"); q.screenshot(path="/tmp/home390.png", full_page=True)
     with q.expect_download() as dl:
         q.goto(U + "#/plan"); q.wait_for_timeout(100); q.click("[data-act=ics]")
     cal = open(dl.value.path(), encoding="utf-8", newline="").read()

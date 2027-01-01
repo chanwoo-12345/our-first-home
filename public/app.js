@@ -104,7 +104,7 @@
   }
 
   /* ---------- 홈 ---------- */
-  const SEG = { left: ["빈집·남은 집", n => V(n) === "left" || V(n) === "extra"], fresh: ["새 공고", n => !!K.fresh(n, now())], wait: ["예비 모집", n => V(n) === "wait"] };
+  const SEG = { left: ["공가·남은 집", n => V(n) === "left" || V(n) === "extra"], fresh: ["새 공고", n => !!K.fresh(n, now())], wait: ["예비 모집", n => V(n) === "wait"] };
   function home() {
     const L = lives(), cnt = t => L.filter(n => n.tier === t).length;
     const tier = view.tier || TIERS.find(t => cnt(t)) || "dongtan", inT = L.filter(n => n.tier === tier);
@@ -118,7 +118,7 @@
     const pg = progress();
     return `<section><h1>오늘 볼 집</h1>
       ${vac(L, h)}
-      <a class="btn ghost full mapgo" href="#/list" data-act="tomap">지도에서 보기</a>
+      <a class="btn ghost full mapgo" href="#/list" data-act="tomap">전체 공고를 지도에서 보기</a>
       <div class="rail" role="group" aria-label="지역 선택">${TIERS.map(t => `<button data-act="tier" data-v="${t}" aria-pressed="${t === tier}"><b>${cnt(t)}</b><span>${C.tiers[t]}</span></button>`).join("")}</div>
       ${cnt("dongtan") ? "" : `<p class="sub" style="margin-bottom:12px">${h.k === "fail" ? "동탄 공고가 있는지 아직 알 수 없어요." : "동탄 주소가 확인된 모집 공고는 조회한 범위에서 확인되지 않았습니다."}</p>`}
       <div class="seg" role="group" aria-label="공고 종류">${Object.keys(SEG).map(k => `<button data-act="seg" data-v="${k}" aria-pressed="${k === seg}">${SEG[k][0]} <b>${c(k).length}</b></button>`).join("")}</div>
@@ -140,8 +140,29 @@
   function vac(L, h) {
     const v = L.filter(SEG.left[1]).sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier)), d = v.filter(n => n.tier === "dongtan").length;
     const t = h.k === "fail" && !v.length ? "아직 알 수 없어요" : d ? `동탄에 ${d}건 있어요` : v.length ? `가장 가까운 곳은 ${C.tiers[v[0].tier]}이에요` : "조회한 범위에서 확인되지 않았습니다";
-    return `<button class="vac" data-act="kind" data-v="any"><strong>${h.k === "fail" && !v.length ? "?" : v.length}</strong><span><b>빈집·남은 집 공고</b><small>${t}</small></span><i aria-hidden="true"></i></button>`;
+    const top = v.slice(0, 3), q = h.k === "fail" && !v.length;
+    return `<div class="vacbox"><button class="vac" data-act="kind" data-v="any"><strong>${q ? "?" : v.length}</strong><span><b>공가·남은 집 공고</b><small>${t}</small></span><i aria-hidden="true"></i></button>
+      ${top.length ? `<div class="rows">${top.map(vrow).join("")}</div>` : ""}
+      <div class="btns"><button class="btn ghost" data-act="kind" data-v="any">모두 보기</button><button class="btn ghost" data-act="vacmap">공가 지도</button></div>
+      ${pastBox()}
+      <details class="plain"><summary>공가를 직접 확인하는 방법</summary><div class="in"><p>단지마다 지금 몇 집이 비었는지 실시간으로 알려주는 공개 자료는 찾지 못했어요. 그래서 기관이 남은 집을 내놓는 공고를 모아 보여드려요.</p>
+        <p class="mt8">선착순 공고는 남은 수가 계속 바뀌어요. 가기 전에 전화로 남은 집이 있는지 먼저 물어보세요.</p>
+        <div class="lk mt"><a href="tel:16001004">LH 콜센터<small>1600-1004</small></a><a href="tel:15880466">GH 콜센터<small>1588-0466</small></a>${C.vacLinks.map(lk).join("")}</div>
+        <p class="mt"><b>물어볼 말</b></p><p class="mt8">“동탄이나 화성 쪽에 지금 바로 계약할 수 있는 공가나 잔여세대가 있나요? 예비신혼부부도 신청할 수 있나요?”</p></div></details></div>`;
   }
+  /* 한 번 남은 집이 나온 단지는 다시 나올 수 있어, 마감된 뒤에도 문의처와 함께 남깁니다. */
+  function past() {
+    const since = K.kday(new Date(+now() - 180 * 864e5)), g = new Map(), name = n => n.title.replace(/\[[^\]]*\]/g, "").replace(/\s*\([^)]*(차|취소분|BL|블록)[^)]*\)/g, "").replace(/\s*불법행위\s*재공급/, "").trim();
+    all().filter(n => V(n) === "left" && !K.live(S(n).key) && !n.cancelled && /^(dongtan|near)$/.test(n.tier) && (n.end || "") >= since).sort((a, b) => b.end.localeCompare(a.end)).forEach(n => { const k = name(n); g.has(k) ? g.get(k).ns.push(n) : g.set(k, { k, n, ns: [n] }); });
+    return [...g.values()].sort((a, b) => TIERS.indexOf(a.n.tier) - TIERS.indexOf(b.n.tier) || b.n.end.localeCompare(a.n.end));
+  }
+  const prow = ({ k, n, ns }) => { const r = (n.title.match(/\((\d+)(?:회)?차\)/) || [])[1], tel = (String(n.contact).match(/\d{2,4}-?\d{3,4}-?\d{4}|\d{4}-?\d{4}/) || [""])[0]; return `<div class="past"><div><a href="#/n/${encodeURIComponent(n.id)}">${esc(k)}</a><small>${esc(place(n))} · ${isSale(n) ? "분양(사는 집)" : "임대"} · ${date(n.end)} 마감${r ? ` · ${r}차 모집이었어요` : ns.length > 1 ? ` · 최근 ${ns.length}번 나왔어요` : ""}</small></div>${tel ? `<a class="btn ghost" href="tel:${tel.replace(/-/g, "")}" aria-label="${esc(k)}에 전화하기">전화</a>` : ""}</div>`; };
+  function pastBox() {
+    const p = past(); if (!p.length) return "";
+    return `<div class="card"><h3>최근 남은 집이 나왔던 단지</h3><p class="sub">동탄·병점·화성·오산에서 최근 6개월 안에 모집했고 지금은 마감됐어요. 계약이 안 된 집이 또 나오기도 하니 전화로 물어보세요.</p>${p.slice(0, 3).map(prow).join("")}${p.length > 3 ? `<details class="plain"><summary>나머지 ${p.length - 3}곳 보기</summary><div class="in">${p.slice(3).map(prow).join("")}</div></details>` : ""}</div>`;
+  }
+  const why = n => (n.vacancy.words || []).slice(0, 3).join(", ");
+  const vrow = n => { const s = S(n), go = s.key === "soon"; return `<a class="row ${go ? "start" : "end"}" href="#/n/${encodeURIComponent(n.id)}"><div class="left"><small>${go ? "시작" : n.end ? "마감" : "접수"}</small><strong>${go ? later(s.d) : n.end ? remain(s.d) : "미확인"}</strong></div><div><p class="clamp">${esc(n.title)}</p><small>${esc(place(n))} · ${isSale(n) ? "분양(사는 집)" : "임대"}${why(n) ? ` · 공고에 적힌 말: ${esc(why(n))}` : ""}</small></div></a>`; };
   const kindCard = (k, c) => { const n = lives().filter(x => V(x) === k).length, i = C.kinds[k]; return `<button class="${c}" data-act="kind" data-v="${k}"><b>${i.name}</b><small>${i.desc}</small><i>${n}건</i></button>`; };
   const typeCard = t => { const i = C.types[t], n = lives().filter(x => x.type === t).length; return `<button data-act="type" data-v="${t}"><b>${i.n}</b><small>${i.s}</small>${i.ext ? "<i>사이트로 가기</i>" : `<i class="${n ? "" : "z"}">${n ? n + "건" : "지금은 없음"}</i>`}</button>`; };
   function recs() {
@@ -170,11 +191,11 @@
   }
   function list() {
     const f = view.list, t = C.types[f.type], all3 = C.groups.flatMap(g => g[1]).filter(x => !C.types[x].ext).concat("other");
-    return `<h1>${f.kind ? (f.kind === "any" ? "남은 집" : C.kinds[f.kind].name) : t ? t.n : "공고 찾기"}</h1>
+    return `<h1>${f.kind ? (f.kind === "any" ? "공가·남은 집" : C.kinds[f.kind].name) : t ? t.n : "공고 찾기"}</h1>
       ${t ? `<details class="mt"><summary>${t.s}</summary><div class="in"><p>${t.d || ""}</p><p class="sub mt8">${t.c || ""}</p></div></details>` : ""}
       <div class="filters"><label class="ctl wide"><input data-f="q" type="search" value="${esc(f.q)}" placeholder="단지명·지역·키워드 검색" aria-label="검색어" enterkeyhint="search"></label>
       ${sel("tier", "지역", opt("", "모든 지역", f.tier) + TIERS.map(x => opt(x, C.tiers[x], f.tier)).join(""))}
-      ${sel("kind", "남은 집 구분", opt("", "모집 방식 전체", f.kind) + opt("any", "남은 집+추가 모집", f.kind) + Object.keys(C.kinds).map(x => opt(x, C.kinds[x].name, f.kind)).join(""))}
+      ${sel("kind", "남은 집 구분", opt("", "모집 방식 전체", f.kind) + opt("any", "공가·남은 집+추가 모집", f.kind) + Object.keys(C.kinds).map(x => opt(x, C.kinds[x].name, f.kind)).join(""))}
       ${sel("type", "주택 유형", opt("", "모든 유형", f.type) + all3.map(x => opt(x, C.types[x].n, f.type)).join(""))}
       ${sel("status", "접수 상태", [["live", "모집 중·예정"], ["open", "접수 중"], ["soon", "접수 예정"], ["closed", "마감"], ["all", "전체 기록"]].map(x => opt(x[0], x[1], f.status)).join(""))}
       ${sel("sort", "정렬", [["near", "동탄 가까운 순"], ["end", "마감 빠른 순"], ["new", "최근 게시 순"]].map(x => opt(x[0], x[1], f.sort)).join(""), "wide")}</div><div id="res">${results()}</div>`;
@@ -272,7 +293,7 @@
     ${nu ? `<div class="alert due"><b>정정 전 공고예요</b>내용이 바뀐 새 공고를 확인하세요. <a href="#/n/${encodeURIComponent(nu.id)}">정정 공고 보기</a></div>` : ""}
     ${n.cancelled ? '<div class="alert due"><b>취소된 공고예요</b>원문에서 취소 내용을 확인하세요.</div>' : ""}
     ${n.listed === false ? `<div class="alert due"><b>기관 목록에서 사라진 공고예요</b>${stamp(n.goneAt)} 조회부터 보이지 않았어요.</div>` : ""}
-    ${k ? `<div class="alert ${k}"><b>${KN[k][0]}</b>${KN[k][1]}${n.vacancy.immediate ? " 공고문에 ‘즉시입주 가능’ 문구가 있어요." : ""}</div>` : ""}
+    ${k ? `<div class="alert ${k}"><b>${KN[k][0]}</b>${KN[k][1]}${why(n) ? ` 공고에 적힌 말: ${esc(why(n))}.` : ""}${n.vacancy.immediate ? " 공고문에 ‘즉시입주 가능’ 문구가 있어요." : ""}</div>` : ""}
     <div class="card"><dl class="big">${sale ? `<div><dt>분양가</dt>${dd(range(n.price))}</div>` : `<div><dt>보증금</dt>${dd(range(n.deposit))}</div><div><dt>월 임대료</dt>${dd(range(n.rent))}</div>`}<div><dt>${when(n)[0]}</dt>${dd(when(n)[1])}</div></dl>
       ${!sale && !n.deposit && !n.rent ? `<p class="sub mt">기관이 공개한 표에 금액이 없어요.${n.listFile ? " 첨부된 주택목록에 집마다 적혀 있을 수 있어요." : " 공고문에서 확인하세요."}</p>` : ""}
       ${n.repPrice ? '<p class="sub mt">마이홈포털에 올라온 대표 금액이에요. 주택형이나 계층에 따라 다를 수 있어요.</p>' : ""}
@@ -414,7 +435,7 @@
     seeall: b => reset({ tier: b.dataset.tier || "", status: b.dataset.status || "live", sort: b.dataset.tier ? "near" : "end" }), kind: b => { reset({ kind: b.dataset.v }); go("#/list"); },
     type: b => { if (C.types[b.dataset.v].ext) return go("#/sites"); reset({ type: b.dataset.v }); go("#/list"); },
     clear: () => { const m = view.map; reset(); view.map = m; render(); },
-    mode: b => { view.map = !!b.dataset.v; const y = scrollY; render(); scrollTo(0, y); }, tomap: () => { reset(); view.map = true; },
+    mode: b => { view.map = !!b.dataset.v; const y = scrollY; render(); scrollTo(0, y); }, vacmap: () => { reset({ kind: "any" }); view.map = true; go("#/list"); }, tomap: () => { reset(); view.map = true; },
     ics: () => { const u = URL.createObjectURL(new Blob([ics(agenda())], { type: "text/calendar;charset=utf-8" })), a = document.createElement("a"); a.href = u; a.download = "our-first-home.ics"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 6e4); toast("받은 파일을 열면 캘린더에 추가돼요."); }, back: () => history.length > 1 ? history.back() : go("#/"),
     fav: b => { const id = b.dataset.id, n = all().find(x => x.id === id); if (me.fav[id]) delete me.fav[id]; else me.fav[id] = { id, title: n.title, at: Date.now() }; keep(); document.querySelectorAll(`.heart[data-id="${CSS.escape(id)}"]`).forEach(x => x.setAttribute("aria-pressed", !!me.fav[id])); toast(me.fav[id] ? "관심에 저장했어요. 일정에도 들어가요." : "관심에서 뺐어요."); if (last === "fav") render(); },
     tocost: b => { const n = all().find(x => x.id === b.dataset.id), c = me.cost || (me.cost = BLANK()), s = f(c.a.deposit) || f(c.a.rent) ? "b" : "a"; putCost(s, n); go("#/cost"); toast(n.deposit || n.rent ? "가장 낮은 금액을 넣었어요. 집에 맞게 고쳐 주세요." : "금액이 미확인이라 직접 입력해 주세요."); },

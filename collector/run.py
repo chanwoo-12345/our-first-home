@@ -1,7 +1,8 @@
 """python -m collector.run : 모든 기관을 한 번 조회해 public/data 를 갱신합니다."""
 import os, re, sys, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from . import build, geo
-from .common import Blocked, iso_now
+from .common import iso_now
 from .sources import SOURCES, NoKey
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public", "data")
@@ -13,29 +14,33 @@ def safe(e):
     return re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:120] or type(e).__name__
 
 
+def ask(source):
+    """기관 한 곳 조회. 실패해도 다른 기관에 영향을 주지 않습니다."""
+    sid, name, url, fn = source
+    t, items, r = time.time(), [], {"id": sid, "name": name, "url": url, "at": iso_now(), "count": None, "note": ""}
+    try:
+        got = fn()
+        got = got if isinstance(got, tuple) else (got, "", False)
+        items, r["note"], part = (got + (False,))[:3]
+        bad = sum(bool(n["warn"]) for n in items)
+        r.update(state="partial" if part or bad else "ok", count=len(items))
+        if bad:
+            r["note"] += f" · 세부 정보 {bad}건 미확인"
+    except NoKey as e:
+        r.update(state="nokey", note=safe(e))
+    except Exception as e:
+        items = []
+        r.update(state="fail", note=safe(e))
+    r["sec"] = round(time.time() - t, 1)
+    print(f"{name}: {r['state']} {r['count']} {r['note']} ({r['sec']}s)", flush=True)
+    return items, r
+
+
 def collect(sources=SOURCES):
-    raw, report = [], []
-    for sid, name, url, fn in sources:
-        t, r = time.time(), {"id": sid, "name": name, "url": url, "at": iso_now(), "count": None, "note": ""}
-        try:
-            got = fn()
-            got = got if isinstance(got, tuple) else (got, "", False)
-            items, r["note"], part = (got + (False,))[:3]
-            raw += items
-            bad = sum(bool(n["warn"]) for n in items)
-            r.update(state="partial" if part or bad else "ok", count=len(items))
-            if bad:
-                r["note"] += f" · 세부 정보 {bad}건 미확인"
-        except NoKey as e:
-            r.update(state="nokey", note=safe(e))
-        except Blocked as e:
-            r.update(state="fail", note=safe(e))
-        except Exception as e:
-            r.update(state="fail", note=safe(e))
-        r["sec"] = round(time.time() - t, 1)
-        report.append(r)
-        print(f"{name}: {r['state']} {r['count']} {r['note']} ({r['sec']}s)", flush=True)
-    return raw, report
+    """기관마다 서버가 달라 동시에 조회합니다. 한 기관 안에서는 간격을 두고 차례로 요청합니다."""
+    with ThreadPoolExecutor(len(sources)) as ex:
+        done = list(ex.map(ask, sources))
+    return [n for items, _ in done for n in items], [r for _, r in done]
 
 
 def push(new):

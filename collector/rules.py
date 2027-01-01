@@ -77,8 +77,8 @@ def house_type(title, raw):
 
 
 # ---------------------------------------------------------------- 빈집·남은 집
-LEFT = ["공가", "공실", "빈집", "잔여세대", "잔여물량", "잔여", "미계약", "미임대", "미분양", "선착순", "수의계약", "즉시입주", "무순위", "임의공급", "계약취소", "취소분", "재공급"]
-EXTRA = ["추가모집", "추가 모집", "추가입주자", "수시모집", "자격완화"]
+LEFT = ["공가", "공실", "빈집", "잔여세대", "잔여물량", "잔여", "미계약", "미임대", "미분양", "선착순", "수의계약", "즉시입주", "무순위", "임의공급", "계약취소", "취소분", "재공급", "동호지정", "빈세대", "빈주택", "해약세대", "해지세대"]
+EXTRA = ["추가모집", "추가입주자", "수시모집", "상시모집", "재모집", "자격완화"]
 
 
 def vacancy(title, raw="", body=""):
@@ -89,7 +89,9 @@ def vacancy(title, raw="", body=""):
       wait  : 예비입주자 모집. 지금 빈 집이 아니라 순번을 받는 공고
     immediate: 공식 문서에 '즉시입주 가능' 문구가 그대로 있을 때만 True
     """
-    head = f"{title} {raw}"
+    # '추가(2차) 모집', '수시 모집', '동·호 지정'처럼 띄어쓰기·괄호가 섞여도 같은 말로 봅니다.
+    squash = lambda s: re.sub(r"[\s·ㆍ/]", "", re.sub(r"(추가|수시|상시)\s*\([^)]{1,12}\)", r"\1", s))
+    head, body = squash(f"{title} {raw}"), squash(body)
     words = [k for k in LEFT + EXTRA if k in head]
     words = [k for k in words if not any(k != o and k in o for o in words)]
     body_words = [k for k in LEFT + EXTRA if k in body and k not in words and k not in ("잔여", "공가", "공실", "재공급")]
@@ -97,7 +99,7 @@ def vacancy(title, raw="", body=""):
     physical = [k for k in words if k in LEFT and (not wait or k not in ("잔여", "재공급", "무순위"))]
     kind = "left" if physical else "wait" if wait else "extra" if [k for k in words if k in EXTRA] else None
     return {"kind": kind, "words": words, "bodyWords": body_words,
-            "immediate": bool(re.search(r"즉시\s*입주\s*(가능|할 수)", f"{head} {body}"))}
+            "immediate": bool(re.search(r"즉시입주(가능|할수)", f"{head} {body}"))}
 
 
 # ---------------------------------------------------------------- 걸러내기·정정·중복

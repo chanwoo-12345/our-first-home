@@ -461,6 +461,9 @@ def applyhome():
             n = applyhome_notice(r, label)
             if not place_tier(" ".join(n["places"])):
                 continue
+            if (n["end"] or n["posted"] or "9") < (now() - timedelta(days=90)).date().isoformat():
+                out.append(n)  # 오래전에 마감한 공고는 기록만 남기고 금액은 다시 묻지 않습니다.
+                continue
             try:
                 applyhome_models(n, get_json(AH + mdl, {"serviceKey": k, "page": 1, "perPage": 100, "cond[HOUSE_MANAGE_NO::EQ]": r["HOUSE_MANAGE_NO"], "cond[PBLANC_NO::EQ]": r["PBLANC_NO"]}).get("data") or [])
             except Exception:

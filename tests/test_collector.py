@@ -74,6 +74,11 @@ class Vacancy(unittest.TestCase):
         self.assertEqual(self.k("아파트 1단지", "APT잔여세대"), "left")
         self.assertIsNone(self.k("행복주택 최초 입주자 모집공고"))
 
+    def test_spacing_and_brackets(self):
+        for t, want in [("창업특화주택 입주자 추가(2차) 모집 공고", "extra"), ("매입임대 수시 모집", "extra"), ("행복주택 입주자 상시모집", "extra"),
+                        ("청년매입임대 입주자 동·호 지정 모집", "left"), ("국민임대 잔여 세대 입주자 모집", "left"), ("행복주택 예비입주자 추가모집", "wait"), ("행복주택 입주자 모집", None)]:
+            self.assertEqual(rules.vacancy(t)["kind"], want, t)
+
     def test_immediate_only_with_words(self):
         self.assertFalse(rules.vacancy("공가 입주자 모집")["immediate"])
         self.assertTrue(rules.vacancy("공가 입주자 모집", "", "계약 후 즉시 입주 가능한 주택")["immediate"])

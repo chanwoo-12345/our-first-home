@@ -156,3 +156,6 @@ details>.in>.row{padding:12px 0}
 .pin.on{z-index:999!important}.pin.on b{background:var(--ink);transform:scale(1.15)}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.9375rem;margin:10px 0 4px}
 .legend .k{width:14px;height:14px;border-radius:9px;background:var(--pri)}.legend .k.hot{background:var(--left)}.legend .k:not(:first-child){margin-left:8px}
+.vacbox{display:grid;gap:8px;margin-top:12px}.vacbox .vac{margin:0}.vacbox .rows .row small{line-height:1.4}
+.past{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.past:first-of-type{margin-top:12px}.past a:not(.btn){font-weight:700;color:var(--ink);display:inline-block;min-height:28px}.past small{display:block;color:var(--sub);font-size:.875rem}
+.vacbox .plain summary{padding-left:0;padding-right:4px}
