@@ -1,5 +1,5 @@
 """국토교통부 전월세 실거래가(신고된 계약). 지금 나온 매물이 아니라 '얼마에 계약됐는지'를 보는 자료입니다. 하루 한 번만 조회합니다."""
-import re, statistics, urllib.parse
+import re, statistics, urllib.error, urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import timedelta
 from .common import CALLS, MEMO, each, get, now
@@ -29,7 +29,16 @@ def region(city, dong):
     return "osan" if city == "오산" else "dongtan" if re.fullmatch(DT_DONG, dong) else "hwaseong"
 
 
-def fetch(k):
+def call(url):
+    try:
+        return get(url, timeout=30, tries=2)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")
+        m = re.search(r"<(?:returnAuthMsg|errMsg|resultMsg)>([^<]+)", body)
+        raise RuntimeError(f"HTTP {e.code} {m[1] if m else re.sub(r'<[^>]+>', ' ', body)[:60]}".strip()) from None
+
+
+def fetch(k, errors=None):
     d, months = now(), []
     for _ in range(4):
         months.append(d.strftime("%Y%m"))
@@ -41,14 +50,23 @@ def fetch(k):
         out, page = [], 1
         while page <= 10:
             CALLS["실거래가"] = CALLS.get("실거래가", 0) + 1
-            rows, total = parse(get(API + path + "?" + urllib.parse.urlencode({"serviceKey": k, "LAWD_CD": code, "DEAL_YMD": ym, "numOfRows": 1000, "pageNo": page}), timeout=30, tries=2))
+            rows, total = parse(call(API + path + "?" + urllib.parse.urlencode({"serviceKey": k, "LAWD_CD": code, "DEAL_YMD": ym, "numOfRows": 1000, "pageNo": page})))
             out += [(kind, code, r, r.get(name) or "") for r in rows]
             if not rows or len(out) >= total:
                 break
             page += 1
         return out
 
-    return [x for part in each(one, [(a, c, m) for a in KINDS for c in CODES for m in months], 3) for x in part]
+    got = []
+    for kind in KINDS:
+        try:
+            one((kind, "41370", months[1]))   # 한 번 물어보고 승인된 종류만 이어서 조회
+            got += [x for part in each(one, [(kind, c, m) for c in CODES for m in months], 3) for x in part]
+        except Exception as e:
+            if errors is None:
+                raise
+            errors[kind] = re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:90] or type(e).__name__
+    return got
 
 
 def group(rows):
@@ -80,17 +98,18 @@ def group(rows):
 
 def update(k, old):
     """(새 자료 또는 None, 안내). 성공은 20시간, 실패는 55분 동안 다시 묻지 않습니다."""
-    m = MEMO.get("시세")
-    if m and m["at"] > (now() - (timedelta(hours=20) if m["sig"] == "성공" else timedelta(minutes=55))).isoformat() and (old or m["sig"] != "성공"):
+    m = MEMO.get("시세2")
+    if m and m["at"] > (now() - (timedelta(hours=20) if m["sig"] == "성공" else timedelta(minutes=55))).isoformat() and (old or m["sig"] == "실패"):
         m["used"] = now().isoformat()
         return None, "건너뜀"
     try:
-        rows = group(fetch(k))
+        errors = {}
+        rows = group(fetch(k, errors))
         if not rows:
-            raise RuntimeError("받은 계약이 없음")
-        res, sig = {"at": now().isoformat(timespec="minutes"), "rows": rows}, "성공"
+            raise RuntimeError(str(errors or "받은 계약이 없음"))
+        res, sig = {"at": now().isoformat(timespec="minutes"), "errors": errors, "rows": rows}, "일부" if errors else "성공"
     except Exception as e:
         res, sig = None, "실패"
-        note = type(e).__name__ + " " + re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:100]
-    MEMO["시세"] = {"sig": sig, "at": now().isoformat(), "used": now().isoformat(), "data": None}
-    return res, f"{len(rows)}곳" if res else note
+        note = type(e).__name__ + " " + re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:300]
+    MEMO["시세2"] = {"sig": sig, "at": now().isoformat(), "used": now().isoformat(), "data": None}
+    return res, f"{len(rows)}곳 {errors or ''}" if res else note

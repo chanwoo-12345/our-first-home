@@ -89,6 +89,8 @@ def main():
     if k:
         t, note = trades.update(k, build.load(f"{OUT}/trades.json", {}).get("rows"))
         print("전월세 실거래가:", note)
+        if note != "건너뜀":
+            build.save(f"{OUT}/trades-status.json", {"at": at, "note": note})
         if t:
             build.save(f"{OUT}/trades.json", t)
     memo_save(store)
