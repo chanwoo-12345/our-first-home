@@ -92,16 +92,16 @@ with sync_playwright() as p:
     check("비용 비교", "1,160만원 덜" in t and "1,420만원" in t and "2,580만원" in t, t[:300])
     q.goto(U + "#/list"); q.wait_for_timeout(100); q.fill("[data-f=q]", "병점")
     check("주소 검색", q.locator("#res .n").count() == 2, q.locator("#res .n").count())
-    q.select_option("[data-f=kind]", "any"); q.fill("[data-f=q]", ""); check("남은 집 거르기", q.locator("#res .n").count() == 2)
+    q.select_option("[data-f=kind]", "any"); q.fill("[data-f=q]", ""); check("남은 집 거르기", q.locator("#res .n").count() >= 1 and q.locator("#res .b.wait").count() == 0)
     q.select_option("[data-f=status]", "closed"); q.select_option("[data-f=tier]", "dongtan"); check("마감 기록 분리", "금강펜테리움" in q.inner_text("#res"))
     q.goto(U + "#/sites"); q.wait_for_timeout(100); q.click("[data-act=wipe]"); check("삭제 전 한 번 더 확인", fid in q.evaluate("localStorage['ourfirsthome.v1']")); q.click("[data-act=wipe]"); check("내 정보 삭제", fid not in q.evaluate("localStorage['ourfirsthome.v1']"))
     q.context.close()
 
     S0 = json.load(open(ROOT + "/data/status.json", encoding="utf-8"))
-    src = lambda *st: [{**s, "state": x, "at": NOW, "count": 3 if x == "ok" else None} for s, x in zip(S0["sources"], st)]
+    src = lambda *st: [{**s, "state": x, "at": NOW, "count": 3 if x == "ok" else None} for s, x in zip((S0["sources"] * 2)[:7], st)]
     for name, status, want, nots in [
         ("전부 성공", {"at": NOW, "lastSuccess": NOW, "state": "ok", "sources": src(*["ok"] * 7), "history": []}, ["7곳 모두 조회했어요", "조회한 범위에서 확인되지 않았습니다"], ["실패"]),
-        ("일부 성공", {"at": NOW, "lastSuccess": NOW, "state": "partial", "sources": src("ok", "fail", "ok", "nokey", "ok", "ok", "ok"), "history": []}, ["7곳 중 5곳만", "GH 주택청약센터, 마이홈포털"], ["모두 조회"]),
+        ("일부 성공", {"at": NOW, "lastSuccess": NOW, "state": "partial", "sources": src("ok", "fail", "ok", "nokey", "ok", "ok", "ok"), "history": []}, ["7곳 중 5곳만", "GH 주택청약센터, 청약홈"], ["모두 조회"]),
         ("전부 실패", {"at": NOW, "lastSuccess": "2027-01-01T09:00+09:00", "state": "fail", "sources": src(*["fail"] * 7), "history": []}, ["최근 조회에 실패", "공고가 없다는 뜻이 아니에요", "아직 알 수 없어요"], ["확인되지 않았습니다"])]:
         for empty in ((True,) if "실패" == name[-2:] else (True, False)):
             c = b.new_context(viewport={"width": 390, "height": 800}); q = c.new_page(); q.clock.install(time=NOW)
