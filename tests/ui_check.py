@@ -164,6 +164,7 @@ with sync_playwright() as p:
     for name, status, want, nots in [
         ("전부 성공", {"at": NOW, "lastSuccess": NOW, "state": "ok", "sources": src(*["ok"] * 7), "history": []}, ["7곳 모두 조회했어요", "조회한 범위에서 확인되지 않았습니다"], ["실패"]),
         ("일부 성공", {"at": NOW, "lastSuccess": NOW, "state": "partial", "sources": src("ok", "fail", "ok", "nokey", "ok", "ok", "ok"), "history": []}, ["7곳 중 5곳만", "GH 주택청약센터, 청약홈"], ["모두 조회"]),
+        ("한 곳이 일부만", {"at": NOW, "lastSuccess": NOW, "state": "ok", "sources": src("ok", "ok", "ok", "partial", "ok", "ok", "ok"), "history": []}, ["7곳 중 1곳은 일부만 조회했어요"], ["모두 조회"]),
         ("전부 실패", {"at": NOW, "lastSuccess": "2027-01-01T09:00+09:00", "state": "fail", "sources": src(*["fail"] * 7), "history": []}, ["최근 조회에 실패", "공고가 없다는 뜻이 아니에요", "알 수 없습니다"], ["확인되지 않았습니다"])]:
         for empty in ((True,) if "실패" == name[-2:] else (True, False)):
             c = b.new_context(viewport={"width": 390, "height": 800}); q = c.new_page(); q.clock.install(time=NOW)

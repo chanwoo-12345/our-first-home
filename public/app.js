@@ -116,6 +116,8 @@
     const age = (now() - new Date(st.at)) / 36e5, late = age > 1.5 ? ` 마지막 조회가 ${Math.floor(age)}시간 전이라 최신이 아닐 수 있어요.` : "";
     if (st.state === "fail") return { k: "fail", t: "최근 조회에 실패했어요", d: `공고가 없다는 뜻이 아니에요. ${stamp(st.lastSuccess)}에 확인한 공고를 보여드려요.` };
     if (bad.length) return { k: "partial", t: `${src.length}곳 중 ${good.length}곳만 조회했어요`, d: `${stamp(st.at)} · 확인 못 한 곳: ${bad.map(s => s.name).join(", ")}${late}` };
+    const half = src.filter(s => s.state === "partial");
+    if (half.length) return { k: "partial", t: `${src.length}곳 중 ${half.length}곳은 일부만 조회했어요`, d: `${stamp(st.at)} · 일부만: ${half.map(s => s.name).join(", ")}. 전에 확인한 공고는 그대로 보여요.${late}` };
     return { k: age > 1.5 ? "partial" : "ok", t: `${src.length}곳 모두 조회했어요`, d: stamp(st.at) + late };
   }
   function none(what, extra) {

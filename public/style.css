@@ -186,7 +186,7 @@ details>.in>.row{padding:12px 0}
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(4.4rem,22%),1fr));gap:8px;margin-top:12px}
 .quick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px;text-align:center;min-width:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px;font-weight:700;font-size:.9375rem;line-height:1.25}
 .quick .ico{width:24px;height:24px;flex:none}
-.stat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:14px}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
 .stat a{color:var(--ink);text-decoration:none;min-height:44px;font-size:.9375rem;line-height:1.4}.stat small{display:block;color:var(--sub);font-size:.875rem}
 .stat .dot{display:inline-block;width:9px;height:9px;border-radius:9px;background:#0B8A6F;margin-right:6px}.stat.partial .dot,.stat.seed .dot{background:#D98200}.stat.fail .dot{background:#C32636}
 .stat+.foot{margin-top:10px}
