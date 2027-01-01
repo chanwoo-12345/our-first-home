@@ -2,7 +2,7 @@
 import os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from . import build, geo
-from .common import CALLS, iso_now, memo_load, memo_save
+from .common import CALLS, DOWN, iso_now, memo_load, memo_save
 from .sources import SOURCES, NoKey
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public", "data")
@@ -60,6 +60,7 @@ def main():
     store = os.environ.get("MEMO") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".cache", "api.json")
     memo_load(store)
     CALLS.clear()
+    DOWN.clear()
     raw, report = collect()
     at = iso_now()
     memo_save(store)

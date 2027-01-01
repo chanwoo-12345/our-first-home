@@ -130,6 +130,7 @@ def get(url, data=None, referer=None, tries=3, timeout=40, binary=False):
         time.sleep(2 * (i + 1))
 
 
+DOWN = set()
 CALLS, _count = {}, threading.Lock()   # 오늘 쓴 API 호출 수(기관이 정한 하루 한도와 비교)
 MEMO = {}                              # 안 바뀐 공고의 상세 응답을 다시 쓰는 보관함
 
@@ -162,7 +163,16 @@ def get_json(url, params, sig=None, hours=6, timeout=20, **kw):
     with _count:
         api = "/".join(urllib.parse.urlsplit(url).path.strip("/").split("/")[:2])
         CALLS[api] = CALLS.get(api, 0) + 1
-    text = get(url + "?" + urllib.parse.urlencode(params), timeout=timeout, **kw)
+    host = urllib.parse.urlsplit(url).hostname
+    if host in DOWN:
+        raise RuntimeError("정부 API 서버가 응답하지 않음")
+    try:
+        text = get(url + "?" + urllib.parse.urlencode(params), timeout=timeout, tries=2, **kw)
+    except urllib.error.HTTPError:
+        raise
+    except OSError:   # 시간 초과·접속 불가: 이번 조회에서는 같은 서버를 더 기다리지 않습니다.
+        DOWN.add(host)
+        raise RuntimeError("정부 API 서버가 응답하지 않음")
     try:
         data = json.loads(text)
     except ValueError:
