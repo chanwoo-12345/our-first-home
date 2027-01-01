@@ -1,8 +1,8 @@
 """python -m collector.run : 모든 기관을 한 번 조회해 public/data 를 갱신합니다."""
-import json, os, re, sys, time, urllib.request
+import json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import timedelta
 from concurrent.futures import ThreadPoolExecutor
-from . import build, geo
+from . import build, geo, trades
 from .common import CALLS, DOWN, MEMO, iso_now, memo_load, memo_save, now
 from .sources import SOURCES, NoKey
 
@@ -85,6 +85,12 @@ def main():
     DOWN.clear()
     raw, report = collect()
     at = iso_now()
+    k = urllib.parse.unquote((os.environ.get("DATA_GO_KR_KEY") or "").strip())
+    if k:
+        t, note = trades.update(k, build.load(f"{OUT}/trades.json", {}).get("rows"))
+        print("전월세 실거래가:", note)
+        if t:
+            build.save(f"{OUT}/trades.json", t)
     memo_save(store)
     live = [r for r in report if r["state"] in ("ok", "partial")]
     fresh = [n for n in map(build.finish, build.merge(raw)) if n]

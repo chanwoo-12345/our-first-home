@@ -1,7 +1,7 @@
 import io, json, os, sys, unittest, zipfile
 from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from collector import attach, build, common, geo, rules, run, sources as S
+from collector import attach, build, common, geo, rules, run, trades, sources as S
 from collector.units import table_units
 
 FX = json.load(open(os.path.join(os.path.dirname(__file__), "fixtures/lh_api_20270101.json"), encoding="utf-8"))
@@ -270,6 +270,26 @@ class Cross(unittest.TestCase):
         self.assertEqual((n["checks"], n.get("conflict"), n["announce"]), (["LH 공고 화면"], None, "2027-03-31"))
         S.compare(n, {"end": "2027-01-14"}, "마이홈포털")
         self.assertEqual(n["conflict"], ["접수 마감: 2027-01-13 / 마이홈포털 2027-01-14"])
+
+
+class Trades(unittest.TestCase):
+    X = "<response><header><resultCode>000</resultCode></header><body><items>%s</items><totalCount>%d</totalCount></body></response>"
+    I = "<item><aptNm>시범한빛</aptNm><umdNm>반송동</umdNm><excluUseAr>84.95</excluUseAr><deposit>%s</deposit><monthlyRent>%s</monthlyRent><dealYear>2026</dealYear><dealMonth>12</dealMonth><dealDay>%d</dealDay><floor>%d</floor><contractType>%s</contractType></item>"
+
+    def test_group(self):
+        items = [self.I % a for a in (("40,000", "0", 3, 5, "신규"), ("42,000", "0", 9, 6, ""), ("30,000", "0", 9, 7, "갱신"), ("5,000", "120", 2, 1, "신규"))]
+        rows, total = trades.parse(self.X % ("".join(items), 4))
+        g = trades.group([("apt", c, r, r["aptNm"]) for r in rows for c in ("41590", "41597")])   # 옛·새 코드에서 두 번 와도 한 번만
+        self.assertEqual((total, len(g), g[0]["r"], g[0]["a"]), (4, 1, "dongtan", 85))
+        self.assertEqual((g[0]["j"]["c"], g[0]["j"]["dep"], g[0]["j"]["last"]), (2, [400000000, 410000000, 420000000], "2026-12-09"))
+        self.assertEqual((g[0]["w"]["c"], g[0]["w"]["rent"][1]), (1, 1200000))
+
+    def test_error_is_reported_without_key(self):
+        with mock.patch.object(trades, "fetch", side_effect=RuntimeError("bad SECRETKEY")), mock.patch.dict(common.MEMO, {}, clear=True):
+            r, note = trades.update("SECRETKEY", None)
+            self.assertIsNone(r); self.assertNotIn("SECRETKEY", note)
+        with self.assertRaises(RuntimeError):
+            trades.parse("<OpenAPI_ServiceResponse><cmmMsgHeader><returnReasonCode>30</returnReasonCode><returnAuthMsg>SERVICE KEY IS NOT REGISTERED</returnAuthMsg></cmmMsgHeader></OpenAPI_ServiceResponse>")
 
 
 class Guard(unittest.TestCase):
