@@ -31,7 +31,7 @@
    "count": 16,
    "note": "",
    "state": "ok",
-   "sec": 3.3
+   "sec": 3.7
   },
   {
    "id": "applyhome",
@@ -41,7 +41,7 @@
    "count": 173,
    "note": "공식 API · 2개 항목 실패",
    "state": "partial",
-   "sec": 7.1
+   "sec": 6.4
   },
   {
    "id": "ggportal",
@@ -322,6 +322,19 @@
    "calls": {
     "1613000/HWSPR02": 1,
     "B552555/lhLeaseNoticeInfo1": 6,
+    "api/ApplyhomeInfoDetailSvc": 7
+   }
+  },
+  {
+   "at": "2027-01-02T00:20+09:00",
+   "state": "ok",
+   "ok": 6,
+   "all": 6,
+   "new": 0,
+   "failed": [],
+   "calls": {
+    "1613000/HWSPR02": 2,
+    "B552555/lhLeaseNoticeInfo1": 12,
     "api/ApplyhomeInfoDetailSvc": 7
    }
   },
