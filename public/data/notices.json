@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T02:59+09:00",
+ "at": "2027-01-02T03:01+09:00",
  "notices": [
   {
    "id": "HUG-20261230",
@@ -164,7 +164,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-02T00:56+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -399,7 +399,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -522,7 +522,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-29T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -693,7 +693,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-28T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -801,7 +801,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -959,7 +959,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1112,7 +1112,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-14T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1256,7 +1256,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1414,7 +1414,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1607,7 +1607,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1754,7 +1754,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1871,7 +1871,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -2000,7 +2000,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2145,7 +2145,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2178,6 +2178,76 @@
      "label": "군포시",
      "level": "city",
      "homes": 45
+    }
+   ]
+  },
+  {
+   "id": "LH-2015122300020896",
+   "org": "LH",
+   "title": "오산세교2 7단지(A-6BL) 영구임대 입주자격완화(소득150%완화) 예비입주자 모집공고(2026.11.02)",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020896&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+   "typeRaw": "영구임대",
+   "posted": "2026-11-02",
+   "start": null,
+   "end": "2026-11-18",
+   "officialStatus": "접수마감",
+   "moveIn": null,
+   "announce": null,
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "permanent",
+   "tier": "near",
+   "basis": "title",
+   "basisText": "오산세교2 7단지(A-6BL) 영구임대 입주자격완화(소득150%완화) 예비입주자 모집공고(2026.11.02)",
+   "vacancy": {
+    "kind": "wait",
+    "words": [
+     "자격완화"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [],
+   "unitRows": 0,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020896&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-02T03:01+09:00",
+   "checked": "2027-01-02T03:01+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.1499,
+     "lng": 127.0775,
+     "label": "오산시",
+     "level": "city"
     }
    ]
   },
@@ -2280,7 +2350,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2406,7 +2476,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2558,7 +2628,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-28T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2657,7 +2727,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-18T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2740,7 +2810,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-18T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2839,7 +2909,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2938,7 +3008,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3037,7 +3107,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3138,7 +3208,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3269,7 +3339,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3376,7 +3446,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-04T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3483,7 +3553,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-04T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3582,7 +3652,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3691,7 +3761,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3800,7 +3870,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3907,7 +3977,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4054,7 +4124,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4185,7 +4255,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4284,7 +4354,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4383,7 +4453,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4506,7 +4576,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4621,7 +4691,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4728,7 +4798,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4819,7 +4889,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4926,7 +4996,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5020,7 +5090,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5107,7 +5177,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -5193,7 +5263,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-21T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -5295,7 +5365,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-18T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -5405,7 +5475,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5491,7 +5561,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5578,7 +5648,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5696,7 +5766,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5806,7 +5876,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5892,7 +5962,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5978,7 +6048,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6065,7 +6135,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6151,7 +6221,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6269,7 +6339,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6363,7 +6433,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6457,7 +6527,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6552,7 +6622,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6647,7 +6717,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6758,7 +6828,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6852,7 +6922,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6954,7 +7024,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7040,7 +7110,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7158,7 +7228,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7253,7 +7323,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7347,7 +7417,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7441,7 +7511,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7548,7 +7618,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7641,7 +7711,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7734,7 +7804,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7827,7 +7897,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7948,7 +8018,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8062,7 +8132,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8169,7 +8239,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8290,7 +8360,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8397,7 +8467,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8504,7 +8574,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8575,7 +8645,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-02T02:59+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8645,7 +8715,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-02T02:59+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8746,7 +8816,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-21T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -8832,7 +8902,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8926,7 +8996,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9036,7 +9106,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9122,7 +9192,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9216,7 +9286,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9310,7 +9380,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9412,7 +9482,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9514,7 +9584,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9608,7 +9678,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9710,7 +9780,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9805,7 +9875,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9891,7 +9961,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9994,7 +10064,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10096,7 +10166,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10246,7 +10316,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10348,7 +10418,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10450,7 +10520,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10544,7 +10614,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10638,7 +10708,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -10730,7 +10800,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-11-30T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -10825,7 +10895,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-02T02:31+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10913,7 +10983,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-31T00:00+09:00",
-   "checked": "2027-01-02T02:59+09:00",
+   "checked": "2027-01-02T03:01+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -11019,7 +11089,7 @@
      "homes": 11
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -11128,7 +11198,7 @@
      "homes": 15
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -11251,7 +11321,7 @@
      "homes": 220
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -11353,7 +11423,7 @@
      "homes": 20
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -11455,7 +11525,7 @@
      "homes": 30
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -11585,7 +11655,7 @@
      "homes": 414
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -11708,7 +11778,7 @@
      "homes": 38
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -11810,7 +11880,7 @@
      "homes": 53
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -11940,7 +12010,7 @@
      "homes": 160
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -12028,7 +12098,7 @@
      "homes": 256
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -12144,7 +12214,7 @@
      "homes": 70
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -12225,7 +12295,7 @@
      "homes": 12
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -12341,7 +12411,7 @@
      "homes": 80
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -12464,7 +12534,7 @@
      "homes": 99
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -12568,7 +12638,7 @@
      "homes": 10
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -12680,7 +12750,7 @@
      "homes": 26
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -12768,7 +12838,7 @@
      "homes": 4
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -12856,7 +12926,7 @@
      "homes": 15
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -12944,7 +13014,7 @@
      "homes": 73
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -13056,7 +13126,7 @@
      "homes": 21
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -13160,7 +13230,7 @@
      "homes": 5
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -13264,7 +13334,7 @@
      "homes": 20
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -13368,7 +13438,7 @@
      "homes": 11
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -13464,7 +13534,7 @@
      "homes": 52
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -13560,7 +13630,7 @@
      "homes": 8
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -13648,7 +13718,7 @@
      "homes": 35
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -13752,7 +13822,7 @@
      "homes": 8
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -13840,7 +13910,7 @@
      "homes": 6
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -13952,7 +14022,7 @@
      "homes": 20
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -14048,7 +14118,7 @@
      "homes": 4
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -14160,7 +14230,7 @@
      "homes": 39
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -14272,7 +14342,7 @@
      "homes": 6
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -14368,7 +14438,7 @@
      "homes": 3
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -14464,7 +14534,7 @@
      "homes": 3
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -14576,7 +14646,7 @@
      "homes": 8
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -14672,7 +14742,7 @@
      "homes": 10
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -14760,7 +14830,7 @@
      "homes": 6
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -14872,7 +14942,7 @@
      "homes": 12
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -14968,7 +15038,7 @@
      "homes": 39
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -15080,7 +15150,7 @@
      "homes": 12
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -15200,7 +15270,7 @@
      "homes": 30
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -15304,7 +15374,7 @@
      "homes": 11
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -15400,7 +15470,7 @@
      "homes": 10
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -15496,7 +15566,7 @@
      "homes": 11
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -15608,7 +15678,7 @@
      "homes": 19
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -15720,7 +15790,7 @@
      "homes": 49
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -15824,7 +15894,7 @@
      "homes": 35
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -15920,7 +15990,7 @@
      "homes": 8
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -16024,7 +16094,7 @@
      "homes": 10
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -16120,7 +16190,7 @@
      "homes": 4
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -16224,7 +16294,7 @@
      "homes": 11
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -16320,7 +16390,7 @@
      "homes": 21
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -16432,7 +16502,7 @@
      "homes": 12
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -16528,7 +16598,7 @@
      "homes": 15
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -16624,7 +16694,7 @@
      "homes": 15
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -16720,7 +16790,7 @@
      "homes": 6
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -16832,7 +16902,7 @@
      "homes": 8
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -16936,7 +17006,7 @@
      "homes": 16
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -17040,7 +17110,7 @@
      "homes": 17
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -17144,7 +17214,7 @@
      "homes": 5
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -17240,7 +17310,7 @@
      "homes": 30
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -17344,7 +17414,7 @@
      "homes": 4
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -17456,7 +17526,7 @@
      "homes": 23
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -17552,7 +17622,7 @@
      "homes": 21
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -17648,7 +17718,7 @@
      "homes": 13
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -17752,7 +17822,7 @@
      "homes": 11
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -17864,7 +17934,7 @@
      "homes": 10
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -17976,7 +18046,7 @@
      "homes": 17
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -18072,7 +18142,7 @@
      "homes": 15
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -18176,7 +18246,7 @@
      "homes": 7
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -18288,7 +18358,7 @@
      "homes": 54
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -18400,7 +18470,7 @@
      "homes": 7
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -18488,7 +18558,7 @@
      "homes": 3
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -18608,7 +18678,7 @@
      "homes": 8
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -18696,7 +18766,7 @@
      "homes": 36
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -18784,7 +18854,7 @@
      "homes": 1
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -18888,7 +18958,7 @@
      "homes": 4
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -18992,7 +19062,7 @@
      "homes": 37
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -19096,7 +19166,7 @@
      "homes": 18
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -19208,7 +19278,7 @@
      "homes": 72
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -19304,7 +19374,7 @@
      "homes": 36
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -19400,7 +19470,7 @@
      "homes": 2
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -19496,7 +19566,7 @@
      "homes": 7
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -19640,7 +19710,7 @@
      "homes": 50
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -19744,7 +19814,7 @@
      "homes": 23
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -19848,7 +19918,7 @@
      "homes": 5
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -19936,7 +20006,7 @@
      "homes": 38
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -20048,7 +20118,7 @@
      "homes": 73
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -20152,7 +20222,7 @@
      "homes": 4
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -20264,7 +20334,7 @@
      "homes": 21
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -20368,7 +20438,7 @@
      "homes": 6
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -20472,7 +20542,7 @@
      "homes": 11
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -20560,7 +20630,7 @@
      "homes": 1
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -20672,7 +20742,7 @@
      "homes": 14
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -20776,7 +20846,7 @@
      "homes": 30
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -20920,7 +20990,7 @@
      "homes": 102
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -21024,7 +21094,7 @@
      "homes": 20
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -21160,7 +21230,7 @@
      "homes": 20
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -21248,7 +21318,7 @@
      "homes": 39
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -21360,7 +21430,7 @@
      "homes": 23
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -21456,7 +21526,7 @@
      "homes": 6
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -21544,7 +21614,7 @@
      "homes": 5
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -21640,7 +21710,7 @@
      "homes": 9
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -21728,7 +21798,7 @@
      "homes": 3
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -21872,7 +21942,7 @@
      "homes": 44
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -21976,7 +22046,7 @@
      "homes": 53
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -22064,7 +22134,7 @@
      "homes": 10
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -22200,7 +22270,7 @@
      "homes": 27
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -22320,7 +22390,7 @@
      "homes": 28
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -22424,7 +22494,7 @@
      "homes": 5
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -22512,7 +22582,7 @@
      "homes": 6
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -22624,7 +22694,7 @@
      "homes": 60
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -22712,7 +22782,7 @@
      "homes": 44
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -22800,7 +22870,7 @@
      "homes": 7
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -22952,7 +23022,7 @@
      "homes": 86
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -23048,7 +23118,7 @@
      "homes": 7
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -23152,7 +23222,7 @@
      "homes": 5
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -23240,7 +23310,7 @@
      "homes": 2
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -23336,7 +23406,7 @@
      "homes": 14
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -23456,7 +23526,7 @@
      "homes": 40
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -23576,7 +23646,7 @@
      "homes": 10
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -23672,7 +23742,7 @@
      "homes": 100
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -23760,7 +23830,7 @@
      "homes": 8
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -23848,7 +23918,7 @@
      "homes": 1
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -23960,7 +24030,7 @@
      "homes": 8
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -24064,7 +24134,7 @@
      "homes": 11
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -24152,7 +24222,7 @@
      "homes": 1
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -24312,7 +24382,7 @@
      "homes": 130
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -24424,7 +24494,7 @@
      "homes": 14
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -24528,7 +24598,7 @@
      "homes": 5
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -24616,7 +24686,7 @@
      "homes": 3
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -24704,7 +24774,7 @@
      "homes": 10
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -24800,7 +24870,7 @@
      "homes": 109
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -24896,7 +24966,7 @@
      "homes": 8
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -25000,7 +25070,7 @@
      "homes": 10
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -25104,7 +25174,7 @@
      "homes": 5
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -25248,7 +25318,7 @@
      "homes": 40
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -25336,7 +25406,7 @@
      "homes": 25
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -25424,7 +25494,7 @@
      "homes": 77
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -25520,7 +25590,7 @@
      "homes": 137
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -25608,7 +25678,7 @@
      "homes": 10
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -25696,7 +25766,7 @@
      "homes": 2
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -25800,7 +25870,7 @@
      "homes": 5
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -25888,7 +25958,7 @@
      "homes": 13
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -25984,7 +26054,7 @@
      "homes": 10
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -26088,7 +26158,7 @@
      "homes": 16
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -26192,7 +26262,7 @@
      "homes": 24
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -26296,7 +26366,7 @@
      "homes": 13
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-02T02:59+09:00"
   },
   {
@@ -27636,7 +27706,7 @@
      "level": "dong"
     }
    ],
-   "miss": 10,
+   "miss": 11,
    "missAt": "2027-01-02T02:24+09:00"
   },
   {
