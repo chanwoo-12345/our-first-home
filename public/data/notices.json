@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T00:22+09:00",
+ "at": "2027-01-02T00:28+09:00",
  "notices": [
   {
    "id": "LH-2015122300021249",
@@ -179,7 +179,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -302,7 +302,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-29T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -473,7 +473,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-28T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -581,7 +581,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -733,7 +733,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -886,7 +886,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-14T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1024,7 +1024,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1176,7 +1176,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1369,7 +1369,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1514,7 +1514,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1629,7 +1629,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1755,7 +1755,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1895,7 +1895,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2006,7 +2006,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2096,7 +2096,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2186,7 +2186,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2276,7 +2276,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2366,7 +2366,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2456,7 +2456,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2570,7 +2570,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2676,7 +2676,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2766,7 +2766,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2852,7 +2852,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-31T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2924,7 +2924,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3006,7 +3006,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3078,7 +3078,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3191,7 +3191,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3305,7 +3305,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3378,7 +3378,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 11,
    "recruit": null,
    "deposit": null,
@@ -3405,7 +3405,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3485,7 +3485,7 @@
      "tier": "near"
     }
    ],
-   "unitRows": 5,
+   "unitRows": 0,
    "unitCount": 195,
    "recruit": null,
    "deposit": null,
@@ -3512,7 +3512,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3592,7 +3592,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 5,
+   "unitRows": 0,
    "unitCount": 15,
    "recruit": null,
    "deposit": null,
@@ -3619,7 +3619,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3713,7 +3713,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 7,
+   "unitRows": 0,
    "unitCount": 220,
    "recruit": null,
    "deposit": null,
@@ -3740,7 +3740,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3813,7 +3813,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 20,
    "recruit": null,
    "deposit": null,
@@ -3840,7 +3840,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3934,7 +3934,7 @@
      "tier": "near"
     }
    ],
-   "unitRows": 7,
+   "unitRows": 0,
    "unitCount": 945,
    "recruit": null,
    "deposit": null,
@@ -3961,7 +3961,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4034,7 +4034,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 30,
    "recruit": null,
    "deposit": null,
@@ -4061,7 +4061,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4162,7 +4162,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 8,
+   "unitRows": 0,
    "unitCount": 414,
    "recruit": null,
    "deposit": null,
@@ -4189,7 +4189,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4283,7 +4283,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 7,
+   "unitRows": 0,
    "unitCount": 38,
    "recruit": null,
    "deposit": null,
@@ -4310,7 +4310,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4383,7 +4383,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 53,
    "recruit": null,
    "deposit": null,
@@ -4410,7 +4410,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4490,7 +4490,7 @@
      "tier": "near"
     }
    ],
-   "unitRows": 5,
+   "unitRows": 0,
    "unitCount": 279,
    "recruit": null,
    "deposit": null,
@@ -4517,7 +4517,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4618,7 +4618,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 8,
+   "unitRows": 0,
    "unitCount": 160,
    "recruit": null,
    "deposit": null,
@@ -4645,7 +4645,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4704,7 +4704,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 256,
    "recruit": null,
    "deposit": null,
@@ -4731,7 +4731,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4818,7 +4818,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 6,
+   "unitRows": 0,
    "unitCount": 70,
    "recruit": null,
    "deposit": null,
@@ -4845,7 +4845,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4925,7 +4925,7 @@
      "tier": "near"
     }
    ],
-   "unitRows": 5,
+   "unitRows": 0,
    "unitCount": 361,
    "recruit": null,
    "deposit": null,
@@ -4952,7 +4952,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5004,7 +5004,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 12,
    "recruit": null,
    "deposit": null,
@@ -5031,7 +5031,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5118,7 +5118,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 6,
+   "unitRows": 0,
    "unitCount": 80,
    "recruit": null,
    "deposit": null,
@@ -5145,7 +5145,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5239,7 +5239,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 7,
+   "unitRows": 0,
    "unitCount": 99,
    "recruit": null,
    "deposit": null,
@@ -5266,7 +5266,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5368,7 +5368,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-21T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -5454,7 +5454,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5548,7 +5548,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5658,7 +5658,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5744,7 +5744,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5838,7 +5838,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5932,7 +5932,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6034,7 +6034,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6136,7 +6136,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6230,7 +6230,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6332,7 +6332,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6427,7 +6427,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6513,7 +6513,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6615,7 +6615,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6725,7 +6725,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6811,7 +6811,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6897,7 +6897,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6983,7 +6983,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7093,7 +7093,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7195,7 +7195,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7297,7 +7297,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7399,7 +7399,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7493,7 +7493,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7587,7 +7587,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7673,7 +7673,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7775,7 +7775,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7861,7 +7861,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7971,7 +7971,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8065,7 +8065,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8175,7 +8175,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8255,7 +8255,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 6,
    "recruit": null,
    "deposit": null,
@@ -8285,7 +8285,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8379,7 +8379,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8473,7 +8473,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8553,7 +8553,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 8,
    "recruit": null,
    "deposit": null,
@@ -8583,7 +8583,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8647,7 +8647,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 10,
    "recruit": null,
    "deposit": null,
@@ -8677,7 +8677,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8733,7 +8733,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 6,
    "recruit": null,
    "deposit": null,
@@ -8763,7 +8763,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8843,7 +8843,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 12,
    "recruit": null,
    "deposit": null,
@@ -8873,7 +8873,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8937,7 +8937,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 39,
    "recruit": null,
    "deposit": null,
@@ -8967,7 +8967,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9047,7 +9047,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 12,
    "recruit": null,
    "deposit": null,
@@ -9077,7 +9077,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9165,7 +9165,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 5,
+   "unitRows": 0,
    "unitCount": 30,
    "recruit": null,
    "deposit": null,
@@ -9195,7 +9195,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9267,7 +9267,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 11,
    "recruit": null,
    "deposit": null,
@@ -9297,7 +9297,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9361,7 +9361,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 10,
    "recruit": null,
    "deposit": null,
@@ -9391,7 +9391,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9455,7 +9455,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 11,
    "recruit": null,
    "deposit": null,
@@ -9485,7 +9485,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9565,7 +9565,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 19,
    "recruit": null,
    "deposit": null,
@@ -9595,7 +9595,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9675,7 +9675,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 49,
    "recruit": null,
    "deposit": null,
@@ -9705,7 +9705,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9777,7 +9777,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 35,
    "recruit": null,
    "deposit": null,
@@ -9807,7 +9807,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9871,7 +9871,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 8,
    "recruit": null,
    "deposit": null,
@@ -9901,7 +9901,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9974,7 +9974,7 @@
      "tier": "near"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 23,
    "recruit": null,
    "deposit": null,
@@ -10004,7 +10004,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10076,7 +10076,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 10,
    "recruit": null,
    "deposit": null,
@@ -10106,7 +10106,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10170,7 +10170,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 4,
    "recruit": null,
    "deposit": null,
@@ -10200,7 +10200,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10272,7 +10272,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 11,
    "recruit": null,
    "deposit": null,
@@ -10302,7 +10302,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10366,7 +10366,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 21,
    "recruit": null,
    "deposit": null,
@@ -10396,7 +10396,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10476,7 +10476,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 12,
    "recruit": null,
    "deposit": null,
@@ -10506,7 +10506,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10570,7 +10570,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 15,
    "recruit": null,
    "deposit": null,
@@ -10600,7 +10600,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10672,7 +10672,7 @@
      "tier": "near"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 7,
    "recruit": null,
    "deposit": null,
@@ -10702,7 +10702,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10766,7 +10766,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 15,
    "recruit": null,
    "deposit": null,
@@ -10796,7 +10796,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10860,7 +10860,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 6,
    "recruit": null,
    "deposit": null,
@@ -10890,7 +10890,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10970,7 +10970,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 8,
    "recruit": null,
    "deposit": null,
@@ -11000,7 +11000,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11072,7 +11072,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 16,
    "recruit": null,
    "deposit": null,
@@ -11102,7 +11102,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11222,7 +11222,7 @@
      "tier": "near"
     }
    ],
-   "unitRows": 9,
+   "unitRows": 0,
    "unitCount": 287,
    "recruit": null,
    "deposit": null,
@@ -11252,7 +11252,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11324,7 +11324,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 17,
    "recruit": null,
    "deposit": null,
@@ -11354,7 +11354,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11426,7 +11426,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 5,
    "recruit": null,
    "deposit": null,
@@ -11456,7 +11456,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11520,7 +11520,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 30,
    "recruit": null,
    "deposit": null,
@@ -11550,7 +11550,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11622,7 +11622,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 4,
    "recruit": null,
    "deposit": null,
@@ -11652,7 +11652,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11732,7 +11732,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 23,
    "recruit": null,
    "deposit": null,
@@ -11762,7 +11762,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11826,7 +11826,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 21,
    "recruit": null,
    "deposit": null,
@@ -11856,7 +11856,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11920,7 +11920,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 13,
    "recruit": null,
    "deposit": null,
@@ -11950,7 +11950,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12022,7 +12022,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 11,
    "recruit": null,
    "deposit": null,
@@ -12052,7 +12052,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12132,7 +12132,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 10,
    "recruit": null,
    "deposit": null,
@@ -12162,7 +12162,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12242,7 +12242,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 17,
    "recruit": null,
    "deposit": null,
@@ -12272,7 +12272,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12336,7 +12336,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 15,
    "recruit": null,
    "deposit": null,
@@ -12366,7 +12366,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12438,7 +12438,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 7,
    "recruit": null,
    "deposit": null,
@@ -12468,7 +12468,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12548,7 +12548,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 54,
    "recruit": null,
    "deposit": null,
@@ -12578,7 +12578,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12658,7 +12658,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 7,
    "recruit": null,
    "deposit": null,
@@ -12688,7 +12688,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12744,7 +12744,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 3,
    "recruit": null,
    "deposit": null,
@@ -12774,7 +12774,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12862,7 +12862,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 5,
+   "unitRows": 0,
    "unitCount": 8,
    "recruit": null,
    "deposit": null,
@@ -12892,7 +12892,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12948,7 +12948,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 36,
    "recruit": null,
    "deposit": null,
@@ -12978,7 +12978,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13034,7 +13034,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 1,
    "recruit": null,
    "deposit": null,
@@ -13064,7 +13064,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13136,7 +13136,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 4,
    "recruit": null,
    "deposit": null,
@@ -13166,7 +13166,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13238,7 +13238,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 37,
    "recruit": null,
    "deposit": null,
@@ -13268,7 +13268,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13340,7 +13340,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 18,
    "recruit": null,
    "deposit": null,
@@ -13370,7 +13370,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13450,7 +13450,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 72,
    "recruit": null,
    "deposit": null,
@@ -13480,7 +13480,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13544,7 +13544,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 36,
    "recruit": null,
    "deposit": null,
@@ -13574,7 +13574,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13638,7 +13638,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 2,
    "recruit": null,
    "deposit": null,
@@ -13668,7 +13668,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13732,7 +13732,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 7,
    "recruit": null,
    "deposit": null,
@@ -13762,7 +13762,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13874,7 +13874,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 8,
+   "unitRows": 0,
    "unitCount": 50,
    "recruit": null,
    "deposit": null,
@@ -13904,7 +13904,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13976,7 +13976,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 23,
    "recruit": null,
    "deposit": null,
@@ -14006,7 +14006,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14078,7 +14078,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 5,
    "recruit": null,
    "deposit": null,
@@ -14108,7 +14108,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14164,7 +14164,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 38,
    "recruit": null,
    "deposit": null,
@@ -14194,7 +14194,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14274,7 +14274,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 73,
    "recruit": null,
    "deposit": null,
@@ -14304,7 +14304,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14376,7 +14376,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 4,
    "recruit": null,
    "deposit": null,
@@ -14406,7 +14406,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14486,7 +14486,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 21,
    "recruit": null,
    "deposit": null,
@@ -14516,7 +14516,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14588,7 +14588,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 6,
    "recruit": null,
    "deposit": null,
@@ -14618,7 +14618,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14690,7 +14690,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 11,
    "recruit": null,
    "deposit": null,
@@ -14720,7 +14720,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14776,7 +14776,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 1,
    "recruit": null,
    "deposit": null,
@@ -14806,7 +14806,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14886,7 +14886,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 14,
    "recruit": null,
    "deposit": null,
@@ -14916,7 +14916,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14988,7 +14988,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 30,
    "recruit": null,
    "deposit": null,
@@ -15018,7 +15018,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15130,7 +15130,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 8,
+   "unitRows": 0,
    "unitCount": 102,
    "recruit": null,
    "deposit": null,
@@ -15160,7 +15160,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15232,7 +15232,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 20,
    "recruit": null,
    "deposit": null,
@@ -15262,7 +15262,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15366,7 +15366,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 7,
+   "unitRows": 0,
    "unitCount": 20,
    "recruit": null,
    "deposit": null,
@@ -15396,7 +15396,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15452,7 +15452,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 39,
    "recruit": null,
    "deposit": null,
@@ -15482,7 +15482,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15562,7 +15562,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 23,
    "recruit": null,
    "deposit": null,
@@ -15592,7 +15592,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15656,7 +15656,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 6,
    "recruit": null,
    "deposit": null,
@@ -15686,7 +15686,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15742,7 +15742,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 5,
    "recruit": null,
    "deposit": null,
@@ -15772,7 +15772,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15836,7 +15836,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 9,
    "recruit": null,
    "deposit": null,
@@ -15866,7 +15866,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15922,7 +15922,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 3,
    "recruit": null,
    "deposit": null,
@@ -15952,7 +15952,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16064,7 +16064,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 8,
+   "unitRows": 0,
    "unitCount": 44,
    "recruit": null,
    "deposit": null,
@@ -16094,7 +16094,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16166,7 +16166,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 53,
    "recruit": null,
    "deposit": null,
@@ -16196,7 +16196,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16252,7 +16252,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 10,
    "recruit": null,
    "deposit": null,
@@ -16282,7 +16282,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16354,7 +16354,7 @@
      "tier": "dongtan"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 4,
    "recruit": null,
    "deposit": null,
@@ -16384,7 +16384,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16488,7 +16488,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 7,
+   "unitRows": 0,
    "unitCount": 27,
    "recruit": null,
    "deposit": null,
@@ -16518,7 +16518,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16606,7 +16606,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 5,
+   "unitRows": 0,
    "unitCount": 28,
    "recruit": null,
    "deposit": null,
@@ -16636,7 +16636,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16708,7 +16708,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 5,
    "recruit": null,
    "deposit": null,
@@ -16738,7 +16738,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16794,7 +16794,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 6,
    "recruit": null,
    "deposit": null,
@@ -16824,7 +16824,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16904,7 +16904,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 60,
    "recruit": null,
    "deposit": null,
@@ -16934,7 +16934,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16990,7 +16990,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 44,
    "recruit": null,
    "deposit": null,
@@ -17020,7 +17020,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17076,7 +17076,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 7,
    "recruit": null,
    "deposit": null,
@@ -17106,7 +17106,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17226,7 +17226,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 9,
+   "unitRows": 0,
    "unitCount": 86,
    "recruit": null,
    "deposit": null,
@@ -17256,7 +17256,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17320,7 +17320,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 7,
    "recruit": null,
    "deposit": null,
@@ -17350,7 +17350,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17422,7 +17422,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 5,
    "recruit": null,
    "deposit": null,
@@ -17452,7 +17452,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17508,7 +17508,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 2,
    "recruit": null,
    "deposit": null,
@@ -17538,7 +17538,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17602,7 +17602,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 14,
    "recruit": null,
    "deposit": null,
@@ -17632,7 +17632,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17720,7 +17720,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 5,
+   "unitRows": 0,
    "unitCount": 40,
    "recruit": null,
    "deposit": null,
@@ -17750,7 +17750,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17838,7 +17838,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 5,
+   "unitRows": 0,
    "unitCount": 10,
    "recruit": null,
    "deposit": null,
@@ -17868,7 +17868,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17932,7 +17932,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 100,
    "recruit": null,
    "deposit": null,
@@ -17962,7 +17962,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18018,7 +18018,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 8,
    "recruit": null,
    "deposit": null,
@@ -18048,7 +18048,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18104,7 +18104,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 1,
    "recruit": null,
    "deposit": null,
@@ -18134,7 +18134,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18214,7 +18214,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 8,
    "recruit": null,
    "deposit": null,
@@ -18244,7 +18244,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18316,7 +18316,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 11,
    "recruit": null,
    "deposit": null,
@@ -18346,7 +18346,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18402,7 +18402,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 1,
    "recruit": null,
    "deposit": null,
@@ -18432,7 +18432,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18560,7 +18560,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 10,
+   "unitRows": 0,
    "unitCount": 130,
    "recruit": null,
    "deposit": null,
@@ -18590,7 +18590,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18670,7 +18670,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 0,
    "unitCount": 14,
    "recruit": null,
    "deposit": null,
@@ -18700,7 +18700,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18772,7 +18772,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 5,
    "recruit": null,
    "deposit": null,
@@ -18802,7 +18802,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18858,7 +18858,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 3,
    "recruit": null,
    "deposit": null,
@@ -18888,7 +18888,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18960,7 +18960,7 @@
      "tier": "dongtan"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 8,
    "recruit": null,
    "deposit": null,
@@ -18990,7 +18990,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19054,7 +19054,7 @@
      "tier": "dongtan"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 7,
    "recruit": null,
    "deposit": null,
@@ -19084,7 +19084,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19140,7 +19140,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 10,
    "recruit": null,
    "deposit": null,
@@ -19170,7 +19170,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19234,7 +19234,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 109,
    "recruit": null,
    "deposit": null,
@@ -19264,7 +19264,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19328,7 +19328,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 8,
    "recruit": null,
    "deposit": null,
@@ -19358,7 +19358,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19430,7 +19430,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 10,
    "recruit": null,
    "deposit": null,
@@ -19460,7 +19460,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19532,7 +19532,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 5,
    "recruit": null,
    "deposit": null,
@@ -19562,7 +19562,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19674,7 +19674,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 8,
+   "unitRows": 0,
    "unitCount": 40,
    "recruit": null,
    "deposit": null,
@@ -19704,7 +19704,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19760,7 +19760,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 25,
    "recruit": null,
    "deposit": null,
@@ -19790,7 +19790,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19846,7 +19846,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 77,
    "recruit": null,
    "deposit": null,
@@ -19876,7 +19876,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19940,7 +19940,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 137,
    "recruit": null,
    "deposit": null,
@@ -19970,7 +19970,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20026,7 +20026,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 10,
    "recruit": null,
    "deposit": null,
@@ -20056,7 +20056,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20112,7 +20112,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 2,
    "recruit": null,
    "deposit": null,
@@ -20142,7 +20142,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20214,7 +20214,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 5,
    "recruit": null,
    "deposit": null,
@@ -20244,7 +20244,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20300,7 +20300,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 0,
    "unitCount": 13,
    "recruit": null,
    "deposit": null,
@@ -20330,7 +20330,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20394,7 +20394,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 2,
+   "unitRows": 0,
    "unitCount": 10,
    "recruit": null,
    "deposit": null,
@@ -20424,7 +20424,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20496,7 +20496,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 16,
    "recruit": null,
    "deposit": null,
@@ -20526,7 +20526,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20598,7 +20598,7 @@
      "tier": "extend"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 24,
    "recruit": null,
    "deposit": null,
@@ -20628,7 +20628,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20700,7 +20700,7 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
+   "unitRows": 0,
    "unitCount": 13,
    "recruit": null,
    "deposit": null,
@@ -20730,7 +20730,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20822,7 +20822,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -20914,7 +20914,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-11-30T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -20993,7 +20993,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:22+09:00",
+   "checked": "2027-01-02T00:28+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
