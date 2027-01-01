@@ -113,6 +113,15 @@ def allowed(url):
     return _robots[host].can_fetch(UA, url)
 
 
+def text_of(b):
+    """예전 한글 인코딩(EUC-KR)으로 보내는 기관 화면도 읽습니다."""
+    try:
+        return b.decode("utf-8")
+    except UnicodeDecodeError:
+        old = re.search(rb"charset=[\"']?(euc-kr|ks_c_5601|cp949)", b[:3000], re.I) or b.decode("cp949", "replace").count("\ufffd") < b.decode("utf-8", "replace").count("\ufffd")
+        return b.decode("cp949" if old else "utf-8", "replace")
+
+
 def get(url, data=None, referer=None, tries=3, timeout=40, binary=False):
     if not allowed(url):
         raise Blocked("robots.txt가 자동 접근을 허용하지 않음")
@@ -120,7 +129,7 @@ def get(url, data=None, referer=None, tries=3, timeout=40, binary=False):
         try:
             b = _raw(url, data, referer, timeout)
             time.sleep(0.4)  # 기관 서버 부담을 줄이기 위한 간격
-            return b if binary else b.decode("utf-8", "replace")
+            return b if binary else text_of(b)
         except urllib.error.HTTPError as e:
             if e.code < 500 and e.code != 429 or i == tries - 1:
                 raise

@@ -584,7 +584,8 @@ def hug_parse(page):
     """(전체 채수, 공고문 주소, 집 목록). 안내 문구도 표도 없으면 화면이 바뀐 것이라 실패로 봅니다."""
     m = re.search(r"총\s*([\d,]+)\s*건", clean(page))
     if not m:
-        raise RuntimeError("목록 화면 구조가 달라져 집을 읽지 못함")
+        t = re.search(r"<title>(.*?)</title>", page, re.S | re.I)
+        raise RuntimeError(f"집 목록이 아닌 화면을 받음({len(page)}자, {clean(t[1])[:30] if t else '제목 없음'})")
     pdf = re.search(r"https://www\.khug\.or\.kr/[^\"'\s]+jeonse_notice_\d+\.pdf", page)
     rows = []
     for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
@@ -625,7 +626,7 @@ def hug():
     if not total:
         return [], "지금 모집 중인 경기도 집 없음", False
     if not rows:
-        raise RuntimeError("목록 화면 구조가 달라져 집을 읽지 못함")
+        raise RuntimeError(f"{total}채라고 나오지만 집 목록을 읽지 못함")
 
     def rest():
         out = []
