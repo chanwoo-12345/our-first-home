@@ -25,6 +25,9 @@
         const b = await g("status");
         if (!data.at || b.at !== data.seen) { const a = await g("notices"); data = a; data.seen = b.at; }
         data.notices.forEach(n => { if (n.doubt) n.start = n.end = null; });   /* 믿기 어려운 날짜는 화면 어디에도 쓰지 않습니다. */
+        /* 마감한 지 6개월이 지난 공고는 어디에도 보여 주지 않습니다. */
+        const since = K.kday(new Date(+now() - 180 * 864e5));
+        data.notices = data.notices.filter(n => !n.end || n.end.slice(0, 10) >= since);
         st = b;
       }
       loadFail = false;
@@ -80,14 +83,14 @@
     const s = S(n);
     if (s.key === "soon") return ["접수 시작", `${date(n.start, true)} <span class="nw go">${later(s.d)}</span>`];
     if (n.end) return ["접수 마감", `${date(n.end, true)}${K.live(s.key) ? ` <em class="nw">${remain(s.d)}</em>` : ""}`];
-    return ["접수", ""];
+    return ["접수", K.first(n) ? `선착순 <span class="nw">${date(n.posted)} 안내</span>` : ""];
   }
   /* 이번 조회에서 다시 확인하지 못한 공고는 그 사실을 적습니다. */
   const old = n => { const h = st && st.at && n.checked ? (new Date(st.at) - new Date(n.checked)) / 36e5 : 0; return h >= 1 && K.live(S(n).key) ? `<br>마지막 확인 ${stamp(n.checked)}` : ""; };
   /* 제목에 대상이 적힌 공고. 숨기지 않고, 공가 숫자에서만 빼고 이유를 적습니다. */
   const WHO = [[/창업/, "창업하는 분"], [/장애인/, "장애인"], [/기숙사/, "대학생·청년"], [/고령자/, "고령자"], [/다자녀/, "다자녀 가구"], [/영구임대/, "수급자 등"], [/국가유공/, "국가유공자"], [/일자리연계/, "일자리 조건에 맞는 분"]];
   const who = n => (WHO.find(x => x[0].test(n.title)) || [])[1] || "";
-  const stale = n => !n.end && (n.posted || "") < K.kday(new Date(+now() - 30 * 864e5));
+  const stale = n => !n.end && K.live(S(n).key) && (n.posted || "") < K.kday(new Date(+now() - 30 * 864e5));
   const side = n => /창업|장애인|고령자|국가유공/.test(n.title) ? `${who(n)} 대상` : stale(n) ? "오래된 공고라 끝났을 수 있어요" : "";
   /* 같은 집도 LH는 평균가, 청약홈은 최고가로 적습니다. 무엇인지 밝혀 씁니다. */
   const plabel = n => !n.price ? "분양가" : n.id.startsWith("AH-") ? "최고 분양가" : n.id.startsWith("LH-") ? "평균 분양가" : "분양가";
@@ -151,14 +154,14 @@
   };
   const ico = k => `<svg class="ico" viewBox="0 0 32 32" aria-hidden="true">${P[k]}</svg>`;
   const order = (a, b) => S(a).d - S(b).d || TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier);
-  const vacs = () => lives().filter(isLeft).sort((a, b) => !a.end - !b.end || TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier));
+  const vacs = () => lives().filter(isLeft).sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || byEnd(a, b));
   const closing = () => lives().filter(n => S(n).key === "open" && n.end && S(n).d <= 7).sort(order), opening = () => lives().filter(n => S(n).key === "soon" && S(n).d <= 7).sort(order);
 
   function slides() {
     const o = [], put = (k, tag, a, m) => a.slice(0, m).forEach(n => o.some(x => x.n.id === n.id) || o.push({ k, tag, n }));
-    put("left", "공가·남은 집", vacs().filter(n => n.end), 3); put("due", "곧 마감", closing(), 2); put("start", "곧 접수 시작", opening(), 2);
+    put("left", "공가·남은 집", vacs().filter(n => n.end || K.first(n)), 3); put("due", "곧 마감", closing(), 2); put("start", "곧 접수 시작", opening(), 2);
     if (!o.length) return `<div class="note">${none("지금 알려드릴 공고").replace(/^<div class="note">|<\/div>$/g, "")}</div>`;
-    return `<div class="ban" role="group" aria-label="먼저 볼 공고"><div class="slides" tabindex="0">${o.map(({ k, tag, n }) => { const s = S(n), go = s.key === "soon"; return `<a class="sl ${k}" href="#/n/${encodeURIComponent(n.id)}"><span class="tag">${tag}</span><b class="clamp">${esc(n.title.replace(/^\s*\[[^\]]*\]\s*/, ""))}</b><span>${esc(place(n))} · ${isSale(n) ? "분양" : "임대"}</span><strong>${go ? `${date(n.start)} 접수 시작, ${later(s.d)}` : `${date(n.end)} 마감, ${remain(s.d)}`}</strong></a>`; }).join("")}</div>${o.length > 1 ? `<button class="cnt" data-act="next" aria-label="다음 공고 보기"><span id="cnt">1</span> / ${o.length}<i aria-hidden="true"></i></button>` : ""}</div>`;
+    return `<div class="ban" role="group" aria-label="먼저 볼 공고"><div class="slides" tabindex="0">${o.map(({ k, tag, n }) => { const s = S(n), go = s.key === "soon"; return `<a class="sl ${k}" href="#/n/${encodeURIComponent(n.id)}"><span class="tag">${tag}</span><b class="clamp">${esc(n.title.replace(/^\s*\[[^\]]*\]\s*/, ""))}</b><span>${esc(place(n))} · ${isSale(n) ? "분양" : "임대"}</span><strong>${go ? `${date(n.start)} 접수 시작, ${later(s.d)}` : n.end ? `${date(n.end)} 마감, ${remain(s.d)}` : "선착순, 전화로 확인"}</strong></a>`; }).join("")}</div>${o.length > 1 ? `<button class="cnt" data-act="next" aria-label="다음 공고 보기"><span id="cnt">1</span> / ${o.length}<i aria-hidden="true"></i></button>` : ""}</div>`;
   }
   function home() {
     const L = lives(), h = health(), un = h.k === "fail" && !L.length, c = f => L.filter(f).length;
@@ -200,13 +203,14 @@
     all().filter(n => V(n) === "left" && !K.live(S(n).key) && !n.cancelled && /^(dongtan|near)$/.test(n.tier) && (n.end || "") >= since).sort((a, b) => b.end.localeCompare(a.end)).forEach(n => { const k = name(n); g.has(k) ? g.get(k).ns.push(n) : g.set(k, { k, n, ns: [n] }); });
     return [...g.values()].sort((a, b) => TIERS.indexOf(a.n.tier) - TIERS.indexOf(b.n.tier) || b.n.end.localeCompare(a.n.end));
   }
-  const prow = ({ k, n, ns }) => { const r = (n.title.match(/\((\d+)(?:회)?차\)/) || [])[1], tel = (String(n.contact).match(/\d{2,4}-?\d{3,4}-?\d{4}|\d{4}-?\d{4}/) || [""])[0]; return `<div class="past"><div><a href="#/n/${encodeURIComponent(n.id)}">${esc(k)}</a><small>${esc(place(n))} · ${isSale(n) ? "분양(사는\u00a0집)" : "임대"} · ${date(n.end)}\u00a0마감${r ? ` · ${r}차 모집이었어요` : ns.length > 1 ? ` · 최근 ${ns.length}번 나왔어요` : ""}</small></div>${tel ? `<a class="btn ghost" href="tel:${tel.replace(/-/g, "")}" aria-label="${esc(k)}에 전화하기">전화</a>` : ""}</div>`; };
+  const tel = n => (String(n.contact).match(/\d{2,4}-?\d{3,4}-?\d{4}|\d{4}-?\d{4}/) || [""])[0];
+  const prow = ({ k, n, ns }) => { const r = (n.title.match(/\((\d+)(?:회)?차\)/) || [])[1], t = tel(n); return `<div class="past"><div><a href="#/n/${encodeURIComponent(n.id)}">${esc(k)}</a><small>${esc(place(n))} · ${isSale(n) ? "분양(사는\u00a0집)" : "임대"} · ${date(n.end)}\u00a0마감${r ? ` · ${r}차 모집이었어요` : ns.length > 1 ? ` · 최근 ${ns.length}번 나왔어요` : ""}</small></div>${t ? `<a class="btn ghost" href="tel:${t.replace(/-/g, "")}" aria-label="${esc(k)}에 전화하기">전화</a>` : ""}</div>`; };
   function pastBox() {
     const p = past(); if (!p.length) return "";
     return `<p class="sub">LH 동탄 행복주택은 2026년 8월과 11월에 자격을 낮춰 다시 모집했어요. 또 나오면 모집 중에 떠요.</p><p class="sub mt8">아래는 동탄·병점·화성·오산에서 6개월 안에 모집했고 <b>지금은 마감</b>됐어요. 계약이 안 된 집이 또 나오기도 해요.</p><div class="card">${p.map(prow).join("")}</div>`;
   }
   const why = n => (n.vacancy.words || []).slice(0, 3).join(", ");
-  const vrow = n => { const s = S(n), go = s.key === "soon"; return `<a class="row ${go ? "start" : "end"}" href="#/n/${encodeURIComponent(n.id)}"><div class="left"><small>${go ? "시작" : n.end ? "마감" : "접수"}</small><strong>${go ? later(s.d) : n.end ? remain(s.d) : "미확인"}</strong></div><div><p class="clamp">${esc(n.title)}</p><small>${esc(place(n))} · ${isSale(n) ? "분양(사는\u00a0집)" : "임대"}${side(n) ? ` · <b class="who">${esc(side(n))}</b>` : V(n) === "pick" ? ` · 가까운 집 ${n.unitCount || ""}채` : why(n) ? ` · “${esc(why(n))}”` : ""}${!side(n) && who(n) ? `<br><b class="who">${esc(who(n))}만 신청</b>` : ""}</small></div></a>`; };
+  const vrow = n => { const s = S(n), go = s.key === "soon"; return `<a class="row ${go ? "start" : "end"}" href="#/n/${encodeURIComponent(n.id)}"><div class="left"><small>${go ? "시작" : n.end ? "마감" : "접수"}</small><strong>${go ? later(s.d) : n.end ? remain(s.d) : K.first(n) ? "선착순" : "미확인"}</strong></div><div><p class="clamp">${esc(n.title)}</p><small>${esc(place(n))} · ${isSale(n) ? "분양(사는\u00a0집)" : "임대"}${side(n) ? ` · <b class="who">${esc(side(n))}</b>` : V(n) === "pick" ? ` · 가까운 집 ${n.unitCount || ""}채` : why(n) ? ` · “${esc(why(n))}”` : ""}${!side(n) && who(n) ? `<br><b class="who">${esc(who(n))}만 신청</b>` : ""}</small></div></a>`; };
   const typeCard = t => { const i = C.types[t], n = lives().filter(x => x.type === t).length; return `<button data-act="type" data-v="${t}"><b>${i.n}</b><small>${i.s}</small>${i.ext ? "<i>사이트로 가기</i>" : `<i class="${n ? "" : "z"}">${n ? n + "건" : "지금은 없음"}</i>`}</button>`; };
   function recs() {
     const sc = {};
@@ -440,12 +444,14 @@
     ${(n.conflict || []).length ? `<div class="alert due"><b>기관 자료끼리 날짜가 달라요</b>${n.conflict.map(esc).join("<br>")}<br>공고문에서 꼭 확인하세요.</div>` : ""}
     ${n.cancelled ? '<div class="alert due"><b>취소된 공고예요</b>원문에서 취소 내용을 확인하세요.</div>' : ""}
     ${n.listed === false ? `<div class="alert due"><b>기관 목록에서 사라진 공고예요</b>${stamp(n.goneAt)} 조회부터 보이지 않았어요.</div>` : ""}
-    ${k ? `<div class="alert ${k}"><b>${KN[k][0]}</b>${KN[k][1]}${why(n) ? ` 공고에 적힌 말: ${esc(why(n))}.` : ""}${n.vacancy.immediate ? " 공고문에 ‘즉시입주 가능’ 문구가 있어요." : ""}</div>` : ""}
+    ${s.key === "closed" ? '<div class="alert due"><b>접수가 끝난 공고예요</b>지금은 신청할 수 없어요. 어떤 집이 나왔는지 참고만 하세요.</div>' : ""}
+    ${K.first(n) && K.live(s.key) ? `<div class="alert due"><b>먼저 계약하는 사람이 임자예요</b>${full(n.posted)}에 올라온 안내라 이미 나갔을 수 있어요. 찾아가기 전에 전화로 남은 집이 있는지 물어보세요.${tel(n) ? ` <a href="tel:${tel(n).replace(/-/g, "")}">${tel(n)}에 전화하기</a>` : ""}</div>` : ""}
+    ${k && s.key !== "closed" ? `<div class="alert ${k}"><b>${KN[k][0]}</b>${KN[k][1]}${why(n) ? ` 공고에 적힌 말: ${esc(why(n))}.` : ""}${n.vacancy.immediate ? " 공고문에 ‘즉시입주 가능’ 문구가 있어요." : ""}</div>` : ""}
     <div class="card"><dl class="big">${sale ? `<div><dt>${plabel(n)}</dt>${dd(range(n.price))}</div>` : !n.deposit && !n.rent ? "" : `<div><dt>보증금</dt>${dd(range(n.deposit))}</div><div><dt>월 임대료</dt>${dd(k === "pick" ? "없음 (전세)" : range(n.rent))}</div>`}<div><dt>${when(n)[0]}</dt>${dd(when(n)[1])}</div></dl>
       ${!sale && !n.deposit && !n.rent ? `<p class="sub mt">보증금과 월 임대료는 <b>미확인</b>이에요. 기관이 공개한 표에 금액이 없어요.${n.listFile ? " 첨부된 주택목록에 집마다 적혀 있을 수 있어요." : " 공고문에서 확인하세요."}</p>` : ""}
       ${n.repPrice ? '<p class="sub mt">마이홈포털에 올라온 대표 금액이에요. 주택형이나 계층에 따라 다를 수 있어요.</p>' : ""}
       ${n.warn.map(w => `<p class="sub mt8">확인 필요: ${esc(w)}</p>`).join("")}
-      ${K.live(s.key) && !(n.conflict || []).length ? `<p class="trust ${(n.checks || []).length ? "ok" : ""}">${(n.checks || []).length ? `<b>접수 날짜를 대조했어요</b>${esc(n.checks.join(", "))}에서 같은 날짜를 확인했어요.` : "<b>한 곳에서만 확인한 날짜예요</b>다른 공식 자료와 대조하지 못했어요. 신청 전에 공고문을 꼭 보세요."}</p>` : ""}
+      ${K.live(s.key) && !(n.conflict || []).length ? `<p class="trust ${(n.checks || []).length ? "ok" : ""}">${(n.checks || []).length ? `<b>접수 날짜를 대조했어요</b>${esc(n.checks.join(", "))}에서 같은 날짜를 확인했어요.` : `${n.end ? "<b>한 곳에서만 확인한 날짜예요</b>다른 공식 자료와 대조하지 못했어요." : "<b>접수 마감일이 적혀 있지 않아요</b>언제든 끝날 수 있어요."} 신청 전에 공고문을 꼭 보세요.`}</p>` : ""}
       <div class="btns mt"><a class="btn" href="${safe(n.url)}" target="_blank" rel="noopener">공식 공고 열기</a>${sale ? "" : `<button class="btn ghost" data-act="tocost" data-id="${esc(n.id)}">비용 비교에 넣기</button>`}</div></div>
     ${tabs("d", [["when", "일정", `<div class="card"><h2>일정</h2><dl class="kv mt">${kv("게시일", full(n.posted))}${kv("접수 시작", full(n.start))}${kv("접수 마감", full(n.end))}${kv("서류 제출", span2(n.docStart, n.docEnd))}${kv("당첨 발표", full(n.announce))}${kv("계약", span2(n.contractStart, n.contractEnd))}${kv("입주 예정", ym(n.moveIn))}</dl>${moveHint(n)}</div>`], ["home", "집", `<div class="card"><div class="head" style="margin:0"><h2>공급하는 집</h2>${(n.spots || []).length ? `<a class="more" href="#/map/${encodeURIComponent(n.id)}">지도</a>` : ""}</div><p class="sub">${basis}${n.unitRows > n.units.length ? ` · 전체 ${n.unitRows}${k === "pick" ? "채" : "줄"} 중 가까운 지역만 표시` : ""}</p>
       <div class="mt">${unitRows(near.slice(0, 6)) || '<p class="sub">주소와 면적 미확인</p>'}</div>
@@ -569,9 +575,47 @@
       <section><div class="card state ${h.k}"><div><h2><span class="dot"></span>${esc(h.t)}</h2><p class="sub">${esc(h.d)}</p></div><button class="btn ghost" data-act="refresh">새로고침</button></div>
       <details class="mt8"><summary>기관별 조회 결과</summary><div class="in">${src.map(s => { const x = s.at ? SN[s.state] : ["조회 전", "mid"]; return `<div class="src"><b>${esc(s.name)}</b><b class="${x[1]}">${x[0]}${s.count != null && s.state !== "fail" ? ` ${s.count}건` : ""}</b><small>${s.at ? stamp(s.at) : "-"} · ${esc(s.note || "이상 없음")}</small></div>`; }).join("") || "기록이 없어요."}</div></details>
       <details><summary>최근 조회 기록</summary><div class="in">${hist.map(x => `<div class="src"><b>${stamp(x.at)}</b><b class="${SN[x.state][1]}">${x.ok}/${x.all}곳</b><small>처음 본 공고 ${x.new}건${x.failed.length ? " · 실패: " + esc(x.failed.join(", ")) : ""}</small></div>`).join("") || '<p class="sub">자동 수집이 시작되면 시간별 기록이 쌓여요.</p>'}</div></details>
-      <details><summary>새로고침은 무엇을 하나요?</summary><div class="in"><p>서버가 기관을 조회해 저장한 결과 중 가장 최근 것을 불러와요. 화면을 열어 두면 2분마다 새 결과가 있는지 확인해요. GH·경기포털·화성시·HUG는 한 시간에 한 번만 조회해요. 누를 때마다 기관에 직접 접속하지는 않아요.</p></div></details>
+      <details><summary>새로고침은 무엇을 하나요?</summary><div class="in"><p>서버가 기관을 조회해 저장한 결과 중 가장 최근 것을 불러와요. 화면을 열어 두면 2분마다 새 결과가 있는지 확인해요. GH·경기포털·화성시·HUG·LH 공지사항은 한 시간에 한 번만 조회해요. 누를 때마다 기관에 직접 접속하지는 않아요.</p></div></details>
       <details><summary>자료 출처와 이용 기준</summary><div class="in"><p>LH, GH, 마이홈, 청약홈, 경기도, 화성시, HUG가 공개한 공고를 출처와 함께 보여줘요. 기관이 자동 접근을 막은 페이지와 파일은 가져오지 않아요.</p><p class="mt8">지도는 카카오맵이에요(안 열릴 때만 OpenStreetMap). 지도를 열면 그쪽 서버에 접속 기록(IP 주소와 보고 있는 지역)이 남을 수 있어요. 공고에 적힌 집 주소로 위치를 찾지만, 내 조건·내 장소·관심 공고는 보내지 않아요.</p><p class="mt8">이 앱은 공공기관이나 부동산 중개업소와 관계가 없고, 신청이나 계약을 대신하지 않아요.</p></div></details></section>
+      <section><h2>새 공고 알림</h2><p class="sub">동탄 새 공고와 가까운 공가가 뜨면 휴대폰으로 알려드려요. 앱 설치나 가입은 없어요.</p><button class="btn soft full mt" data-act="page" data-v="alarm">${bell ? "알림 확인하기" : "알림 받기"}</button></section>
       <section><h2>내 정보</h2><p class="sub">예산, 날짜, 관심 공고, 체크리스트는 서버로 보내지 않고 이 브라우저에만 저장해요. 브라우저 기록을 지우면 함께 사라져요.</p><details class="mt"><summary>홈 화면에 추가하기</summary><div class="in"><p>아이폰: Safari 공유 버튼 → 홈 화면에 추가</p><p class="mt8">갤럭시: Chrome 또는 삼성 인터넷 메뉴 → 홈 화면에 추가</p></div></details>${window.top === window ? '<button class="btn ghost full mt" data-act="share">링크 공유하기</button>' : ""}<button class="btn ghost full mt8" data-act="wipe">저장한 내 정보 모두 지우기</button></section>`;
+  }
+
+  /* ---------- 휴대폰 알림: 이름·전화번호 없이, 이 휴대폰이 만든 코드만으로 ---------- */
+  const BELL = "ourfirsthome.alarm";
+  let bell = null;
+  try { bell = JSON.parse(localStorage.getItem(BELL) || "null"); } catch (e) { /* 저장이 막힌 브라우저 */ }
+  const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const canBell = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && !!(window.crypto && crypto.subtle);
+  const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  function alarmPage() {
+    const a = (st && st.alarm) || {}, on = bell && (a.on || []).includes(bell.id), cut = bell && (a.off || []).includes(bell.id), blocked = canBell() && Notification.permission === "denied";
+    const start = '<button class="btn full mt" data-act="bellon">알림 켜기</button>', stop = '<button class="btn ghost full mt8" data-act="belloff">알림 끄기</button>';
+    const body = !canBell() ? `<div class="note"><b>${IOS ? "홈 화면에 추가한 뒤 켤 수 있어요" : "이 브라우저에서는 알림을 켤 수 없어요"}</b>${IOS ? "Safari에서 이 앱을 열고 공유 버튼을 눌러 ‘홈 화면에 추가’를 하세요. 홈 화면에 생긴 아이콘으로 다시 들어오면 ‘알림 켜기’가 나와요." : "카카오톡 안에서 열었다면 Chrome이나 삼성 인터넷으로 다시 열어 주세요."}</div>`
+      : blocked ? '<div class="note"><b>알림이 차단되어 있어요</b>휴대폰 브라우저 설정의 알림에서 이 사이트를 ‘허용’으로 바꾼 뒤 다시 들어와 주세요.</div>'
+      : on ? `<div class="card"><h2>알림이 켜져 있어요</h2><p class="mt8">새 공고가 올라오면 이 휴대폰으로 알려드려요.</p>${stop}</div>`
+      : cut ? `<div class="card"><h2>알림 연결이 끊겼어요</h2><p class="mt8">다시 켜고, 새로 만든 코드를 한 번 더 보내 주세요.</p>${start}</div>`
+      : bell ? `<div class="card"><h2>코드를 보내면 끝나요</h2><p class="mt8">아래 코드를 이 앱을 만들어 준 사람에게 보내 주세요. 등록되면 ‘알림이 연결됐어요’라는 알림이 와요.</p><div class="btns mt"><button class="btn" data-act="bellsend">코드 보내기</button><button class="btn ghost" data-act="bellcopy">코드 복사</button></div><p class="sub mt">코드를 아는 사람은 이 휴대폰에 알림을 보낼 수 있으니 다른 곳에는 올리지 마세요.</p>${stop}</div>`
+      : `<div class="card"><h2>이런 때 알려드려요</h2><ul class="mt8"><li>· 동탄에 새 공고가 올라왔을 때</li><li>· 병점·화성·오산에 공가나 추가 모집이 나왔을 때</li><li>· 그 공고의 접수 시작일과 마감 전날</li></ul><p class="sub mt">밤 10시부터 아침 7시까지는 울리지 않고 아침에 알려드려요.</p>${start}</div>`;
+    return `${BACK}<h1>새 공고 알림</h1><div class="stack mt">${body}<details><summary>내 정보는 안전한가요?</summary><div class="in"><p>이름, 전화번호, 이메일을 받지 않아요. 알림에는 공개된 공고 내용만 담겨요.</p><p class="mt8">코드에는 구글이나 애플이 이 휴대폰에 붙인 알림 주소가 들어 있어요. 공개되지 않는 곳에만 보관하고, 알림을 끄면 더는 쓸 수 없어요.</p></div></details></div>`;
+  }
+  async function bellOff() {
+    try { const r = await navigator.serviceWorker.getRegistration(), s = r && await r.pushManager.getSubscription(); if (s) await s.unsubscribe(); } catch (e) { /* 이미 꺼진 상태 */ }
+    bell = null;
+    try { localStorage.removeItem(BELL); } catch (e) { /* 저장이 막힌 브라우저 */ }
+  }
+  async function bellOn() {
+    if (await Notification.requestPermission() !== "granted") return render();
+    await navigator.serviceWorker.register("sw.js");
+    const r = await navigator.serviceWorker.ready, old = await r.pushManager.getSubscription();
+    if (old) await old.unsubscribe();
+    const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    const s = (await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: new Uint8Array(await crypto.subtle.exportKey("raw", k.publicKey)) })).toJSON();
+    const d = (await crypto.subtle.exportKey("jwk", k.privateKey)).d, enc = x => new TextEncoder().encode(x);
+    const id = [...new Uint8Array(await crypto.subtle.digest("SHA-256", enc(s.endpoint)))].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 12);
+    bell = { id, code: "HOME1." + b64(enc(JSON.stringify({ e: s.endpoint, p: s.keys.p256dh, a: s.keys.auth, k: d }))) };
+    localStorage.setItem(BELL, JSON.stringify(bell));
+    render();
   }
 
   /* ---------- 내 조건 ---------- */
@@ -601,8 +645,8 @@
     if (stay && last === h && /^(cost|list|price)$/.test(r) && document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName)) return;
     $("#topday").innerHTML = me.move ? `입주 <b>${D(K.dday(me.move, now()))}</b>` : "내 조건";
     if (last !== h && r === "n" && !back) view.tab.d = "when";
-    $("#main").innerHTML = (({ list, fav, cost, plan, sites, vac: vacPage, call: callPage, soon: soonPage, map: mapPage, price, types: typesPage, n: () => detail(id) }[r] || home)()).replace(/ · /g, "\u00a0· ");
-    $("#tabs").innerHTML = TAB.map(([p, t, i]) => `<a href="#/${p}"${(p === r || p === "" && /^(list|n|vac|call|soon|types|map|price)$/.test(r)) ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg>${t}</a>`).join("");
+    $("#main").innerHTML = (({ list, fav, cost, plan, sites, vac: vacPage, call: callPage, soon: soonPage, map: mapPage, price, types: typesPage, alarm: alarmPage, n: () => detail(id) }[r] || home)()).replace(/ · /g, "\u00a0· ");
+    $("#tabs").innerHTML = TAB.map(([p, t, i]) => `<a href="#/${p}"${(p === r || p === "sites" && r === "alarm" || p === "" && /^(list|n|vac|call|soon|types|map|price)$/.test(r)) ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg>${t}</a>`).join("");
     if (last !== h) { window.scrollTo(0, pos[h] && back ? pos[h] : 0); if (last !== null) $("#main").focus({ preventScroll: true }); }
     back = false; last = h;
     mountMap();
@@ -637,7 +681,11 @@
     save: () => { Object.assign(me, draft, { asked: true }); if (me.cost && !me.cost.cash) me.cost.cash = me.cash; keep(); $("#dlg").close(); render(); toast("저장했어요."); },
     addev: () => { const d = $("#evd").value, t = $("#evt").value.trim(); if (!d || !t) return toast("날짜와 내용을 모두 넣어 주세요."); me.events.push({ d, t }); keep(); render(); toast("일정을 추가했어요."); },
     delev: b => { me.events.splice(+b.dataset.i, 1); keep(); render(); },
-    wipe: b => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "정말 지우려면 한 번 더 누르세요"; return; } me = Object.assign({}, DEF, { goals: [], fav: {}, done: {}, events: [], asked: true }); keep(); render(); toast("모두 지웠어요."); },
+    bellon: b => { b.disabled = true; bellOn().catch(async () => { await bellOff(); render(); toast("알림을 켜지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요."); }); },
+    belloff: () => bellOff().then(() => { render(); toast("알림을 껐어요."); }),
+    bellcopy: () => navigator.clipboard.writeText(bell.code).then(() => toast("코드를 복사했어요."), () => toast("복사하지 못했어요. ‘코드 보내기’를 눌러 주세요.")),
+    bellsend: () => navigator.share ? navigator.share({ text: bell.code }).catch(() => {}) : act.bellcopy(),
+    wipe: b => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "정말 지우려면 한 번 더 누르세요"; return; } bellOff(); me = Object.assign({}, DEF, { goals: [], fav: {}, done: {}, events: [], asked: true }); keep(); render(); toast("모두 지웠어요."); },
     share: async () => { const u = location.href.split("#")[0]; try { if (navigator.share) await navigator.share({ title: "우리의 첫 집", url: u }); else { await navigator.clipboard.writeText(u); toast("링크를 복사했어요."); } } catch (e) { if (e.name !== "AbortError") toast("주소창의 링크를 복사해 주세요."); } }
   };
   document.addEventListener("scroll", e => { const t = e.target; if (t.classList && t.classList.contains("slides") && $("#cnt")) $("#cnt").textContent = Math.round(t.scrollLeft / t.clientWidth) + 1; }, true);
@@ -650,6 +698,7 @@
     if (t.dataset.cmp) { const v = [...document.querySelectorAll("[data-cmp]")].map(e => e.value); if (v[0] === v[1]) { toast("서로 다른 집을 골라 주세요."); render(); return; } me.cmp = v; keep(); const y = scrollY; render(); scrollTo(0, y); }
     if (t.dataset.done) { me.done[t.dataset.done] = t.checked; keep(); const y = scrollY; render(); scrollTo(0, y); }
   });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { const u = (e.data || {}).go; if (/^#\/[\w%.\-/]*$/.test(u || "")) load().then(() => go(u)); });
   setInterval(() => document.visibilityState === "visible" && load(), 12e4);
   document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && load());
   load().then(() => { if (last === null) render(); if (!me.asked && !location.hash.replace(/^#\/?/, "")) settings(true); });

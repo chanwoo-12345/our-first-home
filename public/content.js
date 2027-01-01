@@ -1,7 +1,6 @@
 /* 설명 문구와 링크. 금액·자격 수치는 자주 바뀌므로 여기 적지 않습니다. */
 window.Content = {
   tiers: { dongtan: "동탄", near: "병점·화성·오산", extend: "수원·용인·평택", gyeonggi: "그 외 경기" },
-  tierShort: { dongtan: "동탄", near: "인근", extend: "확장", gyeonggi: "경기" },
   groups: [
     ["신혼·청년", ["newlywed_buy", "newlywed_jeonse", "hope", "youth"]],
     ["공공임대", ["happy", "kookmin", "integrated", "permanent", "public_rent", "buy"]],

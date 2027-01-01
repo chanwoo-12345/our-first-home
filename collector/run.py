@@ -1,9 +1,9 @@
 """python -m collector.run : 모든 기관을 한 번 조회해 public/data 를 갱신합니다."""
-import hashlib, json, os, re, sys, time, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.parse
 from datetime import timedelta
 from concurrent.futures import ThreadPoolExecutor
-from . import build, geo, trades, verify
-from .common import CALLS, DOWN, MEMO, iso_now, memo_load, memo_save, now
+from . import alarm, build, geo, trades, verify
+from .common import CALLS, DOWN, MEMO, iso_now, memo_load, memo_path, memo_save, now
 from .sources import SOURCES, NoKey
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public", "data")
@@ -19,7 +19,7 @@ SCREENS = {"gh", "ggportal", "hscity", "hug", "lhboard"}   # API가 없어 공�
 
 
 def hourly(sid, fn, r):
-    m, old = MEMO.get("기관4:" + sid), (now() - timedelta(minutes=55)).isoformat()
+    m, old = MEMO.get("기관5:" + sid), (now() - timedelta(minutes=55)).isoformat()
     if m and m["at"] > old:
         m["used"] = now().isoformat()
         r["at"] = m["at"][:16] + "+09:00"
@@ -29,10 +29,10 @@ def hourly(sid, fn, r):
     try:
         got = fn()
     except Exception:
-        MEMO["기관4:" + sid] = {"sig": "실패", "at": now().isoformat(), "used": now().isoformat(), "data": None}
+        MEMO["기관5:" + sid] = {"sig": "실패", "at": now().isoformat(), "used": now().isoformat(), "data": None}
         raise
     got = (got if isinstance(got, tuple) else (got, "", False)) + (False,)
-    MEMO["기관4:" + sid] = {"sig": "성공", "at": now().isoformat(), "used": now().isoformat(), "data": json.loads(json.dumps(got[:3]))}
+    MEMO["기관5:" + sid] = {"sig": "성공", "at": now().isoformat(), "used": now().isoformat(), "data": json.loads(json.dumps(got[:3]))}
     return got[:3]
 
 
@@ -65,41 +65,8 @@ def collect(sources=SOURCES):
     return [n for items, _ in done for n in items], [r for _, r in done]
 
 
-SITE = "https://chanwoo-12345.github.io/our-first-home/"
-
-
-def worth(n, today):
-    """알릴 공고: 동탄은 전부, 병점·화성·오산은 공가·추가 모집만. 끝났거나 날짜가 의심스러운 공고는 알리지 않습니다."""
-    alive = not n["cancelled"] and not n["superseded"] and not n.get("doubt") and (n["end"] or "9")[:10] >= today
-    return alive and (n["tier"] == "dongtan" or n["tier"] == "near" and n["vacancy"]["kind"] in ("left", "extra", "pick"))
-
-
-def send(topic, title, body, link, high=False):
-    msg = {"topic": topic, "title": title, "message": body, "click": link, "tags": ["house"], "priority": 5 if high else 3}
-    urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps(msg).encode(), headers={"Content-Type": "application/json"}), timeout=20)
-
-
-def push(new, today):
-    """휴대폰 알림(ntfy). 주제 이름은 비밀번호와 같아 저장소 비밀값으로만 둡니다. 공고 내용 말고는 아무것도 보내지 않습니다."""
-    topic = (os.environ.get("NTFY_TOPIC") or "").strip()
-    if not topic:
-        return
-    done = lambda k: MEMO.__setitem__(k, {"sig": "보냄", "at": now().isoformat(), "used": now().isoformat(), "data": None})
-    hello = "알림 연결:" + hashlib.sha256(topic.encode()).hexdigest()[:12]
-    try:
-        if hello not in MEMO:
-            send(topic, "우리의 첫 집 알림이 연결됐어요", "동탄에 새 공고가 뜨면 여기로 알려드려요.", SITE)
-        done(hello)
-        for n in [n for n in new if worth(n, today) and "알림:" + n["id"] not in MEMO][:6]:
-            when = " ~ ".join(x[:10] for x in (n["start"], n["end"]) if x) or "접수 기간은 공고문 확인"
-            send(topic, ("동탄 새 공고" if n["tier"] == "dongtan" else "병점·화성·오산 공가"), f"{n['title']}\n접수 {when}", SITE + "#/n/" + urllib.parse.quote(n["id"]), n["tier"] == "dongtan")
-            done("알림:" + n["id"])
-    except Exception as e:
-        print("알림 실패:", type(e).__name__)   # 주제 이름이 기록에 남지 않게 종류만 적습니다.
-
-
 def main():
-    store = os.environ.get("MEMO") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".cache", "api.json")
+    store = memo_path()
     memo_load(store)
     CALLS.clear()
     DOWN.clear()
@@ -128,15 +95,13 @@ def main():
     state = "ok" if len(live) == len(report) else "partial" if live else "fail"
     prev = build.load(f"{OUT}/status.json", {})
     hist = prev.get("history", [])
-    new = [n for n in fresh if n["id"] not in known and not n["baseline"]]
     hist.append({"at": at, "state": state, "ok": len(live), "all": len(report), "new": len([n for n in fresh if n["id"] not in known]), "failed": [r["name"] for r in report if r not in live], "calls": dict(CALLS)})
-    build.save(f"{OUT}/status.json", {"at": at, "lastSuccess": at if live else prev.get("lastSuccess"), "state": state, "sources": report, "history": hist[-240:]})
+    build.save(f"{OUT}/status.json", {"at": at, "lastSuccess": at if live else prev.get("lastSuccess"), "state": state, "sources": report, "alarm": alarm.state(prev), "history": hist[-240:]})
     cache = build.load(f"{OUT}/geo.json", {})
     geo.apply(notices, cache)
     build.save(f"{OUT}/geo.json", cache)
     if live:  # 전부 실패하면 지난 공고를 그대로 둡니다.
         build.save(f"{OUT}/notices.json", {"at": at, "notices": notices})
-    push(new, at[:10])
     memo_save(store)
     print(f"결과: {state}, 공고 {len(notices)}건, 처음 본 공고 {hist[-1]['new']}건")
     return 0 if live else 1

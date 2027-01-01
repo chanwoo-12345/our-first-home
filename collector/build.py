@@ -3,11 +3,11 @@ import json, os, re
 from datetime import datetime, timedelta
 from urllib.parse import urlsplit
 from .attach import sentences
-from .common import iso_now, now
+from .common import now
 from .rules import TIERS, base_title, block_sign, house_type, is_cancelled, is_correction, place_tier, region, vacancy
 from .units import span
 
-RANK = ["HUG 안심전세포털", "LH 청약플러스", "GH 주택청약센터", "청약홈", "마이홈포털", "GH 공사 게시판", "화성시 시정알림", "경기주거복지포털"]
+RANK = ["HUG 안심전세포털", "LH 청약플러스", "GH 주택청약센터", "청약홈", "마이홈포털", "LH 공지사항", "화성시 시정알림", "경기주거복지포털"]
 COMPLETE = {"HUG 안심전세포털", "LH 청약플러스", "GH 주택청약센터", "마이홈포털", "청약홈"}  # 진행 중 공고를 빠짐없이 주는 출처
 WATCH = {"title": "공고명", "start": "접수 시작", "end": "접수 마감", "deposit": "보증금", "rent": "월 임대료", "price": "분양가", "announce": "당첨 발표", "cancelled": "취소 여부", "unitCount": "공급 수"}
 

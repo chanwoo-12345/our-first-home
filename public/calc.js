@@ -53,8 +53,10 @@
     if (s && now < s) return { key: "soon", text: "접수 예정", d: dday(n.start, now) };
     if (s && e) { const d = dday(n.end, now); return { key: "open", text: d <= 3 ? "마감 임박" : "접수 중", urgent: d <= 3, d }; }
     if (e) return { key: "unknown", text: "접수 시작일 미확인", d: dday(n.end, now) };
-    return { key: "unknown", text: "일정 미확인" };
+    return { key: "unknown", text: first(n) ? "선착순" : "일정 미확인" };
   }
+  /* 마감일 없이 먼저 계약하는 사람이 임자인 공고. 공고 제목에 적힌 말로만 판단합니다. */
+  const first = n => !n.end && /선착순|수의계약|수시모집|상시모집/.test(((n.vacancy || {}).words || []).join(" "));
   const live = k => k === "open" || k === "soon" || k === "unknown";
 
   /* 새 공고 = 게시 3일 이내. 오래된 공고를 늦게 찾은 경우는 '새로 확인'으로 구분. */
@@ -64,6 +66,6 @@
     return "";
   }
 
-  root.Calc = { plan, won, status, live, fresh, dday, kday, at };
+  root.Calc = { plan, won, status, live, first, fresh, dday, kday, at };
   if (typeof module !== "undefined") module.exports = root.Calc;
 })(typeof window !== "undefined" ? window : globalThis);

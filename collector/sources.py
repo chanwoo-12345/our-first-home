@@ -2,9 +2,10 @@
 import html, os, re, urllib.parse
 from datetime import date, timedelta
 from . import attach
-from .common import each, Blocked, clean, day, get, get_json, iso_now, now, number, page as saved, period, tables, won
+from .common import each, clean, day, get, get_json, now, number, page as saved, period, tables, won
 from .rules import is_housing, place_tier
 from .units import rows_to_units, table_units
+from .verify import ranges
 
 
 class NoKey(Exception):
@@ -253,7 +254,7 @@ def lh_parse_detail(n, page):
         elif "주택형" in cap or any("주택형" in c for r in tb["rows"][:1] for c in r):
             rows = [[re.sub("^" + LBL + r"\s+(?=\S)", "", c) for c in r] for r in tb["rows"][1:]]
             n["units"] += table_units([tb["rows"][0]] + rows, cap) if tb["rows"] else []
-    for fid, name in re.findall(r"fileDownLoad\('(\d+)'\)[^>]*>(.*?)</a>", page, re.S):
+    for name in re.findall(r"fileDownLoad\('\d+'\)[^>]*>(.*?)</a>", page, re.S):
         n["attachments"].append({"name": clean(name), "url": None})
     i = t.find("신청자격")
     n["body"] = t[i:i + 9000] if i > 0 else ""
@@ -288,35 +289,75 @@ def lh():
 
 
 # ================================================================ LH 공지사항 (공가 선착순·잔여세대 안내가 모집 공고 목록이 아니라 여기에만 올라오기도 합니다)
-LHN = "https://apply.lh.or.kr/lhapply/apply/noti/an/list.do?mi=1079"
-LEFT_POST = r"공가|빈집|잔여\s*(세대|물량|주택|호)|선착순|일반매각|동\s*[·ㆍ,]?\s*호\s*지정|미계약|미임대|추가\s*(입주자\s*)?모집|자격\s*완화"
-NOT_POST = r"결과|발표|당첨|접수\s*현황|신청현황|상가|점포|업무시설|용지|어린이집|개찰|입찰|서류|계약\s*체결\s*안내|대지권|마감\s*여부|일정\s*변경|예비자|입점|홍보물|관리동|주차장"
-ENDED = r"중단|종료|소진|완료"
+LHN = "https://apply.lh.or.kr/lhapply/apply/noti/an/"
+LEFT_POST = r"공가|빈집|잔여\s*(세대|물량|주택|호)|선착순|일반매각|동\s*[·ㆍ,]?\s*호\s*지정|미계약|미임대|추가\s*(입주자\s*|예비자\s*)?모집|자격\s*완화"
+NOT_POST = r"결과|발표|당첨|현황|상가|점포|업무시설|용지|토지|어린이집|개찰|입찰|서류|대지권|마감\s*여부|예비\s*(입주)?자\s*동호|입점|홍보물|관리동|주차장|희망상가|운영자|일정\s*(변경|안내)"
+ENDED = r"중단|종료|소진|완료|취소"
 
 
 def series(title):
-    """날짜와 괄호를 뺀 이름. 같은 안내가 새로 올라오면 가장 최근 글만 남기기 위해 씁니다."""
-    return re.sub(r"\([^)]*\)|\[[^\]]*\]|[\s\d.'’‘·,]", "", title)
+    """(뼈대, 지역 묶음). 같은 안내가 날짜만 바뀌어 다시 올라오는지, 끝났다는 글인지 견주기 위한 이름입니다."""
+    spots = set(re.findall(r"[가-힣]{2,}", " ".join(re.findall(r"\(([^)]*)\)", title))))
+    stem = re.sub(r"\([^)]*\)|\[[^\]]*\]", "", title)
+    return re.sub(r"분양유치금|선착순|계약|잔여\s*세대|공고|안내|재?게시|및|중단|종료|소진|완료|취소|공급|[^0-9A-Za-z가-힣]", "", stem), spots
+
+
+def same_series(a, b):
+    (x, p), (y, q) = series(a), series(b)
+    return bool(x) and (x == y or len(min(x, y, key=len)) >= 8 and (x in y or y in x)) and (not p or not q or bool(p & q))
 
 
 def lh_posts(page):
     for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
         c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)(?=<td\b|</td>|</tr>|$)", tr, re.S | re.I)]
-        if len(c) >= 8 and day(c[6]):
-            a = re.search(r"<a\b[^>]*>", c and tr, re.I)
-            yield {"no": c[0], "type": c[2], "title": c[3], "dept": c[4], "posted": day(c[6]), "tag": a[0] if a else ""}
+        m = re.search(r'data-id1="(\d+)"\s+data-id2="(\w+)"', tr)
+        if len(c) >= 8 and m and day(c[6]):
+            yield {"id": m[1], "sys": m[2], "type": c[2], "title": c[3], "dept": c[4], "posted": day(c[6])}
+
+
+def lh_post_detail(n, page):
+    """글 본문에서 남은 집 수, 접수 기간, 전화번호를 적힌 그대로만 옮깁니다."""
+    t = clean(page)
+    m = re.search(r"조회수\s*:.*?내용\s*:(.*?)(?:다운로드\s*:|관련사이트|$)", t)
+    if not m:
+        raise RuntimeError("글 본문을 찾지 못함")
+    n["body"] = body = m[1].strip()
+    for name, num in re.findall(r"[-·•○ㅇ*]\s*([가-힣][가-힣A-Za-z0-9\- ]{2,28}?)\s*[:：]\s*(\d{1,3})\s*(?:호|세대)(?![가-힣])", body):
+        n["units"].append({"complex": name.strip(), "supply": int(num)})
+    m = re.search(r"(?<!서류)(?<!서류 )(?:접수|신청|청약)\s*(?:기간|일정|일시)\s*[:：]?\s*(.{8,70})", body)
+    span = sorted(ranges(m[1], n["posted"])) if m else []
+    if span:
+        n["start"], n["end"] = span[0]
+    m = re.search(r"(?<!\d)(0\d{1,2})[-)]\s*(\d{3,4})-(\d{4})(?!\d)", body)
+    if m:
+        n["contact"] = f"{n['contact'].split(' 1600')[0]} {m[1]}-{m[2]}-{m[3]}"
+    n["attachments"] = [{"name": clean(x), "url": urllib.parse.urljoin(LHN, html.unescape(h))} for h, x in re.findall(r'<a\b[^>]*href="([^"]*lhFile\.do[^"]*)"[^>]*>(.*?)</a>', page, re.S | re.I)]
 
 
 def lh_board():
-    page = get(f"{LHN}&listCo=300&currPage=1")
-    rows = list(lh_posts(page))
+    """LH 공지사항 최근 한 달. 모집 공고 목록에는 없는 공가 선착순·잔여세대 안내를 찾습니다."""
+    rows = list(lh_posts(get(f"{LHN}list.do?mi=1079&listCo=300&currPage=1")))
     if not rows:
         raise RuntimeError("게시판 구조가 달라져 글을 읽지 못함")
-    print("글 수:", len(rows), rows[0]["no"], rows[-1]["no"], rows[-1]["posted"])
-    print("입력칸:", re.findall(r'<input[^>]*type="hidden"[^>]*>', page)[:25])
-    for m in re.finditer(r"slpaInfoBtn|noti/an/view\.do", page):
-        print("모양:", re.sub(r"\s+", " ", page[max(0, m.start() - 120):m.end() + 420]) if 'class="slpaInfoBtn"' not in page[m.start() - 10:m.end() + 5] else "-")
-    return [], f"최근 글 {len(rows)}건"
+    good = lambda r: re.search(LEFT_POST, r["title"]) and not re.search(NOT_POST, f"{r['title']} {r['type']}") and ("경기" in r["dept"] or place_tier(r["title"]))
+    out, kept = [], []
+    for r in rows:   # 최신 글부터
+        if not good(r):
+            continue
+        newer = next((k for k in kept if same_series(k["title"], r["title"])), None)
+        kept.append(r)
+        if re.search(ENDED, r["title"]):
+            continue
+        url = f"{LHN}view.do?mi=1079&bbsSn={r['id']}&ccrCnntSysDsCd={r['sys']}"
+        n = notice("LH 공지사항", "LH", "LHB-" + r["id"], r["title"], url, typeRaw=r["type"], areaRaw="경기" if "경기" in r["dept"] else "", posted=r["posted"], contact=f"LH {r['dept']} 1600-1004")
+        if newer:   # 더 새로운 글이 있으면 이 글은 옛 안내입니다.
+            n["officialStatus"] = "접수마감"
+        try:
+            lh_post_detail(n, saved("LH공지:" + r["id"], r["title"], 3, lambda: get(url)))
+        except Exception:
+            n["warn"].append("글 본문을 읽지 못함")
+        out.append(n)
+    return out, f"최근 한 달 글 {len(rows)}건 확인"
 
 
 # ================================================================ GH
@@ -391,62 +432,6 @@ def gh():
                 break
     if not seen:
         raise RuntimeError("목록 화면 구조가 달라져 공고를 읽지 못함")
-    return out
-
-
-GHB = "https://www.gh.or.kr/gh/announcement-of-salerental001.do"
-
-
-def read_attachments(n, limit=4):
-    """주택목록(엑셀) → 공고문(pdf·hwpx·hwp) 순으로 읽어 주소·금액·혼인 관련 문장을 보탭니다."""
-    order = sorted((a for a in n["attachments"] if a["url"]), key=lambda a: (not re.search("목록|내역|현황", a["name"]), not re.search(r"xlsx?$", a["name"], re.I), not re.search(r"(pdf|hwpx)$", a["name"], re.I)))
-    for a in order[:limit]:
-        if re.search(r"서식|양식|동의서|위임장|팸플릿|카탈로그", a["name"]):
-            continue
-        try:
-            units, text = attach.read(a["name"], get(a["url"], binary=True, timeout=90))
-            have = {(u.get("address"), u.get("type"), u.get("unitNo"), u.get("area")) for u in n["units"]}
-            n["units"] += [u for u in units if (u.get("address"), u.get("type"), u.get("unitNo"), u.get("area")) not in have]
-            n["body"] += "\n" + text[:60000]
-            a["read"] = f"읽음 · 주택 {len(units)}줄"
-        except Blocked:
-            a["read"] = "기관 정책상 자동 열람 불가"
-        except Exception as e:
-            a["read"] = "읽지 못함: " + str(e)[:40]
-
-
-def links(page, base):
-    for href, inner in re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', page, re.S | re.I):
-        m = re.search(r"([^\n<>]+\.(?:pdf|hwpx|hwp|xlsx|xls))", clean(inner), re.I)
-        if m and not href.lower().startswith("javascript"):
-            yield {"name": m[1].strip(), "url": urllib.parse.urljoin(base, html.unescape(href))}
-
-
-def gh_board():
-    page, out, seen, since = get(GHB + "?articleLimit=50&article.offset=0"), [], 0, (now() - timedelta(days=60)).date().isoformat()
-    for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
-        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)(?=<td\b|</td>|</tr>|$)", tr, re.S | re.I)]
-        m = re.search(r'href="([^"]*articleNo=(\d+)[^"]*)"', tr)
-        if len(c) < 5 or not m:
-            continue
-        seen += 1
-        posted = day(c[4])
-        if c[1] != "주택" or not is_housing(c[2]) or (posted or "9") < since:
-            continue
-        url = urllib.parse.urljoin(GHB, html.unescape(m[1]))
-        n = notice("GH 공사 게시판", "GH", "GHB-" + m[2], c[2], url, areaRaw="경기", posted=posted, contact="GH 1588-0466")
-        try:
-            d = get(url, referer=GHB)
-            n["attachments"] = list(links(d, url))
-            read_attachments(n)
-            m2 = re.search(r"(?:접수|신청)\s*기간\s*[:：]?\s*(20\d\d\s*[.\-]\s*\d+\s*[.\-]\s*\d+[^~]{0,20}~\s*20\d\d\s*[.\-]\s*\d+\s*[.\-]\s*\d+)", clean(d))
-            if m2:
-                n["start"], n["end"] = period(m2[1])
-        except Exception:
-            n["warn"].append("게시글을 읽지 못함")
-        out.append(n)
-    if not seen:
-        raise RuntimeError("게시판 구조가 달라져 글을 읽지 못함")
     return out
 
 
@@ -695,6 +680,6 @@ SOURCES = [
     ("lh", "LH 청약플러스", "https://apply.lh.or.kr", lh), ("gh", "GH 주택청약센터", GHA, gh), 
     ("myhome", "마이홈포털", "https://www.myhome.go.kr", myhome), ("applyhome", "청약홈", "https://www.applyhome.co.kr", applyhome),
     ("ggportal", "경기주거복지포털", GGP, ggportal), ("hscity", "화성시 시정알림", HS + "BD_selectBbsList.do?q_bbsCode=1019", hscity),
-    ("lhboard", "LH 공지사항", LHN, lh_board),
+    ("lhboard", "LH 공지사항", LHN + "list.do?mi=1079", lh_board),
     ("hug", "HUG 안심전세포털", HUG + "s070102.jsp", hug),
 ]

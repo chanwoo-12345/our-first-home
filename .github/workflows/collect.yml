@@ -36,12 +36,7 @@ jobs:
       - name: 공식 기관 조회
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python -m collector.run || echo "::warning::모든 기관 조회에 실패했습니다. 지난 공고를 유지합니다."
-      - uses: actions/cache/save@v4
-        if: success()
-        continue-on-error: true
-        with: { path: .cache, key: "api-${{ github.run_id }}" }
       - name: 결과 저장
         run: |
           git config user.name "github-actions[bot]"
@@ -62,3 +57,11 @@ jobs:
         with: { path: public }
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: 휴대폰 알림   # 새 화면이 올라간 뒤에 보내야 알림을 눌렀을 때 공고가 보입니다.
+        env:
+          PUSH_CODE: ${{ secrets.PUSH_CODE }}
+        run: python -m collector.alarm
+      - uses: actions/cache/save@v4
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with: { path: .cache, key: "api-${{ github.run_id }}" }

@@ -1,7 +1,7 @@
 """공고의 동네를 지도에 찍을 위치로 바꿉니다. 건물 위치가 아니라 '동네 중심'이나 '시 중심'이며, 그 수준을 함께 남깁니다.
 동네 좌표는 OpenStreetMap(Nominatim)에서 한 번만 찾아 geo.json에 보관합니다(1초 1회, 재사용)."""
 import json, math, re, time, urllib.parse, urllib.request
-from datetime import datetime, timedelta
+from datetime import timedelta
 from .common import UA, now
 from .rules import OTHER
 

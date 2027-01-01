@@ -144,6 +144,10 @@ CALLS, _count = {}, threading.Lock()   # 오늘 쓴 API 호출 수(기관이 정
 MEMO = {}                              # 안 바뀐 공고의 상세 응답을 다시 쓰는 보관함
 
 
+def memo_path():
+    return os.environ.get("MEMO") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".cache", "api.json")
+
+
 def memo_load(path):
     try:
         MEMO.update(json.load(open(path, encoding="utf-8")))

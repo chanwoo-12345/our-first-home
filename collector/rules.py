@@ -103,11 +103,22 @@ def vacancy(title, raw="", body=""):
 
 
 # ---------------------------------------------------------------- 걸러내기·정정·중복
-NOT_HOUSE = r"상가|점포|어린이집|토지|용지|주차장|운영기관\s*모집|운영예정자|매입\s*공고|매입약정|당첨|발표|결과|선정|설명회|채용|입찰|공사|용역|일정\s*안내|마감\s*안내|매각(?!.*(잔여|세대))"
+NOT_HOUSE = r"상가|점포|어린이집|토지|용지|주차장|운영기관\s*모집|운영예정자|매입\s*공고|매입약정|당첨|발표|결과|선정|설명회|채용|입찰|공사|용역|일정\s*안내|마감\s*안내|매각"
+
+
+AGENCY = r"한국토지주택공사|경기주택도시공사|[가-힣]{2}도시공사"   # 기관 이름 속 '토지·공사' 때문에 공고가 빠지지 않게
+_skipped = set()
 
 
 def is_housing(title):
-    return not re.search(NOT_HOUSE, title)
+    t = re.sub(AGENCY, "", title)
+    if re.search(r"공가|빈집|잔여|세대|주택", t):   # '공가세대 일반매각'은 남은 집을 파는 공고입니다.
+        t = t.replace("매각", "")
+    bad = re.search(NOT_HOUSE, t)
+    if bad and title not in _skipped and place_tier(title) in ("dongtan", "near"):
+        _skipped.add(title)
+        print(f"집 공고가 아니라고 보고 뺌({bad[0]}): {title}", flush=True)   # 잘못 뺀 것이 없는지 기록으로 확인합니다.
+    return not bad
 
 
 def is_cancelled(title, status=""):

@@ -1,7 +1,8 @@
-import io, json, os, sys, unittest, zipfile
+import base64, io, json, os, sys, unittest, zipfile
+from datetime import datetime
 from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from collector import attach, build, verify, common, geo, rules, run, trades, sources as S
+from collector import alarm, attach, build, verify, common, geo, rules, run, trades, sources as S
 from collector.units import table_units
 
 FX = json.load(open(os.path.join(os.path.dirname(__file__), "fixtures/lh_api_20270101.json"), encoding="utf-8"))
@@ -354,16 +355,68 @@ class Alarm(unittest.TestCase):
     def n(self, i, tier, kind=None, **k):
         return {"id": i, "title": "화성시 동탄지역 행복주택 모집", "tier": tier, "vacancy": {"kind": kind}, "start": "2027-01-10", "end": "2027-01-12", "cancelled": False, "superseded": None, **k}
 
+    def setUp(self):
+        d = {"e": "https://fcm.googleapis.com/fcm/send/abc", "p": "P", "a": "A", "k": "K"}
+        self.code = lambda **k: "HOME1." + base64.urlsafe_b64encode(json.dumps({**d, **k}).encode()).decode().rstrip("=")
+        self.old = [self.n("OLD", "dongtan")]
+
+    def ring(self, notices, prev, at="2027-01-02T10:00:00+09:00", code=201, env=None):
+        got = []
+        fake = code if callable(code) else lambda *a: code
+        with mock.patch.dict(os.environ, {"PUSH_CODE": self.code() if env is None else env}), mock.patch.object(alarm, "send", lambda *a: got.append(a[1:]) or fake(*a)), mock.patch.object(alarm, "now", lambda: datetime.fromisoformat(at)):
+            return alarm.run(notices, prev), got
+
     def test_only_dongtan_and_near_vacancy_once(self):
-        ns = [self.n("A", "dongtan"), self.n("B", "near", "left"), self.n("C", "near", "wait"), self.n("D", "gyeonggi", "left"), self.n("E", "dongtan", end="2026-12-30"), self.n("F", "dongtan", doubt="x")]
-        common.MEMO.clear()
-        sent = []
-        with mock.patch.dict(os.environ, {"NTFY_TOPIC": "t"}), mock.patch.object(run, "send", lambda *a: sent.append(a)):
-            run.push(ns, "2027-01-02")
-            run.push(ns, "2027-01-02")
-        self.assertEqual([x[1] for x in sent], ["우리의 첫 집 알림이 연결됐어요", "동탄 새 공고", "병점·화성·오산 공가"])
-        self.assertTrue(sent[1][3].endswith("#/n/A"))
-        common.MEMO.clear()
+        st, got = self.ring(self.old, {})
+        self.assertEqual([x[0] for x in got], ["알림이 연결됐어요"])
+        self.assertEqual(len(st["on"]), 1)
+        ns = self.old + [self.n("A", "dongtan"), self.n("B", "near", "left"), self.n("C", "near", "wait"), self.n("D", "gyeonggi", "left"), self.n("E", "dongtan", end="2026-12-30"), self.n("F", "dongtan", doubt="x"),
+                         self.n("G", "near", "left", officialStatus="접수마감"), self.n("H", "dongtan", listed=False), self.n("I", "near", "left", start=None, end=None, posted="2026-11-01")]
+        st, got = self.ring(ns, st)
+        self.assertEqual([(x[0], x[2]) for x in got], [("동탄 새 공고", "#/n/A"), ("병점·화성·오산 공가·남은 집", "#/n/B")])
+        self.assertEqual(self.ring(ns, st)[1], [])
+        self.assertEqual([x[0] for x in self.ring(ns, st, at="2027-01-10T09:00:00+09:00")[1]], ["오늘 접수를 시작해요"] * 3)
+        self.assertEqual([x[0] for x in self.ring(ns, st, at="2027-01-11T09:00:00+09:00")[1]], ["내일 접수를 마감해요"] * 3)
+
+    def test_night_and_failure_are_sent_later(self):
+        st, _ = self.ring(self.old, {})
+        ns = self.old + [self.n("A", "dongtan")]
+        st, got = self.ring(ns, st, at="2027-01-02T23:30:00+09:00")
+        self.assertEqual(got, [])
+        st, got = self.ring(ns, st, code=503)
+        self.assertEqual(len(st["on"]), 1)
+        st, got = self.ring(ns, st)
+        self.assertEqual([x[0] for x in got], ["동탄 새 공고"])
+
+    def test_dead_phone_stops_and_bad_codes_are_ignored(self):
+        st, _ = self.ring(self.old, {})
+        ns = self.old + [self.n("A", "dongtan")]
+        st, _ = self.ring(ns, st, code=410)
+        self.assertEqual((len(st["on"]), len(st["off"])), (0, 1))
+        self.assertEqual(self.ring(ns, st)[1], [])
+        for bad in ("", "아무 글", "HOME1.zzz", self.code(e="https://evil.example/x"), self.code(e="http://fcm.googleapis.com/x"), self.code(e="https://fcm.googleapis.com.evil.kr/x"), self.code(k="")):
+            self.assertEqual(self.ring(ns, {}, env=bad), ({"on": [], "off": [], "sent": []}, []))
+
+    def test_public_state_hides_address(self):
+        st, _ = self.ring(self.old, {})
+        self.assertNotRegex(json.dumps(st), "fcm|http|HOME1")
+
+    def test_real_encryption_round_trip(self):
+        import http_ece
+        from cryptography.hazmat.primitives.asymmetric import ec
+        from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+        b64 = lambda b: base64.urlsafe_b64encode(b).decode().rstrip("=")
+        ua, vapid, auth = ec.generate_private_key(ec.SECP256R1()), ec.generate_private_key(ec.SECP256R1()), os.urandom(16)
+        phone = {"e": "https://fcm.googleapis.com/fcm/send/abc", "p": b64(ua.public_key().public_bytes(Encoding.X962, PublicFormat.UncompressedPoint)), "a": b64(auth), "k": b64(vapid.private_numbers().private_value.to_bytes(32, "big"))}
+        sent = {}
+        def post(url, data=None, headers=None, **k):
+            sent.update(url=url, data=data, headers={a.lower(): b for a, b in headers.items()})
+            return mock.Mock(status_code=201, text="")
+        with mock.patch("requests.post", post):
+            self.assertEqual(alarm.send(phone, "제목", "내용", "#/n/A", "t"), 201)
+        self.assertEqual(json.loads(http_ece.decrypt(sent["data"], private_key=ua, auth_secret=auth, version="aes128gcm")), {"t": "제목", "b": "내용", "u": "#/n/A", "g": "t"})
+        self.assertNotIn("제목".encode(), sent["data"])
+        self.assertTrue(sent["headers"]["authorization"].startswith("vapid t="))
 
     def test_save_only_real_changes(self):
         from collector.worth_saving import changed
@@ -374,6 +427,53 @@ class Alarm(unittest.TestCase):
         self.assertFalse(changed(a, b, t, "2027-01-02T02:15+09:00"))
         self.assertTrue(changed(a, b, t, "2027-01-02T03:00+09:00"))
         self.assertTrue(changed(a, c, t, "2027-01-02T02:15+09:00"))
+
+
+class LhBoard(unittest.TestCase):
+    TR = lambda self, i, kind, title, dept, day: f'<tr><td>{i}</td><td>LH</td><td>{kind}</td><td><a href="javascript:" data-id1="{i}" data-id2="02" class="slpaInfoBtn"><span>{title}</span></a></td><td>{dept}</td><td></td><td>{day}</td><td>3,272</td></tr>'
+    OSAN = "경기남부권(오산) 공가 일반매각 선착순계약 잔여세대 및 분양유치금 안내(12.18.)"
+    BODY = ("<ul><li>유형 : 분양주택</li><li>조회수 : 3,272</li></ul> 내용 : ■ 잔여세대 안내 2025.4.29. 게시된 [경기남부권(수원·안양·오산) 공가세대 일반매각 공고] * 잔여세대(군포 당동 잔여세대 소진) - 오산세교 서희스타힐스 : 2호 ※ 개별 문의 ■ 문의 : LH 경기남부지역본부 분양전환상담센터(☎031-738-4534, 4535) "
+            '다운로드 : <a href="/lhapply/lhFile.do?fileid=70028301">(첨부1)대상세대.pdf</a> 목록 관련사이트 대표번호 1600-1004')
+
+    def board(self, *rows, body=None):
+        common.MEMO.clear()
+        with mock.patch.object(S, "get", lambda url, **k: "<table>" + "".join(rows) + "</table>" if "list.do" in url else body or self.BODY):
+            got = S.lh_board()[0]
+        common.MEMO.clear()
+        return got
+
+    def test_first_come_vacancy_is_found(self):
+        got = self.board(
+            self.TR(192, "행복주택", "양산사송 A-8BL 행복주택 추가모집 접수결과 게시", "경남지역본부", "2026.12.31"),
+            self.TR(189, "분양ㆍ임대상가(입찰)", "수원당수 A5블록 단지내상가 선착순 수의계약 공고", "경기남부지역본부", "2026.12.31"),
+            self.TR(150, "행복주택", "[당첨발표확인 및 계약안내]수원시지역 행복주택 입주자격완화 모집공고", "경기남부지역본부", "2026.12.22"),
+            self.TR(145, "분양주택", self.OSAN, "경기남부지역본부", "2026.12.18"))
+        self.assertEqual([n["id"] for n in got], ["LHB-145"])
+        n = build.finish({**got[0], "sources": [{"name": "LH 공지사항", "url": got[0]["url"]}]})
+        self.assertEqual((n["tier"], n["vacancy"]["kind"], n["type"], n["unitCount"], n["end"], n["contact"]), ("near", "left", "public_sale", 2, None, "LH 경기남부지역본부 031-738-4534"))
+        self.assertEqual(n["units"][0]["complex"], "오산세교 서희스타힐스")
+        self.assertTrue(alarm.first_come(n) and alarm.worth(n, "2027-01-02"))
+        self.assertFalse(alarm.worth(n, "2027-01-20"))
+
+    def test_ended_or_replaced_posts_are_closed(self):
+        new = self.OSAN.replace("12.18", "1.15")
+        got = self.board(self.TR(200, "분양주택", new, "경기남부지역본부", "2027.01.15"), self.TR(145, "분양주택", self.OSAN, "경기남부지역본부", "2026.12.18"))
+        self.assertEqual([(n["id"], n["officialStatus"]) for n in got], [("LHB-200", ""), ("LHB-145", "접수마감")])
+        got = self.board(self.TR(201, "분양주택", "경기남부권(오산) 공가 일반매각 공고 종료 안내", "경기남부지역본부", "2027.01.15"), self.TR(145, "분양주택", self.OSAN, "경기남부지역본부", "2026.12.18"))
+        self.assertEqual([(n["id"], n["officialStatus"]) for n in got], [("LHB-145", "접수마감")])
+        other = self.OSAN.replace("오산", "성남")
+        got = self.board(self.TR(202, "분양주택", other, "경기남부지역본부", "2027.01.15"), self.TR(145, "분양주택", self.OSAN, "경기남부지역본부", "2026.12.18"))
+        self.assertEqual([n["officialStatus"] for n in got], ["", ""])
+
+    def test_period_only_when_labeled(self):
+        got = self.board(self.TR(7, "행복주택", "화성동탄2 행복주택 추가모집 안내", "경기남부지역본부", "2026.12.30"), body="조회수 : 1 내용 : 서류접수기간 : 2027.02.01.(월) ~ 2027.02.03.(수) 청약 접수기간 : 2027.01.11.(월) 10:00 ~ 01.13.(수) 17:00 문의 관련사이트")
+        self.assertEqual((got[0]["start"], got[0]["end"]), ("2027-01-11", "2027-01-13"))
+
+    def test_housing_filter_keeps_vacant_home_sale(self):
+        for t in ("경기남부권(오산) 공가세대 일반매각 공고", "경기주택도시공사 화성동탄 행복주택 잔여세대 모집", "한국토지주택공사 화성시 국민임대 예비입주자 모집"):
+            self.assertTrue(rules.is_housing(t), t)
+        for t in ("화성동탄2 상업용지 매각 공고", "동탄 단지내상가 선착순 공급", "화성시 보도블록 공사 입찰"):
+            self.assertFalse(rules.is_housing(t), t)
 
 
 class Refill(unittest.TestCase):
