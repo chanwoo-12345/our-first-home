@@ -290,7 +290,7 @@ def lh():
 
 # ================================================================ LH 공지사항 (공가 선착순·잔여세대 안내가 모집 공고 목록이 아니라 여기에만 올라오기도 합니다)
 LHN = "https://apply.lh.or.kr/lhapply/apply/noti/an/"
-LEFT_POST = r"공가|빈집|잔여\s*(세대|물량|주택|호)|선착순|일반매각|동\s*[·ㆍ,]?\s*호\s*지정|미계약|미임대|추가\s*(입주자\s*|예비자\s*)?모집|자격\s*완화"
+LEFT_POST = r"공가|공실|빈\s*집|빈\s*세대|미입주|유휴\s*(세대|주택)|(해약|해지)\s*(세대|주택|분)|취소분|미분양|재공급|무순위|임의공급|수의계약|잔여\s*(세대|물량|주택|호)|선착순|일반매각|동\s*[·ㆍ,]?\s*호\s*지정|미계약|미임대|추가\s*(입주자\s*|예비자\s*)?모집|자격\s*완화"
 NOT_POST = r"결과|발표|당첨|현황|상가|점포|업무시설|용지|토지|어린이집|개찰|입찰|서류|대지권|마감\s*여부|예비\s*(입주)?자\s*동호|입점|홍보물|관리동|주차장|희망상가|운영자|일정\s*(변경|안내)"
 ENDED = r"중단|종료|소진|완료|취소|마감"
 OPEN_POST = r"선착순|수의계약|일반매각|동\s*[·ㆍ,]?\s*호\s*지정|추가\s*(입주자\s*|예비자\s*)?모집|자격\s*완화"   # 지금 신청을 받는다는 말
@@ -380,7 +380,8 @@ def lh_board():
         how, rows = "공개 목록 화면", m["data"]
     if not rows:
         raise RuntimeError("게시판 구조가 달라져 글을 읽지 못함")
-    good = lambda r: re.search(LEFT_POST, r["title"]) and not re.search(NOT_POST, f"{r['title']} {r['type']}") and ("경기" in r["dept"] or place_tier(r["title"]))
+    near = lambda r: place_tier(r["title"]) in ("dongtan", "near") and re.search(r"모집|공급|계약|입주|임대", r["title"])   # 가까운 지역 글은 처음 보는 표현이어도 본문까지 읽어 봅니다.
+    good = lambda r: (re.search(LEFT_POST, r["title"]) or near(r)) and not re.search(NOT_POST, re.sub(r"토지\s*임대부", "", f"{r['title']} {r['type']}")) and ("경기" in r["dept"] or place_tier(r["title"]))
     out, kept = [], []
     for r in rows:   # 최신 글부터
         if not good(r):

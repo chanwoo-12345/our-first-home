@@ -823,6 +823,24 @@ class SmallThings(unittest.TestCase):
             t, _ = trades.update("k", [], None, {"apt": "옛날", "offi": "옛날", "villa": "옛날"})
         self.assertEqual((t["ats"]["apt"], t["ats"]["offi"], t["ats"]["villa"]), ("옛날", "옛날", t["at"]))
 
+    def test_unfamiliar_words_still_show(self):
+        """처음 보는 말로 쓴 공고도 빠지지 않는다. 모르는 부분은 '기타'와 미확인으로 남는다."""
+        def put(t):
+            n = S.notice("LH 청약플러스", "LH", "1", t, "https://apply.lh.or.kr/x?panId=1", posted="2027-01-02")
+            return rules.is_housing(t) and done(n)[0]
+        n = put("동탄2 A99블록 새싹둥지형 보금자리 입주신청 안내")
+        self.assertEqual((n["tier"], n["type"], n["vacancy"]["kind"], n["deposit"], n["end"]), ("dongtan", "other", None, None, None))
+        self.assertEqual(put("동탄2 C10블록 토지임대부 분양주택 입주자모집공고")["type"], "public_sale")
+        self.assertEqual([put(t)["vacancy"]["kind"] for t in ("동탄 공실 세대 희망자 접수", "동탄 유휴세대 입주자 찾기", "동탄 미입주 세대 계약 안내")], ["left"] * 3)
+        self.assertFalse(put("동탄2 상업용지 공급 공고"))
+
+    def test_near_board_post_with_new_words_is_read(self):
+        row = lambda i, t: {"id": i, "sys": "02", "type": "행복주택", "title": t, "dept": "경기남부지역본부", "posted": common.now().date().isoformat()}
+        rows = [row("1", "화성동탄2 A82블록 입주민 함께 찾기 임대 안내"), row("2", "화성동탄2 A82블록 계약체결 안내"), row("3", "화성동탄2 행복주택 당첨자 발표")]
+        body = {"1": "신청기간 : 2027.01.10 ~ 2027.01.12 문의 031-000-0000", "2": "당첨자는 계약기간에 방문"}
+        with mock.patch.dict(common.MEMO, clear=True), mock.patch.object(S, "lh_notice_api", return_value=rows), mock.patch.object(S, "lh_post_page", side_effect=lambda r, u: S.FROM_API + body[r["id"]]):
+            self.assertEqual([n["id"] for n in S.lh_board()[0]], ["LHB-1"])
+
 
 if __name__ == "__main__":
     unittest.main()
