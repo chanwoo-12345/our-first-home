@@ -178,7 +178,7 @@ def get_json(url, params, sig=None, hours=6, timeout=20, **kw):
         api = "/".join(urllib.parse.urlsplit(url).path.strip("/").split("/")[:2])
         CALLS[api] = CALLS.get(api, 0) + 1
     host = urllib.parse.urlsplit(url).hostname
-    if DOWN.get(host, 0) >= 6:
+    if DOWN.get(host, 0) >= 3:
         raise RuntimeError("정부 API 서버가 응답하지 않음")
     try:
         text = get(url + "?" + urllib.parse.urlencode(params), timeout=timeout, tries=2, **kw)

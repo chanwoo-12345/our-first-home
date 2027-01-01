@@ -50,7 +50,7 @@ def is_public(name, jibun, area, dep, rent, homes, city):
 
 def call(url):
     try:
-        return get(url, timeout=30, tries=4)
+        return get(url, timeout=30, tries=3)
     except urllib.error.HTTPError as e:
         body = e.read().decode("utf-8", "replace")
         m = re.search(r"<(?:returnAuthMsg|errMsg|resultMsg)>([^<]+)", body)
@@ -83,6 +83,8 @@ def fetch(k, errors, kinds=None):
             got += [x for part in each(one, [(kind, c, m) for c in CODES for m in months], 2) for x in part]
         except Exception as e:
             errors[kind] = re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:90] or type(e).__name__
+            if isinstance(e, OSError):   # 서버가 응답하지 않으면 나머지는 다음 조회로 미룹니다. 새 공고 반영이 먼저입니다.
+                break
     return got
 
 

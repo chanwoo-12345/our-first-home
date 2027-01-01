@@ -805,6 +805,18 @@ class SmallThings(unittest.TestCase):
         got = build.combine([mk("LHB-1", 46), mk("LHB-2", 10)], [], {"LH 공지사항"}, common.iso_now())
         self.assertEqual([(n["id"], n["listed"]) for n in got], [("LHB-2", True)])
 
+    def test_silent_server_does_not_hold_up_notices(self):
+        """정부 서버가 멈추면 세 번 만에 포기하고, 시세는 첫 종류만 물어보고 넘어간다."""
+        with mock.patch.dict(common.DOWN, clear=True), mock.patch.object(common, "get", side_effect=TimeoutError("timed out")) as g:
+            for _ in range(8):
+                with self.assertRaises(RuntimeError):
+                    common.get_json("https://apis.data.go.kr/x/y", {"serviceKey": "k"})
+            self.assertEqual(g.call_count, 3)
+        e = {}
+        with mock.patch.object(trades, "call", side_effect=TimeoutError("timed out")) as g:
+            self.assertEqual(trades.fetch("k", e), [])
+        self.assertEqual((g.call_count, list(e)), (1, ["apt"]))
+
 
 if __name__ == "__main__":
     unittest.main()
