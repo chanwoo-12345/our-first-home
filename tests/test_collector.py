@@ -543,6 +543,7 @@ class Chaos(unittest.TestCase):
         build.guard(old, new, self.AT)
         got = {n["id"]: n for n in new}
         for i, n in self.live.items():
+            i = i if i in got else next((x["id"] for x in new if build.links(x) & build.links(n)), i)   # 장애 때 둘로 잡혔던 같은 공고는 하나만 남습니다.
             self.assertTrue(i in got, f"{label}: {n['title']}")
             self.assertTrue(got[i]["listed"], f"{label}: {n['title']}")
             for k in ("start", "end", "announce", "deposit", "rent", "price", "unitCount", "units"):
@@ -751,6 +752,23 @@ class LhPostApi(unittest.TestCase):
         self.assertEqual((n["units"][0]["supply"], n["contact"][-12:]), (2, "031-738-4534"))
         with mock.patch.dict(os.environ, DATA_GO_KR_KEY="k"), mock.patch.object(S, "get_json", side_effect=RuntimeError), mock.patch.object(S, "get", return_value="화면"):
             self.assertEqual(S.lh_post_page({"id": "1", "sys": "02"}, "u"), "화면")
+
+
+class OutageTwin(unittest.TestCase):
+    def test_same_notice_is_not_shown_twice_after_outage(self):
+        """LH가 멈췄던 회차에 다른 번호로 잡힌 공고는, 회복된 뒤 하나로 정리된다."""
+        lhu, ahu = "https://apply.lh.or.kr/x?panId=0000061242&mi=1027", "https://www.applyhome.co.kr/x?houseManageNo=2026000655"
+        mk = lambda i, t, u, *src: dict(json.loads(json.dumps(done(S.notice("청약홈", "LH", i, t, u, posted="2026-12-30", start="2027-01-25", end="2027-01-27", areaRaw="경기", typeRaw="분양주택"))[0])), sources=[{"name": a, "url": b} for a, b in src])
+        ah = mk("AH-1", "고양창릉지구 S-2블록 지분적립형 분양주택", ahu, ("청약홈", ahu), ("마이홈포털", lhu))
+        twin = mk("LH-0000061242", "고양창릉 S-2블록 지분적립형 분양주택 입주자모집공고", lhu, ("LH 청약플러스", lhu), ("청약홈", ahu))
+        other = mk("LH-0000061299", "고양창릉 A-9블록 공공분양주택 입주자모집공고", lhu.replace("61242", "61299"), ("LH 청약플러스", lhu.replace("61242", "61299")))
+        at, ok = common.iso_now(), {"LH 청약플러스", "청약홈", "마이홈포털"}
+        old = json.loads(json.dumps([ah, twin, other]))
+        for n in old:
+            n.update(firstSeen=at, checked=at, listed=True)
+        new = build.combine(old, [json.loads(json.dumps(ah))], ok, at)
+        build.guard(json.loads(json.dumps([ah, twin, other])), new, "2027-01-02T04:00+09:00")
+        self.assertEqual(sorted(n["id"] for n in new), ["AH-1", "LH-0000061299"])
 
 
 if __name__ == "__main__":

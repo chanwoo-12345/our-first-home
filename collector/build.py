@@ -170,13 +170,19 @@ DAYS = {"start", "docStart", "docEnd", "announce", "contractStart", "contractEnd
 KEEP = ("start", "end", "docStart", "docEnd", "announce", "contractStart", "contractEnd", "moveIn", "posted", "contact", "deposit", "rent", "price", "units", "unitRows", "unitCount", "recruit", "places", "attachments", "quotes", "url")
 
 
+def links(n):
+    """공고마다 하나뿐인 공식 주소(LH 공고번호·청약홈 관리번호). 여러 공고가 함께 쓰는 목록 주소는 세지 않습니다."""
+    return {u for u in [n.get("url")] + [s["url"] for s in n["sources"]] if re.search(r"panId=\d|houseManageNo=\d", u or "")}
+
+
 def guard(old, new, at):
     """저장 직전 마지막 검문. 접수가 끝나지 않은 공고가 이유 없이 없어졌으면 되돌리고, 무엇을 되돌렸는지 알려 줍니다."""
     today, have, back = at[:10], {n["id"]: n for n in new}, []
     signs = {(base_title(n["title"]), n["posted"]) for n in new} | {block_sign(n["title"]) for n in new if block_sign(n["title"])}
+    seen = set().union(*map(links, new)) if new else set()
     for p in old:
         alive = p.get("listed", True) and not p.get("cancelled") and not p.get("superseded") and (p.get("end") or "")[:10] >= today
-        if alive and p["id"] not in have and (base_title(p["title"]), p["posted"]) not in signs and block_sign(p["title"]) not in signs:
+        if alive and p["id"] not in have and not links(p) & seen and (base_title(p["title"]), p["posted"]) not in signs and block_sign(p["title"]) not in signs:
             new.append(p)
             back.append(p["id"])
     return back
@@ -261,7 +267,10 @@ def combine(old, fresh, ok_sources, at):
     for n in out:
         n["superseded"] = moved.get(n["superseded"], n["superseded"])
     limit = (now() - timedelta(days=30)).isoformat()
+    seen = set().union(*map(links, out)) if out else set()
     for p in prev.values():
+        if links(p) & seen:   # 기관 장애 때 다른 번호로 잡혔던 같은 공고. 지금 것이 있으니 두 번 보여 주지 않습니다.
+            continue
         # 최신 몇 건만 보여 주는 목록(경기포털·게시판)은 빠졌다고 사라진 공고로 보지 않습니다.
         names = [s["name"] for s in p["sources"] if s["name"] in COMPLETE]
         if names and all(x in ok_sources for x in names) and p.get("listed", True):
