@@ -57,7 +57,16 @@ def lh_labeled(b, prefix):
 
 def lh_apply_supply(n, res):
     for labels, rows in lh_labeled(blocks(res), "dsList"):
-        n["units"] += rows_to_units(labels, rows)
+        n["units"] += [lh_office_name(u) for u in rows_to_units(labels, rows)]
+
+
+def lh_office_name(u):
+    """매입임대 표의 '화성시 만세구 화성병점'은 LH 내부 지역명이고 구 이름이 실제와 다릅니다(병점은 병점구). 구를 빼고 '화성시 병점'까지만 씁니다."""
+    m = re.fullmatch(r"(?:경기도\s*)?([가-힣]{2,3})시(?:\s+[가-힣]+구)?\s+\1([가-힣]{2,4})", (u.get("address") or "").strip())
+    if m:
+        u["address"] = f"경기도 {m[1]}시 {m[2]}"
+        u.pop("complex", None)
+    return u
 
 
 def lh_apply_detail(n, res):
@@ -100,6 +109,24 @@ def month(v):
     return f"{m[1]}-{int(m[2]):02d}" if m and 1 <= int(m[2]) <= 12 else None
 
 
+DATES = {"start": "접수 시작", "end": "접수 마감", "docStart": "서류 제출", "announce": "당첨 발표", "contractStart": "계약"}
+
+
+def compare(n, other, name):
+    """다른 공식 자료와 날짜를 맞춰 봅니다. checks: 대조한 자료, conflict: 서로 다른 항목."""
+    same = 0
+    for k, label in DATES.items():
+        a, b = n.get(k), other.get(k)
+        if a and b and a[:10] != b[:10]:
+            n.setdefault("conflict", []).append(f"{label}: {a[:10]} / {name} {b[:10]}")
+        elif a and b:
+            same += 1
+        elif b:
+            n[k] = b
+    if same:
+        n.setdefault("checks", []).append(name)
+
+
 def lh_api():
     k, y = key(), now().year
 
@@ -130,14 +157,15 @@ def lh_api():
                 fn(n, get_json(LH_API + path, p, sig=sig, hours=3))
             except Exception:
                 n["warn"].append("세부 정보 일부를 읽지 못함")
-        if n["warn"]:  # API가 늦으면 같은 공고의 LH 공개 화면을 읽습니다.
-            try:
-                w = notice("LH 청약플러스", "LH", n["id"], n["title"], url, typeRaw=n["typeRaw"], areaRaw=n["areaRaw"], posted=n["posted"], end=n["end"], officialStatus=n["officialStatus"], contact=n["contact"])
-                lh_parse_detail(w, get(url))
-                if w["start"]:
-                    return w
-            except Exception:
-                pass
+        # 공식 API와 LH 공고 화면, 두 자료를 대조합니다. 비어 있는 값은 채우고, 날짜가 다르면 숨기지 않고 알립니다.
+        try:
+            w = notice("LH 청약플러스", "LH", n["id"], n["title"], url, typeRaw=n["typeRaw"], areaRaw=n["areaRaw"], posted=n["posted"], end=n["end"], officialStatus=n["officialStatus"], contact=n["contact"])
+            lh_parse_detail(w, saved("LH화면:" + n["id"], sig, 3, lambda: get(url)))
+            if n["warn"] and w["start"]:
+                return w
+            compare(n, w, "LH 공고 화면")
+        except Exception:
+            pass
         return n
 
     got = {r["PAN_ID"]: r for rows in each(pages, [(u, st) for u in ("06", "05", "39", "13") for st in ("공고중", "접수중", "정정공고중")]) for r in rows}

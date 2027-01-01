@@ -29,11 +29,13 @@ def merge(ns):
             ks.append(f"{b}|{n['posted']}|정정")
         g = next((alias[k] for k in ks if k in alias), None)
         sign = block_sign(n["title"])
-        if not g and sign and n["src"] == "청약홈":  # 다른 기관 사이에서만 블록 이름으로 잇습니다.
-            g = signs.get(sign)
+        if not g and sign in signs:  # 청약홈과 다른 기관 사이에서만 블록 이름으로 잇습니다(순서 무관).
+            sg, srcs = signs[sign]
+            if n["src"] not in srcs and "청약홈" in srcs | {n["src"]}:
+                g = sg
         g = g or ks[0]
-        if sign and n["src"] != "청약홈":
-            signs.setdefault(sign, g)
+        if sign:
+            signs.setdefault(sign, (g, set()))[1].add(n["src"])
         for k in ks:
             alias.setdefault(k, g)
         groups.setdefault(g, []).append(n)
@@ -43,7 +45,12 @@ def merge(ns):
         a["id"] = g
         a["sources"] = [{"name": x["src"], "url": x["url"]} for x in items]
         for x in items[1:]:
+            if x["src"] != a["src"] and x["src"] != "경기주거복지포털":
+                from .sources import compare
+                compare(a, {k: x.get(k) for k in ("end", "announce")}, x["src"])
             for k, v in x.items():
+                if k in ("conflict", "checks"):
+                    continue
                 if k in ("units", "places", "attachments"):
                     if not a[k]:
                         a[k] = v
@@ -112,6 +119,7 @@ def finish(n):
     money = [u for u in priced if u.get("deposit") or u.get("rent")]
     if o["moveIn"] and o["posted"] and o["moveIn"] < o["posted"][:7]:
         o["moveIn"] = None  # 기존 단지의 최초 입주월이라 지금 공고의 입주 예정이 아닙니다.
+    o["checks"], o["conflict"] = list(dict.fromkeys(n.get("checks", []))), list(dict.fromkeys(n.get("conflict", [])))
     o["repPrice"] = bool(money) and (n["src"] == "마이홈포털" or all(u.get("from") for u in money))
     o["listFile"] = any(re.search(r"목록|내역", a["name"]) for a in o["attachments"])
     return o

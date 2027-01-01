@@ -248,6 +248,30 @@ class Keep(unittest.TestCase):
             self.assertEqual((hits.count(2), [len(g[0]) for g in got]), (1, [1, 1, 1]))
 
 
+class Names(unittest.TestCase):
+    def test_lh_office_name(self):
+        f = lambda a, **k: S.lh_office_name({"address": a, **k})
+        self.assertEqual(f("경기도 화성시 만세구 화성병점", complex="화성병점", supply=16), {"address": "경기도 화성시 병점", "supply": 16})
+        self.assertEqual(f("경기도 화성시 동탄구 동탄대로 1")["address"], "경기도 화성시 동탄구 동탄대로 1")
+        self.assertEqual(rules.place_tier("경기도 화성시 병점"), "near")
+
+    def test_same_block_from_two_agencies(self):
+        mk = lambda src, org, i, t, u: S.notice(src, org, i, t, u, areaRaw="경기도", posted="2026-12-30")
+        a = mk("청약홈", "LH", "AH-1", "고양창릉지구 S-2블록 지분적립형 분양주택", "https://www.applyhome.co.kr/1")
+        b = mk("마이홈포털", "LH", "MH-1", "고양창릉 S-2블록 지분적립형 분양주택 입주자모집공고", "https://apply.lh.or.kr/2")
+        c = mk("LH 청약플러스", "LH", "LH-9", "고양창릉 S-2블록 공공분양주택 입주자모집공고", "https://apply.lh.or.kr/3")
+        self.assertEqual(len(done(a, b, c)), 2)
+
+
+class Cross(unittest.TestCase):
+    def test_two_official_sources(self):
+        n = {"end": "2027-01-13T16:10", "start": "2027-01-11"}
+        S.compare(n, {"end": "2027-01-13", "start": None, "announce": "2027-03-31"}, "LH 공고 화면")
+        self.assertEqual((n["checks"], n.get("conflict"), n["announce"]), (["LH 공고 화면"], None, "2027-03-31"))
+        S.compare(n, {"end": "2027-01-14"}, "마이홈포털")
+        self.assertEqual(n["conflict"], ["접수 마감: 2027-01-13 / 마이홈포털 2027-01-14"])
+
+
 class Guard(unittest.TestCase):
     def test_only_official_sources(self):
         mk = lambda u: done(S.notice("x", "LH", "1", "동탄 행복주택 입주자 모집공고", u, areaRaw="경기도"))

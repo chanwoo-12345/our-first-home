@@ -12,7 +12,7 @@
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) { toast("이 브라우저에서는 저장할 수 없어요."); } };
 
   let data = { notices: [], at: null }, st = null, loadFail = false;
-  const view = { more: false, pick: false, at: null, pin: null, list: { q: "", tier: "", type: "", kind: "", status: "live", sort: "near" } };
+  const view = { page: 1, tab: {}, more: false, pick: false, at: null, pin: null, list: { q: "", tier: "", type: "", kind: "", status: "live", sort: "near" } };
   const now = () => new Date();
 
   /* ---------- 불러오기 ---------- */
@@ -80,13 +80,31 @@
   }
   /* 이번 조회에서 다시 확인하지 못한 공고는 그 사실을 적습니다. */
   const old = n => { const h = st && st.at && n.checked ? (new Date(st.at) - new Date(n.checked)) / 36e5 : 0; return h >= 1 && K.live(S(n).key) ? `<br>마지막 확인 ${stamp(n.checked)}` : ""; };
+  /* 제목에 대상이 적힌 공고. 숨기지 않고, 공가 숫자에서만 빼고 이유를 적습니다. */
+  const WHO = [[/창업/, "창업하는 분"], [/장애인/, "장애인"], [/기숙사/, "대학생·청년"], [/고령자/, "고령자"], [/다자녀/, "다자녀 가구"], [/영구임대/, "수급자 등"], [/국가유공/, "국가유공자"], [/일자리연계/, "일자리 조건이 있는 분"]];
+  const who = n => (WHO.find(x => x[0].test(n.title)) || [])[1] || "";
+  const stale = n => !n.end && (n.posted || "") < K.kday(new Date(+now() - 30 * 864e5));
+  const side = n => /창업|장애인|고령자|국가유공/.test(n.title) ? `${who(n)} 대상` : stale(n) ? "오래된 공고라 끝났을 수 있어요" : "";
+  /* 같은 집도 LH는 평균가, 청약홈은 최고가로 적습니다. 무엇인지 밝혀 씁니다. */
+  const plabel = n => !n.price ? "분양가" : n.id.startsWith("AH-") ? "최고 분양가" : n.id.startsWith("LH-") ? "평균 분양가" : "분양가";
+  const cash = n => isSale(n) ? n.price && `${plabel(n)} ${range(n.price)}` : n.deposit || n.rent ? [n.deposit && `보증금 ${range(n.deposit)}`, n.rent && `월 ${range(n.rent)}`].filter(Boolean).join(", ") + (n.repPrice ? " (대표)" : "") : "";
   function card(n) {
-    const u = n.units.length && n.units.some(x => x.tier === n.tier && (x.supply || x.recruit));
-    const cnt = n.unitCount && u ? `<br><span class="nw">공급 ${n.unitCount.toLocaleString()}호</span>${n.recruit ? ` · <span class="nw">예비 ${n.recruit.toLocaleString()}명 모집</span>` : ""}` : "";
-    const rep = n.repPrice ? " (대표)" : "", money = isSale(n) ? `<div class="wide"><dt>분양가</dt>${dd(range(n.price))}</div>` : !n.deposit && !n.rent ? `<div class="wide"><dt>보증금·월 임대료</dt>${dd("")}</div>` : `<div><dt>보증금${rep}</dt>${dd(range(n.deposit))}</div><div><dt>월 임대료${rep}</dt>${dd(range(n.rent))}</div>`;
+    const s = S(n), w = when(n), u = n.unitCount && n.units.some(x => x.tier === n.tier && (x.supply || x.recruit));
+    const meta = [esc(place(n)), esc(tname(n.type)), u && `<span class="nw">${n.unitCount.toLocaleString()}호</span>`, who(n) && `<span class="nw who">${esc(who(n))} 대상</span>`].filter(Boolean).join(" · ");
     return `<article class="card n">${badges(n)}${heart(n)}<h3 class="clamp"><a href="#/n/${encodeURIComponent(n.id)}">${esc(n.title)}</a></h3>
-      <p class="meta">${esc(place(n))} · ${esc(tname(n.type))}${cnt}${far(n) ? `<br>${far(n)}` : ""}${old(n)}</p>
-      <dl class="nums">${money}<div class="wide"><dt>${when(n)[0]}</dt>${dd(when(n)[1])}</div></dl></article>`;
+      <p class="meta">${meta}</p><p class="key">${w[1] ? `<b>${w[0].slice(3) || "접수"}</b> ${w[1]}` : "접수 기간 미확인"}</p>
+      ${cash(n) ? `<p class="cash">${cash(n)}</p>` : ""}${far(n) || old(n) ? `<p class="meta">${far(n)}${old(n)}</p>` : ""}</article>`;
+  }
+  /* 긴 목록은 5건씩 넘기고, 긴 설명은 탭으로 나눕니다. */
+  const PER = 5;
+  function paged(a, draw) {
+    const last = Math.max(1, Math.ceil(a.length / PER)), p = view.page = Math.min(Math.max(1, view.page || 1), last);
+    const nav = last < 2 ? "" : `<nav class="pager" aria-label="페이지"><button data-act="pg" data-v="${p - 1}"${p === 1 ? " disabled" : ""} aria-label="이전 페이지">이전</button>${Array.from({ length: last }, (_, i) => i + 1).filter(i => last < 6 || i === 1 || i === last || Math.abs(i - p) < 2).map((i, k, l) => `${k && i - l[k - 1] > 1 ? "<span>…</span>" : ""}<button data-act="pg" data-v="${i}"${i === p ? ' aria-current="page"' : ""} aria-label="${i}페이지">${i}</button>`).join("")}<button data-act="pg" data-v="${p + 1}"${p === last ? " disabled" : ""} aria-label="다음 페이지">다음</button></nav>`;
+    return `<div class="stack cols">${a.slice((p - 1) * PER, p * PER).map(draw).join("")}</div>${nav}`;
+  }
+  function tabs(id, list) {
+    const t = list.filter(x => x[2]), cur = t.find(x => x[0] === view.tab[id]) || t[0];
+    return `<div class="tabsec"><div class="tabbar" role="tablist">${t.map(x => `<button role="tab" data-act="tab" data-k="${id}" data-v="${x[0]}" aria-selected="${x === cur}">${x[1]}</button>`).join("")}</div><div role="tabpanel" class="stack mt8">${cur[2]}</div></div>`;
   }
   const row = n => { const s = S(n), go = s.key === "soon"; return `<a class="row ${go ? "start" : "end"}" href="#/n/${encodeURIComponent(n.id)}"><div class="left"><small>${go ? "시작" : "마감"}</small><strong>${go ? later(s.d) : remain(s.d)}</strong></div><div><p class="clamp">${esc(n.title)}</p><small>${esc(place(n))} · ${date(go ? n.start : n.end, true)}</small></div></a>`; };
 
@@ -107,7 +125,7 @@
   }
 
   /* ---------- 홈: 아이콘 메뉴 + 넘기는 배너 + 바로가기. 긴 내용은 각 페이지로 ---------- */
-  const isLeft = n => V(n) === "left" || V(n) === "extra", isNew = n => !!K.fresh(n, now());
+  const leftAll = n => V(n) === "left" || V(n) === "extra", isLeft = n => leftAll(n) && !side(n), isNew = n => !!K.fresh(n, now());
   const TG = { newly: ["신혼부부 주택", ["newlywed_buy", "newlywed_jeonse", "hope"]], sale: ["분양 주택", ["public_sale", "private_sale", "officetel"]] };
   const typeHit = (n, t) => TG[t] ? TG[t][1].includes(n.type) : n.type === t;
   const P = { // 32칸 그림: l 선, a 강조색, b 바탕색
@@ -149,24 +167,24 @@
   }
   const BACK = '<button class="back" data-act="back">← 뒤로</button>';
   function vacPage() {
-    const v = vacs(), d = v.filter(n => n.tier === "dongtan").length;
-    return `${BACK}<h1>공가·남은 집</h1><p class="sub">${v.length ? `지금 ${v.length}건이 있어요.${d ? ` 동탄은 ${d}건이에요.` : " 동탄에서 모집 중인 공고는 조회한 범위에서 확인되지 않았습니다."}` : ""}</p>
-      <div class="mt">${v.length ? `<div class="rows">${v.map(vrow).join("")}</div>` : none("모집 중인 공가·남은 집 공고")}</div>
-      <div class="btns mt"><button class="btn soft" data-act="vacmap">지도에서 보기</button><button class="btn ghost" data-act="page" data-v="call">전화로 물어보기</button></div>
-      <p class="sub mt">공가, 잔여세대, 무순위, 선착순, 추가 모집처럼 공고에 적힌 말로 찾아요. 실제로 비어 있는지는 공고문이나 전화로 확인하세요.</p>`;
+    const v = vacs(), d = v.filter(n => n.tier === "dongtan").length, o = lives().filter(n => leftAll(n) && side(n)), p = past();
+    const now1 = `${v.length ? `<div class="rows">${v.map(vrow).join("")}</div>` : none("모집 중인 공가·남은 집 공고")}${d ? "" : `<p class="sub">동탄에서 모집 중인 공고는 조회한 범위에서 확인되지 않았습니다.${p.length ? " ‘최근 나온 단지’를 보고 전화로 물어보세요." : ""}</p>`}
+      <div class="btns"><button class="btn soft" data-act="vacmap">지도에서 보기</button><button class="btn ghost" data-act="page" data-v="call">전화로 물어보기</button></div>`;
+    return `${BACK}<h1>공가·남은 집</h1><p class="sub">공고에 적힌 말로 찾아요. 실제로 비어 있는지는 꼭 확인하세요.</p>
+      ${tabs("vac", [["now", `모집 중 ${v.length}`, now1], ["past", `최근 나온 단지 ${p.length}`, pastBox()], ["etc", `확인 필요 ${o.length}`, o.length ? `<p class="sub">대상이 따로 정해졌거나 끝났을 수 있어 숫자에서 뺐어요.</p><div class="rows">${o.map(vrow).join("")}</div>` : ""]])}`;
   }
   function callPage() {
     return `${BACK}<h1>공가 문의</h1><p class="sub">지금 몇 집이 비었는지 실시간으로 보여주는 공개 자료는 찾지 못했어요. 남은 수는 계속 바뀌니 전화로 물어보는 게 가장 빨라요.</p>
       <div class="lk mt"><a href="tel:16001004">LH 콜센터<small>1600-1004</small></a><a href="tel:15880466">GH 콜센터<small>1588-0466</small></a>${C.vacLinks.map(lk).join("")}</div>
       <div class="card mt"><h2>이렇게 물어보세요</h2><p class="mt8">“동탄이나 화성 쪽에 지금 바로 계약할 수 있는 공가나 잔여세대가 있나요? 예비신혼부부도 신청할 수 있나요?”</p></div>
-      <div class="mt">${pastBox()}</div>`;
+      ${past().length ? `<button class="btn soft full mt" data-act="pastgo">최근 남은 집이 나왔던 단지 ${past().length}곳</button>` : ""}`;
   }
   function soonPage() {
-    const box = (t, d, a, w) => `<h2>${t}</h2><p class="sub">${d}</p><div class="mt8">${a.length ? `<div class="rows">${a.map(row).join("")}</div>` : none(w)}</div>`;
-    return `${BACK}<h1>마감·시작</h1><section>${box("곧 마감해요", "지금 신청할 수 있어요", closing(), "7일 안에 마감하는 공고")}</section><section>${box("곧 접수를 시작해요", "아직 신청할 수 없어요. 미리 준비하세요", opening(), "7일 안에 시작하는 공고")}</section>`;
+    const box = (t, d, a, w) => `<p class="sub">${t}. ${d}.</p><div>${a.length ? `<div class="rows">${a.map(row).join("")}</div>` : none(w)}</div>`;
+    return `${BACK}<h1>마감·시작</h1>${tabs("soon", [["end", `곧 마감 ${closing().length}`, box("곧 마감해요", "지금 신청할 수 있어요", closing(), "7일 안에 마감하는 공고")], ["start", `곧 시작 ${opening().length}`, box("곧 접수를 시작해요", "아직 신청할 수 없어요. 미리 준비하세요", opening(), "7일 안에 시작하는 공고")]])}`;
   }
   function typesPage() {
-    return `${BACK}<h1>모든 유형</h1><section>${recommend()}</section>${C.groups.map(([g, ts]) => `<section><h2>${g}</h2><div class="types mt8">${ts.map(typeCard).join("")}</div></section>`).join("")}`;
+    return `${BACK}<h1>모든 유형</h1>${tabs("types", C.groups.map(([g, ts], i) => ["g" + i, g, `<div class="types">${ts.map(typeCard).join("")}</div>${i ? "" : recommend()}`]))}`;
   }
   /* 한 번 남은 집이 나온 단지는 다시 나올 수 있어, 마감된 뒤에도 문의처와 함께 남깁니다. */
   function past() {
@@ -177,10 +195,10 @@
   const prow = ({ k, n, ns }) => { const r = (n.title.match(/\((\d+)(?:회)?차\)/) || [])[1], tel = (String(n.contact).match(/\d{2,4}-?\d{3,4}-?\d{4}|\d{4}-?\d{4}/) || [""])[0]; return `<div class="past"><div><a href="#/n/${encodeURIComponent(n.id)}">${esc(k)}</a><small>${esc(place(n))} · ${isSale(n) ? "분양(사는 집)" : "임대"} · ${date(n.end)} 마감${r ? ` · ${r}차 모집이었어요` : ns.length > 1 ? ` · 최근 ${ns.length}번 나왔어요` : ""}</small></div>${tel ? `<a class="btn ghost" href="tel:${tel.replace(/-/g, "")}" aria-label="${esc(k)}에 전화하기">전화</a>` : ""}</div>`; };
   function pastBox() {
     const p = past(); if (!p.length) return "";
-    return `<div class="card"><h3>최근 남은 집이 나왔던 단지</h3><p class="sub">동탄·병점·화성·오산에서 최근 6개월 안에 모집했고 지금은 마감됐어요. 계약이 안 된 집이 또 나오기도 하니 전화로 물어보세요.</p>${p.slice(0, 3).map(prow).join("")}${p.length > 3 ? `<details class="plain"><summary>나머지 ${p.length - 3}곳 보기</summary><div class="in">${p.slice(3).map(prow).join("")}</div></details>` : ""}</div>`;
+    return `<p class="sub">동탄·병점·화성·오산에서 6개월 안에 모집했고 <b>지금은 마감</b>됐어요. 계약이 안 된 집이 또 나오기도 해요.</p><div class="card">${p.map(prow).join("")}</div>`;
   }
   const why = n => (n.vacancy.words || []).slice(0, 3).join(", ");
-  const vrow = n => { const s = S(n), go = s.key === "soon"; return `<a class="row ${go ? "start" : "end"}" href="#/n/${encodeURIComponent(n.id)}"><div class="left"><small>${go ? "시작" : n.end ? "마감" : "접수"}</small><strong>${go ? later(s.d) : n.end ? remain(s.d) : "미확인"}</strong></div><div><p class="clamp">${esc(n.title)}</p><small>${esc(place(n))} · ${isSale(n) ? "분양(사는 집)" : "임대"}${why(n) ? ` · 공고에 적힌 말: ${esc(why(n))}` : ""}</small></div></a>`; };
+  const vrow = n => { const s = S(n), go = s.key === "soon"; return `<a class="row ${go ? "start" : "end"}" href="#/n/${encodeURIComponent(n.id)}"><div class="left"><small>${go ? "시작" : n.end ? "마감" : "접수"}</small><strong>${go ? later(s.d) : n.end ? remain(s.d) : "미확인"}</strong></div><div><p class="clamp">${esc(n.title)}</p><small>${esc(place(n))} · ${isSale(n) ? "분양(사는 집)" : "임대"}${side(n) ? ` · <b class="who">${esc(side(n))}</b>` : why(n) ? ` · “${esc(why(n))}”` : ""}</small></div></a>`; };
   const typeCard = t => { const i = C.types[t], n = lives().filter(x => x.type === t).length; return `<button data-act="type" data-v="${t}"><b>${i.n}</b><small>${i.s}</small>${i.ext ? "<i>사이트로 가기</i>" : `<i class="${n ? "" : "z"}">${n ? n + "건" : "지금은 없음"}</i>`}</button>`; };
   function recs() {
     const sc = {};
@@ -217,11 +235,11 @@
       <div class="filters adv"${view.more ? "" : " hidden"}>${sel("kind", "남은 집 구분", opt("", "모집 방식 전체", f.kind) + opt("any", "공가·남은 집+추가 모집", f.kind) + opt("fresh", "새 공고", f.kind) + Object.keys(C.kinds).map(x => opt(x, C.kinds[x].name, f.kind)).join(""))}
       ${sel("type", "주택 유형", opt("", "모든 유형", f.type) + Object.keys(TG).map(x => opt(x, TG[x][0] + " 전체", f.type)).join("") + all3.map(x => opt(x, C.types[x].n, f.type)).join(""))}
       ${sel("status", "접수 상태", [["live", "모집 중·예정"], ["open", "접수 중"], ["soon", "접수 예정"], ["closed", "마감"], ["all", "전체 기록"]].map(x => opt(x[0], x[1], f.status)).join(""))}
-      ${sel("sort", "정렬", [["near", "동탄 가까운 순"], ["end", "마감 빠른 순"], ["new", "최근 게시 순"]].map(x => opt(x[0], x[1], f.sort)).join(""), "wide")}</div><a class="btn soft full mb" href="#/map">이 조건을 지도에서 보기</a><div id="res">${results()}</div>`;
+      ${sel("sort", "정렬", [["near", "동탄 가까운 순"], ["end", "마감 빠른 순"], ["new", "최근 게시 순"]].map(x => opt(x[0], x[1], f.sort)).join(""), "wide")}</div><div id="res">${results()}</div>`;
   }
   function results() {
     const r = filtered();
-    return `<div class="head"><p class="sub"><b>${r.length}건</b> · ${esc(health().t)}</p><button class="more" data-act="clear">조건 지우기</button></div><div class="stack cols">${r.map(card).join("") || none("조건에 맞는 공고")}</div>`;
+    return `<div class="head"><p class="sub"><b>${r.length}건</b> · ${esc(health().t)}</p><span class="acts"><a class="more" href="#/map">지도</a><button class="more" data-act="clear">조건 지우기</button></span></div>${r.length ? paged(r, card) : none("조건에 맞는 공고", view.list.tier === "dongtan" && past().length ? `<div><button class="btn soft" data-act="pastgo">최근 남은 집이 나왔던 단지 보기</button></div>` : "")}`;
   }
 
   /* ---------- 지도 (OpenStreetMap) ---------- */
@@ -263,7 +281,7 @@
     e.innerHTML = `<div class="shead"><div><h2>${esc(names[0])}${names.length > 1 ? ` 외 ${names.length - 1}곳` : ""}</h2><small>${only() && p.homes ? `공급 ${p.homes.toLocaleString()}호` : `공고 ${ns.length}건`}${names.length > 1 ? " · 확대하면 나뉘어 보여요" : p.ps[0].rough ? " · 자세한 동네는 미확인" : ""}</small></div><button data-act="shut" aria-label="닫기">✕</button></div><div class="slist">${ns.map(n => `<a href="#/n/${encodeURIComponent(n.id)}"><span class="badges">${badges(n).replace(/^<div[^>]*>|<\/div>$/g, "")}</span><b class="clamp">${esc(n.title)}</b><small>${esc(tname(n.type))} · ${money1(n)}<br>${when(n)[1] ? `${when(n)[0]} ${when(n)[1]}` : "접수 기간 미확인"}${far(n) ? `<br>${far(n)}` : ""}</small></a>`).join("")}</div>`;
     e.hidden = false; e.scrollTop = 0;
   }
-  const money1 = n => isSale(n) ? (n.price ? `분양가 ${range(n.price)}` : "분양가 미확인") : n.deposit || n.rent ? `보증금 ${range(n.deposit) || "미확인"}, 월 ${range(n.rent) || "미확인"}` : "금액 미확인";
+  const money1 = n => isSale(n) ? (n.price ? `${plabel(n)} ${range(n.price)}` : "분양가 미확인") : n.deposit || n.rent ? `보증금 ${range(n.deposit) || "미확인"}, 월 ${range(n.rent) || "미확인"}` : "금액 미확인";
   let layer, spot;
   function paintPins() {
     if (!map) return;
@@ -337,26 +355,24 @@
     <div style="position:relative">${badges(n).replace('class="badges"', 'class="badges" style="padding-right:52px"')}${heart(n).replace('class="heart"', 'class="heart" style="right:-8px;top:-10px"')}<h1 class="mt8">${esc(n.title)}</h1><p class="meta">${esc(n.org)} · ${esc(tname(n.type))} · ${esc(place(n))}</p></div>
     <div class="stack mt">
     ${nu ? `<div class="alert due"><b>정정 전 공고예요</b>내용이 바뀐 새 공고를 확인하세요. <a href="#/n/${encodeURIComponent(nu.id)}">정정 공고 보기</a></div>` : ""}
+    ${(n.conflict || []).length ? `<div class="alert due"><b>기관 자료끼리 날짜가 달라요</b>${n.conflict.map(esc).join("<br>")}<br>공고문에서 꼭 확인하세요.</div>` : ""}
     ${n.cancelled ? '<div class="alert due"><b>취소된 공고예요</b>원문에서 취소 내용을 확인하세요.</div>' : ""}
     ${n.listed === false ? `<div class="alert due"><b>기관 목록에서 사라진 공고예요</b>${stamp(n.goneAt)} 조회부터 보이지 않았어요.</div>` : ""}
     ${k ? `<div class="alert ${k}"><b>${KN[k][0]}</b>${KN[k][1]}${why(n) ? ` 공고에 적힌 말: ${esc(why(n))}.` : ""}${n.vacancy.immediate ? " 공고문에 ‘즉시입주 가능’ 문구가 있어요." : ""}</div>` : ""}
-    <div class="card"><dl class="big">${sale ? `<div><dt>분양가</dt>${dd(range(n.price))}</div>` : `<div><dt>보증금</dt>${dd(range(n.deposit))}</div><div><dt>월 임대료</dt>${dd(range(n.rent))}</div>`}<div><dt>${when(n)[0]}</dt>${dd(when(n)[1])}</div></dl>
-      ${!sale && !n.deposit && !n.rent ? `<p class="sub mt">기관이 공개한 표에 금액이 없어요.${n.listFile ? " 첨부된 주택목록에 집마다 적혀 있을 수 있어요." : " 공고문에서 확인하세요."}</p>` : ""}
+    <div class="card"><dl class="big">${sale ? `<div><dt>${plabel(n)}</dt>${dd(range(n.price))}</div>` : !n.deposit && !n.rent ? "" : `<div><dt>보증금</dt>${dd(range(n.deposit))}</div><div><dt>월 임대료</dt>${dd(range(n.rent))}</div>`}<div><dt>${when(n)[0]}</dt>${dd(when(n)[1])}</div></dl>
+      ${!sale && !n.deposit && !n.rent ? `<p class="sub mt">보증금과 월 임대료는 <b>미확인</b>이에요. 기관이 공개한 표에 금액이 없어요.${n.listFile ? " 첨부된 주택목록에 집마다 적혀 있을 수 있어요." : " 공고문에서 확인하세요."}</p>` : ""}
       ${n.repPrice ? '<p class="sub mt">마이홈포털에 올라온 대표 금액이에요. 주택형이나 계층에 따라 다를 수 있어요.</p>' : ""}
       ${n.warn.map(w => `<p class="sub mt8">확인 필요: ${esc(w)}</p>`).join("")}
       <div class="btns mt"><a class="btn" href="${safe(n.url)}" target="_blank" rel="noopener">공식 공고 열기</a>${sale ? "" : `<button class="btn ghost" data-act="tocost" data-id="${esc(n.id)}">비용 비교에 넣기</button>`}</div></div>
-    <div class="card"><h2>일정</h2><dl class="kv mt">${kv("게시일", full(n.posted))}${kv("접수 시작", full(n.start))}${kv("접수 마감", full(n.end))}${kv("서류 제출", span2(n.docStart, n.docEnd))}${kv("당첨 발표", full(n.announce))}${kv("계약", span2(n.contractStart, n.contractEnd))}${kv("입주 예정", ym(n.moveIn))}</dl>${moveHint(n)}</div>
-    <div class="card"><div class="head" style="margin:0"><h2>공급하는 집</h2>${(n.spots || []).length ? `<a class="more" href="#/map/${encodeURIComponent(n.id)}">지도</a>` : ""}</div><p class="sub">${basis}${n.unitRows > n.units.length ? ` · 전체 ${n.unitRows}줄 중 가까운 지역만 표시` : ""}</p>
+    ${tabs("d", [["when", "일정", `<div class="card"><h2>일정</h2><dl class="kv mt">${kv("게시일", full(n.posted))}${kv("접수 시작", full(n.start))}${kv("접수 마감", full(n.end))}${kv("서류 제출", span2(n.docStart, n.docEnd))}${kv("당첨 발표", full(n.announce))}${kv("계약", span2(n.contractStart, n.contractEnd))}${kv("입주 예정", ym(n.moveIn))}</dl>${moveHint(n)}</div>`], ["home", "집", `<div class="card"><div class="head" style="margin:0"><h2>공급하는 집</h2>${(n.spots || []).length ? `<a class="more" href="#/map/${encodeURIComponent(n.id)}">지도</a>` : ""}</div><p class="sub">${basis}${n.unitRows > n.units.length ? ` · 전체 ${n.unitRows}줄 중 가까운 지역만 표시` : ""}</p>
       <div class="mt">${unitRows(near.slice(0, 6)) || '<p class="sub">주소와 면적 미확인</p>'}</div>
       ${near.length > 6 || far.length ? `<details class="mt"><summary>나머지 ${near.length - Math.min(6, near.length) + far.length}개 더 보기</summary><div class="in">${unitRows(near.slice(6).concat(far))}</div></details>` : ""}
-      ${n.listFile && n.tier !== "dongtan" ? '<p class="sub mt">집별 주소는 첨부된 주택목록에 있어요. 동탄에 있는 집이 섞여 있는지는 원문에서 확인하세요.</p>' : ""}</div>
-    <div class="card"><h2>신청 자격</h2>${kvs([["소득 기준", esc(n.conditions.income)], ["자산 기준", esc(n.conditions.asset)], ["예비신혼부부", quoteP.length ? "공고에 관련 내용 있음" : ""], ["혼인 증빙", quoteM.length ? "공고에 관련 내용 있음" : ""], ["관리비", ""]])}
+      ${n.listFile && n.tier !== "dongtan" ? '<p class="sub mt">집별 주소는 첨부된 주택목록에 있어요. 동탄에 있는 집이 섞여 있는지는 원문에서 확인하세요.</p>' : ""}</div>`], ["can", "자격", `<div class="card"><h2>신청 자격</h2>${kvs([["소득 기준", esc(n.conditions.income)], ["자산 기준", esc(n.conditions.asset)], ["예비신혼부부", quoteP.length ? "공고에 관련 내용 있음" : ""], ["혼인 증빙", quoteM.length ? "공고에 관련 내용 있음" : ""], ["관리비", ""]])}
       ${n.quotes.map(q => `<p class="q">${esc(q)}</p>`).join("")}
-      <p class="sub mt">혼인신고 시점과 서류 기한은 공고마다 달라요. 공고문에서 신청 자격과 제출 서류 부분을 확인하세요.</p></div>
-    <details><summary>준비 서류</summary><div class="in"><p class="sub">공고별 필수 서류는 공고문에 있어요. 아래는 자주 요구되는 서류예요.</p><ul class="mt8">${C.steps[1][1].map(x => `<li>· ${x.split("|")[1]}</li>`).join("")}</ul><a class="more" href="#/plan">체크리스트로 가기</a></div></details>
+      <p class="sub mt">혼인신고 시점과 서류 기한은 공고마다 달라요. 공고문에서 신청 자격과 제출 서류 부분을 확인하세요.</p></div>`], ["doc", "서류·기록", `<details><summary>준비 서류</summary><div class="in"><p class="sub">공고별 필수 서류는 공고문에 있어요. 아래는 자주 요구되는 서류예요.</p><ul class="mt8">${C.steps[1][1].map(x => `<li>· ${x.split("|")[1]}</li>`).join("")}</ul><a class="more" href="#/plan">체크리스트로 가기</a></div></details>
     ${!n.attachments.length ? "" : `<details><summary>첨부파일 ${n.attachments.length}개</summary><div class="in">${n.attachments.map(a => `<p class="mt8">${a.url ? `<a href="${safe(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a>` : esc(a.name)}${a.read ? `<br><span class="sub">${esc(a.read)}</span>` : ""}</p>`).join("") || '<p class="sub">확인된 첨부파일이 없어요.</p>'}<p class="sub mt">파일은 공식 공고 화면에서 내려받을 수 있어요.</p></div></details>`}
     <details><summary>변경 이력과 출처</summary><div class="in">${n.changes.slice().reverse().map(c => `<p class="mt8"><b>${esc(c.label)}</b> ${chg(c.field, c.from)} → ${chg(c.field, c.to)}<br><span class="sub">${stamp(c.at)} 감지</span></p>`).join("") || '<p class="sub">기록된 변경이 없어요.</p>'}
-      <p class="mt">${n.sources.map(x => `<a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(" · ")}</p><p class="sub">마지막 확인 ${stamp(n.checked)}${n.contact ? ` · 문의 ${esc(n.contact)}` : ""}</p></div></details></div>`;
+      <p class="mt">${n.sources.map(x => `<a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(" · ")}</p><p class="sub">${(n.checks || []).length && !(n.conflict || []).length ? `${esc(n.checks.join(", "))}와 날짜를 대조해 일치했어요.<br>` : ""}마지막 확인 ${stamp(n.checked)}${n.contact ? ` · 문의 ${esc(n.contact)}` : ""}</p></div></details>`]])}</div>`;
   }
   const chg = (f, v) => v == null ? "없음" : Array.isArray(v) ? range(v) : /start|end|announce/.test(f) ? full(v) : v === true ? "취소" : v === false ? "정상" : esc(v);
   function moveHint(n) {
@@ -370,7 +386,7 @@
   function fav() {
     const ids = Object.keys(me.fav), L = ids.map(i => all().find(n => n.id === i) || Object.assign({ gone: 1 }, me.fav[i])), ok = L.filter(n => !n.gone);
     const rent = ok.filter(n => !isSale(n));
-    return `<h1>관심 공고</h1><p class="sub">이 기기에만 저장돼요.</p><div class="stack cols mt">${ok.sort((a, b) => K.live(S(b).key) - K.live(S(a).key) || byEnd(a, b)).map(card).join("") || '<div class="note"><b>저장한 공고가 없어요</b>공고 카드의 하트를 누르면 여기에 모여요.<div><a class="btn" href="#/list">공고 찾기</a></div></div>'}
+    return `<h1>관심 공고</h1><p class="sub">이 기기에만 저장돼요.</p><div class="mt">${ok.length ? paged(ok.sort((a, b) => K.live(S(b).key) - K.live(S(a).key) || byEnd(a, b)), card) : '<div class="note"><b>저장한 공고가 없어요</b>공고 카드의 하트를 누르면 여기에 모여요.<div><a class="btn" href="#/list">공고 찾기</a></div></div>'}</div><div class="stack mt">
       ${L.filter(n => n.gone).map(n => `<div class="note"><b>${esc(n.title)}</b>보관 기간이 지나 목록에서 빠졌어요.<div><button class="btn ghost" data-act="fav" data-id="${esc(n.id)}">목록에서 지우기</button></div></div>`).join("")}</div>
       ${rent.length > 1 ? `<section class="card"><h2>두 집 비용 비교</h2><div class="stack mt">${[0, 1].map(i => `<label class="f"><span>${i ? "두 번째 집" : "첫 번째 집"}</span><span class="ctl"><select id="cmp${i}">${rent.map((n, j) => `<option value="${esc(n.id)}"${j === i ? " selected" : ""}>${esc(n.title)}</option>`).join("")}</select></span></label>`).join("")}<button class="btn" data-act="cmp">비교하기</button></div></section>` : ""}`;
   }
@@ -415,11 +431,9 @@
   function plan() {
     const p = progress(), a = agenda(), dd1 = (l, v) => `<div class="card dd"><span class="sub">${l}</span><strong>${v ? D(K.dday(v, now())) : "미정"}</strong><span class="sub">${v ? full(v) : "날짜를 정해 주세요"}</span></div>`;
     return `<h1>일정과 입주 준비</h1><div class="two mt">${dd1("입주 목표", me.move)}${dd1("결혼 예정", me.wed)}</div><button class="btn ghost full mt" data-act="settings">날짜 바꾸기</button>
-      <section><h2>다가오는 일정</h2><p class="sub">관심 공고의 일정이 자동으로 들어와요.</p>${a.length ? `<div class="rows mt">${a.map((x, i) => `${i === 6 ? '</div><details class="mt8"><summary>이후 일정 ' + (a.length - 6) + '개</summary><div class="in">' : ""}<div class="row calm"><strong>${later(K.dday(x.d, now()))}</strong><div><p>${esc(x.t)} <span class="nw sub">${date(x.d, true)}</span></p>${x.id ? `<a class="clamp evl" href="#/n/${encodeURIComponent(x.id)}">${esc(x.sub)}</a>` : ""}${x.id ? "" : `<button class="more" data-act="delev" data-i="${x.i}">지우기</button>`}</div></div>`).join("")}</div>${a.length > 6 ? "</details>" : ""}` : '<div class="note mt"><b>예정된 일정이 없어요</b>공고를 관심에 저장하거나 아래에서 직접 추가하세요.</div>'}
+      ${tabs("plan", [["cal", "다가오는 일정", `<section><p class="sub">관심 공고의 일정이 자동으로 들어와요.</p>${a.length ? `<div class="rows mt">${a.map((x, i) => `${i === 6 ? '</div><details class="mt8"><summary>이후 일정 ' + (a.length - 6) + '개</summary><div class="in">' : ""}<div class="row calm"><strong>${later(K.dday(x.d, now()))}</strong><div><p>${esc(x.t)} <span class="nw sub">${date(x.d, true)}</span></p>${x.id ? `<a class="clamp evl" href="#/n/${encodeURIComponent(x.id)}">${esc(x.sub)}</a>` : ""}${x.id ? "" : `<button class="more" data-act="delev" data-i="${x.i}">지우기</button>`}</div></div>`).join("")}</div>${a.length > 6 ? "</details>" : ""}` : '<div class="note mt"><b>예정된 일정이 없어요</b>공고를 관심에 저장하거나 아래에서 직접 추가하세요.</div>'}
       ${a.length ? `<button class="btn soft full mt" data-act="ics">휴대폰 캘린더에 넣기</button><p class="sub mt8">일정 ${a.length}개를 하루 전 알림과 함께 저장해요. 공고가 바뀌어도 캘린더는 저절로 고쳐지지 않아요.</p>` : ""}
-      <details class="mt"><summary>일정 직접 추가</summary><div class="in stack"><label class="f"><span>날짜</span><span class="ctl"><input type="date" id="evd"></span></label><label class="f"><span>내용</span><span class="ctl"><input id="evt" maxlength="60" placeholder="예: 집 보러 가기"></span></label><button class="btn" data-act="addev">추가하기</button></div></details></section>
-      <section><h2>준비 체크리스트 ${p.n}/${p.all}</h2><div class="bar" role="progressbar" aria-valuenow="${p.p}" aria-valuemin="0" aria-valuemax="100" aria-label="준비 진행률"><i style="width:${p.p}%"></i></div><div class="stack mt">${C.steps.map(([g, it]) => `<div class="card"><h3>${g}</h3><div class="mt8">${it.map(x => { const [k, t] = x.split("|"); return `<label class="check"><input type="checkbox" data-done="${k}"${me.done[k] ? " checked" : ""}><span>${t}</span></label>`; }).join("")}</div></div>`).join("")}</div></section>
-      <section class="card"><h2>혼인신고, 언제 해야 하나요?</h2><p class="mt8">미리 정답을 정해 드릴 수 없어요. 공고마다 혼인 사실을 증명해야 하는 날짜가 다르고, 혼인신고를 하면 소득·자산을 부부 합산으로 보는 등 유불리가 달라질 수 있어요.</p><p class="mt8">관심 공고의 공고문에서 이 세 가지를 확인하세요.</p><ul class="mt8"><li>· 예비신혼부부로 신청할 수 있는지</li><li>· 혼인관계증명서를 언제까지 내야 하는지</li><li>· 기한을 넘기면 계약이 취소되는지</li></ul></section>`;
+      <details class="mt"><summary>일정 직접 추가</summary><div class="in stack"><label class="f"><span>날짜</span><span class="ctl"><input type="date" id="evd"></span></label><label class="f"><span>내용</span><span class="ctl"><input id="evt" maxlength="60" placeholder="예: 집 보러 가기"></span></label><button class="btn" data-act="addev">추가하기</button></div></details></section>`], ["todo", `준비 ${p.n}/${p.all}`, `<section><h2>준비 체크리스트 ${p.n}/${p.all}</h2><div class="bar" role="progressbar" aria-valuenow="${p.p}" aria-valuemin="0" aria-valuemax="100" aria-label="준비 진행률"><i style="width:${p.p}%"></i></div><div class="stack mt">${C.steps.map(([g, it]) => `<div class="card"><h3>${g}</h3><div class="mt8">${it.map(x => { const [k, t] = x.split("|"); return `<label class="check"><input type="checkbox" data-done="${k}"${me.done[k] ? " checked" : ""}><span>${t}</span></label>`; }).join("")}</div></div>`).join("")}</div></section>`], ["wed", "혼인신고", `<section class="card"><h2>혼인신고, 언제 해야 하나요?</h2><p class="mt8">미리 정답을 정해 드릴 수 없어요. 공고마다 혼인 사실을 증명해야 하는 날짜가 다르고, 혼인신고를 하면 소득·자산을 부부 합산으로 보는 등 유불리가 달라질 수 있어요.</p><p class="mt8">관심 공고의 공고문에서 이 세 가지를 확인하세요.</p><ul class="mt8"><li>· 예비신혼부부로 신청할 수 있는지</li><li>· 혼인관계증명서를 언제까지 내야 하는지</li><li>· 기한을 넘기면 계약이 취소되는지</li></ul></section>`]])}`;
   }
 
   /* ---------- 공식 사이트·조회 결과 ---------- */
@@ -462,6 +476,7 @@
     if (stay && last === h && (/^(map)$/.test(r) && !$("#sheet").hidden || view.pick)) return;
     if (stay && last === h && /^(cost|list)$/.test(r) && document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName)) return;
     $("#topday").innerHTML = me.move ? `입주 <b>${D(K.dday(me.move, now()))}</b>` : "내 조건";
+    if (last !== h && r === "n" && !back) view.tab.d = "when";
     $("#main").innerHTML = ({ list, fav, cost, plan, sites, vac: vacPage, call: callPage, soon: soonPage, map: mapPage, types: typesPage, n: () => detail(id) }[r] || home)();
     $("#tabs").innerHTML = TAB.map(([p, t, i]) => `<a href="#/${p}"${(p === r || p === "" && /^(list|n|vac|call|soon|types|map)$/.test(r)) ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg>${t}</a>`).join("");
     if (last !== h) { window.scrollTo(0, pos[h] && back ? pos[h] : 0); if (last !== null) $("#main").focus({ preventScroll: true }); }
@@ -474,16 +489,19 @@
   window.addEventListener("hashchange", () => render());
   function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2800); }
   const go = h => { if (location.hash === h) render(); else location.hash = h; };
-  const reset = o => { view.pin = view.at = null; view.list = Object.assign({ q: "", tier: "", type: "", kind: "", status: "live", sort: "near" }, o); };
+  const reset = o => { view.pin = view.at = null; view.page = 1; view.list = Object.assign({ q: "", tier: "", type: "", kind: "", status: "live", sort: "near" }, o); };
 
   const act = {
     settings: () => settings(false), refresh: b => { b.disabled = true; load(true); },
-    page: b => go("#/" + b.dataset.v), region: b => { reset({ tier: b.dataset.v }); go("#/list"); }, more: () => { view.more = !view.more; const y = scrollY; render(); scrollTo(0, y); },
+    page: b => { if (b.dataset.v === "vac") view.tab.vac = "now"; go("#/" + b.dataset.v); }, region: b => { reset({ tier: b.dataset.v }); go("#/list"); }, more: () => { view.more = !view.more; const y = scrollY; render(); scrollTo(0, y); },
     next: () => { const e = $(".slides"), w = e.clientWidth, i = Math.round(e.scrollLeft / w) + 1; e.scrollTo({ left: i < e.children.length ? i * w : 0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); },
     kind: b => { reset({ kind: b.dataset.v }); go("#/list"); },
     type: b => { if ((C.types[b.dataset.v] || {}).ext) return go("#/sites"); reset({ type: b.dataset.v }); go("#/list"); },
     clear: () => { reset(); render(); },
     vacmap: () => { reset({ kind: "any" }); go("#/map"); }, tomap: () => { reset(); go("#/map"); },
+    pg: b => { view.page = +b.dataset.v; const y = ($("#res") || $("main")).getBoundingClientRect().top + scrollY - $(".top").offsetHeight - 12; render(); scrollTo(0, Math.max(0, y)); const c = $('.pager [aria-current]'); c && c.focus({ preventScroll: true }); },
+    tab: b => { view.tab[b.dataset.k] = b.dataset.v; const y = scrollY; render(); scrollTo(0, y); const e = $(`.tabbar [data-v="${b.dataset.v}"]`); e && e.focus({ preventScroll: true }); },
+    pastgo: () => { view.tab.vac = "past"; go("#/vac"); },
     chip: b => { const k = b.dataset.k, v = b.dataset.v; view.list[k] = view.list[k] === v ? "" : v; view.pin = null; view.at = map ? { c: map.getCenter(), z: map.getZoom() } : null; render(); const e = $(`.chips [data-v="${v}"]`); e && e.scrollIntoView({ block: "nearest", inline: "center" }); },
     pick: () => { view.pick = !view.pick; document.body.classList.toggle("picking", view.pick); act.shut(); if (view.pick) toast("회사나 자주 가는 곳을 지도에서 눌러 주세요."); },
     shut: () => { view.pin = null; $("#sheet").hidden = true; paintPins(); },
@@ -503,7 +521,7 @@
   document.addEventListener("input", e => {
     const t = e.target;
     if (t.dataset.c) { const p = t.dataset.c.split("."), c = me.cost; p[1] ? c[p[0]][p[1]] = t.value : c[p[0]] = t.value; keep(); if (p[1] === "method") { const y = scrollY; render(); scrollTo(0, y); } else $("#costres").innerHTML = costRes(); }
-    if (t.dataset.f) { view.list[t.dataset.f] = t.value; view.pin = null; view.at = null; if (t.dataset.f === "q") $("#res").innerHTML = results(); else { const y = scrollY; render(); scrollTo(0, y); } }
+    if (t.dataset.f) { view.list[t.dataset.f] = t.value; view.page = 1; view.pin = null; view.at = null; if (t.dataset.f === "q") $("#res").innerHTML = results(); else { const y = scrollY; render(); scrollTo(0, y); } }
     if (t.dataset.done) { me.done[t.dataset.done] = t.checked; keep(); const y = scrollY; render(); scrollTo(0, y); }
   });
   setInterval(() => document.visibilityState === "visible" && load(), 12e4);
