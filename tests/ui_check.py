@@ -13,7 +13,7 @@ srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, dir
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 U = f"http://127.0.0.1:{srv.server_port}/"
 N = json.load(open(ROOT + "/data/notices.json", encoding="utf-8"))["notices"]
-ROUTES = ["", "vac", "call", "soon", "types", "list", "fav", "cost", "plan", "sites"] + ["n/" + n["id"] for n in N[:60]]
+ROUTES = ["", "price", "vac", "call", "soon", "types", "list", "fav", "cost", "plan", "sites"] + ["n/" + n["id"] for n in N[:60]]
 bad, ran = [], 0
 OVER = """() => { const W = document.documentElement.clientWidth, o = [];
  if (document.documentElement.scrollWidth > W) o.push('page ' + document.documentElement.scrollWidth);
@@ -53,7 +53,7 @@ with sync_playwright() as p:
         q = page(w, scale=z)
         q.evaluate("localStorage['ourfirsthome.v1']=JSON.stringify({asked:true,goals:['wed'],fav:{'LH-2015122300021245':{id:'LH-2015122300021245',title:'x'},'LH-2015122300021238':{id:'LH-2015122300021238',title:'y'}},cost:{cash:'5000',months:24,a:{name:'아주 긴 이름의 전세 아파트 단지',deposit:'23500',rent:'',loan:'18800',rate:'3.1',method:'annuity',term:'120',mgmt:'15',fee:'130'},b:{name:'월세',deposit:'3000',rent:'95',loan:'',rate:'',method:'bullet',term:'',mgmt:'15',fee:'60'}}})")
         q.reload()
-        for r in (ROUTES if w in (320, 360) and not z else ROUTES[:14]):
+        for r in (ROUTES if w in (320, 360) and not z else ROUTES[:15]):
             q.evaluate("h=>{location.hash='#/'+h}", r)
             q.wait_for_timeout(25)
             check(f"{w}px {z or 100}% /{r}", not (o := q.evaluate(OVER)), o)
@@ -120,6 +120,9 @@ with sync_playwright() as p:
     q.goto(U + "#/"); q.wait_for_selector(".menu"); q.click("[data-act=cmpgo]"); q.wait_for_selector(".cmp"); t = q.inner_text(".cmp")
     check("한눈에 비교", all(x in t for x in ("사는 방식", "언제 들어가요?", "신청 기간", "어떤 집이에요?")), t[:300]); q.screenshot(path="/tmp/cmp390.png", full_page=True)
     q.select_option("[data-cmp='1']", index=4); old = q.input_value("[data-cmp='1']"); q.reload(); q.wait_for_timeout(200); q.goto(U + "#/"); q.wait_for_selector(".menu"); q.click("[data-act=cmpgo]"); check("비교 선택 기억", q.input_value("[data-cmp='1']") == old)
+    q.goto(U + "#/"); q.wait_for_selector(".menu"); q.click(".quick [data-v=price]"); q.wait_for_selector(".deal"); t = q.inner_text("main")
+    check("실거래가 안내", "지금 나온 집은 아니에요" in t and "전세" in t and q.locator(".deal").count() <= 5, t[:300]); q.screenshot(path="/tmp/price390.png", full_page=True)
+    q.select_option("[data-p=t]", "w"); q.wait_for_timeout(50); check("월세 시세", "월 " in q.inner_text("#pres")); q.fill("[data-p=q]", "반송동"); check("시세 검색", "반송동" in q.inner_text("#pres .deal >> nth=0"))
     q.goto(U + "#/vac"); q.wait_for_timeout(80); q.click("[data-v=pri]"); check("일반 전월세도 한곳에", "네이버 부동산" in q.inner_text("main"))
     q.goto(U + "#/call"); q.wait_for_timeout(100); q.click("[data-act=pastgo]"); q.wait_for_timeout(80); t = q.inner_text("main")
     check("최근 단지와 전화", "지금은 마감" in t and "금강펜테리움" in t and q.locator(".past a[href^='tel:']").count() >= 3)

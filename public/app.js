@@ -12,7 +12,7 @@
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) { toast("이 브라우저에서는 저장할 수 없어요."); } };
 
   let data = { notices: [], at: null }, st = null, loadFail = false;
-  const view = { page: 1, tab: {}, more: false, pick: false, at: null, pin: null, list: { q: "", tier: "", type: "", kind: "", status: "live", sort: "near" } };
+  const view = { price: { r: "dongtan", t: "j", k: "", s: "many", q: "" }, page: 1, tab: {}, more: false, pick: false, at: null, pin: null, list: { q: "", tier: "", type: "", kind: "", status: "live", sort: "near" } };
   const now = () => new Date();
 
   /* ---------- 불러오기 ---------- */
@@ -139,6 +139,7 @@
     sale: '<circle class="a" cx="11" cy="12" r="7"/><path class="l" d="M11 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 17l11 11M22 23l3-3M9.5 10.5h.1"/>',
     tel: '<path class="a" d="M10 4 6 6c-1 8 7 19 16 20l4-4-6-5-3 2c-3-1.5-5-4-6-7l3-3z"/><path class="l" d="M10 4 6 6c-1 8 9 20 17 21l4-4-6-5-3 2c-3-1.5-5-4-6-7l2.5-3z"/>',
     soon: '<circle class="a" cx="16" cy="17" r="11"/><path class="l" d="M16 6a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM16 11v6l4 3M13 3h6"/>',
+    won: '<circle class="a" cx="16" cy="16" r="11"/><path class="l" d="M16 5a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM10.5 12l2.5 8.5L16 13l3 7.5 2.5-8.5M9.5 16h13"/>',
     cmp: '<path class="b" d="M4 9h10v18H4z"/><path class="a" d="M18 5h10v22H18z"/><path class="l" d="M4 9h10v18H4zM18 5h10v22H18zM7 14h4M7 19h4M21 10h4M21 15h4M21 20h4"/>',
     types: '<path class="b" d="M5 5h9v9H5zM18 18h9v9h-9z"/><path class="a" d="M18 5h9v9h-9zM5 18h9v9H5z"/><path class="l" d="M5 5h9v9H5zM18 5h9v9h-9zM5 18h9v9H5zM18 18h9v9h-9z"/>'
   };
@@ -162,7 +163,7 @@
       <h2 class="lab">동탄에서 가까운 순</h2>
       <div class="rail" role="group" aria-label="지역으로 찾기">${TIERS.map(t => `<button data-act="region" data-v="${t}"><b>${un ? "?" : c(n => n.tier === t)}</b><span>${C.tiers[t]}</span></button>`).join("")}</div>
       ${slides()}
-      <div class="quick"><button data-act="page" data-v="call">${ico("tel")}공가 문의</button><button data-act="page" data-v="soon">${ico("soon")}마감·시작</button><button data-act="cmpgo">${ico("cmp")}한눈에 비교</button><button data-act="page" data-v="types">${ico("types")}모든 유형</button></div>
+      <div class="quick"><button data-act="page" data-v="price">${ico("won")}전월세 시세</button><button data-act="page" data-v="soon">${ico("soon")}마감·시작</button><button data-act="cmpgo">${ico("cmp")}한눈에 비교</button><button data-act="page" data-v="types">${ico("types")}모든 유형</button></div>
       <div class="stat ${h.k}"><a href="#/sites"><span class="dot"></span><b>${esc(h.t)}</b><small>${esc(h.d)}</small></a><button class="more" data-act="refresh">새로고침</button></div>
       <p class="foot">공공기관 사이트가 아닌 개인 웹앱이에요. 신청 전에 공식 공고문을 꼭 확인하세요.</p>`;
   }
@@ -172,7 +173,7 @@
     const now1 = `${v.length ? `<div class="rows">${v.map(vrow).join("")}</div>` : none("모집 중인 공가·남은 집 공고")}${d ? "" : `<p class="sub">동탄에서 모집 중인 공고는 조회한 범위에서 확인되지 않았습니다.${p.length ? " ‘최근 나온 단지’를 보고 전화로 물어보세요." : ""}</p>`}
       <div class="btns"><button class="btn soft" data-act="vacmap">지도에서 보기</button><button class="btn ghost" data-act="page" data-v="call">전화로 물어보기</button></div>`;
     return `${BACK}<h1>공가·남은 집</h1><p class="sub">공고에 적힌 말로 찾아요. 실제로 비어 있는지는 꼭 확인하세요.</p>
-      ${tabs("vac", [["now", `모집 중 ${v.length}`, now1], ["past", `최근 나온 단지 ${p.length}`, pastBox()], ["etc", `확인 필요 ${o.length}`, o.length ? `<p class="sub">대상이 따로 정해졌거나 끝났을 수 있어 숫자에서 뺐어요.</p><div class="rows">${o.map(vrow).join("")}</div>` : ""], ["pri", "일반 전월세", `<p class="sub">집주인이나 부동산이 내놓은 집은 허용된 자동 연동 방법이 없어 직접 모으지 못해요. 아래에서 ‘동탄’을 검색하세요.</p><div class="lk">${C.links[2][1].map(lk).join("")}</div><div class="card"><h3>계약 전에 꼭 보세요</h3><ul class="mt8"><li>· 등기부등본의 집주인과 계약하는 사람이 같은지</li><li>· 집에 걸린 대출(근저당)이 많지 않은지</li><li>· 전세보증금 반환보증에 가입할 수 있는지</li></ul></div>`]])}`;
+      ${tabs("vac", [["now", `모집 중 ${v.length}`, now1], ["past", `최근 나온 단지 ${p.length}`, pastBox()], ["etc", `확인 필요 ${o.length}`, o.length ? `<p class="sub">대상이 따로 정해졌거나 끝났을 수 있어 숫자에서 뺐어요.</p><div class="rows">${o.map(vrow).join("")}</div>` : ""], ["pri", "일반 전월세", `<p class="sub">집주인이나 부동산이 내놓은 집은 허용된 자동 연동 방법이 없어 직접 모으지 못해요. 아래에서 ‘동탄’을 검색하세요.</p><button class="btn soft full" data-act="page" data-v="price">먼저 전월세 시세 확인하기</button><div class="lk">${C.links[2][1].map(lk).join("")}</div><div class="card"><h3>계약 전에 꼭 보세요</h3><ul class="mt8"><li>· 등기부등본의 집주인과 계약하는 사람이 같은지</li><li>· 집에 걸린 대출(근저당)이 많지 않은지</li><li>· 전세보증금 반환보증에 가입할 수 있는지</li></ul></div>`]])}`;
   }
   function callPage() {
     return `${BACK}<h1>공가 문의</h1><p class="sub">지금 몇 집이 비었는지 실시간으로 보여주는 공개 자료는 찾지 못했어요. 남은 수는 계속 바뀌니 전화로 물어보는 게 가장 빨라요.</p>
@@ -480,6 +481,29 @@
     return `<h1>관심·비교</h1><p class="sub">이 기기에만 저장돼요.</p>${tabs("fav", [["mine", `관심 공고 ${ok.length}`, mine], ["cmp", "한눈에 비교", compare()]])}`;
   }
 
+  /* ---------- 전월세 실거래가: 지금 나온 매물이 아니라 신고된 계약 ---------- */
+  let deals = null, dealFail = false;
+  const KIND = { apt: "아파트", offi: "오피스텔", villa: "빌라" }, AREA = { dongtan: "동탄", hwaseong: "병점·화성", osan: "오산" };
+  async function loadDeals() {
+    if (deals) return;
+    try { const x = await fetch(`data/trades.json?t=${Date.now()}`, { cache: "no-store" }); if (!x.ok) throw 0; deals = await x.json(); dealFail = false; } catch (e) { dealFail = true; }
+    if (last === "price") render();
+  }
+  function price() {
+    const p = view.price, head = `${BACK}<h1>전월세 시세</h1><p class="sub">최근 4개월 동안 <b>실제로 계약해 신고한 가격</b>이에요. 지금 나온 집은 아니에요.</p>`;
+    if (!deals) { if (!dealFail) loadDeals(); return head + (dealFail ? '<div class="note mt"><b>시세를 불러오지 못했어요</b>잠시 후 다시 열어 주세요.</div>' : '<p class="loading">시세를 불러오고 있어요.</p>'); }
+    const q = p.q.trim().toLowerCase(), mid = o => p.t === "j" ? o.j.dep[1] : o.w.rent[1];
+    const a = deals.rows.filter(o => o[p.t] && o.r === p.r && (!p.k || o.k === p.k) && (!q || (o.n + " " + o.d).toLowerCase().includes(q))).sort((x, y) => p.s === "low" ? mid(x) - mid(y) : p.s === "many" ? y[p.t].c - x[p.t].c : y[p.t].last.localeCompare(x[p.t].last));
+    const sl = (k, label, o) => `<label class="ctl"><select data-p="${k}" aria-label="${label}">${o.map(x => opt(x[0], x[1], p[k])).join("")}</select></label>`, miss = Object.keys(KIND).filter(k => !deals.rows.some(o => o.k === k));
+    const rng = x => x[0] === x[2] ? "" : `${K.won(x[0])} ~ ${K.won(x[2])}`;
+    const one = o => { const v = o[p.t], w = rng(p.t === "j" ? v.dep : v.rent); return `<article class="card deal"><h3>${esc(/^\(/.test(o.n) ? o.d + " " + o.n.replace(/[()]/g, "") + "번지" : o.n)}</h3><p class="meta">${esc(o.d)} · ${KIND[o.k]} · 전용 ${o.a}㎡(약 ${Math.round(o.a / 3.3058)}평)${o.y ? ` · ${o.y}년` : ""}</p>
+      <p class="key">${p.t === "j" ? `전세 ${K.won(v.dep[1])}` : `보증금 ${K.won(v.dep[1])}, 월 ${K.won(v.rent[1])}`}</p><p class="meta">${v.c === 1 ? "계약 1건뿐이라 참고만 하세요" : `계약 ${v.c}건의 중간값${w ? `<br>${p.t === "j" ? "" : "월세 "}${w}` : ""}`} · 최근 ${date(v.last)}</p></article>`; };
+    return `${head}<div class="filters"><label class="ctl wide"><input data-p="q" type="search" value="${esc(p.q)}" placeholder="단지 이름·동 검색" aria-label="단지 검색" enterkeyhint="search"></label>
+      ${sl("r", "지역", Object.entries(AREA))}${sl("t", "전세 월세", [["j", "전세"], ["w", "월세"]])}${sl("k", "집 종류", [["", "모든 종류"], ...Object.entries(KIND)])}${sl("s", "정렬", [["low", "낮은 가격 순"], ["many", "계약 많은 순"], ["new", "최근 계약 순"]])}</div>
+      <div id="pres"><p class="sub" style="margin-bottom:10px"><b>${a.length}곳</b> · ${stamp(deals.at)} 조회${miss.length ? `<br>${miss.map(k => KIND[k]).join("·")} 자료는 아직 받지 못했어요. 없다는 뜻이 아니에요.` : ""}</p>${a.length ? paged(a, one) : '<div class="note"><b>조건에 맞는 계약이 없어요</b>다른 조건으로 찾아보세요.</div>'}</div>
+      <details class="mt"><summary>시세 보는 법</summary><div class="in"><p>마음에 드는 집이 이 가격보다 많이 비싸면 깎을 수 있는지 물어보세요.</p><p class="mt8">반대로 훨씬 싸면 허위매물이나 문제가 있는 집일 수 있으니 이유를 꼭 확인하세요.</p><p class="mt8">재계약(갱신)으로 표시된 계약은 보통 더 낮아서 뺐어요. 층과 상태에 따라 가격이 달라요. 자료: 국토교통부 실거래가</p></div></details>`;
+  }
+
   /* ---------- 비용 비교 (입력은 만원) ---------- */
   const BLANK = () => ({ cash: me.cash || "", months: 24, a: { name: "전세", deposit: "", rent: "", loan: "", rate: "", method: "bullet", term: "", mgmt: "", fee: "" }, b: { name: "월세", deposit: "", rent: "", loan: "", rate: "", method: "bullet", term: "", mgmt: "", fee: "" } });
   const num = (id, label, v, unit, ph) => `<label class="f"><span>${label}</span><span class="ctl"><input inputmode="decimal" data-c="${id}" value="${esc(v)}" placeholder="${ph || "0"}" autocomplete="off"><i>${unit}</i></span></label>`;
@@ -563,11 +587,11 @@
   function render(stay) {
     const h = location.hash.replace(/^#\/?/, ""), [r, id] = [h.split("/")[0], decodeURIComponent(h.split("/").slice(1).join("/"))];
     if (stay && last === h && (/^(map)$/.test(r) && !$("#sheet").hidden || view.pick)) return;
-    if (stay && last === h && /^(cost|list)$/.test(r) && document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName)) return;
+    if (stay && last === h && /^(cost|list|price)$/.test(r) && document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName)) return;
     $("#topday").innerHTML = me.move ? `입주 <b>${D(K.dday(me.move, now()))}</b>` : "내 조건";
     if (last !== h && r === "n" && !back) view.tab.d = "when";
-    $("#main").innerHTML = ({ list, fav, cost, plan, sites, vac: vacPage, call: callPage, soon: soonPage, map: mapPage, types: typesPage, n: () => detail(id) }[r] || home)();
-    $("#tabs").innerHTML = TAB.map(([p, t, i]) => `<a href="#/${p}"${(p === r || p === "" && /^(list|n|vac|call|soon|types|map)$/.test(r)) ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg>${t}</a>`).join("");
+    $("#main").innerHTML = ({ list, fav, cost, plan, sites, vac: vacPage, call: callPage, soon: soonPage, map: mapPage, price, types: typesPage, n: () => detail(id) }[r] || home)();
+    $("#tabs").innerHTML = TAB.map(([p, t, i]) => `<a href="#/${p}"${(p === r || p === "" && /^(list|n|vac|call|soon|types|map|price)$/.test(r)) ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg>${t}</a>`).join("");
     if (last !== h) { window.scrollTo(0, pos[h] && back ? pos[h] : 0); if (last !== null) $("#main").focus({ preventScroll: true }); }
     back = false; last = h;
     mountMap();
@@ -582,13 +606,13 @@
 
   const act = {
     settings: () => settings(false), refresh: b => { b.disabled = true; load(true); },
-    page: b => { if (b.dataset.v === "vac") view.tab.vac = "now"; go("#/" + b.dataset.v); }, region: b => { reset({ tier: b.dataset.v }); go("#/list"); }, more: () => { view.more = !view.more; const y = scrollY; render(); scrollTo(0, y); },
+    page: b => { view.page = 1; if (b.dataset.v === "vac") view.tab.vac = "now"; go("#/" + b.dataset.v); }, region: b => { reset({ tier: b.dataset.v }); go("#/list"); }, more: () => { view.more = !view.more; const y = scrollY; render(); scrollTo(0, y); },
     next: () => { const e = $(".slides"), w = e.clientWidth, i = Math.round(e.scrollLeft / w) + 1; e.scrollTo({ left: i < e.children.length ? i * w : 0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); },
     kind: b => { reset({ kind: b.dataset.v }); go("#/list"); },
     type: b => { if ((C.types[b.dataset.v] || {}).ext) return go("#/sites"); reset({ type: b.dataset.v }); go("#/list"); },
     clear: () => { reset(); render(); },
     vacmap: () => { reset({ kind: "any" }); go("#/map"); }, tomap: () => { reset(); go("#/map"); },
-    pg: b => { view.page = +b.dataset.v; const y = ($("#res") || $("main")).getBoundingClientRect().top + scrollY - $(".top").offsetHeight - 12; render(); scrollTo(0, Math.max(0, y)); const c = $('.pager [aria-current]'); c && c.focus({ preventScroll: true }); },
+    pg: b => { view.page = +b.dataset.v; const y = ($("#res") || $("#pres") || $("main")).getBoundingClientRect().top + scrollY - $(".top").offsetHeight - 12; render(); scrollTo(0, Math.max(0, y)); const c = $('.pager [aria-current]'); c && c.focus({ preventScroll: true }); },
     tab: b => { view.tab[b.dataset.k] = b.dataset.v; const y = scrollY; render(); scrollTo(0, y); const e = $(`.tabbar [data-v="${b.dataset.v}"]`); e && e.focus({ preventScroll: true }); },
     pastgo: () => { view.tab.vac = "past"; go("#/vac"); },
     chip: b => { const k = b.dataset.k, v = b.dataset.v; view.list[k] = view.list[k] === v ? "" : v; view.pin = null; view.at = map ? map.view() : null; render(); const e = $(`.chips [data-v="${v}"]`); e && e.scrollIntoView({ block: "nearest", inline: "center" }); },
@@ -611,6 +635,7 @@
     const t = e.target;
     if (t.dataset.c) { const p = t.dataset.c.split("."), c = me.cost; p[1] ? c[p[0]][p[1]] = t.value : c[p[0]] = t.value; keep(); if (p[1] === "method") { const y = scrollY; render(); scrollTo(0, y); } else $("#costres").innerHTML = costRes(); }
     if (t.dataset.f) { view.list[t.dataset.f] = t.value; view.page = 1; view.pin = null; view.at = null; if (t.dataset.f === "q") $("#res").innerHTML = results(); else { const y = scrollY; render(); scrollTo(0, y); } }
+    if (t.dataset.p) { view.price[t.dataset.p] = t.value; view.page = 1; if (t.dataset.p === "q") { const d = document.createElement("div"); d.innerHTML = price(); $("#pres").innerHTML = d.querySelector("#pres").innerHTML; } else { const y = scrollY; render(); scrollTo(0, y); } }
     if (t.dataset.cmp) { const v = [...document.querySelectorAll("[data-cmp]")].map(e => e.value); if (v[0] === v[1]) { toast("서로 다른 집을 골라 주세요."); render(); return; } me.cmp = v; keep(); const y = scrollY; render(); scrollTo(0, y); }
     if (t.dataset.done) { me.done[t.dataset.done] = t.checked; keep(); const y = scrollY; render(); scrollTo(0, y); }
   });
