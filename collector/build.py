@@ -184,7 +184,13 @@ def combine(old, fresh, ok_sources, at):
             # 마감일이 그대로면, 이번 화면에 비어 있는 값은 전에 공식 자료에서 확인한 값을 유지합니다.
             if len(p["end"]) > len(n["end"]):
                 n["end"] = p["end"]
-            n["start"] = n["start"] or p.get("start")
+            for k in ("start", "docStart", "docEnd", "announce", "contractStart", "contractEnd", "moveIn"):
+                n[k] = n.get(k) or p.get(k)
+            if n["start"] and p.get("start") and n["start"] == p["start"][:10]:
+                n["start"] = p["start"]  # 날짜가 같으면 시각까지 확인한 값을 남깁니다.
+            if n["warn"] and len(p["units"]) > len(n["units"]):
+                for k in ("units", "unitRows", "unitCount", "recruit", "deposit", "rent", "price"):
+                    n[k] = p.get(k)
             if n["unitCount"] is None and p.get("unitCount"):
                 for k in ("unitCount", "recruit", "units", "unitRows"):
                     n[k] = p[k]

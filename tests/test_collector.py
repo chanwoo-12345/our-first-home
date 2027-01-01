@@ -220,6 +220,15 @@ class Geo(unittest.TestCase):
         self.assertEqual(geo.parse("경기도 화성시 동탄구 동탄대로 1")[2], "동탄")
 
 
+class Keep(unittest.TestCase):
+    def test_failed_detail_does_not_erase(self):
+        mk = lambda **k: done(S.notice("LH 청약플러스", "LH", "LH-1", "동탄 행복주택 입주자 모집공고", "https://apply.lh.or.kr/1", areaRaw="경기도", end="2027-01-13", **k))
+        full = mk(start="2027-01-11T10:00", docStart="2027-01-18", contractStart="2027-04-01", units=[{"address": "경기도 화성시 동탄대로 1", "supply": 3}, {"address": "경기도 화성시 동탄대로 2", "supply": 4}])
+        a = build.combine([], full, {"LH 청약플러스"}, "2027-01-01T10:00+09:00")
+        b = build.combine(a, mk(start="2027-01-11", warn=["세부 정보 일부를 읽지 못함"]), {"LH 청약플러스"}, "2027-01-01T11:00+09:00")[0]
+        self.assertEqual((b["start"], b["docStart"], b["contractStart"], b["unitCount"], len(b["units"]), b["changes"]), ("2027-01-11T10:00", "2027-01-18", "2027-04-01", 7, 2, []))
+
+
 class Guard(unittest.TestCase):
     def test_only_official_sources(self):
         mk = lambda u: done(S.notice("x", "LH", "1", "동탄 행복주택 입주자 모집공고", u, areaRaw="경기도"))

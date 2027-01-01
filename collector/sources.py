@@ -130,6 +130,14 @@ def lh_api():
                 fn(n, get_json(LH_API + path, p, sig=sig, hours=3))
             except Exception:
                 n["warn"].append("세부 정보 일부를 읽지 못함")
+        if n["warn"]:  # API가 늦으면 같은 공고의 LH 공개 화면을 읽습니다.
+            try:
+                w = notice("LH 청약플러스", "LH", n["id"], n["title"], url, typeRaw=n["typeRaw"], areaRaw=n["areaRaw"], posted=n["posted"], end=n["end"], officialStatus=n["officialStatus"], contact=n["contact"])
+                lh_parse_detail(w, get(url))
+                if w["start"]:
+                    return w
+            except Exception:
+                pass
         return n
 
     got = {r["PAN_ID"]: r for rows in each(pages, [(u, st) for u in ("06", "05", "39", "13") for st in ("공고중", "접수중", "정정공고중")]) for r in rows}
