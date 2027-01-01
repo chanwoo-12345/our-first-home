@@ -65,7 +65,28 @@ def collect(sources=SOURCES):
     return [n for items, _ in done for n in items], [r for _, r in done]
 
 
+def _probe():
+    import urllib.parse
+    from .common import get_json
+    k = urllib.parse.unquote((os.environ.get("DATA_GO_KR_KEY") or "").strip())
+    def t(name, url, p):
+        try:
+            r = get_json(url, p)
+            print("PROBE", name, json.dumps(r, ensure_ascii=False)[:1500], flush=True)
+            return r
+        except Exception as e:
+            print("PROBE", name, "ERR", safe(e), flush=True)
+    b = "https://apis.data.go.kr/1613000/"
+    t("wait41", b + "HWSPR03/moveWaitStsList", {"serviceKey": k, "brtcCode": "41", "numOfRows": 3, "pageNo": 1})
+    for c in ("590", "591", "593", "595", "597", "370"):
+        t("wait" + c, b + "HWSPR03/moveWaitStsList", {"serviceKey": k, "brtcCode": "41", "signguCode": c, "numOfRows": 2, "pageNo": 1})
+        t("info" + c, b + "HWSPR04/rentalHouseGwList", {"serviceKey": k, "brtcCode": "41", "signguCode": c, "numOfRows": 2, "pageNo": 1})
+    l = "https://apis.data.go.kr/B552555/"
+    t("lhlist", l + "lhNoticeInfo1/getNoticeInfo1", {"ServiceKey": k, "PG_SZ": 2, "PAGE": 1, "SCH_ST_DT": "20261201", "SCH_ED_DT": "20270102"})
+
+
 def main():
+    _probe()
     store = memo_path()
     memo_load(store)
     CALLS.clear()
