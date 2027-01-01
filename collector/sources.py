@@ -287,6 +287,34 @@ def lh():
         return [{**n, "thin": True} for n in lh_web()], "공개 목록 화면" + ("" if isinstance(e, NoKey) else " (API 오류로 대체)")
 
 
+# ================================================================ LH 공지사항 (공가 선착순·잔여세대 안내가 모집 공고 목록이 아니라 여기에만 올라오기도 합니다)
+LHN = "https://apply.lh.or.kr/lhapply/apply/noti/an/list.do?mi=1079"
+LEFT_POST = r"공가|빈집|잔여\s*(세대|물량|주택|호)|선착순|일반매각|동\s*[·ㆍ,]?\s*호\s*지정|미계약|미임대|추가\s*(입주자\s*)?모집|자격\s*완화"
+NOT_POST = r"결과|발표|당첨|접수\s*현황|신청현황|상가|점포|업무시설|용지|어린이집|개찰|입찰|서류|계약\s*체결\s*안내|대지권|마감\s*여부|일정\s*변경|예비자|입점|홍보물|관리동|주차장"
+ENDED = r"중단|종료|소진|완료"
+
+
+def series(title):
+    """날짜와 괄호를 뺀 이름. 같은 안내가 새로 올라오면 가장 최근 글만 남기기 위해 씁니다."""
+    return re.sub(r"\([^)]*\)|\[[^\]]*\]|[\s\d.'’‘·,]", "", title)
+
+
+def lh_posts(page):
+    for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
+        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)(?=<td\b|</td>|</tr>|$)", tr, re.S | re.I)]
+        if len(c) >= 8 and day(c[6]):
+            a = re.search(r"<a\b[^>]*>", c and tr, re.I)
+            yield {"no": c[0], "type": c[2], "title": c[3], "dept": c[4], "posted": day(c[6]), "tag": a[0] if a else ""}
+
+
+def lh_board():
+    rows = [r for pg in (1, 2, 3) for r in lh_posts(get(f"{LHN}&listCo=100&currPage={pg}"))]
+    if not rows:
+        raise RuntimeError("게시판 구조가 달라져 글을 읽지 못함")
+    print("LH 공지 글 모양:", re.sub(r"\s+", " ", rows[0]["tag"])[:400], flush=True)
+    return [], f"최근 글 {len(rows)}건"
+
+
 # ================================================================ GH
 GHA = "https://apply.gh.or.kr"
 
@@ -663,5 +691,6 @@ SOURCES = [
     ("lh", "LH 청약플러스", "https://apply.lh.or.kr", lh), ("gh", "GH 주택청약센터", GHA, gh), 
     ("myhome", "마이홈포털", "https://www.myhome.go.kr", myhome), ("applyhome", "청약홈", "https://www.applyhome.co.kr", applyhome),
     ("ggportal", "경기주거복지포털", GGP, ggportal), ("hscity", "화성시 시정알림", HS + "BD_selectBbsList.do?q_bbsCode=1019", hscity),
+    ("lhboard", "LH 공지사항", LHN, lh_board),
     ("hug", "HUG 안심전세포털", HUG + "s070102.jsp", hug),
 ]
