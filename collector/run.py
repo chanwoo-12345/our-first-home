@@ -68,18 +68,6 @@ def collect(sources=SOURCES):
 def main():
     store = memo_path()
     memo_load(store)
-    import urllib.request as _u
-    _js = open(os.path.join(os.path.dirname(OUT), "content.js"), encoding="utf-8").read() + open(os.path.join(os.path.dirname(OUT), "app.js"), encoding="utf-8").read()
-    def _one(x):
-        try:
-            with _u.urlopen(_u.Request(x, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
-                t = re.search(rb"<title[^>]*>(.*?)</title>", r.read(200000), re.S | re.I)
-                return f"{r.status} {x} -> {r.url if r.url.rstrip('/') != x.rstrip('/') else '='} {t[1].decode('utf-8', 'replace').strip()[:40] if t else ''}"
-        except Exception as e:
-            return f"ERR {x} {type(e).__name__} {str(e)[:60]}"
-    with ThreadPoolExecutor(6) as _ex:
-        for _l in _ex.map(_one, sorted(set(re.findall(r"https?://[a-z][^\"'|` )]+", _js)))):
-            print("LINK", _l, flush=True)
     CALLS.clear()
     DOWN.clear()
     raw, report = collect()
