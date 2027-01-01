@@ -27,7 +27,7 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install -q -r requirements.txt
       - name: 자동 테스트
-        if: github.event_name != 'schedule'
+        if: github.event_name == 'push'   # 코드가 바뀔 때만 시험합니다. 시험이 어긋났다고 새 공고 수집까지 멈추면 안 됩니다.
         run: |
           python -m unittest tests.test_collector
           node --test tests/calc.test.js

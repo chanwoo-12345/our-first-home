@@ -78,7 +78,7 @@ def main():
         print("공공임대 단지:", note)
         if c:
             build.save(f"{OUT}/complexes.json", c)
-        t, note = trades.update(k, build.load(f"{OUT}/trades.json", {}).get("rows"), complexes.lots(build.load(f"{OUT}/complexes.json", {})))
+        t, note = trades.update(k, build.load(f"{OUT}/trades.json", {}).get("rows"), complexes.rents(build.load(f"{OUT}/complexes.json", {})))
         print("전월세 실거래가:", note)
         if note != "건너뜀":
             build.save(f"{OUT}/trades-status.json", {"at": at, "note": note})
@@ -107,6 +107,20 @@ def main():
     if live:  # 전부 실패하면 지난 공고를 그대로 둡니다.
         build.save(f"{OUT}/notices.json", {"at": at, "notices": notices})
     memo_save(store)
+    try:   # 임시: 앱 안의 공식 링크 확인
+        import urllib.request as _u
+        _js = "".join(open(os.path.join(os.path.dirname(OUT), f), encoding="utf-8").read() for f in ("content.js", "app.js"))
+        def _one(x):
+            try:
+                with _u.urlopen(_u.Request(x, headers={"User-Agent": "Mozilla/5.0"}), timeout=15) as r:
+                    return f"{r.status} {x} -> {'=' if r.url.rstrip('/') == x.rstrip('/') else r.url}"
+            except Exception as e:
+                return f"ERR {x} {type(e).__name__} {str(e)[:60]}"
+        with ThreadPoolExecutor(8) as _ex:
+            for _l in _ex.map(_one, sorted(set(re.findall(r"https?://[a-z][^\"'|` )]+", _js)))):
+                print("LINK", _l, flush=True)
+    except Exception as e:
+        print("LINK 건너뜀", type(e).__name__)
     print(f"결과: {state}, 공고 {len(notices)}건, 처음 본 공고 {hist[-1]['new']}건")
     return 0 if live else 1
 

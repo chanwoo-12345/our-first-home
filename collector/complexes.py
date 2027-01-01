@@ -86,11 +86,7 @@ def update(k, old):
     return ({"parts": parts} if good else None), note
 
 
-def lots(c):
-    """지번 → 공공임대 면적들. 실거래가에 섞인 공공임대 계약을 가려내는 데 씁니다."""
-    g = {}
-    for name, part in ((c or {}).get("parts") or {}).items():
-        for x in part["rows"].values() if name.startswith("info") else ():
-            if x.get("j"):
-                g.setdefault(x["j"], set()).update(u["m"] for u in x["u"] if u.get("m"))
-    return g
+def rents(c):
+    """단지별 공식 임대료 목록. 실거래가에 섞인 공공임대 계약을 가려내는 데 씁니다."""
+    return [{"c": "오산" if name == "info370" else "화성", "j": x.get("j"), "m": u["m"], "d": u["d"], "r": u["r"]}
+            for name, part in ((c or {}).get("parts") or {}).items() if name.startswith("info") for x in part["rows"].values() for u in x["u"] if u.get("m") and u.get("d") and u.get("r")]

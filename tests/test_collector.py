@@ -779,11 +779,12 @@ class SmallThings(unittest.TestCase):
         self.assertEqual([trades.region("41590", "여울동"), trades.region("41595", "병점동"), trades.region("41370", "오산동")], ["dongtan", "hwaseong", "osan"])
 
     def test_public_rent_is_marked_in_prices(self):
-        homes = complexes.lots({"parts": {"info597": {"rows": complexes.pack("info", [{**Complexes.I, "pnu": "4159710100110650002"}])}}})
-        self.assertEqual(homes, {"1065-2": {59.88}})
-        row = lambda name, jibun, area: ("apt", "41597", {"umdNm": "능동", "jibun": jibun, "excluUseAr": area, "deposit": "4,800", "monthlyRent": "33", "dealYear": "2026", "dealMonth": "12", "dealDay": "1"}, name)
-        got = trades.group([row("능동마을", "1065-2", "59.88"), row("민간아파트", "1065-2", "84.9"), row("동탄2LH38단지", "7", "36"), row("푸르지오", "9", "59.88")], homes)
-        self.assertEqual({o["n"]: o.get("p") for o in got}, {"능동마을": 1, "민간아파트": None, "동탄2LH38단지": 1, "푸르지오": None})
+        homes = complexes.rents({"parts": {"info597": {"rows": complexes.pack("info", [{**Complexes.I, "pnu": "4159710100110650002"}])}}})
+        self.assertEqual(homes, [{"c": "화성", "j": "1065-2", "m": 59.88, "d": 48525000, "r": 338240}])
+        row = lambda name, jibun, area, dep, rent: ("apt", "41597", {"umdNm": "능동", "jibun": jibun, "excluUseAr": area, "deposit": dep, "monthlyRent": rent, "dealYear": "2026", "dealMonth": "12", "dealDay": "1"}, name)
+        got = trades.group([row("능동마을", "1065-2", "59.88", "9,500", "20"), row("능동마을", "1065-2", "59.88", "10,000", "150"), row("휴먼시아7단지", "5", "59.52", "4,723", "33"), row("동탄2LH행복주택", "7", "36", "5,000", "20"),
+                            row("푸르지오", "9", "59.88", "3,000", "150"), row("느치미주공", "8", "59.88", "2,000", "85"), row("신명", "3", "59.88", "5,000", "35")], homes)
+        self.assertEqual(sorted((o["n"], o.get("p", 0)) for o in got), sorted([("능동마을", 1), ("능동마을", 0), ("휴먼시아7단지", 1), ("동탄2LH행복주택", 1), ("푸르지오", 0), ("느치미주공", 0), ("신명", 0)]))
 
     def test_corrected_notice_is_one_with_applyhome(self):
         mk = lambda src, i, t, u: S.notice(src, "LH", i, t, u, posted="2026-12-10", start="2026-12-16", end="2026-12-18", areaRaw="경기", typeRaw="공공분양")

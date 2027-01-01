@@ -30,13 +30,23 @@ def region(code, dong):
     return "osan" if CODES[code] == "오산" else "dongtan" if code == "41597" or code == "41590" and re.fullmatch(DT_DONG, dong) else "hwaseong"
 
 
-PUBLIC = r"행복주택|국민임대|영구임대|공공임대|통합공공|LH\s*\d+\s*단지"
+PUBLIC = r"행복주택|국민임대|영구임대|공공임대|통합공공"
+MAKER = r"LH|엘에이치|휴먼시아"
 
 
-def is_public(name, jibun, area, homes):
-    """공공임대 계약인지. 시세보다 훨씬 싸서 섞이면 시세가 낮아 보입니다. 이름이나, 마이홈 단지정보의 지번·면적으로 확인합니다."""
-    return bool(re.search(PUBLIC, name)) or any(abs(area - m) < 0.3 for m in homes.get(jibun, ()))
-
+def is_public(name, jibun, area, dep, rent, homes, city):
+    """공공임대 계약인지. 시세보다 훨씬 싸서 섞이면 시세가 낮아 보입니다. 마이홈의 공식 임대료와 견주어 판단하고, 같은 단지라도 시세대로 한 계약은 남깁니다."""
+    if re.search(PUBLIC, name):
+        return True
+    worth = lambda d, r: d + r * 200   # 월세를 연 6%로 보증금에 더한 값
+    here = [h for h in homes or [] if h["c"] == city and abs(h["m"] - area) < 0.6]
+    if any(h["j"] == jibun and worth(dep, rent) <= worth(h["d"], h["r"]) * 1.3 for h in here if h["j"]):
+        return True
+    if re.search(MAKER, name, re.I) and any(worth(dep, rent) <= worth(h["d"], h["r"]) * 1.15 for h in here):
+        return True
+    if not dep % 5_000_000 and not rent % 50_000:   # 5,000만/50만처럼 딱 떨어지는 금액은 민간 계약입니다. 공식 임대료는 천 원 단위까지 적힙니다.
+        return False
+    return any(abs(dep / h["d"] - 1) < 0.15 and abs(rent / h["r"] - 1) < 0.15 for h in here)
 
 def call(url):
     try:
@@ -88,7 +98,8 @@ def group(rows, homes=None):
         if not name or not area or not dep and not rent or sign in seen or "갱신" in (r.get("contractType") or ""):
             continue   # 갱신 계약은 인상 제한 때문에 시세보다 낮아 새로 구하는 사람에게 맞지 않습니다.
         seen.add(sign)
-        x = g.setdefault((kind, name, dong, round(area)), {"k": kind, "n": name, "d": dong, "r": region(code, dong), "a": round(area), "p": is_public(name, r.get("jibun"), area, homes or {}), "y": int(num(r.get("buildYear"))) or None, "j": [], "w": []})
+        p = is_public(name, r.get("jibun"), area, dep, rent, homes, CODES[code])
+        x = g.setdefault((kind, name, dong, round(area), p), {"k": kind, "n": name, "d": dong, "r": region(code, dong), "a": round(area), "p": p, "y": int(num(r.get("buildYear"))) or None, "j": [], "w": []})
         (x["w"] if rent else x["j"]).append((day, int(dep), int(rent)))
     out = []
     for x in g.values():
