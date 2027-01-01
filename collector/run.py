@@ -80,7 +80,8 @@ def main():
         print("공공임대 단지:", note)
         if c:
             build.save(f"{OUT}/complexes.json", c)
-        t, note = trades.update(k, build.load(f"{OUT}/trades.json", {}).get("rows"), complexes.rents(build.load(f"{OUT}/complexes.json", {})))
+        was = build.load(f"{OUT}/trades.json", {})
+        t, note = trades.update(k, was.get("rows"), complexes.rents(build.load(f"{OUT}/complexes.json", {})), was.get("ats"))
         print("전월세 실거래가:", note)
         if note != "건너뜀":
             build.save(f"{OUT}/trades-status.json", {"at": at, "note": note})

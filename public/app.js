@@ -528,7 +528,7 @@
       <p class="key">${p.t === "j" ? `전세 ${K.won(v.dep[1])}` : `보증금 ${K.won(v.dep[1])}, 월 ${K.won(v.rent[1])}`}</p><p class="meta">${v.c === 1 ? "계약 1건뿐이라 참고만 하세요" : `계약 ${v.c}건의 중간값${w ? `<br>${p.t === "j" ? "" : "월세 "}${w}` : ""}`} · 최근 ${date(v.last)}</p></article>`; };
     return `${head}<div class="filters"><label class="ctl wide"><input data-p="q" type="search" value="${esc(p.q)}" placeholder="단지 이름·동 검색" aria-label="단지 검색" enterkeyhint="search"></label>
       ${sl("r", "지역", Object.entries(AREA))}${sl("t", "전세 월세", [["j", "전세"], ["w", "월세"]])}${sl("k", "집 종류", [["", "모든 종류"], ...Object.entries(KIND)])}${sl("s", "정렬", [["low", "낮은 가격 순"], ["many", "계약 많은 순"], ["new", "최근 계약 순"]])}</div>
-      <div id="pres"><p class="sub" style="margin-bottom:10px"><b>${a.length}곳</b> · ${stamp(deals.at)} 조회${miss.length ? `<br>${miss.map(k => KIND[k]).join("·")} 자료는 아직 받지 못했어요. 없다는 뜻이 아니에요.` : ""}</p>${a.length ? paged(a, one) : '<div class="note"><b>조건에 맞는 계약이 없어요</b>다른 조건으로 찾아보세요.</div>'}</div>
+      <div id="pres"><p class="sub" style="margin-bottom:10px"><b>${a.length}곳</b> · ${stamp((p.k ? [(deals.ats || {})[p.k]] : Object.values(deals.ats || {})).filter(Boolean).sort()[0] || deals.at)} 조회${miss.length ? `<br>${miss.map(k => KIND[k]).join("·")} 자료는 아직 받지 못했어요. 없다는 뜻이 아니에요.` : ""}</p>${a.length ? paged(a, one) : '<div class="note"><b>조건에 맞는 계약이 없어요</b>다른 조건으로 찾아보세요.</div>'}</div>
       <details class="mt"><summary>시세 보는 법</summary><div class="in"><p>마음에 드는 집이 이 가격보다 많이 비싸면 깎을 수 있는지 물어보세요.</p><p class="mt8">반대로 훨씬 싸면 허위매물이나 문제가 있는 집일 수 있으니 이유를 꼭 확인하세요.</p><p class="mt8">재계약(갱신)과 공공임대 계약은 보통 더 낮아서 뺐어요. 공공임대는 ‘임대 단지 대기 현황’에서 볼 수 있어요. 층과 상태에 따라 가격이 달라요. 자료: 국토교통부 실거래가</p></div></details>`;
   }
 

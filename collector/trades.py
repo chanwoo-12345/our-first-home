@@ -118,7 +118,7 @@ def group(rows, homes=None):
     return sorted(out, key=lambda o: (o["r"], o["n"], o["a"]))
 
 
-def update(k, old, homes=None):
+def update(k, old, homes=None, ats=None):
     """(새 자료 또는 None, 안내). 종류별로 성공하면 20시간 동안 쉬고, 실패한 종류만 다음 회차에 다시 묻습니다. 실패해도 지난 자료는 남깁니다."""
     fresh = (now() - timedelta(hours=20)).isoformat()
     need = [x for x in KINDS if not (MEMO.get("시세2:" + x, {}).get("at", "") > fresh and any(o["k"] == x for o in old or []))]
@@ -135,4 +135,5 @@ def update(k, old, homes=None):
     note = ", ".join(f"{x} {sum(o['k'] == x for o in rows)}곳" if x in good else f"{x} 실패({errors.get(x, '받은 계약 없음')})" for x in need)
     if not good:
         return None, note
-    return {"at": now().isoformat(timespec="minutes"), "rows": [o for o in old or [] if o["k"] not in good] + [o for o in rows if o["k"] in good]}, note
+    at = now().isoformat(timespec="minutes")   # 일부 종류만 새로 받았을 때 나머지까지 방금 조회한 것처럼 보이지 않도록 종류마다 적습니다.
+    return {"at": at, "ats": {**(ats or {}), **{x: at for x in good}}, "rows": [o for o in old or [] if o["k"] not in good] + [o for o in rows if o["k"] in good]}, note

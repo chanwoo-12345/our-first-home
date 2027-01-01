@@ -817,6 +817,12 @@ class SmallThings(unittest.TestCase):
             self.assertEqual(trades.fetch("k", e), [])
         self.assertEqual((g.call_count, list(e)), (1, ["apt"]))
 
+    def test_price_time_is_kept_per_kind(self):
+        got = [("villa", "41597", {"umdNm": "능동", "excluUseAr": "40", "deposit": "9,000", "monthlyRent": "0", "dealYear": "2026", "dealMonth": "12", "dealDay": "1"}, "가빌라")]
+        with mock.patch.dict(common.MEMO, clear=True), mock.patch.object(trades, "fetch", side_effect=lambda k, e, need: e.update(apt="끊김", offi="끊김") or got):
+            t, _ = trades.update("k", [], None, {"apt": "옛날", "offi": "옛날", "villa": "옛날"})
+        self.assertEqual((t["ats"]["apt"], t["ats"]["offi"], t["ats"]["villa"]), ("옛날", "옛날", t["at"]))
+
 
 if __name__ == "__main__":
     unittest.main()
