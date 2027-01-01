@@ -1,17 +1,17 @@
 {
- "at": "2027-01-02T00:50+09:00",
- "lastSuccess": "2027-01-02T00:50+09:00",
+ "at": "2027-01-02T00:51+09:00",
+ "lastSuccess": "2027-01-02T00:51+09:00",
  "state": "partial",
  "sources": [
   {
    "id": "lh",
    "name": "LH 청약플러스",
    "url": "https://apply.lh.or.kr",
-   "at": "2027-01-02T00:48+09:00",
-   "count": 20,
-   "note": "공개 목록 화면 (API 오류로 대체)",
+   "at": "2027-01-02T00:50+09:00",
+   "count": 19,
+   "note": "공식 API",
    "state": "ok",
-   "sec": 153.7
+   "sec": 5.5
   },
   {
    "id": "gh",
@@ -27,21 +27,21 @@
    "id": "myhome",
    "name": "마이홈포털",
    "url": "https://www.myhome.go.kr",
-   "at": "2027-01-02T00:48+09:00",
-   "count": null,
-   "note": "정부 API 서버가 응답하지 않음",
-   "state": "fail",
-   "sec": 42.6
+   "at": "2027-01-02T00:50+09:00",
+   "count": 16,
+   "note": "",
+   "state": "ok",
+   "sec": 3.4
   },
   {
    "id": "applyhome",
    "name": "청약홈",
    "url": "https://www.applyhome.co.kr",
-   "at": "2027-01-02T00:48+09:00",
+   "at": "2027-01-02T00:50+09:00",
    "count": 202,
    "note": "공식 API · 1개 항목 실패",
    "state": "partial",
-   "sec": 5.9
+   "sec": 6.0
   },
   {
    "id": "ggportal",
@@ -69,9 +69,9 @@
    "url": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
    "at": "2027-01-02T00:48+09:00",
    "count": null,
-   "note": "목록 화면 구조가 달라져 집을 읽지 못함",
+   "note": "사이트에 접속하지 못함 · 한 시간 뒤 다시 조회",
    "state": "fail",
-   "sec": 4.6
+   "sec": 0.0
   }
  ],
  "history": [
@@ -443,6 +443,21 @@
    "calls": {
     "1613000/HWSPR02": 1,
     "B552555/lhLeaseNoticeInfo1": 7,
+    "api/ApplyhomeInfoDetailSvc": 7
+   }
+  },
+  {
+   "at": "2027-01-02T00:51+09:00",
+   "state": "partial",
+   "ok": 6,
+   "all": 7,
+   "new": 0,
+   "failed": [
+    "HUG 안심전세포털"
+   ],
+   "calls": {
+    "1613000/HWSPR02": 2,
+    "B552555/lhLeaseNoticeInfo1": 12,
     "api/ApplyhomeInfoDetailSvc": 7
    }
   }
