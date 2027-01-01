@@ -15,5 +15,13 @@
   "on": "2027-01-02",
   "name": "광명도시공사 공고 원문",
   "url": "https://house.gmuc.co.kr/?menu=notice"
+ },
+ {
+  "id": "GH-863",
+  "start": "2027-01-14",
+  "end": "2027-01-15",
+  "on": "2027-01-02",
+  "name": "GH 청약센터 첫 화면",
+  "url": "https://apply.gh.or.kr"
  }
 ]
