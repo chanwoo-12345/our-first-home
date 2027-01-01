@@ -1,78 +1,92 @@
 {
- "at": "2027-01-01T20:05+09:00",
- "lastSuccess": null,
- "state": "seed",
+ "at": "2027-01-01T20:58+09:00",
+ "lastSuccess": "2027-01-01T20:58+09:00",
+ "state": "partial",
  "sources": [
   {
    "id": "lh",
    "name": "LH 청약플러스",
    "url": "https://apply.lh.or.kr",
-   "at": "2027-01-01T10:56+09:00",
-   "count": 43,
-   "state": "seed",
-   "note": "공식 API 응답 보관본 + 원문 화면 확인",
-   "sec": 0
+   "at": "2027-01-01T20:56+09:00",
+   "count": 20,
+   "note": "공개 목록 화면",
+   "state": "ok",
+   "sec": 67.2
   },
   {
    "id": "gh",
    "name": "GH 주택청약센터",
    "url": "https://apply.gh.or.kr",
-   "at": "2027-01-01T20:05+09:00",
-   "count": 1,
-   "state": "seed",
-   "note": "원문 목록 화면 확인",
-   "sec": 0
+   "at": "2027-01-01T20:57+09:00",
+   "count": null,
+   "note": "robots.txt가 자동 접근을 허용하지 않음",
+   "state": "fail",
+   "sec": 20.8
   },
   {
    "id": "ghboard",
    "name": "GH 공사 게시판",
    "url": "https://www.gh.or.kr/gh/announcement-of-salerental001.do",
-   "at": null,
+   "at": "2027-01-01T20:57+09:00",
    "count": null,
-   "state": "seed",
-   "note": "첫 자동 수집 전",
-   "sec": 0
+   "note": "robots.txt가 자동 접근을 허용하지 않음",
+   "state": "fail",
+   "sec": 1.4
   },
   {
    "id": "myhome",
    "name": "마이홈포털",
    "url": "https://www.myhome.go.kr",
-   "at": "2026-12-30T12:00+09:00",
-   "count": 14,
-   "state": "seed",
-   "note": "공식 API 응답 보관본",
-   "sec": 0
+   "at": "2027-01-01T20:57+09:00",
+   "count": null,
+   "note": "공공데이터포털 인증키가 등록되지 않음",
+   "state": "nokey",
+   "sec": 0.0
   },
   {
    "id": "applyhome",
    "name": "청약홈",
    "url": "https://www.applyhome.co.kr",
-   "at": "2027-01-01T12:19+09:00",
-   "count": 19,
-   "state": "seed",
-   "note": "공식 API 응답 보관본",
-   "sec": 0
+   "at": "2027-01-01T20:57+09:00",
+   "count": null,
+   "note": "공공데이터포털 인증키가 등록되지 않음",
+   "state": "nokey",
+   "sec": 0.0
   },
   {
    "id": "ggportal",
    "name": "경기주거복지포털",
    "url": "https://housing.gg.go.kr/board/20080700000001/list",
-   "at": "2027-01-01T20:05+09:00",
+   "at": "2027-01-01T20:57+09:00",
    "count": 10,
-   "state": "seed",
-   "note": "원문 목록 화면 확인",
-   "sec": 0
+   "note": "최신 10건 목록",
+   "state": "ok",
+   "sec": 4.2
   },
   {
    "id": "hscity",
    "name": "화성시 시정알림",
    "url": "https://www.hscity.go.kr/www/user/bbs/BD_selectBbsList.do?q_bbsCode=1019",
-   "at": null,
-   "count": null,
-   "state": "seed",
-   "note": "첫 자동 수집 전",
-   "sec": 0
+   "at": "2027-01-01T20:57+09:00",
+   "count": 0,
+   "note": "최근 3쪽에서 주택 관련 글만",
+   "state": "ok",
+   "sec": 13.8
   }
  ],
- "history": []
+ "history": [
+  {
+   "at": "2027-01-01T20:58+09:00",
+   "state": "partial",
+   "ok": 3,
+   "all": 7,
+   "new": 3,
+   "failed": [
+    "GH 주택청약센터",
+    "GH 공사 게시판",
+    "마이홈포털",
+    "청약홈"
+   ]
+  }
+ ]
 }
