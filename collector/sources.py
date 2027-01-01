@@ -144,10 +144,38 @@ def lh_parse_list(page):
 LBL = r"(지자체명?|주택정보|공급호수|모집인원|신청건수|인터넷청약|주택형|전용면적\S*|금회공급\s*세대수|세대수|임대보증금\S*|월임대료\S*|평균분양가격\S*)"
 
 
+def lh_area_rows(tbs):
+    """지자체별 공급호수·모집인원. 기관이 적은 합계와 맞을 때만 숫자를 씁니다."""
+    for tb in tbs:
+        rows = [[re.sub("^" + LBL + r"\s+(?=\S)", "", c) for c in r] for r in tb["rows"]]
+        places = [r for r in rows if r and re.match(r"(경기도|서울|인천)\S*\s+\S+[시군구]$", r[0]) and len(r) > 2]
+        if not places:
+            continue
+        nums = lambda r: [number(c) for c in r[1:] if number(c) is not None]
+        total = next((nums(r) for t in tbs for r in t["rows"] if r and r[0] == "합계" and len(nums(r)) >= 2), None) or next(
+            (nums([re.sub("^" + LBL + r"\s+", "", c) for c in r]) for t in tbs for r in t["rows"] if r and r[0] == "합계"), None)
+        got = [nums(r) for r in places]
+        sure = bool(total) and len(total) >= 2 and all(len(g) >= 2 for g in got) and [sum(g[i] for g in got) for i in (0, 1)] == total[:2]
+        out = []
+        for r, g in zip(places, got):
+            u = {"address": r[0], "complex": r[1]}
+            # 칸 안에 '공급호수 16'처럼 이름이 함께 적혀 있으면 합계 없이도 확실합니다.
+            raw = " | ".join(next(x for x in tb["rows"] if x and x[0] == r[0] and r[1] in " ".join(x)))
+            a, b = (re.search(k + r"\s*([\d,]+)", raw) for k in ("공급호수", "모집인원"))
+            if a and b:
+                u.update(supply=number(a[1]), recruit=number(b[1]))
+            elif sure:
+                u.update(supply=g[0], recruit=g[1])
+            out.append(u)
+        return out
+    return []
+
+
 def lh_parse_detail(n, page):
     """LH 공고 상세 화면. robots가 막은 첨부파일은 내려받지 않고 이름만 보여 줍니다."""
     t = clean(page)
-    m = re.search(r"접수기간\s*:\s*(20\d\d\.\d\d\.\d\d(?:\s*\d\d:\d\d)?\s*~\s*20\d\d\.\d\d\.\d\d(?:\s*\d\d:\d\d)?)", t)
+    # '서류접수기간'을 접수기간으로 읽으면 신청을 놓치게 됩니다. 단독 항목만 인정합니다.
+    m = re.search(r"(?<![가-힣])접수기간\s*:\s*(20\d\d\.\d\d\.\d\d(?:\s*\d\d:\d\d)?\s*~\s*20\d\d\.\d\d\.\d\d(?:\s*\d\d:\d\d)?)", t)
     if m:
         n["start"], n["end"] = period(m[1])
     for k, pat in (("announce", r"당첨자\s*발표일?\s*:\s*([\d.]+)"),):
@@ -163,8 +191,12 @@ def lh_parse_detail(n, page):
     n["places"] += [x.strip() for x in re.findall(r"소재지\s*:?\s*((?:경기|서울|인천)\S*\s+.{4,60}?)(?=\s*(?:전용면적|총\s*세대|난방|입주|지도|$))", t)]
     m = re.search(r"입주예정월?\s*:?\s*(20\d\d\s*[년.]\s*\d{1,2})", t)
     n["moveIn"] = month(m[1]) if m else n["moveIn"]
+    area = lh_area_rows(tables(page))
+    n["units"] += area
     for tb in tables(page):
         cap = tb["caption"]
+        if any("지자체명" in c for c in [cap] + sum(tb["rows"][:2], [])) and area:
+            continue
         if "지자체명" in cap and "공급호수" in cap:
             for r in tb["rows"]:
                 v = {}
@@ -479,7 +511,7 @@ def hscity():
 
 
 SOURCES = [
-    ("lh", "LH 청약플러스", "https://apply.lh.or.kr", lh), ("gh", "GH 주택청약센터", GHA, gh), ("ghboard", "GH 공사 게시판", GHB, gh_board),
+    ("lh", "LH 청약플러스", "https://apply.lh.or.kr", lh), ("gh", "GH 주택청약센터", GHA, gh), 
     ("myhome", "마이홈포털", "https://www.myhome.go.kr", myhome), ("applyhome", "청약홈", "https://www.applyhome.co.kr", applyhome),
     ("ggportal", "경기주거복지포털", GGP, ggportal), ("hscity", "화성시 시정알림", HS + "BD_selectBbsList.do?q_bbsCode=1019", hscity),
 ]

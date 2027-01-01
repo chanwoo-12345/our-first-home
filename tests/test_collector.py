@@ -114,6 +114,19 @@ class Pages(unittest.TestCase):
         self.assertEqual((o["tier"], o["unitCount"], o["recruit"], o["start"]), ("near", 16, 50, "2027-01-11T10:00"))
         self.assertIsNone(n["attachments"][0]["url"], "robots가 막은 파일은 받지 않는다")
 
+    def test_document_period_is_not_application_period(self):
+        n = S.notice("LH 청약플러스", "LH", "LH-1", "x", "", end="2027-01-13")
+        S.lh_parse_detail(n, "<li><strong>접수기간 :</strong> </li><li><strong>서류접수기간 :</strong> 2027.01.18 ~ 2027.01.20</li>")
+        self.assertEqual((n["start"], n["end"], n["docStart"]), (None, "2027-01-13", "2027-01-18"))
+
+    def test_area_rows_need_matching_total(self):
+        row = lambda p, c, a, b: f"<tr><td>{p}</td><td>{c}</td><td>지도</td><td>홍보물</td><td>{a}</td><td>{b}</td><td>0</td><td>청약신청전</td></tr>"
+        page = lambda tot: f"<table><tr><th>합계</th><td>{tot}</td><td>230</td><td>0</td></tr></table><table><tr><th>지자체명</th><th>주택정보</th><th>공급호수</th><th>모집인원</th></tr>{row('경기도 화성시', '화성병점', 16, 50)}{row('경기도 수원시', '수원세류', 72, 180)}</table>"
+        for tot, want in ((88, 16), (99, None)):
+            n = S.notice("LH 청약플러스", "LH", "LH-1", "[경기남부] 신혼 예비입주자 모집", "")
+            S.lh_parse_detail(n, page(tot))
+            self.assertEqual(done(n)[0]["unitCount"], want)
+
     def test_portal(self):
         h = '''<tr><td>LH</td><td>행복주택</td><td>동탄 행복주택 모집공고</td><td>화성시 동탄구</td><td>2026-12-30</td><td>공고중</td><td><a href="javascript:fnLink('https://www.myhome.go.kr/x?pblancId=99&amp;houseSn=1')">바로가기</a></td></tr>'''
         n = next(S.ggportal_parse(h))
@@ -184,6 +197,17 @@ class Flow(unittest.TestCase):
         new = build.combine(old, [self.base(end="2027-01-20")], {"LH 청약플러스"}, "2027-01-02T10:00+09:00")
         self.assertEqual(new[0]["firstSeen"], "2027-01-01T10:00+09:00")
         self.assertEqual(new[0]["changes"][0]["label"], "접수 마감")
+
+    def test_blank_start_keeps_confirmed_value(self):
+        old = build.combine([], [self.base()], set(), "2027-01-01T10:00+09:00")
+        n = build.combine(old, [self.base(start=None, end="2027-01-15")], set(), "2027-01-01T11:00+09:00")[0]
+        self.assertEqual((n["start"], n["end"], n["changes"]), ("2027-01-14T10:00", "2027-01-15T17:00", []))
+        n = build.combine(old, [self.base(start=None, end="2027-01-22")], set(), "2027-01-01T11:00+09:00")[0]
+        self.assertIsNone(n["start"], "마감일이 바뀌면 옛 시작일을 쓰지 않는다")
+
+    def test_renumbered_notice_is_not_duplicated(self):
+        old = build.combine([], [self.base(id="MH-9", seed=True)], set(), "2027-01-01T10:00+09:00")
+        self.assertEqual(len(build.combine(old, [self.base()], set(), "2027-01-01T11:00+09:00")), 1)
 
     def test_failed_source_keeps_notices(self):
         at = common.iso_now()

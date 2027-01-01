@@ -39,6 +39,10 @@ def rows_to_units(labels, rows, default_unit=None):
                 v = re.sub(r"\s+", " ", str(v)).strip()
             if v not in (None, "") and k not in u:
                 u[k] = v
+        if re.fullmatch(r"(합계|총계|소계|계)", str(u.get("place") or u.get("type") or u.get("complex") or "")):
+            continue
+        if u.get("type") in ("지도", "홍보물"):
+            u.pop("type")
         if u.get("area") and not 9 <= u["area"] <= 300:
             u.pop("area")
         if any(k in u for k in ("address", "complex", "type", "place")):

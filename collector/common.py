@@ -92,12 +92,22 @@ def allowed(url):
     if host not in _robots:
         rp = urllib.robotparser.RobotFileParser()
         try:
-            rp.parse(_raw(host + "/robots.txt", timeout=20).decode("utf-8", "replace").splitlines())
+            for i in range(3):
+                try:
+                    text = _raw(host + "/robots.txt", timeout=45).decode("utf-8", "replace")
+                    break
+                except urllib.error.HTTPError:
+                    raise
+                except Exception:
+                    if i == 2:
+                        raise
+                    time.sleep(3)
+            rp.parse(text.splitlines())
         except urllib.error.HTTPError as e:
             rp.allow_all = e.code < 500
             rp.disallow_all = e.code >= 500
-        except Exception:
-            rp.disallow_all = True
+        except Exception as e:  # 접속 오류는 차단과 다르므로 따로 알립니다.
+            raise ConnectionError(f"사이트에 접속하지 못함 ({type(e).__name__})")
         _robots[host] = rp
     return _robots[host].can_fetch(UA, url)
 

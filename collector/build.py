@@ -89,6 +89,8 @@ def finish(n):
              conditions=conditions(n["body"]), correction=is_correction(n["title"], n["officialStatus"]), cancelled=is_cancelled(n["title"], n["officialStatus"]), superseded=None)
     # 마이홈은 단지마다 대표 금액 하나만 줍니다. 전체 범위처럼 보이지 않게 표시합니다.
     money = [u for u in priced if u.get("deposit") or u.get("rent")]
+    if o["moveIn"] and o["posted"] and o["moveIn"] < o["posted"][:7]:
+        o["moveIn"] = None  # 기존 단지의 최초 입주월이라 지금 공고의 입주 예정이 아닙니다.
     o["repPrice"] = bool(money) and (n["src"] == "마이홈포털" or all(u.get("from") for u in money))
     o["listFile"] = any(re.search(r"목록|내역", a["name"]) for a in o["attachments"])
     return o
@@ -105,7 +107,10 @@ def conditions(body):
     for k, pat in (("income", r"[^.\n※•]{0,60}월평균소득[^.\n※•]{0,70}\d+\s*%[^.\n※•]{0,40}"), ("asset", r"총\s*자산[^.\n※•]{0,40}만\s*원[^.\n※•]{0,40}")):
         m = re.search(pat, body or "")
         if m:
-            out[k] = re.sub(r"\s+", " ", m[0]).strip(" ,-·:")[:150]
+            s = re.sub(r"\s+", " ", m[0])
+            s = s[s.find("전년도"):] if k == "income" and "전년도" in s else s
+            s = re.split(r"\s-\s|\)?\s*\d순위", s)[0].strip(" ,-·:")
+            out[k] = (s + ")" if s.count("(") > s.count(")") else s.rstrip(")") if s.count(")") > s.count("(") else s)[:150]
     return out
 
 
@@ -130,18 +135,31 @@ def corrections(ns):
 
 def combine(old, fresh, ok_sources, at):
     """이전 기록과 비교해 처음 본 시각·변경 이력을 남기고, 실패한 기관의 공고는 지우지 않습니다."""
-    prev, out, first_run = {n["id"]: n for n in old}, [], not old
+    prev, out, first_run, moved = {n["id"]: n for n in old}, [], not old, {}
+    same = lambda a, b: (a["posted"] and a["posted"] == b["posted"] and base_title(a["title"]) == base_title(b["title"]) and a["correction"] == b["correction"]
+                         or block_sign(a["title"]) and block_sign(a["title"]) == block_sign(b["title"]))
     for n in fresh:
         p = prev.pop(n["id"], None)
+        if not p:  # 출처가 바뀌어 번호만 달라진 같은 공고
+            p = next((x for x in prev.values() if same(x, n) and x["id"] not in {f["id"] for f in fresh}), None)
+            if p:
+                prev.pop(p["id"])
+                if not p.get("seed"):
+                    moved[n["id"]] = p["id"]
+                    n["id"] = p["id"]
         n["firstSeen"] = p["firstSeen"] if p else at
         n["checked"] = at
         n["seed"] = False
         n["baseline"] = p.get("baseline", False) if p else first_run  # 첫 수집분은 '신규'가 아님
         n["changes"] = list(p.get("changes", [])) if p else []
-        if p and not p.get("seed"):
-            for k, label in WATCH.items():
-                if p.get(k) != n.get(k) and not (p.get(k) is None or n.get(k) is None and k != "end"):
-                    n["changes"].append({"at": at, "field": k, "label": label, "from": p.get(k), "to": n.get(k)})
+        if p and not n["cancelled"] and (p.get("end") or "x")[:10] == (n.get("end") or "y")[:10]:
+            # 마감일이 그대로면, 이번 화면에 비어 있는 값은 전에 공식 자료에서 확인한 값을 유지합니다.
+            if len(p["end"]) > len(n["end"]):
+                n["end"] = p["end"]
+            n["start"] = n["start"] or p.get("start")
+            if not (n["deposit"] or n["rent"] or n["price"]):
+                for k in ("deposit", "rent", "price", "repPrice"):
+                    n[k] = p.get(k)
         if p:
             for k in ("deposit", "rent", "price", "start", "announce", "moveIn"):
                 # 세부 화면을 못 읽은 회차에는 이전에 공식 문서에서 확인한 값을 유지합니다.
@@ -149,9 +167,15 @@ def combine(old, fresh, ok_sources, at):
                     n[k] = p[k]
             if n["warn"] and not n["units"]:
                 n["units"] = p["units"]
+        if p and not p.get("seed"):
+            for k, label in WATCH.items():
+                if p.get(k) != n.get(k) and not (p.get(k) is None or n.get(k) is None and k != "end"):
+                    n["changes"].append({"at": at, "field": k, "label": label, "from": p.get(k), "to": n.get(k)})
         n["changes"] = n["changes"][-12:]
         n["listed"] = True
         out.append(n)
+    for n in out:
+        n["superseded"] = moved.get(n["superseded"], n["superseded"])
     limit = (now() - timedelta(days=30)).isoformat()
     for p in prev.values():
         # 최신 몇 건만 보여 주는 목록(경기포털·게시판)은 빠졌다고 사라진 공고로 보지 않습니다.

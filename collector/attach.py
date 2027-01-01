@@ -127,6 +127,7 @@ def sentences(text):
     out = []
     for s in re.split(r"(?<=[.다])\s+|\n|[•▪■※]", text or ""):
         s = re.sub(r"\s+", " ", s).strip(" -·")
+        s = re.sub(r"\s*\d+\s*(순위|-\s*\d+\.?|\.)$", "", s)
         if 12 <= len(s) <= 170 and re.search(r"예비\s*신혼부부|혼인신고|혼인관계증명서|혼인\s*사실", s) and s not in out:
             out.append(s)
     out.sort(key=lambda s: not re.search(r"(까지|전일|이내).*(혼인|증명)|혼인.*(까지|전일|이내)", s))
