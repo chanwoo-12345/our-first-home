@@ -164,6 +164,8 @@ def lh_api():
             if n["warn"] and w["start"]:
                 return w
             compare(n, w, "LH 공고 화면")
+            for x in ("body", "attachments", "moveIn", "docEnd", "contractEnd"):
+                n[x] = n.get(x) or w[x]
         except Exception:
             pass
         return n
