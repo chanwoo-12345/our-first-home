@@ -2,7 +2,7 @@
 import html, os, re, urllib.parse
 from datetime import date, timedelta
 from . import attach
-from .common import MEMO, each, clean, day, get, get_json, now, number, page as saved, period, tables, won
+from .common import each, clean, day, get, get_json, now, number, page as saved, period, tables, won
 from .rules import is_housing, place_tier
 from .units import rows_to_units, table_units
 from .verify import ranges
@@ -171,32 +171,8 @@ def lh_api():
             pass
         return n
 
-    def past():
-        """동탄·병점·화성·오산에서 지난 1년 동안 나왔던 LH 공고. 언제 또 나오는지 가늠하고 문의할 수 있게 기록만 남깁니다(하루 한 번)."""
-        def fetch():
-            rows, bad, since = {}, 0, (now() - timedelta(days=365)).strftime("%Y.%m.%d")
-            for upp, word in [(u, w) for w in ("동탄", "화성", "오산", "병점") for u in ("06", "13")]:   # 06 임대주택, 13 매입·전세임대
-                try:
-                    b = blocks(get_json(LH_API + "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1", {"ServiceKey": k, "PG_SZ": 100, "PAGE": 1, "UPP_AIS_TP_CD": upp, "PAN_NM": word, "PAN_NT_ST_DT": since, "CLSG_DT": f"{y + 1}.12.31"}, timeout=30)).get("dsList") or []
-                    print("시험", upp, word, len(b), (b[0].get("ALL_CNT") if b else ""), [(r.get("PAN_NM") or "")[:30] + str(r.get("PAN_NT_ST_DT")) + str(r.get("PAN_SS")) for r in b][:6], flush=True)
-                    rows.update({r["PAN_ID"]: r for r in b if "마감" in (r.get("PAN_SS") or "") and place_tier(r.get("PAN_NM")) in ("dongtan", "near") and is_housing(r["PAN_NM"])})
-                except Exception as e:
-                    bad += 1
-                    print("LH 지난 공고 일부를 읽지 못함:", word, type(e).__name__, re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:80], flush=True)
-                    if bad >= 2:
-                        break
-            print(f"LH 지난 공고 {len(rows)}건", flush=True)
-            return list(rows.values())
-        try:   # 못 읽었으면 여섯 시간 뒤에 다시 시도합니다.
-            rows = saved("LH지난공고3", now().date().isoformat(), 24 if (MEMO.get("LH지난공고3") or {}).get("data") else 6, fetch)
-        except Exception as e:
-            print("LH 지난 공고를 읽지 못함:", type(e).__name__, re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:90], flush=True)
-            return []
-        return [notice("LH 청약플러스", "LH", "LH-" + r["PAN_ID"], r["PAN_NM"], (r.get("DTL_URL") or lh_url(r)).replace("http://", "https://"), typeRaw=r.get("AIS_TP_CD_NM") or "", areaRaw=r.get("CNP_CD_NM") or "",
-                       posted=day(r.get("PAN_NT_ST_DT")), end=day(r.get("CLSG_DT")), officialStatus="접수마감", contact="LH 콜센터 1600-1004") for r in rows]
-
     got = {r["PAN_ID"]: r for rows in each(pages, [(u, st) for u in ("06", "05", "39", "13") for st in ("공고중", "접수중", "정정공고중")]) for r in rows}
-    return [n for n in each(one, got.values()) if n] + [n for n in past() if n["id"][3:] not in got]
+    return [n for n in each(one, got.values()) if n]
 
 
 def lh_parse_list(page):
@@ -359,9 +335,27 @@ def lh_post_detail(n, page):
     n["attachments"] = [{"name": clean(x), "url": urllib.parse.urljoin(LHN, html.unescape(h))} for h, x in re.findall(r'<a\b[^>]*href="([^"]*lhFile\.do[^"]*)"[^>]*>(.*?)</a>', page, re.S | re.I)]
 
 
+def lh_notice_api():
+    """LH 공지사항 공식 API(공공데이터포털 15058222). 활용신청이 되어 있으면 화면 대신 이것을 씁니다."""
+    t, rows, page = now().date(), [], 1
+    while page <= 5:
+        b = blocks(get_json(LH_API + "lhNoticeInfo1/getNoticeInfo1", {"ServiceKey": key(), "PG_SZ": 100, "PAGE": page, "SCH_ST_DT": (t - timedelta(days=31)).strftime("%Y.%m.%d"), "SCH_ED_DT": t.strftime("%Y.%m.%d")})).get("dsList") or []
+        rows += [{"id": str(x["BBS_SN"]), "sys": str(x["CCR_CNNT_SYS_DS_CD"]), "type": x.get("AIS_TP_CD_NM") or "", "title": clean(x["BBS_TL"]), "dept": x.get("DEP_NM") or "", "posted": day(x.get("BBS_WOU_DTTM"))} for x in b if x.get("BBS_SN") and x.get("BBS_TL")]
+        if len(b) < 100:
+            break
+        page += 1
+    return sorted((x for x in rows if x["posted"]), key=lambda x: (x["posted"], x["id"]), reverse=True)
+
+
 def lh_board():
     """LH 공지사항 최근 한 달. 모집 공고 목록에는 없는 공가 선착순·잔여세대 안내를 찾습니다."""
-    rows = list(lh_posts(get(f"{LHN}list.do?mi=1079&listCo=300&currPage=1")))
+    how = "공식 API"
+    try:
+        rows = lh_notice_api()
+    except Exception:
+        rows = []
+    if not rows:   # 아직 활용신청 전이거나 API 장애
+        how, rows = "공개 목록 화면", list(lh_posts(get(f"{LHN}list.do?mi=1079&listCo=300&currPage=1")))
     if not rows:
         raise RuntimeError("게시판 구조가 달라져 글을 읽지 못함")
     good = lambda r: re.search(LEFT_POST, r["title"]) and not re.search(NOT_POST, f"{r['title']} {r['type']}") and ("경기" in r["dept"] or place_tier(r["title"]))
@@ -388,7 +382,7 @@ def lh_board():
         if re.search(r"(마감|종료|중단)(함|됨|되었|하였|했|합니다|됩니다)", n["body"]):
             continue
         out.append(n)
-    return out, f"최근 한 달 글 {len(rows)}건 확인"
+    return out, f"{how} · 최근 한 달 글 {len(rows)}건 확인"
 
 
 # ================================================================ GH

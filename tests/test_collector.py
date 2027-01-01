@@ -455,6 +455,16 @@ class LhBoard(unittest.TestCase):
         self.assertTrue(alarm.first_come(n) and alarm.worth(n, "2027-01-02"))
         self.assertFalse(alarm.worth(n, "2027-01-20"))
 
+    def test_official_api_is_used_first_and_falls_back(self):
+        row = {"BBS_SN": 145, "CCR_CNNT_SYS_DS_CD": "02", "AIS_TP_CD_NM": "분양주택", "BBS_TL": self.OSAN, "DEP_NM": "경기남부지역본부", "BBS_WOU_DTTM": "2026.12.18"}
+        with mock.patch.dict(os.environ, {"DATA_GO_KR_KEY": "k"}):
+            with mock.patch.object(S, "get_json", lambda u, p, **k: [{"dsSch": []}, {"dsList": [row]}]):
+                self.assertEqual([(n["id"], n["unitCount"] if "unitCount" in n else n["units"][0]["supply"]) for n in self.board()], [("LHB-145", 2)])
+            def denied(u, p, **k):
+                raise OSError("403")
+            with mock.patch.object(S, "get_json", denied):
+                self.assertEqual([n["id"] for n in self.board(self.TR(145, "분양주택", self.OSAN, "경기남부지역본부", "2026.12.18"))], ["LHB-145"])
+
     def test_ended_or_replaced_posts_are_closed(self):
         new = self.OSAN.replace("12.18", "1.15")
         got = self.board(self.TR(200, "분양주택", new, "경기남부지역본부", "2027.01.15"), self.TR(145, "분양주택", self.OSAN, "경기남부지역본부", "2026.12.18"))

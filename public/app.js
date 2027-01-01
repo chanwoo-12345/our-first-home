@@ -181,8 +181,11 @@
   const BACK = '<button class="back" data-act="back">← 뒤로</button>';
   function vacPage() {
     const v = vacs(), d = v.filter(n => n.tier === "dongtan").length, o = lives().filter(n => leftAll(n) && side(n)), p = past();
+    /* 곧 입주하는 가까운 민간임대. 남은 집이 있는지는 공개되지 않아, 모집 중 숫자에는 넣지 않고 전화번호와 함께 보여 줍니다. */
+    const ask = p.filter(x => x.n.type === "private_rent" && x.n.moveIn <= K.kday(new Date(+now() + 180 * 864e5)).slice(0, 7));
+    const near = ask.length ? `<h2 class="lab">곧 입주하는 가까운 임대 단지</h2><p class="sub">모집은 끝났지만 계약이 안 된 집이 있을 수 있어요. 남은 집이 있는지 전화로 확인하세요.</p><div class="card">${ask.map(prow).join("")}</div>` : "";
     const now1 = `${v.length ? `<div class="rows">${v.map(vrow).join("")}</div>` : none("모집 중인 공가·남은 집 공고")}${d ? "" : `<p class="sub">동탄에서 모집 중인 공고는 조회한 범위에서 확인되지 않았습니다.${p.length ? " ‘최근 단지’를 보고 전화로 물어보세요." : ""}</p>`}
-      <div class="btns"><button class="btn soft" data-act="vacmap">지도에서 보기</button><button class="btn ghost" data-act="page" data-v="call">전화로 물어보기</button></div>`;
+      ${near}<div class="btns"><button class="btn soft" data-act="vacmap">지도에서 보기</button><button class="btn ghost" data-act="page" data-v="call">전화로 물어보기</button></div>`;
     return `${BACK}<h1>공가·남은 집</h1><p class="sub">공고에 적힌 말로 찾아요. 실제로 비어 있는지는 꼭 확인하세요.</p>
       ${tabs("vac", [["now", `모집 중 ${v.length}`, now1], ["past", `최근 단지 ${p.length}`, pastBox()], ["etc", `확인 ${o.length}`, o.length ? `<p class="sub">대상이 따로 정해졌거나 끝났을 수 있어 숫자에서 뺐어요.</p><div class="rows">${o.map(vrow).join("")}</div>` : ""], ["pri", "전월세", `<p class="sub">집주인이나 부동산이 내놓은 집은 허용된 자동 연동 방법이 없어 직접 모으지 못해요. 아래에서 ‘동탄’을 검색하세요.</p><button class="btn soft full" data-act="page" data-v="price">먼저 전월세 시세 확인하기</button><div class="lk">${C.links[2][1].map(lk).join("")}</div><div class="card"><h3>계약 전에 꼭 보세요</h3><ul class="mt8"><li>· 등기부등본의 집주인과 계약하는 사람이 같은지</li><li>· 집에 걸린 대출(근저당)이 많지 않은지</li><li>· 전세보증금 반환보증에 가입할 수 있는지</li></ul></div>`]])}`;
   }
@@ -209,7 +212,7 @@
   const prow = ({ k, n, ns }) => { const r = (n.title.match(/\((\d+)(?:회)?차\)/) || [])[1], t = tel(n); return `<div class="past"><div><a href="#/n/${encodeURIComponent(n.id)}">${esc(k)}</a><small>${esc(place(n))} · ${isSale(n) ? "분양(사는\u00a0집)" : "임대"} · ${date(n.end)}\u00a0마감${r ? ` · ${r}차 모집이었어요` : ns.length > 1 ? ` · ${[...new Set(ns.map(x => +x.end.slice(5, 7)))].reverse().join("월, ")}월에 나왔어요` : ""}${n.moveIn && n.moveIn >= ago(0).slice(0, 7) ? ` · ${ym(n.moveIn)} 입주` : ""}</small></div>${t ? `<a class="btn ghost" href="tel:${t.replace(/-/g, "")}" aria-label="${esc(k)}에 전화하기">전화</a>` : ""}</div>`; };
   function pastBox() {
     const p = past(); if (!p.length) return "";
-    return `<p class="sub">동탄·병점·화성·오산에서 모집했고 <b>지금은 마감</b>된 곳이에요. 새 공고가 나오면 ‘모집 중’에 떠요.</p><p class="sub mt8">계약이 안 된 집이 남아 있거나 또 나오기도 해요. 임대부터 먼저 전화해 보세요.</p><div class="card">${p.map(prow).join("")}</div>`;
+    return `<p class="sub">동탄·병점·화성·오산에서 모집했고 <b>지금은 마감</b>된 곳이에요. 새 공고가 나오면 ‘모집 중’에 떠요.</p><p class="sub mt8">LH 동탄 임대는 2026년에 국민임대(3월), 행복주택(7월·10월), 10년 임대(9월)를 모집했어요. 계약이 안 된 집이 남아 있거나 또 나오기도 하니 임대부터 전화해 보세요.</p><div class="card">${p.map(prow).join("")}</div>`;
   }
   const why = n => (n.vacancy.words || []).slice(0, 3).join(", ");
   const vrow = n => { const s = S(n), go = s.key === "soon"; return `<a class="row ${go ? "start" : "end"}" href="#/n/${encodeURIComponent(n.id)}"><div class="left"><small>${go ? "시작" : n.end ? "마감" : "접수"}</small><strong>${go ? later(s.d) : n.end ? remain(s.d) : K.first(n) ? "선착순" : "미확인"}</strong></div><div><p class="clamp">${esc(n.title)}</p><small>${esc(place(n))} · ${isSale(n) ? "분양(사는\u00a0집)" : "임대"}${side(n) ? ` · <b class="who">${esc(side(n))}</b>` : V(n) === "pick" ? ` · 가까운 집 ${n.unitCount || ""}채` : why(n) ? ` · “${esc(why(n))}”` : ""}${!side(n) && who(n) ? `<br><b class="who">${esc(who(n))}만 신청</b>` : ""}</small></div></a>`; };
