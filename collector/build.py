@@ -1,0 +1,182 @@
+"""수집 결과 정리: 판단 → 중복 합치기 → 정정·취소 → 이전 기록과 비교 → 저장."""
+import json, os, re
+from datetime import timedelta
+from .attach import sentences
+from .common import iso_now, now
+from .rules import TIERS, base_title, block_sign, house_type, is_cancelled, is_correction, place_tier, region, vacancy
+from .units import span
+
+RANK = ["LH 청약플러스", "GH 주택청약센터", "청약홈", "마이홈포털", "GH 공사 게시판", "화성시 시정알림", "경기주거복지포털"]
+COMPLETE = {"LH 청약플러스", "GH 주택청약센터", "마이홈포털", "청약홈"}  # 진행 중 공고를 빠짐없이 주는 출처
+WATCH = {"title": "공고명", "start": "접수 시작", "end": "접수 마감", "deposit": "보증금", "rent": "월 임대료", "price": "분양가", "announce": "당첨 발표", "cancelled": "취소 여부", "unitCount": "공급 수"}
+
+
+def key_of(n):
+    m = re.search(r"panId=(\d+)", n["url"] or "")
+    return "LH-" + m[1] if m else n["id"]
+
+
+def merge(ns):
+    """같은 공고를 하나로. 공급기관 원문을 우선하고 빈칸만 다른 출처로 채웁니다."""
+    groups, alias, signs = {}, {}, {}
+    for n in sorted(ns, key=lambda x: RANK.index(x["src"]) if x["src"] in RANK else 99):
+        ks = [key_of(n), n["id"]]
+        b = base_title(n["title"])
+        if len(b) >= 6 and n["posted"] and not is_correction(n["title"]):
+            ks.append(f"{b}|{n['posted']}")
+        elif n["posted"]:
+            ks.append(f"{b}|{n['posted']}|정정")
+        g = next((alias[k] for k in ks if k in alias), None)
+        sign = block_sign(n["title"])
+        if not g and sign and n["src"] == "청약홈":  # 다른 기관 사이에서만 블록 이름으로 잇습니다.
+            g = signs.get(sign)
+        g = g or ks[0]
+        if sign and n["src"] != "청약홈":
+            signs.setdefault(sign, g)
+        for k in ks:
+            alias.setdefault(k, g)
+        groups.setdefault(g, []).append(n)
+    out = []
+    for g, items in groups.items():
+        a = dict(items[0])
+        a["id"] = g
+        a["sources"] = [{"name": x["src"], "url": x["url"]} for x in items]
+        for x in items[1:]:
+            for k, v in x.items():
+                if k in ("units", "places", "attachments"):
+                    if not a[k]:
+                        a[k] = v
+                    elif k == "places":
+                        a[k] = a[k] + v
+                elif k == "start" and v and (not a["start"]):
+                    a["start"] = v
+                elif v and not a.get(k):
+                    a[k] = v
+        if not any(u.get("deposit") or u.get("rent") or u.get("price") for u in a["units"]):
+            alt = next((x["units"] for x in items[1:] if any(u.get("deposit") or u.get("price") for u in x["units"])), None)
+            if alt:
+                a["units"] = a["units"] + [{**u, "from": "마이홈포털"} for u in alt]
+        out.append(a)
+    return out
+
+
+def finish(n):
+    t, basis, text = region(n)
+    if not t:
+        return None
+    for u in n["units"]:
+        u["tier"] = place_tier(" ".join(filter(None, [u.get("address"), u.get("complex")]))) or t
+    # 가까운 집부터, 너무 긴 목록은 줄이되 몇 집인지는 남깁니다.
+    units = sorted(n["units"], key=lambda u: TIERS.index(u["tier"]))
+    keep = [u for u in units if not u.get("unitNo") or TIERS.index(u["tier"]) <= 2] or units
+    near = [u for u in units if u["tier"] == t]
+    priced = near if any(u.get("deposit") or u.get("rent") or u.get("price") for u in near) else units
+    odd = False
+    for u in n["units"]:  # 공식 화면의 단위 표기가 어긋난 값은 고쳐 쓰지 않고 비웁니다.
+        for k, low in (("price", 10_000_000), ("deposit", 100_000), ("rent", 1_000)):
+            if u.get(k) and u[k] < low:
+                u.pop(k)
+                odd = True
+    if odd:
+        n["warn"] = n["warn"] + ["원문의 금액 단위가 이상해 표시하지 않음"]
+    v = vacancy(n["title"], n["typeRaw"], n["body"])
+    supply = [u.get("supply") for u in near if u.get("supply") and not u.get("from")]
+    o = {k: n[k] for k in ("id", "org", "title", "url", "typeRaw", "posted", "start", "end", "officialStatus", "moveIn", "announce", "contractStart", "contractEnd", "docStart", "docEnd", "contact", "prevId")}
+    o.update(type=kind_of(n), tier=t, basis=basis, basisText=(text or "")[:90], vacancy=v, units=keep[:120], unitRows=len(units),
+             unitCount=sum(supply) if supply else (len(near) if near and all(u.get("unitNo") for u in near) else None),
+             recruit=sum(u.get("recruit") or 0 for u in near) or None, deposit=span(priced, "deposit"), rent=span(priced, "rent"), price=span(priced, "price"),
+             places=list(dict.fromkeys(n["places"]))[:8], attachments=n["attachments"][:12], sources=n["sources"], warn=n["warn"], quotes=sentences(n["body"]),
+             conditions=conditions(n["body"]), correction=is_correction(n["title"], n["officialStatus"]), cancelled=is_cancelled(n["title"], n["officialStatus"]), superseded=None)
+    # 마이홈은 단지마다 대표 금액 하나만 줍니다. 전체 범위처럼 보이지 않게 표시합니다.
+    money = [u for u in priced if u.get("deposit") or u.get("rent")]
+    o["repPrice"] = bool(money) and (n["src"] == "마이홈포털" or all(u.get("from") for u in money))
+    o["listFile"] = any(re.search(r"목록|내역", a["name"]) for a in o["attachments"])
+    return o
+
+
+def kind_of(n):
+    k = house_type(n["title"], n["typeRaw"])
+    return "private_sale" if k == "other" and n["src"] == "청약홈" else k
+
+
+def conditions(body):
+    """소득·자산 기준은 공식 문구를 그대로 짧게 보여 줍니다."""
+    out = {}
+    for k, pat in (("income", r"[^.\n※•]{0,60}월평균소득[^.\n※•]{0,70}\d+\s*%[^.\n※•]{0,40}"), ("asset", r"총\s*자산[^.\n※•]{0,40}만\s*원[^.\n※•]{0,40}")):
+        m = re.search(pat, body or "")
+        if m:
+            out[k] = re.sub(r"\s+", " ", m[0]).strip(" ,-·:")[:150]
+    return out
+
+
+def corrections(ns):
+    """정정 전 공고는 숨기지 않고 '정정됨'으로 내려, 새 공고로 연결합니다."""
+    by = {}
+    for n in ns:
+        by.setdefault((n["org"], base_title(n["title"])), []).append(n)
+        if n.get("prevId"):
+            for o in ns:
+                if o["id"] == f"MH-{n['prevId']}" or any(f"pblancId={n['prevId']}" in (s["url"] or "") for s in o["sources"]):
+                    if o is not n:
+                        o["superseded"] = n["id"]
+    for g in by.values():
+        new = [n for n in g if n["correction"]]
+        if new:
+            top = max(new, key=lambda n: (n["posted"] or "", n["id"]))
+            for n in g:
+                if n is not top and (n["posted"] or "") <= (top["posted"] or "9") and (n["officialStatus"] == "정정공고중" or n["correction"]):
+                    n["superseded"] = top["id"]
+
+
+def combine(old, fresh, ok_sources, at):
+    """이전 기록과 비교해 처음 본 시각·변경 이력을 남기고, 실패한 기관의 공고는 지우지 않습니다."""
+    prev, out, first_run = {n["id"]: n for n in old}, [], not old
+    for n in fresh:
+        p = prev.pop(n["id"], None)
+        n["firstSeen"] = p["firstSeen"] if p else at
+        n["checked"] = at
+        n["seed"] = False
+        n["baseline"] = p.get("baseline", False) if p else first_run  # 첫 수집분은 '신규'가 아님
+        n["changes"] = list(p.get("changes", [])) if p else []
+        if p and not p.get("seed"):
+            for k, label in WATCH.items():
+                if p.get(k) != n.get(k) and not (p.get(k) is None or n.get(k) is None and k != "end"):
+                    n["changes"].append({"at": at, "field": k, "label": label, "from": p.get(k), "to": n.get(k)})
+        if p:
+            for k in ("deposit", "rent", "price", "start", "announce", "moveIn"):
+                # 세부 화면을 못 읽은 회차에는 이전에 공식 문서에서 확인한 값을 유지합니다.
+                if n.get(k) is None and p.get(k) is not None and n["warn"]:
+                    n[k] = p[k]
+            if n["warn"] and not n["units"]:
+                n["units"] = p["units"]
+        n["changes"] = n["changes"][-12:]
+        n["listed"] = True
+        out.append(n)
+    limit = (now() - timedelta(days=30)).isoformat()
+    for p in prev.values():
+        # 최신 몇 건만 보여 주는 목록(경기포털·게시판)은 빠졌다고 사라진 공고로 보지 않습니다.
+        names = [s["name"] for s in p["sources"] if s["name"] in COMPLETE]
+        if names and all(x in ok_sources for x in names):
+            p["listed"] = False
+            p.setdefault("goneAt", at)
+        if not p.get("end") and (p.get("posted") or "9") < (now() - timedelta(days=45)).date().isoformat():
+            continue
+        if (p.get("goneAt") or at) > limit and ((p.get("end") or "9") > limit[:10] or p.get("listed", True)):
+            out.append(p)
+    return out
+
+
+def save(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
+def load(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default

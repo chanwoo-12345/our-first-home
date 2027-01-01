@@ -1,0 +1,407 @@
+{
+ "0000061218": {
+  "fetched_at": "2026-12-16T18:31:17+09:00",
+  "fetched_status": "접수중",
+  "supply": {
+   "dsList03": [],
+   "dsList01Nm": [
+    {
+     "RSDN_DDO_AR": "전용면적(㎡)",
+     "BZDT_NM": "단지명",
+     "SIL_HSH_CNT": "금회공급세대수",
+     "HTY_NM": "주택형",
+     "SPL_AR": "공급면적",
+     "SIL_AMT": "평균분양가격(원)",
+     "TOT_HSH_CNT": "세대수"
+    }
+   ],
+   "dsList04": [],
+   "dsList02Nm": [
+    {
+     "RSDN_DDO_AR": "전용면적(㎡)",
+     "BZDT_NM": "단지명",
+     "SIL_HSH_CNT": "금회공급세대수",
+     "LS_GMY": "임대보증금(원)",
+     "HTY_NM": "주택형",
+     "MM_RFE": "월임대료(원)",
+     "SPL_AR": "공급면적",
+     "TOT_HSH_CNT": "세대수"
+    }
+   ],
+   "dsList05": [],
+   "dsList03Nm": [
+    {
+     "RSDN_DDO_AR": "전용면적(㎡)",
+     "BZDT_NM": "단지명",
+     "SIL_HSH_CNT": "금회공급세대수",
+     "HTY_NM": "주택형",
+     "MM_RFE": "월임대료(원)",
+     "SPL_AR": "공급면적",
+     "ELY_DSU_AMT": "초기분납금(원)",
+     "TOT_HSH_CNT": "세대수"
+    }
+   ],
+   "dsList04Nm": [
+    {
+     "RSDN_DDO_AR": "전용면적(㎡)",
+     "BZDT_NM": "단지명",
+     "SIL_HSH_CNT": "금회공급세대수",
+     "LS_GMY": "임대보증금(원)",
+     "HTY_NM": "주택형",
+     "MM_RFE": "월임대료(원)",
+     "SPL_AR": "공급면적",
+     "TOT_HSH_CNT": "세대수"
+    }
+   ],
+   "dsList05Nm": [
+    {
+     "RSDN_DDO_AR": "전용면적(㎡)",
+     "BZDT_NM": "단지명",
+     "SIL_HSH_CNT": "금회공급세대수",
+     "HTY_NM": "주택형",
+     "SPL_AR": "공급면적",
+     "SIL_AMT": "평균분양가격(원)",
+     "TOT_HSH_CNT": "세대수"
+    }
+   ],
+   "dsList01": [
+    {
+     "RSDN_DDO_AR": "59.63",
+     "BZDT_NM": "화성동탄2 C-27",
+     "SIL_HSH_CNT": "90",
+     "HTY_NM": "59.6300A",
+     "SPL_AR": "84.9674",
+     "SIL_AMT": "386720000",
+     "TOT_HSH_CNT": "90"
+    }
+   ],
+   "dsList02": []
+  },
+  "schedule": {
+   "dsSplScdl": [
+    {
+     "RMK": "인터넷접수,현장접수",
+     "PZWR_ANC_DT": "20261222",
+     "CTRT_ED_DT": "20270113",
+     "HS_SBSC_ACP_TRG_CD_NM": "무순위",
+     "ACP_DTTM": "2026.12.16 10:00 ~ 2026.12.17 17:00",
+     "PZWR_PPR_SBM_ST_DT": "",
+     "SPL_SCD_GUD_FCTS": "자세한 내용은 반드시 분양광고문을 확인해주시기 바랍니다.",
+     "CTRT_ST_DT": "20270112",
+     "PZWR_PPR_SBM_ED_DT": ""
+    }
+   ],
+   "dsSplScdlNm": [
+    {
+     "RMK": "신청방법",
+     "PZWR_ANC_DT": "당첨자발표일자",
+     "CTRT_ED_DT": "계약체결기간종료일",
+     "HS_SBSC_ACP_TRG_CD_NM": "구분",
+     "ACP_DTTM": "신청일시",
+     "PZWR_PPR_SBM_ST_DT": "당첨자서류제출기간시작일",
+     "SPL_SCD_GUD_FCTS": "공급일정안내사항",
+     "CTRT_ST_DT": "계약체결기간시작일",
+     "PZWR_PPR_SBM_ED_DT": "당첨자서류제출기간종료일"
+    }
+   ]
+  },
+  "status": "접수중",
+  "codes": {
+   "UPP_AIS_TP_CD": "05",
+   "CCR_CNNT_SYS_DS_CD": "02",
+   "SPL_INF_TP_CD": "050",
+   "AIS_TP_CD": "05"
+  },
+  "last_seen_at": "2026-12-17"
+ },
+ "0000061241": {
+  "fetched_at": "2026-12-30T19:55:43+09:00",
+  "fetched_status": "공고중",
+  "supply": {
+   "dsList03": [],
+   "dsList01Nm": [
+    {
+     "RSDN_DDO_AR": "전용면적(㎡)",
+     "BZDT_NM": "단지명",
+     "SIL_HSH_CNT": "금회공급세대수",
+     "HTY_NM": "주택형",
+     "SPL_AR": "공급면적",
+     "SIL_AMT": "평균분양가격(원)",
+     "TOT_HSH_CNT": "세대수"
+    }
+   ],
+   "dsList04": [],
+   "dsList02Nm": [
+    {
+     "RSDN_DDO_AR": "전용면적(㎡)",
+     "BZDT_NM": "단지명",
+     "SIL_HSH_CNT": "금회공급세대수",
+     "LS_GMY": "임대보증금(원)",
+     "HTY_NM": "주택형",
+     "MM_RFE": "월임대료(원)",
+     "SPL_AR": "공급면적",
+     "TOT_HSH_CNT": "세대수"
+    }
+   ],
+   "dsList05": [],
+   "dsList03Nm": [
+    {
+     "RSDN_DDO_AR": "전용면적(㎡)",
+     "BZDT_NM": "단지명",
+     "SIL_HSH_CNT": "금회공급세대수",
+     "HTY_NM": "주택형",
+     "MM_RFE": "월임대료(원)",
+     "SPL_AR": "공급면적",
+     "ELY_DSU_AMT": "초기분납금(원)",
+     "TOT_HSH_CNT": "세대수"
+    }
+   ],
+   "dsList06": [],
+   "dsList04Nm": [
+    {
+     "RSDN_DDO_AR": "전용면적(㎡)",
+     "BZDT_NM": "단지명",
+     "SIL_HSH_CNT": "금회공급세대수",
+     "LS_GMY": "임대보증금(원)",
+     "HTY_NM": "주택형",
+     "MM_RFE": "월임대료(원)",
+     "SPL_AR": "공급면적",
+     "TOT_HSH_CNT": "세대수"
+    }
+   ],
+   "dsList05Nm": [
+    {
+     "RSDN_DDO_AR": "전용면적(㎡)",
+     "BZDT_NM": "단지명",
+     "SIL_HSH_CNT": "금회공급세대수",
+     "HTY_NM": "주택형",
+     "SPL_AR": "공급면적",
+     "SIL_AMT": "평균분양가격(원)",
+     "TOT_HSH_CNT": "세대수"
+    }
+   ],
+   "dsList01": [
+    {
+     "RSDN_DDO_AR": "84.99",
+     "BZDT_NM": "병점복합타운(주상복합) 주복1",
+     "SIL_HSH_CNT": "54",
+     "HTY_NM": "84.9900O",
+     "SPL_AR": "127.2118",
+     "SIL_AMT": "500759000",
+     "TOT_HSH_CNT": "54"
+    }
+   ],
+   "dsList06Nm": [
+    {
+     "RSDN_DDO_AR": "전용면적(㎡)",
+     "BZDT_NM": "단지명",
+     "SIL_HSH_CNT": "금회공급세대수",
+     "HTY_NM": "주택형",
+     "SPL_AR": "공급면적",
+     "SIL_AMT": "평균분양가격(원)",
+     "TOT_HSH_CNT": "세대수"
+    }
+   ],
+   "dsList02": []
+  },
+  "schedule": {
+   "dsSplScdl": [
+    {
+     "RMK": "인터넷접수,현장접수",
+     "PZWR_ANC_DT": "20270120",
+     "CTRT_ED_DT": "20270203",
+     "HS_SBSC_ACP_TRG_CD_NM": "무순위",
+     "ACP_DTTM": "2027.01.14 10:00 ~ 2027.01.15 17:00",
+     "PZWR_PPR_SBM_ST_DT": "",
+     "SPL_SCD_GUD_FCTS": "",
+     "CTRT_ST_DT": "20270202",
+     "PZWR_PPR_SBM_ED_DT": ""
+    }
+   ],
+   "dsSplScdlNm": [
+    {
+     "RMK": "신청방법",
+     "PZWR_ANC_DT": "당첨자발표일자",
+     "CTRT_ED_DT": "계약체결기간종료일",
+     "HS_SBSC_ACP_TRG_CD_NM": "구분",
+     "ACP_DTTM": "신청일시",
+     "PZWR_PPR_SBM_ST_DT": "당첨자서류제출기간시작일",
+     "SPL_SCD_GUD_FCTS": "공급일정안내사항",
+     "CTRT_ST_DT": "계약체결기간시작일",
+     "PZWR_PPR_SBM_ED_DT": "당첨자서류제출기간종료일"
+    }
+   ]
+  },
+  "status": "공고중",
+  "codes": {
+   "UPP_AIS_TP_CD": "05",
+   "CCR_CNNT_SYS_DS_CD": "02",
+   "SPL_INF_TP_CD": "050",
+   "AIS_TP_CD": "05"
+  },
+  "last_seen_at": "2027-01-01"
+ },
+ "2015122300021245": {
+  "fetched_at": "2026-12-31T06:28:07+09:00",
+  "fetched_status": "공고중",
+  "supply": null,
+  "schedule": {
+   "dsSplScdl": [
+    {
+     "PPR_SBM_OPE_ANC_DT": "2027.01.15",
+     "PPR_ACP_CLSG_DT": "2027.01.20",
+     "PZWR_ANC_DT": "2027.03.31",
+     "CTRT_ED_DT": "2027.05.31",
+     "SBSC_ACP_ST_DT": "2027.01.11",
+     "ACP_DTTM": "2027.01.11 10:00 ~ 2027.01.13 16:10",
+     "HS_VIE_ED_DT": "",
+     "HS_VIE_ST_DT": "",
+     "SBSC_ACP_CLSG_DT": "2027.01.13",
+     "CTRT_ST_DT": "2027.04.01",
+     "PPR_ACP_ST_DT": "2027.01.18"
+    }
+   ],
+   "dsSplScdlNm": [
+    {
+     "PPR_SBM_OPE_ANC_DT": "서류제출대상자발표일",
+     "PPR_ACP_CLSG_DT": "서류접수기간종료일",
+     "PZWR_ANC_DT": "당첨자발표일",
+     "CTRT_ED_DT": "계약기간종료일",
+     "SBSC_ACP_ST_DT": "접수기간시작일",
+     "ACP_DTTM": "접수일시",
+     "HS_VIE_ED_DT": "주택열람기간종료일",
+     "HS_VIE_ST_DT": "주택열람기간시작일",
+     "SBSC_ACP_CLSG_DT": "접수기간종료일",
+     "CTRT_ST_DT": "계약기간시작일",
+     "PPR_ACP_ST_DT": "서류접수기간시작일"
+    }
+   ]
+  },
+  "status": "공고중",
+  "codes": {
+   "UPP_AIS_TP_CD": "13",
+   "CCR_CNNT_SYS_DS_CD": "03",
+   "SPL_INF_TP_CD": "132",
+   "AIS_TP_CD": "26"
+  },
+  "last_seen_at": "2027-01-01"
+ },
+ "2015122300021238": {
+  "fetched_at": "2027-01-01T10:56:44+09:00",
+  "fetched_status": "공고중",
+  "supply": {
+   "dsList01Nm": [
+    {
+     "RFE": "월임대료(원)",
+     "NOW_HSH_CNT": "금회공급 세대수",
+     "HSH_CNT": "세대수",
+     "HTY_NNA": "주택형",
+     "LS_GMY": "임대보증금(원)",
+     "SBD_LGO_NM": "단지명",
+     "DDO_AR": "전용면적(㎡)",
+     "SPL_AR": "공급면적"
+    }
+   ],
+   "dsList01": [
+    {
+     "RFE": "공고문 참조",
+     "NOW_HSH_CNT": "20",
+     "HSH_CNT": "5",
+     "HTY_NNA": "46A-s(주거약자용)",
+     "LS_GMY": "공고문 참조",
+     "SBD_LGO_NM": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "DDO_AR": "46.9",
+     "SPL_AR": "66.5715"
+    },
+    {
+     "RFE": "공고문 참조",
+     "NOW_HSH_CNT": "10",
+     "HSH_CNT": "6",
+     "HTY_NNA": "46B",
+     "LS_GMY": "공고문 참조",
+     "SBD_LGO_NM": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "DDO_AR": "46.75",
+     "SPL_AR": "66.6251"
+    },
+    {
+     "RFE": "공고문 참조",
+     "NOW_HSH_CNT": "20",
+     "HSH_CNT": "5",
+     "HTY_NNA": "55A-s(주거약자용)",
+     "LS_GMY": "공고문 참조",
+     "SBD_LGO_NM": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "DDO_AR": "55.87",
+     "SPL_AR": "79.0289"
+    },
+    {
+     "RFE": "공고문 참조",
+     "NOW_HSH_CNT": "20",
+     "HSH_CNT": "5",
+     "HTY_NNA": "55B-s(주거약자용)",
+     "LS_GMY": "공고문 참조",
+     "SBD_LGO_NM": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "DDO_AR": "55.91",
+     "SPL_AR": "78.6213"
+    },
+    {
+     "RFE": "공고문 참조",
+     "NOW_HSH_CNT": "30",
+     "HSH_CNT": "42",
+     "HTY_NNA": "55D",
+     "LS_GMY": "공고문 참조",
+     "SBD_LGO_NM": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "DDO_AR": "55.75",
+     "SPL_AR": "79.5017"
+    },
+    {
+     "RFE": "공고문 참조",
+     "NOW_HSH_CNT": "20",
+     "HSH_CNT": "5",
+     "HTY_NNA": "55D-s(주거약자용)",
+     "LS_GMY": "공고문 참조",
+     "SBD_LGO_NM": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "DDO_AR": "55.75",
+     "SPL_AR": "79.5017"
+    }
+   ]
+  },
+  "schedule": {
+   "dsSplScdl": [
+    {
+     "PPR_SBM_OPE_ANC_DT": "2027.01.13",
+     "PPR_ACP_CLSG_DT": "2027.01.20",
+     "PZWR_ANC_DT": "2027.04.15",
+     "CTRT_ED_DT": "2027.04.29",
+     "SBD_LGO_NM": "",
+     "SBSC_ACP_ST_DT": "2027.01.05",
+     "ACP_DTTM": "2027.01.05 10:00 ~ 2027.01.07 16:10",
+     "SBSC_ACP_CLSG_DT": "2027.01.07",
+     "CTRT_ST_DT": "2027.04.27",
+     "PPR_ACP_ST_DT": "2027.01.14"
+    }
+   ],
+   "dsSplScdlNm": [
+    {
+     "PPR_SBM_OPE_ANC_DT": "서류제출대상자발표일",
+     "PPR_ACP_CLSG_DT": "서류접수기간종료일",
+     "PZWR_ANC_DT": "당첨자발표일",
+     "CTRT_ED_DT": "계약기간종료일",
+     "SBD_LGO_NM": "단지명",
+     "SBSC_ACP_ST_DT": "접수기간시작일",
+     "ACP_DTTM": "신청일시",
+     "SBSC_ACP_CLSG_DT": "접수기간종료일",
+     "CTRT_ST_DT": "계약기간시작일",
+     "PPR_ACP_ST_DT": "서류접수기간시작일"
+    }
+   ]
+  },
+  "status": "공고중",
+  "codes": {
+   "UPP_AIS_TP_CD": "39",
+   "CCR_CNNT_SYS_DS_CD": "03",
+   "SPL_INF_TP_CD": "063",
+   "AIS_TP_CD": "42"
+  },
+  "last_seen_at": "2027-01-01"
+ }
+}

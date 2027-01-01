@@ -1,0 +1,48 @@
+name: 공고 수집과 배포
+on:
+  schedule:
+    - cron: "17,47 * * * *"   # 30분마다 예약. GitHub가 한 번 건너뛰어도 매시간 조회가 되도록 두 번 겁니다.
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["public/data/**", "**.md"]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: collect
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - name: 자동 테스트
+        if: github.event_name != 'schedule'
+        run: |
+          python -m unittest tests.test_collector
+          node --test tests/calc.test.js
+      - name: 공식 기관 조회
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python -m collector.run || echo "::warning::모든 기관 조회에 실패했습니다. 지난 공고를 유지합니다."
+      - name: 결과 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data
+          git diff --cached --quiet || (git commit -qm "조회 결과 $(TZ=Asia/Seoul date '+%m-%d %H:%M')" && git pull -q --rebase && git push -q)
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: public }
+      - id: deploy
+        uses: actions/deploy-pages@v4

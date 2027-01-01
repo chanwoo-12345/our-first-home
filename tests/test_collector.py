@@ -1,0 +1,252 @@
+import io, json, os, sys, unittest, zipfile
+from unittest import mock
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from collector import attach, build, common, rules, run, sources as S
+from collector.units import table_units
+
+FX = json.load(open(os.path.join(os.path.dirname(__file__), "fixtures/lh_api_20270101.json"), encoding="utf-8"))
+
+
+def lh(pid, title, **kw):
+    c = FX[pid]
+    n = S.notice("LH 청약플러스", "LH", "LH-" + pid, title, S.lh_url({**c["codes"], "PAN_ID": pid}), areaRaw="경기도", posted="2026-12-30", **kw)
+    if c["supply"]:
+        S.lh_apply_supply(n, c["supply"])
+    S.lh_apply_detail(n, c["schedule"])
+    return n
+
+
+def done(*ns):
+    out = [x for x in map(build.finish, build.merge(list(ns))) if x]
+    build.corrections(out)
+    return out
+
+
+class Money(unittest.TestCase):
+    def test_units(self):
+        self.assertEqual(common.won("48,371", 1000), 48_371_000)
+        self.assertEqual(common.won("4,837.1", 10000), 48_371_000)
+        self.assertEqual(common.won("5천", 1000), None)
+        self.assertIsNone(common.won("48,371", None), "단위를 모르면 추측하지 않는다")
+        self.assertIsNone(common.won("공고문 참조", 1))
+
+    def test_table_unit_from_caption(self):
+        rows = [["소재지", "전용면적(㎡)", "임대보증금", "월임대료"], ["화성시 동탄대로 1", "59.9", "52,000", "210"]]
+        self.assertEqual(table_units(rows, "(단위 : 천원)")[0]["deposit"], 52_000_000)
+        self.assertNotIn("deposit", table_units(rows)[0])
+
+    def test_conversion_columns_ignored(self):
+        u = table_units([["주택형", "임대보증금(원)", "최대전환 보증금(원)"], ["26A", "10000000", "99000000"]])[0]
+        self.assertEqual(u["deposit"], 10_000_000)
+
+    def test_two_line_header_and_merged_address(self):
+        rows = [["주소", "면적", "임대조건(천원)", None], [None, "전용(㎡)", "임대보증금(천원)", "월임대료(천원)"], ["경기 화성시 반송동 10", "46", "30,000", "150"], [None, "51", "33,000", "170"]]
+        u = table_units(rows)
+        self.assertEqual([x["deposit"] for x in u], [30_000_000, 33_000_000])
+        self.assertEqual(u[1]["address"], "경기 화성시 반송동 10")
+
+
+class Region(unittest.TestCase):
+    def test_tiers(self):
+        for t, want in {"경기도 화성시 동탄구 반송동 99": "dongtan", "경기도 화성시 오산동 967": "dongtan", "경기도 오산시 오산동 5": "near", "화성병점": "near", "경기도 화성시 봉담읍": "near",
+                        "경기도 수원시 권선구": "extend", "[경기남부] 신혼 매입임대": "gyeonggi", "전남광주통합특별시 북구 오산정길 12": None, "경상북도 구미시": None, "천안역 파크드림": None}.items():
+            self.assertEqual(rules.place_tier(t), want, t)
+
+    def test_south_gyeonggi_is_not_dongtan(self):
+        n = done(S.notice("x", "LH", "1", "[경기남부] 청년 매입임대 예비입주자 모집공고", "", areaRaw="경기도"))[0]
+        self.assertEqual((n["tier"], n["basis"]), ("gyeonggi", "title"))
+
+    def test_address_beats_title(self):
+        n = S.notice("x", "GH", "1", "경기행복주택 입주자 모집공고", "", units=[{"address": "경기도 화성시 동탄대로 12", "supply": 4}, {"address": "경기도 수원시 장안구", "supply": 9}])
+        n = done(n)[0]
+        self.assertEqual((n["tier"], n["basis"], n["unitCount"]), ("dongtan", "address", 4))
+
+
+class Vacancy(unittest.TestCase):
+    def k(self, *a):
+        return rules.vacancy(*a)["kind"]
+
+    def test_kinds(self):
+        self.assertEqual(self.k("신혼 매입임대 예비입주자 모집공고"), "wait")
+        self.assertEqual(self.k("동탄 행복주택 예비입주자 추가모집"), "wait")
+        self.assertEqual(self.k("동탄 행복주택 입주자 추가모집"), "extra")
+        self.assertEqual(self.k("화성동탄2 잔여세대 선착순 동호지정"), "left")
+        self.assertEqual(self.k("아파트 1단지", "APT잔여세대"), "left")
+        self.assertIsNone(self.k("행복주택 최초 입주자 모집공고"))
+
+    def test_immediate_only_with_words(self):
+        self.assertFalse(rules.vacancy("공가 입주자 모집")["immediate"])
+        self.assertTrue(rules.vacancy("공가 입주자 모집", "", "계약 후 즉시 입주 가능한 주택")["immediate"])
+
+
+class RealLH(unittest.TestCase):
+    """2027-01-01 LH 공식 API 실제 응답."""
+    def test_dongtan_found_by_supply_data(self):
+        n = done(lh("0000061218", "C-27블록 오피스텔 분양광고"))[0]  # 제목에 동탄이 없어도
+        self.assertEqual((n["tier"], n["price"], n["unitCount"]), ("dongtan", [386_720_000] * 2, 90))
+
+    def test_schedule_with_time(self):
+        n = lh("2015122300021245", "x")
+        self.assertEqual((n["start"], n["end"], n["announce"], n["contractEnd"]), ("2027-01-11T10:00", "2027-01-13T16:10", "2027-03-31", "2027-05-31"))
+
+    def test_text_money_stays_unknown(self):
+        self.assertIsNone(done(lh("2015122300021238", "수원당수 행복주택 예비입주자 모집공고"))[0]["deposit"])
+
+    def test_wrong_unit_from_agency_is_hidden(self):
+        n = done(S.notice("LH 청약플러스", "LH", "1", "수원당수 B-3블록 공공분양주택", "", units=[{"address": "경기도 수원시", "price": 502_000}]))[0]
+        self.assertIsNone(n["price"])
+        self.assertTrue(n["warn"])
+
+
+LIST = '''<table><tbody><tr><td>1</td><td>매입임대</td><td><a href="javascript:" class="wrtancInfoBtn" data-id1="2015" data-id2="03" data-id3="13" data-id4="26"><span>[경기남부] 신혼 예비입주자 모집공고 <em>2일전</em></span></a></td><td>경기도</td><td></td><td>2026.12.30</td><td>2027.01.13</td><td>공고중</td><td>10</td></tr></tbody></table>'''
+DETAIL = '''<li><strong>접수기간 :</strong> 2027.01.11 10:00 ~ 2027.01.13 16:10</li><li>모집지역 : 경기 군포, 화성</li><li>모집세대</li>
+<table><caption>공급정보 : 지자체명, 주택정보, 공급호수, 모집인원, 신청건수</caption><tbody><tr><td>경기도 화성시</td><td><em>주택정보</em><span>화성병점</span></td><td><em>공급호수</em>16</td><td><em>모집인원</em>50</td><td><em>신청건수</em>0</td></tr></tbody></table>
+<a href="javascript:fileDownLoad('7');">주택목록.xlsx</a>'''
+
+
+class Pages(unittest.TestCase):
+    def test_lh_pages(self):
+        codes, r = next(S.lh_parse_list(LIST))
+        self.assertEqual((codes["PAN_ID"], r["title"], r["end"]), ("2015", "[경기남부] 신혼 예비입주자 모집공고", "2027-01-13"))
+        n = S.notice("LH 청약플러스", "LH", "LH-2015", r["title"], "")
+        S.lh_parse_detail(n, DETAIL)
+        o = done(n)[0]
+        self.assertEqual((o["tier"], o["unitCount"], o["recruit"], o["start"]), ("near", 16, 50, "2027-01-11T10:00"))
+        self.assertIsNone(n["attachments"][0]["url"], "robots가 막은 파일은 받지 않는다")
+
+    def test_portal(self):
+        h = '''<tr><td>LH</td><td>행복주택</td><td>동탄 행복주택 모집공고</td><td>화성시 동탄구</td><td>2026-12-30</td><td>공고중</td><td><a href="javascript:fnLink('https://www.myhome.go.kr/x?pblancId=99&amp;houseSn=1')">바로가기</a></td></tr>'''
+        n = next(S.ggportal_parse(h))
+        self.assertEqual((n["id"], done(n)[0]["tier"]), ("MH-99", "dongtan"))
+
+    def test_robots_block(self):
+        common._robots.pop("https://apply.lh.or.kr", None)
+        with mock.patch.object(common, "_raw", return_value=b"User-agent: *\nDisallow: /lhapply/lhFile.do\n"):
+            self.assertFalse(common.allowed("https://apply.lh.or.kr/lhapply/lhFile.do?fileid=1"))
+            self.assertTrue(common.allowed("https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026"))
+            with self.assertRaises(common.Blocked):
+                common.get("https://apply.lh.or.kr/lhapply/lhFile.do?fileid=1")
+
+
+class Files(unittest.TestCase):
+    ROWS = [["연번", "주소", "전용면적(㎡)", "임대보증금(천원)", "월임대료(원)"], [1, "경기도 화성시 동탄대로 10 101호", 59.8, 52000, 210000]]
+
+    def check(self, units):
+        self.assertEqual((units[0]["deposit"], units[0]["rent"], units[0]["area"]), (52_000_000, 210_000, 59.8))
+        self.assertEqual(rules.place_tier(units[0]["address"]), "dongtan")
+
+    def test_xlsx(self):
+        import openpyxl
+        wb = openpyxl.Workbook()
+        wb.active.append(["공급 주택목록"])
+        for r in self.ROWS:
+            wb.active.append(r)
+        b = io.BytesIO()
+        wb.save(b)
+        self.check(attach.read("목록.xlsx", b.getvalue())[0])
+
+    def test_hwpx(self):
+        cell = lambda i, v: f'<hp:tc><hp:subList><hp:p><hp:run><hp:t>{v}</hp:t></hp:run></hp:p></hp:subList><hp:cellAddr colAddr="{i}" rowAddr="0"/></hp:tc>'
+        t = "".join("<hp:tr>" + "".join(cell(i, v) for i, v in enumerate(r)) + "</hp:tr>" for r in self.ROWS)
+        x = f'<hs:sec xmlns:hs="s" xmlns:hp="p"><hp:p><hp:run><hp:t>예비신혼부부는 입주일 전일까지 혼인신고를 마쳐야 합니다.</hp:t></hp:run></hp:p><hp:p><hp:run><hp:tbl>{t}</hp:tbl></hp:run></hp:p></hs:sec>'
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, "w") as z:
+            z.writestr("Contents/section0.xml", x)
+        units, text = attach.read("공고문.hwpx", b.getvalue())
+        self.check(units)
+        self.assertIn("혼인신고", attach.sentences(text)[0])
+
+    def test_pdf(self):
+        try:
+            from reportlab.pdfbase import pdfmetrics
+            from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+            from reportlab.platypus import SimpleDocTemplate, Table
+        except ImportError:
+            self.skipTest("reportlab 없음")
+        pdfmetrics.registerFont(UnicodeCIDFont("HYSMyeongJo-Medium"))
+        b = io.BytesIO()
+        SimpleDocTemplate(b).build([Table(self.ROWS, style=[("GRID", (0, 0), (-1, -1), 1, "black"), ("FONT", (0, 0), (-1, -1), "HYSMyeongJo-Medium")])])
+        self.check(attach.read("공고문.pdf", b.getvalue())[0])
+
+
+class Flow(unittest.TestCase):
+    def base(self, **kw):
+        n = done(lh("0000061241", "병점복합타운 주복1블록 오피스텔 분양광고"))[0]
+        return {**n, **kw}
+
+    def test_same_notice_merges(self):
+        a = lh("0000061241", "병점복합타운 주복1블록 오피스텔 분양광고")
+        b = S.notice("마이홈포털", "LH", "MH-1", "다른 표기", a["url"], units=[{"address": "경기도 화성시"}])
+        self.assertEqual([s["name"] for s in done(a, b)[0]["sources"]], ["LH 청약플러스", "마이홈포털"])
+
+    def test_change_and_first_seen(self):
+        old = build.combine([], [self.base()], {"LH 청약플러스"}, "2027-01-01T10:00+09:00")
+        new = build.combine(old, [self.base(end="2027-01-20")], {"LH 청약플러스"}, "2027-01-02T10:00+09:00")
+        self.assertEqual(new[0]["firstSeen"], "2027-01-01T10:00+09:00")
+        self.assertEqual(new[0]["changes"][0]["label"], "접수 마감")
+
+    def test_failed_source_keeps_notices(self):
+        at = common.iso_now()
+        old = build.combine([], [self.base(end="2099-01-01")], {"LH 청약플러스"}, at)
+        self.assertTrue(build.combine(old, [], set(), at)[0]["listed"])
+        self.assertFalse(build.combine(old, [], {"LH 청약플러스"}, at)[0]["listed"])
+
+    def test_short_list_drop_is_not_gone(self):
+        at = common.iso_now()
+        n = self.base(end="2099-01-01", sources=[{"name": "경기주거복지포털", "url": ""}])
+        self.assertTrue(build.combine(build.combine([], [n], set(), at), [], {"경기주거복지포털"}, at)[0]["listed"])
+
+    def test_correction_replaces_old(self):
+        a = S.notice("LH 청약플러스", "LH", "LH-1", "시흥거모 A-10블록 공공분양주택 입주자모집공고", "", areaRaw="경기도", posted="2026-12-11", officialStatus="정정공고중")
+        b = S.notice("LH 청약플러스", "LH", "LH-2", "[정정공고] 시흥거모 A-10블록 공공분양주택 입주자모집공고", "", areaRaw="경기도", posted="2026-12-14", officialStatus="접수중")
+        o = {n["id"]: n for n in done(a, b)}
+        self.assertEqual((o["LH-1"]["superseded"], o["LH-2"]["superseded"]), ("LH-2", None))
+
+    def test_cancel_words(self):
+        self.assertTrue(rules.is_cancelled("[취소공고] 행복주택 모집"))
+        self.assertFalse(rules.is_cancelled("서희스타힐스(조합원 취소분)"))
+
+    def test_report_states_and_key_hidden(self):
+        os.environ["DATA_GO_KR_KEY"] = "SECRET123"
+        try:
+            def boom():
+                raise RuntimeError("bad https://x/?k=SECRET123 SECRET123")
+            def nokey():
+                raise S.NoKey("없음")
+            _, r = run.collect([("a", "A", "", lambda: []), ("b", "B", "", boom), ("c", "C", "", nokey)])
+        finally:
+            del os.environ["DATA_GO_KR_KEY"]
+        self.assertEqual([x["state"] for x in r], ["ok", "fail", "nokey"])
+        self.assertEqual((r[0]["count"], r[1]["count"]), (0, None), "실패는 0건이 아니다")
+        self.assertNotIn("SECRET", json.dumps(r))
+
+    def test_full_run_twice(self):
+        """가짜 기관 서버로 실행 전체를 두 번: 새 공고 등장, 기관 장애, 전부 실패."""
+        import tempfile
+        pages, LH2 = {"selectWrtancList.do?mi=1026": LIST, "selectWrtancInfo": DETAIL}, LIST.replace("2015", "2016").replace("[경기남부] 신혼", "화성동탄2 공가 행복주택").replace("예비입주자", "입주자")
+        def fake(url, *a, **k):
+            for key, v in pages.items():
+                if key in url:
+                    return v
+            if "mi=1027" in url and pages:
+                return "<table></table>"
+            raise OSError("연결 실패")
+        rd = lambda d, f: json.load(open(os.path.join(d, f), encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(run, "OUT", d), mock.patch.object(S, "get", fake), mock.patch.dict(os.environ, {"DATA_GO_KR_KEY": ""}), mock.patch("builtins.print"):
+            self.assertEqual(run.main(), 0)
+            st = rd(d, "status.json")
+            self.assertEqual((st["state"], st["sources"][0]["state"], st["sources"][1]["state"], st["sources"][3]["state"]), ("partial", "ok", "fail", "nokey"))
+            self.assertTrue(rd(d, "notices.json")["notices"][0]["baseline"], "첫 수집분은 새로 확인으로 표시하지 않는다")
+            pages["selectWrtancList.do?mi=1026"] = LIST + LH2
+            run.main()
+            ns = {n["id"]: n for n in rd(d, "notices.json")["notices"]}
+            self.assertFalse(ns["LH-2016"]["baseline"])
+            self.assertEqual((ns["LH-2016"]["vacancy"]["kind"], rd(d, "status.json")["history"][-1]["new"]), ("left", 1))
+            pages.clear()
+            self.assertEqual(run.main(), 1)
+            self.assertEqual(rd(d, "status.json")["state"], "fail")
+            self.assertEqual(len(rd(d, "notices.json")["notices"]), 2, "전부 실패해도 지난 공고를 지우지 않는다")
+
+
+if __name__ == "__main__":
+    unittest.main()

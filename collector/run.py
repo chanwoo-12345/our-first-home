@@ -1,0 +1,77 @@
+"""python -m collector.run : 모든 기관을 한 번 조회해 public/data 를 갱신합니다."""
+import os, re, sys, time, urllib.request
+from . import build
+from .common import Blocked, iso_now
+from .sources import SOURCES, NoKey
+
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public", "data")
+
+
+def safe(e):
+    """오류 문구에서 인증키와 주소를 지웁니다."""
+    k = os.environ.get("DATA_GO_KR_KEY") or "\0"
+    return re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:120] or type(e).__name__
+
+
+def collect(sources=SOURCES):
+    raw, report = [], []
+    for sid, name, url, fn in sources:
+        t, r = time.time(), {"id": sid, "name": name, "url": url, "at": iso_now(), "count": None, "note": ""}
+        try:
+            got = fn()
+            got = got if isinstance(got, tuple) else (got, "", False)
+            items, r["note"], part = (got + (False,))[:3]
+            raw += items
+            bad = sum(bool(n["warn"]) for n in items)
+            r.update(state="partial" if part or bad else "ok", count=len(items))
+            if bad:
+                r["note"] += f" · 세부 정보 {bad}건 미확인"
+        except NoKey as e:
+            r.update(state="nokey", note=safe(e))
+        except Blocked as e:
+            r.update(state="fail", note=safe(e))
+        except Exception as e:
+            r.update(state="fail", note=safe(e))
+        r["sec"] = round(time.time() - t, 1)
+        report.append(r)
+        print(f"{name}: {r['state']} {r['count']} {r['note']} ({r['sec']}s)", flush=True)
+    return raw, report
+
+
+def push(new):
+    """선택: ntfy.sh 주제를 등록하면 새 공고를 휴대전화로 알립니다."""
+    topic = os.environ.get("NTFY_TOPIC")
+    if not topic or not new:
+        return
+    label = {"dongtan": "동탄", "near": "인근", "extend": "확장", "gyeonggi": "경기"}
+    body = "\n".join(f"[{label[n['tier']]}] {n['title']}" for n in new[:8])
+    try:
+        urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{topic}", data=body.encode(), headers={"Tags": "house"}), timeout=20)
+    except Exception as e:
+        print("알림 실패:", type(e).__name__)
+
+
+def main():
+    raw, report = collect()
+    at = iso_now()
+    live = [r for r in report if r["state"] in ("ok", "partial")]
+    fresh = [n for n in map(build.finish, build.merge(raw)) if n]
+    build.corrections(fresh)
+    old = build.load(f"{OUT}/notices.json", {"notices": []})["notices"]
+    known = {n["id"] for n in old}
+    notices = build.combine(old, fresh, {r["name"] for r in live if r["state"] == "ok"}, at)
+    state = "ok" if len(live) == len(report) else "partial" if live else "fail"
+    prev = build.load(f"{OUT}/status.json", {})
+    hist = prev.get("history", [])
+    new = [n for n in fresh if n["id"] not in known and not n["baseline"] and n["tier"] in ("dongtan", "near", "extend")]
+    hist.append({"at": at, "state": state, "ok": len(live), "all": len(report), "new": len([n for n in fresh if n["id"] not in known]), "failed": [r["name"] for r in report if r not in live]})
+    build.save(f"{OUT}/status.json", {"at": at, "lastSuccess": at if live else prev.get("lastSuccess"), "state": state, "sources": report, "history": hist[-240:]})
+    if live:  # 전부 실패하면 지난 공고를 그대로 둡니다.
+        build.save(f"{OUT}/notices.json", {"at": at, "notices": notices})
+    push(new)
+    print(f"결과: {state}, 공고 {len(notices)}건, 처음 본 공고 {hist[-1]['new']}건")
+    return 0 if live else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

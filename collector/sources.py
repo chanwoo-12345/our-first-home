@@ -1,0 +1,485 @@
+"""기관별 수집기. 각 함수는 공고 목록을 돌려주고, 실패하면 예외를 냅니다(실패를 0건으로 숨기지 않기 위해)."""
+import html, os, re, urllib.parse
+from datetime import timedelta
+from . import attach
+from .common import Blocked, clean, day, get, get_json, iso_now, now, number, period, tables, won
+from .rules import is_housing, place_tier
+from .units import rows_to_units, table_units
+
+
+class NoKey(Exception):
+    """공공데이터포털 인증키가 아직 없는 상태."""
+
+
+def key():
+    k = (os.environ.get("DATA_GO_KR_KEY") or "").strip()
+    if not k:
+        raise NoKey("공공데이터포털 인증키가 등록되지 않음")
+    return urllib.parse.unquote(k)
+
+
+def notice(src, org, nid, title, url, **kw):
+    n = dict(id=nid, org=org, title=re.sub(r"\s+", " ", html.unescape(title)).strip(), url=url, src=src, typeRaw="", areaRaw="",
+             posted=None, start=None, end=None, officialStatus="", units=[], places=[], moveIn=None, announce=None,
+             contractStart=None, contractEnd=None, docStart=None, docEnd=None, attachments=[], body="", contact="", prevId=None, warn=[])
+    n.update(kw)
+    return n
+
+
+# ================================================================ LH
+LH = "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/"
+LH_API = "https://apis.data.go.kr/B552555/"
+
+
+def lh_url(c, mi=1026):
+    return (f"{LH}selectWrtancInfo.do?panId={c['PAN_ID']}&ccrCnntSysDsCd={c['CCR_CNNT_SYS_DS_CD']}"
+            f"&uppAisTpCd={c['UPP_AIS_TP_CD']}&aisTpCd={c['AIS_TP_CD']}&mi={mi}")
+
+
+def blocks(res):
+    """LH 응답(블록 배열)을 {블록이름: 행 목록}으로 폅니다."""
+    out = {}
+    for part in res if isinstance(res, list) else [res]:
+        for k, v in (part or {}).items():
+            if isinstance(v, list):
+                out.setdefault(k, []).extend(v)
+    return out
+
+
+def lh_labeled(b, prefix):
+    """dsXxx + dsXxxNm(한글 머리글) 쌍을 (머리글, 행)으로. 금액 단위가 머리글에 들어 있습니다."""
+    for k, rows in b.items():
+        if k.startswith(prefix) and not k.endswith("Nm") and rows:
+            names = (b.get(k + "Nm") or [{}])[0]
+            keys = list(dict.fromkeys(list(names) + [x for r in rows for x in r]))
+            yield [names.get(x, x) for x in keys], [[r.get(x) for x in keys] for r in rows]
+
+
+def lh_apply_supply(n, res):
+    for labels, rows in lh_labeled(blocks(res), "dsList"):
+        n["units"] += rows_to_units(labels, rows)
+
+
+def lh_apply_detail(n, res):
+    b = blocks(res)
+    sc = b.get("dsSplScdl") or []
+    spans = []
+    for s in sc:
+        st, en = period(s.get("ACP_DTTM"))
+        st, en = st or day(s.get("SBSC_ACP_ST_DT")), en or day(s.get("SBSC_ACP_CLSG_DT"))
+        if st or en:
+            spans.append((st, en))
+        n["announce"] = n["announce"] or day(s.get("PZWR_ANC_DT"))
+        n["contractStart"] = n["contractStart"] or day(s.get("CTRT_ST_DT"))
+        n["contractEnd"] = n["contractEnd"] or day(s.get("CTRT_ED_DT"))
+        n["docStart"] = n["docStart"] or day(s.get("PPR_ACP_ST_DT") or s.get("PZWR_PPR_SBM_ST_DT"))
+        n["docEnd"] = n["docEnd"] or day(s.get("PPR_ACP_CLSG_DT") or s.get("PZWR_PPR_SBM_ED_DT"))
+    if spans:
+        n["start"] = min((a for a, _ in spans if a), default=None) or n["start"]
+        n["end"] = max((z for _, z in spans if z), default=None) or n["end"]
+    for labels, rows in lh_labeled(b, "dsSbd"):
+        for r in rows:
+            for l, v in zip(labels, r):
+                if v and re.search(r"소재지|주소", str(l)):
+                    n["places"].append(str(v))
+                if v and "입주" in str(l) and not n["moveIn"]:
+                    n["moveIn"] = month(v)
+    for labels, rows in lh_labeled(b, "dsAhfl"):
+        for r in rows:
+            name = next((str(v) for v in r if v and re.search(r"\.(pdf|hwpx?|xlsx?|zip)$", str(v), re.I)), None)
+            link = next((str(v) for v in r if v and str(v).startswith("http")), None)
+            if name:
+                n["attachments"].append({"name": name, "url": link})
+    for k, rows in b.items():
+        if k.startswith("dsEtc") and not k.endswith("Nm"):
+            n["body"] += " " + clean(" ".join(str(v) for r in rows for v in r.values() if v))
+
+
+def month(v):
+    m = re.search(r"(20\d\d)\D{0,2}(\d{1,2})", str(v or ""))
+    return f"{m[1]}-{int(m[2]):02d}" if m and 1 <= int(m[2]) <= 12 else None
+
+
+def lh_api():
+    k, y, got = key(), now().year, {}
+    for upp in ("06", "05", "39", "13"):
+        for st in ("공고중", "접수중", "정정공고중"):
+            page = 1
+            while page <= 20:
+                b = blocks(get_json(LH_API + "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1", {
+                    "ServiceKey": k, "PG_SZ": 100, "PAGE": page, "UPP_AIS_TP_CD": upp, "PAN_SS": st,
+                    "PAN_NT_ST_DT": f"{y - 1}.01.01", "CLSG_DT": f"{y + 1}.12.31"}))
+                rows = b.get("dsList") or []
+                for r in rows:
+                    got[r["PAN_ID"]] = r
+                if not rows or page * 100 >= int(rows[0].get("ALL_CNT") or 0):
+                    break
+                page += 1
+    out = []
+    for r in got.values():
+        if not re.search("경기|전국|외", r.get("CNP_CD_NM") or "") or not is_housing(r["PAN_NM"]):
+            continue
+        url = (r.get("DTL_URL") or lh_url(r)).replace("http://", "https://")
+        n = notice("LH 청약플러스", "LH", "LH-" + r["PAN_ID"], r["PAN_NM"], url, typeRaw=r.get("AIS_TP_CD_NM") or "", areaRaw=r.get("CNP_CD_NM") or "",
+                   posted=day(r.get("PAN_NT_ST_DT")), end=day(r.get("CLSG_DT")), officialStatus=r.get("PAN_SS") or "", contact="LH 콜센터 1600-1004")
+        p = {"serviceKey": k, **{c: r.get(c) for c in ("PAN_ID", "SPL_INF_TP_CD", "CCR_CNNT_SYS_DS_CD", "UPP_AIS_TP_CD", "AIS_TP_CD") if r.get(c)}}
+        for path, fn in (("lhLeaseNoticeSplInfo1/getLeaseNoticeSplInfo1", lh_apply_supply), ("lhLeaseNoticeDtlInfo1/getLeaseNoticeDtlInfo1", lh_apply_detail)):
+            try:
+                fn(n, get_json(LH_API + path, p))
+            except Exception:
+                n["warn"].append("세부 정보 일부를 읽지 못함")
+        out.append(n)
+    return out
+
+
+def lh_parse_list(page):
+    for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
+        m = re.search(r'data-id1="(\d+)"\s+data-id2="(\d*)"\s+data-id3="(\d*)"\s+data-id4="(\d*)"', tr)
+        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)</td>", tr, re.S | re.I)]
+        if m and len(c) >= 8:
+            codes = dict(zip(("PAN_ID", "CCR_CNNT_SYS_DS_CD", "UPP_AIS_TP_CD", "AIS_TP_CD"), m.groups()))
+            yield codes, dict(type=c[1], title=re.sub(r"\s*(\d+일전|NEW)\s*$", "", c[2]), area=c[3], posted=day(c[5]), end=day(c[6]), status=c[7])
+
+
+LBL = r"(지자체명?|주택정보|공급호수|모집인원|신청건수|인터넷청약|주택형|전용면적\S*|금회공급\s*세대수|세대수|임대보증금\S*|월임대료\S*|평균분양가격\S*)"
+
+
+def lh_parse_detail(n, page):
+    """LH 공고 상세 화면. robots가 막은 첨부파일은 내려받지 않고 이름만 보여 줍니다."""
+    t = clean(page)
+    m = re.search(r"접수기간\s*:\s*(20\d\d\.\d\d\.\d\d(?:\s*\d\d:\d\d)?\s*~\s*20\d\d\.\d\d\.\d\d(?:\s*\d\d:\d\d)?)", t)
+    if m:
+        n["start"], n["end"] = period(m[1])
+    for k, pat in (("announce", r"당첨자\s*발표일?\s*:\s*([\d.]+)"),):
+        m = re.search(pat, t)
+        n[k] = day(m[1]) if m else n[k]
+    for a, b, pat in (("contractStart", "contractEnd", r"계약(?:체결)?기간\s*:\s*([\d.]+\s*~\s*[\d.]+)"), ("docStart", "docEnd", r"서류접수기간\s*:\s*([\d.]+\s*~\s*[\d.]+)")):
+        m = re.search(pat, t)
+        if m:
+            n[a], n[b] = period(m[1])
+    m = re.search(r"모집지역\s*:\s*(.{2,120}?)\s*모집세대", t)
+    if m:
+        n["places"] += [("경기 " if "경기" in m[1] else "") + x.strip().replace("경기 ", "") for x in m[1].split(",")]
+    n["places"] += [x.strip() for x in re.findall(r"소재지\s*:?\s*((?:경기|서울|인천)\S*\s+.{4,60}?)(?=\s*(?:전용면적|총\s*세대|난방|입주|지도|$))", t)]
+    m = re.search(r"입주예정월?\s*:?\s*(20\d\d\s*[년.]\s*\d{1,2})", t)
+    n["moveIn"] = month(m[1]) if m else n["moveIn"]
+    for tb in tables(page):
+        cap = tb["caption"]
+        if "지자체명" in cap and "공급호수" in cap:
+            for r in tb["rows"]:
+                v = {}
+                for i, c in enumerate(r):
+                    mm = re.match(LBL + r"\s*(.*)", c)
+                    v[mm[1] if mm else ("지자체명" if i == 0 else str(i))] = mm[2] if mm else c
+                if v.get("지자체명", "") != "합계" and v.get("공급호수"):
+                    n["units"] += rows_to_units(list(v), [list(v.values())])
+        elif "주택형" in cap or any("주택형" in c for r in tb["rows"][:1] for c in r):
+            rows = [[re.sub("^" + LBL + r"\s+(?=\S)", "", c) for c in r] for r in tb["rows"][1:]]
+            n["units"] += table_units([tb["rows"][0]] + rows, cap) if tb["rows"] else []
+    for fid, name in re.findall(r"fileDownLoad\('(\d+)'\)[^>]*>(.*?)</a>", page, re.S):
+        n["attachments"].append({"name": clean(name), "url": None})
+    i = t.find("신청자격")
+    n["body"] = t[i:i + 9000] if i > 0 else ""
+
+
+def lh_web():
+    out, seen = [], 0
+    for mi in (1026, 1027):
+        ref = f"{LH}selectWrtancList.do?mi={mi}"
+        for codes, r in lh_parse_list(get(ref)):
+            seen += 1
+            if not re.search("경기|전국|외", r["area"]) or not is_housing(r["title"]):
+                continue
+            n = notice("LH 청약플러스", "LH", "LH-" + codes["PAN_ID"], r["title"], lh_url(codes, mi), typeRaw=r["type"], areaRaw=r["area"],
+                       posted=r["posted"], end=r["end"], officialStatus=r["status"], contact="LH 콜센터 1600-1004")
+            try:
+                lh_parse_detail(n, get(n["url"], referer=ref))
+            except Exception:
+                n["warn"].append("상세 화면을 읽지 못함")
+            out.append(n)
+    if not seen:
+        raise RuntimeError("목록 화면 구조가 달라져 공고를 읽지 못함")
+    return out
+
+
+def lh():
+    """공식 API 우선, 키가 없거나 오류면 공개 목록 화면."""
+    try:
+        return lh_api(), "공식 API"
+    except Exception as e:
+        return lh_web(), "공개 목록 화면" + ("" if isinstance(e, NoKey) else " (API 오류로 대체)")
+
+
+# ================================================================ GH
+GHA = "https://apply.gh.or.kr"
+
+
+def gh_parse_list(page):
+    for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
+        a = {k: (re.search(rf'data-{k}="([^"]*)"', tr, re.I) or [None, ""])[1] for k in ("previewYn", "pbancNo", "pbancKndCd", "bizTyNm")}
+        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)</td>", tr, re.S | re.I)]
+        if a["pbancNo"] and len(c) >= 8:
+            ds = [x for x in c[4:] if re.fullmatch(r"20\d\d-\d\d-\d\d", x)]
+            st = next((x for x in c[4:] if x in ("공고중", "접수중", "접수마감")), "")
+            yield a, dict(type=c[1], title=c[2], area=c[3], posted=(ds + [None])[0], end=(ds + [None, None])[1], status=st)
+
+
+def gh_parse_detail(n, page):
+    t = clean(page[max(page.find("상세정보"), 0):])
+    m = re.search(r"(?:온라인|인터넷|현장)?\s*(?:접수|신청)\s*기간\s*:?\s*(20\d\d[.\-]\d\d[.\-]\d\d[^~]{0,12}~\s*20\d\d[.\-]\d\d[.\-]\d\d(?:\s*\d\d:\d\d)?)", t)
+    if m:
+        n["start"], n["end"] = period(m[1])
+    m = re.search(r"당첨자\s*발표일?\s*:?\s*(20\d\d[.\-]\d\d[.\-]\d\d)", t)
+    n["announce"] = day(m[1]) if m else None
+    name = ""
+    for tb in tables(page):
+        flat = [c for r in tb["rows"] for c in r]
+        for i, c in enumerate(flat[:-1]):
+            if c == "소재지" and flat[i + 1]:
+                n["places"].append(flat[i + 1])
+            if c == "지구명":
+                name = flat[i + 1]
+            if c.startswith("입주예정"):
+                n["moveIn"] = n["moveIn"] or month(flat[i + 1])
+        got = table_units(tb["rows"], tb["caption"])
+        for u in got:
+            u.setdefault("complex", name)
+            if n["places"]:
+                u.setdefault("address", n["places"][-1])
+        n["units"] += [u for u in got if u.get("type") or u.get("address")]
+    n["attachments"] = [{"name": x.strip(), "url": None} for x in dict.fromkeys(re.findall(r"([^\s>][^<>\n]{2,120}?\.(?:hwpx?|pdf|xlsx?))\s*\(", page))]
+
+
+def gh():
+    out, seen, since = [], 0, (now() - timedelta(days=75)).date().isoformat()
+    for no in ("sr7150", "sr7155"):
+        path = f"{GHA}/sb/sr/{no}/selectPbancRentHouseList.do"
+        for pg in (1, 2, 3):
+            rows = list(gh_parse_list(get(path, {"pageIndex": pg} if pg > 1 else None)))
+            seen += len(rows)
+            for a, r in rows:
+                if (r["posted"] or "9") < since or not is_housing(r["title"]):
+                    continue
+                n = notice("GH 주택청약센터", "GH", "GH-" + a["pbancNo"], r["title"], path, typeRaw=r["type"], areaRaw=f"경기 {r['area']}", posted=r["posted"],
+                           end=r["end"], officialStatus=r["status"], contact="GH 1588-0466", places=[] if r["area"] in ("경기도", "") else [f"경기 {r['area']}"])
+                try:
+                    gh_parse_detail(n, get(f"{GHA}/sb/sr/{no}/selectPbancDetailView.do", {**a, "previewYn": a["previewYn"] or "N", "pageIndex": 1}, referer=path))
+                except Exception:
+                    n["warn"].append("상세 화면을 읽지 못함")
+                out.append(n)
+            if not rows or all((r["posted"] or "9") < since for _, r in rows):
+                break
+    if not seen:
+        raise RuntimeError("목록 화면 구조가 달라져 공고를 읽지 못함")
+    return out
+
+
+GHB = "https://www.gh.or.kr/gh/announcement-of-salerental001.do"
+
+
+def read_attachments(n, limit=4):
+    """주택목록(엑셀) → 공고문(pdf·hwpx·hwp) 순으로 읽어 주소·금액·혼인 관련 문장을 보탭니다."""
+    order = sorted((a for a in n["attachments"] if a["url"]), key=lambda a: (not re.search("목록|내역|현황", a["name"]), not re.search(r"xlsx?$", a["name"], re.I), not re.search(r"(pdf|hwpx)$", a["name"], re.I)))
+    for a in order[:limit]:
+        if re.search(r"서식|양식|동의서|위임장|팸플릿|카탈로그", a["name"]):
+            continue
+        try:
+            units, text = attach.read(a["name"], get(a["url"], binary=True, timeout=90))
+            have = {(u.get("address"), u.get("type"), u.get("unitNo"), u.get("area")) for u in n["units"]}
+            n["units"] += [u for u in units if (u.get("address"), u.get("type"), u.get("unitNo"), u.get("area")) not in have]
+            n["body"] += "\n" + text[:60000]
+            a["read"] = f"읽음 · 주택 {len(units)}줄"
+        except Blocked:
+            a["read"] = "기관 정책상 자동 열람 불가"
+        except Exception as e:
+            a["read"] = "읽지 못함: " + str(e)[:40]
+
+
+def links(page, base):
+    for href, inner in re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', page, re.S | re.I):
+        m = re.search(r"([^\n<>]+\.(?:pdf|hwpx|hwp|xlsx|xls))", clean(inner), re.I)
+        if m and not href.lower().startswith("javascript"):
+            yield {"name": m[1].strip(), "url": urllib.parse.urljoin(base, html.unescape(href))}
+
+
+def gh_board():
+    page, out, seen, since = get(GHB + "?articleLimit=50&article.offset=0"), [], 0, (now() - timedelta(days=60)).date().isoformat()
+    for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
+        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)</td>", tr, re.S | re.I)]
+        m = re.search(r'href="([^"]*articleNo=(\d+)[^"]*)"', tr)
+        if len(c) < 5 or not m:
+            continue
+        seen += 1
+        posted = day(c[4])
+        if c[1] != "주택" or not is_housing(c[2]) or (posted or "9") < since:
+            continue
+        url = urllib.parse.urljoin(GHB, html.unescape(m[1]))
+        n = notice("GH 공사 게시판", "GH", "GHB-" + m[2], c[2], url, areaRaw="경기", posted=posted, contact="GH 1588-0466")
+        try:
+            d = get(url, referer=GHB)
+            n["attachments"] = list(links(d, url))
+            read_attachments(n)
+            m2 = re.search(r"(?:접수|신청)\s*기간\s*[:：]?\s*(20\d\d\s*[.\-]\s*\d+\s*[.\-]\s*\d+[^~]{0,20}~\s*20\d\d\s*[.\-]\s*\d+\s*[.\-]\s*\d+)", clean(d))
+            if m2:
+                n["start"], n["end"] = period(m2[1])
+        except Exception:
+            n["warn"].append("게시글을 읽지 못함")
+        out.append(n)
+    if not seen:
+        raise RuntimeError("게시판 구조가 달라져 글을 읽지 못함")
+    return out
+
+
+# ================================================================ 마이홈 (국토교통부 API)
+def myhome_items(items, kind):
+    g = {}
+    for it in items:
+        g.setdefault(str(it.get("pblancId")), []).append(it)
+    for pid, rows in g.items():
+        a = rows[0]
+        if not is_housing(a.get("pblancNm") or ""):
+            continue
+        n = notice("마이홈포털", a.get("suplyInsttNm") or "공급기관 미확인", f"MH-{pid}", a["pblancNm"], (a.get("url") or a.get("pcUrl") or "").replace("http://", "https://"),
+                   typeRaw=a.get("suplyTyNm") or a.get("houseTyNm") or "", areaRaw=a.get("brtcNm") or "", posted=day(a.get("rcritPblancDe")), start=day(a.get("beginDe")),
+                   end=day(a.get("endDe")), officialStatus=a.get("sttusNm") or "", announce=day(a.get("przwnerPresnatnDe")), contact=clean(a.get("refrnc") or ""), prevId=a.get("beforePblancId") or None)
+        n["altUrl"] = a.get("pcUrl")
+        for r in rows:
+            u = {"address": r.get("fullAdres") or f"{r.get('brtcNm') or ''} {r.get('signguNm') or ''}".strip(), "complex": r.get("hsmpNm") or None,
+                 "supply": number(r.get("sumSuplyCo")) or None, "deposit": won(r.get("rentGtn"), 1), "rent": won(r.get("mtRntchrg"), 1)}
+            if kind == "ltRsdtRcritNtcList":
+                u.pop("deposit"), u.pop("rent")
+            n["units"].append({k: v for k, v in u.items() if v})
+        yield n
+
+
+def myhome():
+    k, out = key(), []
+    for op in ("rsdtRcritNtcList", "ltRsdtRcritNtcList"):
+        items, page = [], 1
+        while page <= 20:
+            r = get_json("https://apis.data.go.kr/1613000/HWSPR02/" + op, {"serviceKey": k, "brtcCode": "41", "numOfRows": 100, "pageNo": page})["response"]
+            if r["header"]["resultCode"] != "00":
+                raise RuntimeError(r["header"].get("resultMsg") or "응답 오류")
+            b = r["body"].get("item") or []
+            b = [b] if isinstance(b, dict) else b
+            items += b
+            if not b or len(items) >= int(r["body"].get("totalCount") or 0):
+                break
+            page += 1
+        out += myhome_items(items, op)
+    return out
+
+
+# ================================================================ 청약홈 (한국부동산원 API)
+AH = "https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/"
+AH_OPS = {"getAPTLttotPblancDetail": ("getAPTLttotPblancMdl", ""), "getRemndrLttotPblancDetail": ("getRemndrLttotPblancMdl", "무순위·잔여세대"),
+          "getUrbtyOfctlLttotPblancDetail": ("getUrbtyOfctlLttotPblancMdl", ""), "getPblPvtRentLttotPblancDetail": ("getPblPvtRentLttotPblancMdl", "공공지원 민간임대"),
+          "getOPTLttotPblancDetail": ("getOPTLttotPblancMdl", "임의공급(선착순)")}
+
+
+def applyhome_notice(r, label):
+    f = lambda *ks: next((day(r.get(k)) for k in ks if day(r.get(k))), None)
+    # 주택구분은 무순위(04)와 계약취소(06)를 나눠 그대로 보여 줍니다.
+    raw = " ".join(x for x in (r.get("HOUSE_SECD_NM"), r.get("HOUSE_DTL_SECD_NM"), label) if x)
+    n = notice("청약홈", r.get("BSNS_MBY_NM") or "사업주체 미확인", f"AH-{r.get('HOUSE_MANAGE_NO')}-{r.get('PBLANC_NO')}", r.get("HOUSE_NM") or "", r.get("PBLANC_URL") or "https://www.applyhome.co.kr",
+               typeRaw=raw, areaRaw=r.get("SUBSCRPT_AREA_CODE_NM") or "", posted=f("RCRIT_PBLANC_DE"), start=f("SPSPLY_RCEPT_BGNDE", "RCEPT_BGNDE", "SUBSCRPT_RCEPT_BGNDE", "GNRL_RCEPT_BGNDE"),
+               end=f("RCEPT_ENDDE", "SUBSCRPT_RCEPT_ENDDE", "GNRL_RCEPT_ENDDE", "GNRL_RNK2_ETC_AREA_ENDDE"), announce=f("PRZWNER_PRESNATN_DE"), contractStart=f("CNTRCT_CNCLS_BGNDE"),
+               contractEnd=f("CNTRCT_CNCLS_ENDDE"), moveIn=month(r.get("MVN_PREARNGE_YM")), places=[r["HSSPLY_ADRES"]] if r.get("HSSPLY_ADRES") else [], contact=r.get("MDHS_TELNO") or "")
+    return n
+
+
+def applyhome_models(n, rows):
+    addr = n["places"][0] if n["places"] else None
+    for m in rows:
+        # 공급금액은 청약홈 명세상 만원 단위입니다. 임대 공고의 금액 항목은 뜻이 달라 쓰지 않습니다.
+        sale = "임대" not in n["typeRaw"]
+        u = {"address": addr, "type": m.get("HOUSE_TY") or m.get("TP"), "area": number(re.sub(r"[A-Za-z].*$", "", str(m.get("EXCLUSE_AR") or m.get("HOUSE_TY") or "")) or None),
+             "supply": (number(m.get("SUPLY_HSHLDCO")) or 0) + (number(m.get("SPSPLY_HSHLDCO")) or 0) or None,
+             "price": won(m.get("LTTOT_TOP_AMOUNT") or m.get("SUPLY_AMOUNT"), 10000) if sale else None}
+        if u["area"] and not 9 <= u["area"] <= 300:
+            u["area"] = None
+        n["units"].append({k: v for k, v in u.items() if v})
+
+
+def applyhome():
+    k, out, fails = key(), [], []
+    since = (now() - timedelta(days=60)).date().isoformat()
+    for op, (mdl, label) in AH_OPS.items():
+        try:
+            page, rows = 1, []
+            while page <= 20:
+                d = get_json(AH + op, {"serviceKey": k, "page": page, "perPage": 100, "cond[RCRIT_PBLANC_DE::GTE]": since})
+                rows += d.get("data") or []
+                if not d.get("data") or len(rows) >= int(d.get("matchCount") or 0):
+                    break
+                page += 1
+        except Exception as e:
+            fails.append(op)
+            continue
+        for r in rows:
+            n = applyhome_notice(r, label)
+            if not place_tier(" ".join(n["places"])):
+                continue
+            try:
+                applyhome_models(n, get_json(AH + mdl, {"serviceKey": k, "page": 1, "perPage": 100, "cond[HOUSE_MANAGE_NO::EQ]": r["HOUSE_MANAGE_NO"], "cond[PBLANC_NO::EQ]": r["PBLANC_NO"]}).get("data") or [])
+            except Exception:
+                n["warn"].append("주택형별 금액을 읽지 못함")
+            out.append(n)
+    if len(fails) == len(AH_OPS):
+        raise RuntimeError("청약홈 API 전체 응답 실패")
+    return out, "공식 API" + (f" · {len(fails)}개 항목 실패" if fails else ""), bool(fails)
+
+
+# ================================================================ 경기주거복지포털 (경기도)
+GGP = "https://housing.gg.go.kr/board/20080700000001/list"
+
+
+def ggportal_parse(page):
+    for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
+        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)</td>", tr, re.S | re.I)]
+        if len(c) < 6 or not day(c[4]):
+            continue
+        m = re.search(r"fnLink\('([^']+)'\)", html.unescape(tr))
+        url = m[1] if m else GGP
+        pid = re.search(r"pblancId=(\d+)", url)
+        yield notice("경기주거복지포털", c[0], f"MH-{pid[1]}" if pid else "GG-" + re.sub(r"\W", "", c[4] + c[2])[:60], c[2], url, typeRaw=c[1], areaRaw="경기 " + c[3],
+                     posted=day(c[4]), officialStatus=c[5], places=[] if "전체" in c[3] else ["경기 " + c[3]])
+
+
+def ggportal():
+    got = list(ggportal_parse(get(GGP)))
+    if not got:
+        raise RuntimeError("목록 화면 구조가 달라져 공고를 읽지 못함")
+    return [n for n in got if is_housing(n["title"])], "최신 10건 목록"
+
+
+# ================================================================ 화성시
+HS = "https://www.hscity.go.kr/www/user/bbs/"
+
+
+def hscity_parse(page):
+    for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
+        m = re.search(r"(?:q_bbscttSn=|['\"])(20\d{15,18})", tr)
+        t = re.search(r"<a\b[^>]*>(.*?)</a>", tr, re.S | re.I)
+        d = re.search(r"20\d\d-\d\d-\d\d", clean(tr))
+        if m and t and d:
+            yield m[1], clean(t[1]), d[0]
+
+
+def hscity():
+    rows, out = [], []
+    for pg in (1, 2, 3):
+        rows += list(hscity_parse(get(f"{HS}BD_selectBbsList.do?q_bbsCode=1019&q_currPage={pg}")))
+    if not rows:
+        raise RuntimeError("게시판 구조가 달라져 글을 읽지 못함")
+    for sn, title, d in dict((r[0], r) for r in rows).values():
+        if re.search(r"(주택|임대|청약|입주자|전세|월세).*(모집|공급|지원)", title) and is_housing(title):
+            out.append(notice("화성시 시정알림", "화성시", "HS-" + sn, title, f"{HS}BD_selectBbs.do?q_bbsCode=1019&q_bbscttSn={sn}", areaRaw="경기 화성시", posted=d))
+    return out, "최근 3쪽에서 주택 관련 글만"
+
+
+SOURCES = [
+    ("lh", "LH 청약플러스", "https://apply.lh.or.kr", lh), ("gh", "GH 주택청약센터", GHA, gh), ("ghboard", "GH 공사 게시판", GHB, gh_board),
+    ("myhome", "마이홈포털", "https://www.myhome.go.kr", myhome), ("applyhome", "청약홈", "https://www.applyhome.co.kr", applyhome),
+    ("ggportal", "경기주거복지포털", GGP, ggportal), ("hscity", "화성시 시정알림", HS + "BD_selectBbsList.do?q_bbsCode=1019", hscity),
+]

@@ -1,0 +1,175 @@
+"""공통 도구: 시간, 날짜·금액 변환, HTTP(재시도·robots 확인), HTML 표 읽기."""
+import html, http.cookiejar, json, re, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
+from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
+
+KST = timezone(timedelta(hours=9))
+UA = "Mozilla/5.0 (compatible; our-first-home/1.0; public housing notice reader)"
+
+
+def now():
+    return datetime.now(KST)
+
+
+def iso_now():
+    return now().isoformat(timespec="minutes")
+
+
+# ---------------------------------------------------------------- 날짜·금액
+def day(v):
+    """20270111 / 2027.01.11 / 2027-01-11 → 2027-01-11. 읽을 수 없으면 None."""
+    m = re.search(r"(20\d\d)\s*[.\-/년]?\s*(\d{1,2})\s*[.\-/월]?\s*(\d{1,2})(?!\d)", str(v or ""))
+    if not m:
+        return None
+    try:
+        return datetime(*map(int, m.groups())).date().isoformat()
+    except ValueError:
+        return None
+
+
+def period(v):
+    """'2027.01.11 10:00 ~ 2027.01.13 16:10' → (시작, 마감). 시각이 있으면 함께 보관."""
+    out = []
+    for part in re.split(r"[~∼～]", str(v or ""))[:2]:
+        d = day(part)
+        t = re.search(r"\b(\d{1,2}):(\d{2})", part)
+        out.append(f"{d}T{int(t[1]):02d}:{t[2]}" if d and t else d)
+    return (out + [None, None])[:2]
+
+
+UNITS = {"원": 1, "천원": 1000, "만원": 10000, "백만원": 1000000, "억원": 100000000}
+
+
+def unit_of(label):
+    """머리글의 괄호에서 금액 단위를 찾습니다. 단위 표기가 없으면 None(추측 금지)."""
+    m = re.search(r"(백만원|천원|만원|억원|원)", re.sub(r"\s", "", str(label or "")))
+    return UNITS[m[1]] if m else None
+
+
+def won(value, unit):
+    """표의 금액을 원으로 바꿉니다. 단위를 모르거나 숫자가 아니면 None."""
+    s = re.sub(r"[,\s]", "", str(value if value is not None else ""))
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)(백만원|천원|만원|억원|원)?", s)
+    if not m:
+        return None
+    mul = UNITS[m[2]] if m[2] else unit
+    n = float(m[1])
+    return int(round(n * mul)) if mul and n > 0 else None
+
+
+def number(v):
+    m = re.fullmatch(r"\s*([\d,]+(?:\.\d+)?)\s*(?:호|세대|명|㎡|m²)?\s*", str(v if v is not None else ""))
+    if not m:
+        return None
+    n = float(m[1].replace(",", ""))
+    return int(n) if n == int(n) else n
+
+
+# ---------------------------------------------------------------- HTTP
+class Blocked(Exception):
+    """robots.txt가 자동 접근을 허용하지 않는 주소."""
+
+
+_jar = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+_robots = {}
+API_HOSTS = ("apis.data.go.kr", "api.odcloud.kr")  # 신청해서 쓰는 공식 API
+
+
+def _raw(url, data=None, referer=None, timeout=40):
+    h = {"User-Agent": UA, "Accept-Language": "ko"}
+    if referer:
+        h["Referer"] = referer
+    body = urllib.parse.urlencode(data).encode() if data is not None else None
+    with _jar.open(urllib.request.Request(url, data=body, headers=h), timeout=timeout) as r:
+        return r.read()
+
+
+def allowed(url):
+    u = urllib.parse.urlsplit(url)
+    if u.hostname in API_HOSTS:
+        return True
+    host = f"{u.scheme}://{u.netloc}"
+    if host not in _robots:
+        rp = urllib.robotparser.RobotFileParser()
+        try:
+            rp.parse(_raw(host + "/robots.txt", timeout=20).decode("utf-8", "replace").splitlines())
+        except urllib.error.HTTPError as e:
+            rp.allow_all = e.code < 500
+            rp.disallow_all = e.code >= 500
+        except Exception:
+            rp.disallow_all = True
+        _robots[host] = rp
+    return _robots[host].can_fetch(UA, url)
+
+
+def get(url, data=None, referer=None, tries=3, timeout=40, binary=False):
+    if not allowed(url):
+        raise Blocked("robots.txt가 자동 접근을 허용하지 않음")
+    for i in range(tries):
+        try:
+            b = _raw(url, data, referer, timeout)
+            time.sleep(0.4)  # 기관 서버 부담을 줄이기 위한 간격
+            return b if binary else b.decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code < 500 and e.code != 429 or i == tries - 1:
+                raise
+        except Exception:
+            if i == tries - 1:
+                raise
+        time.sleep(2 * (i + 1))
+
+
+def get_json(url, params, **kw):
+    text = get(url + "?" + urllib.parse.urlencode(params), **kw)
+    try:
+        return json.loads(text)
+    except ValueError:
+        # 인증키 오류는 XML로 옵니다. 키가 섞이지 않게 메시지만 꺼냅니다.
+        m = re.search(r"<(?:returnAuthMsg|errMsg)>([^<]+)", text)
+        raise RuntimeError("API 응답 오류: " + (m[1] if m else "JSON이 아닌 응답"))
+
+
+# ---------------------------------------------------------------- HTML
+def clean(s):
+    s = re.sub(r"<(script|style)\b.*?</\1>", " ", s or "", flags=re.S | re.I)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+class _Tables(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tables, self.stack, self.cell, self.cap = [], [], None, None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.stack.append({"caption": "", "rows": []})
+        elif tag == "caption":
+            self.cap = []
+        elif tag == "tr" and self.stack:
+            self.stack[-1]["rows"].append([])
+        elif tag in ("td", "th") and self.stack:
+            self.cell = []
+
+    def handle_data(self, d):
+        if self.cell is not None:
+            self.cell.append(d)
+        elif self.cap is not None:
+            self.cap.append(d)
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.cell is not None and self.stack:
+            if not self.stack[-1]["rows"]:
+                self.stack[-1]["rows"].append([])
+            self.stack[-1]["rows"][-1].append(re.sub(r"\s+", " ", " ".join(self.cell)).strip())
+            self.cell = None
+        elif tag == "caption" and self.cap is not None and self.stack:
+            self.stack[-1]["caption"] = re.sub(r"\s+", " ", " ".join(self.cap)).strip()
+            self.cap = None
+        elif tag == "table" and self.stack:
+            self.tables.append(self.stack.pop())
+
+
+def tables(page):
+    p = _Tables()
+    p.feed(page)
+    return p.tables

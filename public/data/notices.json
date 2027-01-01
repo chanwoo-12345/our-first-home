@@ -1,0 +1,3982 @@
+{
+ "at": "2027-01-01T20:05+09:00",
+ "notices": [
+  {
+   "id": "LH-0000061218",
+   "org": "LH",
+   "title": "화성동탄2 C-27블록 오피스텔 분양광고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061218&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
+   "posted": "2026-12-10",
+   "start": "2026-12-16T10:00",
+   "end": "2026-12-17T17:00",
+   "officialStatus": "접수중",
+   "moveIn": null,
+   "announce": "2026-12-22",
+   "contractStart": "2027-01-12",
+   "contractEnd": "2027-01-13",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "officetel",
+   "tier": "dongtan",
+   "basis": "address",
+   "basisText": "화성동탄2 C-27",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "area": 59.63,
+     "complex": "화성동탄2 C-27",
+     "supply": 90,
+     "type": "59.6300A",
+     "price": 386720000,
+     "total": 90,
+     "tier": "dongtan"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 90,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    386720000,
+    386720000
+   ],
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061218&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-10T00:00+09:00",
+   "checked": "2026-12-16T18:31+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-0000061220",
+   "org": "LH",
+   "title": "시흥거모 A-10블록 공공분양주택 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061220&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
+   "posted": "2026-12-11",
+   "start": "2026-12-21T10:00",
+   "end": "2027-01-05T17:00",
+   "officialStatus": "정정공고중",
+   "moveIn": "2030-04",
+   "announce": "2027-01-15",
+   "contractStart": "2027-04-06",
+   "contractEnd": "2027-04-08",
+   "docStart": "2027-01-22",
+   "docEnd": "2027-01-26",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "시흥거모(공공주택) A10",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "area": 51.97,
+     "complex": "시흥거모(공공주택) A10",
+     "supply": 56,
+     "type": "51.0000A",
+     "price": 398604000,
+     "total": 56,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 59.83,
+     "complex": "시흥거모(공공주택) A10",
+     "supply": 127,
+     "type": "59.0000A",
+     "price": 461839000,
+     "total": 127,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 59.73,
+     "complex": "시흥거모(공공주택) A10",
+     "supply": 118,
+     "type": "59.0000B",
+     "price": 463370000,
+     "total": 118,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 301,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    398604000,
+    463370000
+   ],
+   "places": [
+    "경기도 시흥시 거모동, 군자동 일원 시흥거모 공공주택지구내 A-10블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061220&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    },
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000644&pblancNo=2026000644"
+    },
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061220&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": "LH-0000061230",
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-11T00:00+09:00",
+   "checked": "2027-01-01T10:56+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-0000061221",
+   "org": "LH",
+   "title": "의정부법조타운 S3블록 공공분양주택 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061221&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
+   "posted": "2026-12-04",
+   "start": "2026-12-15T10:00",
+   "end": "2026-12-18T17:00",
+   "officialStatus": "정정공고중",
+   "moveIn": "2030-01",
+   "announce": "2027-01-05",
+   "contractStart": "2027-03-25",
+   "contractEnd": "2027-03-31",
+   "docStart": "2027-01-11",
+   "docEnd": "2027-01-16",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "의정부법조타운 S-3BL S3",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "area": 59.97,
+     "complex": "의정부법조타운 S-3BL S3",
+     "supply": 269,
+     "type": "59.0000A",
+     "price": 443890000,
+     "total": 269,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 59.92,
+     "complex": "의정부법조타운 S-3BL S3",
+     "supply": 143,
+     "type": "59.0000B",
+     "price": 442916000,
+     "total": 143,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 81.85,
+     "complex": "의정부법조타운 S-3BL S3",
+     "supply": 86,
+     "type": "81.0000A",
+     "price": 586141000,
+     "total": 86,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 81.88,
+     "complex": "의정부법조타운 S-3BL S3",
+     "supply": 46,
+     "type": "81.0000B",
+     "price": 586841000,
+     "total": 46,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 544,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    442916000,
+    586841000
+   ],
+   "places": [
+    "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061221&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    },
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000617&pblancNo=2026000617"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": "LH-0000061232",
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-04T00:00+09:00",
+   "checked": "2026-12-16T08:26+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-0000061222",
+   "org": "LH",
+   "title": "의정부법조타운 S1블록 공공분양주택 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061222&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
+   "posted": "2026-12-04",
+   "start": "2026-12-15T10:00",
+   "end": "2026-12-18T17:00",
+   "officialStatus": "정정공고중",
+   "moveIn": "2030-08",
+   "announce": "2027-01-06",
+   "contractStart": "2027-03-25",
+   "contractEnd": "2027-03-31",
+   "docStart": "2027-01-11",
+   "docEnd": "2027-01-16",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "의정부법조타운 S-1BL S1",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "area": 59.97,
+     "complex": "의정부법조타운 S-1BL S1",
+     "supply": 193,
+     "type": "59.0000A",
+     "price": 442776000,
+     "total": 193,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 59.92,
+     "complex": "의정부법조타운 S-1BL S1",
+     "supply": 73,
+     "type": "59.0000B",
+     "price": 443631000,
+     "total": 73,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 74.9,
+     "complex": "의정부법조타운 S-1BL S1",
+     "supply": 38,
+     "type": "74.0000A",
+     "price": 537026000,
+     "total": 38,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 84.97,
+     "complex": "의정부법조타운 S-1BL S1",
+     "supply": 50,
+     "type": "84.0000A",
+     "price": 609226000,
+     "total": 50,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 354,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    442776000,
+    609226000
+   ],
+   "places": [
+    "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061222&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    },
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000621&pblancNo=2026000621"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": "LH-0000061233",
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-04T00:00+09:00",
+   "checked": "2026-12-17T10:49+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-0000061230",
+   "org": "LH",
+   "title": "[정정공고]시흥거모 A-10블록 공공분양주택 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061230&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
+   "posted": "2026-12-14",
+   "start": "2026-12-21T10:00",
+   "end": "2027-01-05T17:00",
+   "officialStatus": "접수중",
+   "moveIn": null,
+   "announce": "2027-01-15",
+   "contractStart": "2027-04-06",
+   "contractEnd": "2027-04-08",
+   "docStart": "2027-01-22",
+   "docEnd": "2027-01-26",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": "1533",
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "시흥거모(공공주택) A10",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "area": 51.97,
+     "complex": "시흥거모(공공주택) A10",
+     "supply": 56,
+     "type": "51.0000A",
+     "price": 398604000,
+     "total": 56,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 59.83,
+     "complex": "시흥거모(공공주택) A10",
+     "supply": 127,
+     "type": "59.0000A",
+     "price": 461839000,
+     "total": 127,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 59.73,
+     "complex": "시흥거모(공공주택) A10",
+     "supply": 118,
+     "type": "59.0000B",
+     "price": 463370000,
+     "total": 118,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 301,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    398604000,
+    463370000
+   ],
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061230&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    },
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061230&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": true,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-14T00:00+09:00",
+   "checked": "2027-01-01T10:56+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-0000061232",
+   "org": "LH",
+   "title": "[정정공고]의정부법조타운 S3블록 공공분양주택 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061232&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
+   "posted": "2026-12-14",
+   "start": "2026-12-15T10:00",
+   "end": "2026-12-18T17:00",
+   "officialStatus": "접수중",
+   "moveIn": null,
+   "announce": "2027-01-05",
+   "contractStart": "2027-03-25",
+   "contractEnd": "2027-03-31",
+   "docStart": "2027-01-11",
+   "docEnd": "2027-01-16",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "의정부법조타운 S-3BL S3",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "area": 59.97,
+     "complex": "의정부법조타운 S-3BL S3",
+     "supply": 269,
+     "type": "59.0000A",
+     "price": 443890000,
+     "total": 269,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 59.92,
+     "complex": "의정부법조타운 S-3BL S3",
+     "supply": 143,
+     "type": "59.0000B",
+     "price": 442916000,
+     "total": 143,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 81.85,
+     "complex": "의정부법조타운 S-3BL S3",
+     "supply": 86,
+     "type": "81.0000A",
+     "price": 586141000,
+     "total": 86,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 81.88,
+     "complex": "의정부법조타운 S-3BL S3",
+     "supply": 46,
+     "type": "81.0000B",
+     "price": 586841000,
+     "total": 46,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 544,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    442916000,
+    586841000
+   ],
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061232&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": true,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-14T00:00+09:00",
+   "checked": "2026-12-16T00:29+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-0000061233",
+   "org": "LH",
+   "title": "[정정공고]의정부법조타운 S1블록 공공분양주택 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061233&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
+   "posted": "2026-12-14",
+   "start": "2026-12-15T10:00",
+   "end": "2026-12-18T17:00",
+   "officialStatus": "접수중",
+   "moveIn": null,
+   "announce": "2027-01-06",
+   "contractStart": "2027-03-25",
+   "contractEnd": "2027-03-31",
+   "docStart": "2027-01-11",
+   "docEnd": "2027-01-16",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "의정부법조타운 S-1BL S1",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "area": 59.97,
+     "complex": "의정부법조타운 S-1BL S1",
+     "supply": 193,
+     "type": "59.0000A",
+     "price": 442776000,
+     "total": 193,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 59.92,
+     "complex": "의정부법조타운 S-1BL S1",
+     "supply": 73,
+     "type": "59.0000B",
+     "price": 443631000,
+     "total": 73,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 74.9,
+     "complex": "의정부법조타운 S-1BL S1",
+     "supply": 38,
+     "type": "74.0000A",
+     "price": 537026000,
+     "total": 38,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 84.97,
+     "complex": "의정부법조타운 S-1BL S1",
+     "supply": 50,
+     "type": "84.0000A",
+     "price": 609226000,
+     "total": 50,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 354,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    442776000,
+    609226000
+   ],
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061233&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": true,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-14T00:00+09:00",
+   "checked": "2026-12-16T08:26+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-0000061235",
+   "org": "LH",
+   "title": "수원당수 B-3블록 공공분양주택 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061235&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
+   "posted": "2026-12-18",
+   "start": "2026-12-28T10:00",
+   "end": "2026-12-30T17:00",
+   "officialStatus": "정정공고중",
+   "moveIn": "2029-07",
+   "announce": "2027-01-14",
+   "contractStart": "2027-04-06",
+   "contractEnd": "2027-04-09",
+   "docStart": "2027-01-21",
+   "docEnd": "2027-01-26",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "수원당수 B3",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "area": 59.98,
+     "complex": "수원당수 B3",
+     "supply": 146,
+     "type": "59.0000A",
+     "total": 146,
+     "tier": "extend"
+    },
+    {
+     "area": 74.95,
+     "complex": "수원당수 B3",
+     "supply": 150,
+     "type": "74.0000A",
+     "total": 150,
+     "tier": "extend"
+    },
+    {
+     "area": 84.77,
+     "complex": "수원당수 B3",
+     "supply": 98,
+     "type": "84.0000A",
+     "total": 98,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 394,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 수원시 권선구 금곡동, 당수동 일원 수원당수 공공주택지구 내 B-3블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061235&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    },
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000648&pblancNo=2026000648"
+    },
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061235&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    }
+   ],
+   "warn": [
+    "원문의 금액 단위가 이상해 표시하지 않음"
+   ],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": "LH-0000061239",
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-18T00:00+09:00",
+   "checked": "2026-12-28T20:50+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-0000061239",
+   "org": "LH",
+   "title": "[정정공고]수원당수 B-3블록 공공분양주택 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061239&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
+   "posted": "2026-12-22",
+   "start": "2026-12-28T10:00",
+   "end": "2026-12-30T17:00",
+   "officialStatus": "접수중",
+   "moveIn": null,
+   "announce": "2027-01-14",
+   "contractStart": "2027-04-06",
+   "contractEnd": "2027-04-09",
+   "docStart": "2027-01-21",
+   "docEnd": "2027-01-26",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": "1538",
+   "type": "public_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "수원당수 B3",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "area": 59.98,
+     "complex": "수원당수 B3",
+     "supply": 146,
+     "type": "59.0000A",
+     "price": 502000000,
+     "total": 146,
+     "tier": "extend"
+    },
+    {
+     "area": 74.95,
+     "complex": "수원당수 B3",
+     "supply": 150,
+     "type": "74.0000A",
+     "price": 612000000,
+     "total": 150,
+     "tier": "extend"
+    },
+    {
+     "area": 84.77,
+     "complex": "수원당수 B3",
+     "supply": 98,
+     "type": "84.0000A",
+     "price": 700000000,
+     "total": 98,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 394,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    502000000,
+    700000000
+   ],
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061239&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    },
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061239&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": true,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-22T00:00+09:00",
+   "checked": "2026-12-28T20:50+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-0000061241",
+   "org": "LH",
+   "title": "병점복합타운 주복1블록 오피스텔 분양광고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061241&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
+   "posted": "2026-12-30",
+   "start": "2027-01-14T10:00",
+   "end": "2027-01-15T17:00",
+   "officialStatus": "공고중",
+   "moveIn": "2030-06",
+   "announce": "2027-01-20",
+   "contractStart": "2027-02-02",
+   "contractEnd": "2027-02-03",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "officetel",
+   "tier": "near",
+   "basis": "address",
+   "basisText": "병점복합타운(주상복합) 주복1",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "area": 84.99,
+     "complex": "병점복합타운(주상복합) 주복1",
+     "supply": 54,
+     "type": "84.9900O",
+     "price": 500759000,
+     "total": 54,
+     "tier": "near"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 54,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    500759000,
+    500759000
+   ],
+   "places": [
+    "경기도 화성시 병점구 병점동 890, 891번지 일원"
+   ],
+   "attachments": [
+    {
+     "name": "☆병점복합타운_주복1블록_오피스텔_분양광고문(최종).pdf",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061241&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-01T10:56+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-0000061243",
+   "org": "LH",
+   "title": "안산신길2 A-1블록 신혼희망타운 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061243&ccrCnntSysDsCd=02&uppAisTpCd=39&aisTpCd=39&mi=1026",
+   "typeRaw": "공공분양(신혼희망)",
+   "posted": "2026-12-30",
+   "start": "2027-01-11T10:00",
+   "end": "2027-01-19T17:00",
+   "officialStatus": "공고중",
+   "moveIn": "2030-04",
+   "announce": "2027-01-29",
+   "contractStart": "2027-05-19",
+   "contractEnd": "2027-05-21",
+   "docStart": "2027-02-12",
+   "docEnd": "2027-02-14",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "hope",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "안산신길2 A-1,3",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "area": 55.98,
+     "complex": "안산신길2 A-1,3",
+     "supply": 274,
+     "type": "55.0000A",
+     "price": 454918000,
+     "total": 387,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 55.82,
+     "complex": "안산신길2 A-1,3",
+     "supply": 83,
+     "type": "55.0000B",
+     "price": 451338000,
+     "total": 149,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 357,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    451338000,
+    454918000
+   ],
+   "places": [
+    "경기도 안산시 단원구 신길동 일원 안산신길2 공공주택지구 내 A-1블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061243&ccrCnntSysDsCd=02&uppAisTpCd=39&aisTpCd=39&mi=1026"
+    },
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820016&pblancNo=2026820016"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-01T10:56+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-0000061244",
+   "org": "LH",
+   "title": "고양창릉 S-2블록 공공분양주택 입주자모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061244&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+   "typeRaw": "분양주택",
+   "posted": "2026-12-30",
+   "start": "2027-01-25T10:00",
+   "end": "2027-01-27T17:00",
+   "officialStatus": "공고중",
+   "moveIn": "2030-01",
+   "announce": "2027-02-17",
+   "contractStart": "2027-05-17",
+   "contractEnd": "2027-05-22",
+   "docStart": "2027-02-21",
+   "docEnd": "2027-02-27",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "고양창릉 S-02",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "area": 59.93,
+     "complex": "고양창릉 S-02",
+     "supply": 424,
+     "type": "59.9300D",
+     "price": 597695000,
+     "total": 424,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 59.44,
+     "complex": "고양창릉 S-02",
+     "supply": 102,
+     "type": "59.4400E",
+     "price": 593165000,
+     "total": 102,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 84.51,
+     "complex": "고양창릉 S-02",
+     "supply": 95,
+     "type": "84.5100B",
+     "price": 832013000,
+     "total": 95,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 84.95,
+     "complex": "고양창릉 S-02",
+     "supply": 35,
+     "type": "84.9500C",
+     "price": 853057000,
+     "total": 35,
+     "tier": "gyeonggi"
+    },
+    {
+     "area": 84.96,
+     "complex": "고양창릉 S-02",
+     "supply": 117,
+     "type": "84.9600D",
+     "price": 834617000,
+     "total": 117,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 5,
+   "unitCount": 773,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    593165000,
+    853057000
+   ],
+   "places": [
+    "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061244&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+    },
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000656&pblancNo=2026000656"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-01T10:56+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021150",
+   "org": "LH",
+   "title": "[경기북부] 2026년 기숙사형 청년주택 예비입주자 모집공고 (구리시, 남성전용)",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021150&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-10",
+   "start": "2026-12-21T10:00",
+   "end": "2026-12-23T16:00",
+   "officialStatus": "접수중",
+   "moveIn": null,
+   "announce": "2027-03-19",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": "2026-12-28",
+   "docEnd": "2026-12-30",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "youth",
+   "tier": "gyeonggi",
+   "basis": "title",
+   "basisText": "[경기북부] 2026년 기숙사형 청년주택 예비입주자 모집공고 (구리시, 남성전용)",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [],
+   "unitRows": 0,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021150&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-10T00:00+09:00",
+   "checked": "2026-12-21T19:51+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021154",
+   "org": "LH",
+   "title": "[경기북부] 2026년 3차 청년 매입임대주택 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021154&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-10",
+   "start": "2026-12-21T10:00",
+   "end": "2026-12-23T16:10",
+   "officialStatus": "접수중",
+   "moveIn": null,
+   "announce": "2027-03-19",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": "2026-12-28",
+   "docEnd": "2026-12-30",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "youth",
+   "tier": "gyeonggi",
+   "basis": "title",
+   "basisText": "[경기북부] 2026년 3차 청년 매입임대주택 예비입주자 모집공고",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [],
+   "unitRows": 0,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021154&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-10T00:00+09:00",
+   "checked": "2026-12-21T19:51+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021166",
+   "org": "LH",
+   "title": "[경기남부] 집주인 임대주택 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021166&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=36&mi=1026",
+   "typeRaw": "집주인임대",
+   "posted": "2026-12-04",
+   "start": "2026-12-21T10:00",
+   "end": "2026-12-22T16:10",
+   "officialStatus": "접수중",
+   "moveIn": null,
+   "announce": "2027-01-26",
+   "contractStart": "2027-01-26",
+   "contractEnd": "2030-12-31",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "buy",
+   "tier": "gyeonggi",
+   "basis": "title",
+   "basisText": "[경기남부] 집주인 임대주택 예비입주자 모집공고",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [],
+   "unitRows": 0,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021166&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=36&mi=1026"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-04T00:00+09:00",
+   "checked": "2026-12-22T11:44+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021172",
+   "org": "LH",
+   "title": "20261207_부천시 행복주택 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021172&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+   "typeRaw": "행복주택",
+   "posted": "2026-12-07",
+   "start": "2026-12-21T10:00",
+   "end": "2026-12-23T16:10",
+   "officialStatus": "정정공고중",
+   "moveIn": null,
+   "announce": "2027-05-14",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": "2027-01-07",
+   "docEnd": "2027-01-13",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "happy",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "부천상동 행복주택",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "supply": 70,
+     "total": 174,
+     "type": "16 대학생/청년",
+     "complex": "부천상동 행복주택",
+     "area": 16.98,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 40,
+     "total": 76,
+     "type": "26A 대학생/청년",
+     "complex": "부천상동 행복주택",
+     "area": 26.77,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 20,
+     "total": 92,
+     "type": "36A 신혼부부·한부모가족",
+     "complex": "부천상동 행복주택",
+     "area": 36.96,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 35,
+     "total": 92,
+     "type": "36A 청년",
+     "complex": "부천상동 행복주택",
+     "area": 36.96,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 120,
+     "total": 224,
+     "type": "44 신혼부부·한부모가족",
+     "complex": "부천상동 행복주택",
+     "area": 44.98,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 30,
+     "total": 96,
+     "type": "16형 대학생 사회초년생",
+     "complex": "부천옥길 행복주택",
+     "area": 16.75,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 60,
+     "total": 116,
+     "type": "36형 신혼부부",
+     "complex": "부천옥길 행복주택",
+     "area": 36.14,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 10,
+     "total": 16,
+     "type": "44(신혼부부·한부모가족)",
+     "complex": "부천도당 A1블록 행복주택",
+     "area": 44.41,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 10,
+     "total": 36,
+     "type": "16A 청년",
+     "complex": "부천중동1 행복주택",
+     "area": 16.34,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 20,
+     "total": 56,
+     "type": "36A 신혼부부",
+     "complex": "부천중동1 행복주택",
+     "area": 36.79,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 5,
+     "total": 21,
+     "type": "26A(대학생,청년)",
+     "complex": "부천원종 행복주택(LH참여형 가로주택정비사업)",
+     "area": 26.95,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 11,
+   "unitCount": 420,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021172&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": "LH-2015122300021191",
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-07T00:00+09:00",
+   "checked": "2026-12-21T19:51+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021191",
+   "org": "LH",
+   "title": "[정정공고]20261207_부천시 행복주택 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021191&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+   "typeRaw": "행복주택",
+   "posted": "2026-12-10",
+   "start": "2026-12-21T10:00",
+   "end": "2026-12-23T16:10",
+   "officialStatus": "접수중",
+   "moveIn": null,
+   "announce": "2027-05-14",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": "2027-01-07",
+   "docEnd": "2027-01-13",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "happy",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "부천상동 행복주택",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "supply": 70,
+     "total": 174,
+     "type": "16 대학생/청년",
+     "complex": "부천상동 행복주택",
+     "area": 16.98,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 40,
+     "total": 76,
+     "type": "26A 대학생/청년",
+     "complex": "부천상동 행복주택",
+     "area": 26.77,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 20,
+     "total": 92,
+     "type": "36A 신혼부부·한부모가족",
+     "complex": "부천상동 행복주택",
+     "area": 36.96,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 35,
+     "total": 92,
+     "type": "36A 청년",
+     "complex": "부천상동 행복주택",
+     "area": 36.96,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 120,
+     "total": 224,
+     "type": "44 신혼부부·한부모가족",
+     "complex": "부천상동 행복주택",
+     "area": 44.98,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 30,
+     "total": 96,
+     "type": "16형 대학생 사회초년생",
+     "complex": "부천옥길 행복주택",
+     "area": 16.75,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 60,
+     "total": 116,
+     "type": "36형 신혼부부",
+     "complex": "부천옥길 행복주택",
+     "area": 36.14,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 10,
+     "total": 16,
+     "type": "44(신혼부부·한부모가족)",
+     "complex": "부천도당 A1블록 행복주택",
+     "area": 44.41,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 10,
+     "total": 36,
+     "type": "16A 청년",
+     "complex": "부천중동1 행복주택",
+     "area": 16.34,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 20,
+     "total": 56,
+     "type": "36A 신혼부부",
+     "complex": "부천중동1 행복주택",
+     "area": 36.79,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 5,
+     "total": 21,
+     "type": "26A(대학생,청년)",
+     "complex": "부천원종 행복주택(LH참여형 가로주택정비사업)",
+     "area": 26.95,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 11,
+   "unitCount": 420,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021191&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": true,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-10T00:00+09:00",
+   "checked": "2026-12-21T19:51+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021213",
+   "org": "LH",
+   "title": "장애인 자립특화형 주택 여기가 입주자 모집공고(경기도 김포시)",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021213&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-15",
+   "start": "2026-12-23",
+   "end": "2026-12-28",
+   "officialStatus": "접수중",
+   "moveIn": null,
+   "announce": null,
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "buy",
+   "tier": "gyeonggi",
+   "basis": "title",
+   "basisText": "장애인 자립특화형 주택 여기가 입주자 모집공고(경기도 김포시)",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [],
+   "unitRows": 0,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021213&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-15T00:00+09:00",
+   "checked": "2026-12-23T10:29+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021224",
+   "org": "LH",
+   "title": "[정정공고]2026 하남시 장기전세 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021224&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=11&mi=1026",
+   "typeRaw": "장기전세",
+   "posted": "2026-12-16",
+   "start": "2026-12-21T10:00",
+   "end": "2026-12-23T16:10",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": "2027-04-08",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": "2027-01-06",
+   "docEnd": "2027-01-12",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "longjeonse",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "하남감일 B1BL 장기전세",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "supply": 15,
+     "total": 251,
+     "type": "74형",
+     "complex": "하남감일 B1BL 장기전세",
+     "area": 74.93,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 5,
+     "total": 56,
+     "type": "84형",
+     "complex": "하남감일 B1BL 장기전세",
+     "area": 84.95,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 30,
+     "total": 284,
+     "type": "51형",
+     "complex": "하남미사 A26BL 장기전세",
+     "area": 51.37,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 50,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021224&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=11&mi=1026"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": true,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-16T00:00+09:00",
+   "checked": "2026-12-16T18:31+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021232",
+   "org": "LH",
+   "title": "문산당동1_(공임50년)예비입주자모집",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021232&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=08&mi=1026",
+   "typeRaw": "공공임대",
+   "posted": "2026-12-29",
+   "start": "2027-01-13T10:00",
+   "end": "2027-01-14T16:10",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": "2027-03-15",
+   "contractStart": "2027-03-16",
+   "contractEnd": "2028-03-15",
+   "docStart": "2027-01-25",
+   "docEnd": "2027-02-01",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "public_rent",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 파주시 문산읍 방촌로 1660",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "supply": 30,
+     "total": 178,
+     "type": "39",
+     "complex": "문산당동1단지",
+     "area": 39.64,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 파주시 문산읍 방촌로 1660",
+     "complex": "문산당동1단지",
+     "supply": 30,
+     "deposit": 26744000,
+     "rent": 68100,
+     "from": "마이홈포털",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 30,
+   "recruit": null,
+   "deposit": [
+    26744000,
+    26744000
+   ],
+   "rent": [
+    68100,
+    68100
+   ],
+   "price": null,
+   "places": [
+    "경기 파주시"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021232&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=08&mi=1026"
+    },
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021232&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=08&mi=1026"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21710"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": true,
+   "listFile": false,
+   "firstSeen": "2026-12-29T00:00+09:00",
+   "checked": "2027-01-01T10:56+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021238",
+   "org": "LH",
+   "title": "수원당수 A-5블록 신혼희망타운 행복주택 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021238&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+   "typeRaw": "행복주택(신혼희망)",
+   "posted": "2026-12-23",
+   "start": "2027-01-05T10:00",
+   "end": "2027-01-07T16:10",
+   "officialStatus": "공고중",
+   "moveIn": "2027-06",
+   "announce": "2027-04-15",
+   "contractStart": "2027-04-27",
+   "contractEnd": "2027-04-29",
+   "docStart": "2027-01-14",
+   "docEnd": "2027-01-20",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "hope",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "수원당수 A-5블록 신혼희망타운 행복주택",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "supply": 20,
+     "total": 5,
+     "type": "46A-s(주거약자용)",
+     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "area": 46.9,
+     "tier": "extend"
+    },
+    {
+     "supply": 10,
+     "total": 6,
+     "type": "46B",
+     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "area": 46.75,
+     "tier": "extend"
+    },
+    {
+     "supply": 20,
+     "total": 5,
+     "type": "55A-s(주거약자용)",
+     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "area": 55.87,
+     "tier": "extend"
+    },
+    {
+     "supply": 20,
+     "total": 5,
+     "type": "55B-s(주거약자용)",
+     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "area": 55.91,
+     "tier": "extend"
+    },
+    {
+     "supply": 30,
+     "total": 42,
+     "type": "55D",
+     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "area": 55.75,
+     "tier": "extend"
+    },
+    {
+     "supply": 20,
+     "total": 5,
+     "type": "55D-s(주거약자용)",
+     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "area": 55.75,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 수원시 권선구 당수로 178",
+     "complex": "수원당수 A-5블록",
+     "supply": 120,
+     "deposit": 87600000,
+     "rent": 372300,
+     "from": "마이홈포털",
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 7,
+   "unitCount": 120,
+   "recruit": null,
+   "deposit": [
+    87600000,
+    87600000
+   ],
+   "rent": [
+    372300,
+    372300
+   ],
+   "price": null,
+   "places": [
+    "경기도 수원시 권선구 당수동 388-19",
+    "경기 수원시 권선구"
+   ],
+   "attachments": [
+    {
+     "name": "수원당수A-5블록신혼희망타운행복주택예비입주자공고문.pdf",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021238&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026"
+    },
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021238&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21698"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": true,
+   "listFile": false,
+   "firstSeen": "2026-12-23T00:00+09:00",
+   "checked": "2027-01-01T10:56+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021242",
+   "org": "LH",
+   "title": "군포시 영구임대주택 예비입주자 모집공고(2026.12.28.)",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021242&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+   "typeRaw": "영구임대",
+   "posted": "2026-12-28",
+   "start": "2027-01-25",
+   "end": "2027-01-29",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": "2027-06-30",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "permanent",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 군포시 곡란로 26",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "supply": 60,
+     "total": 540,
+     "type": "42.68",
+     "complex": "산본가야2단지 영구임대주택",
+     "area": 26.37,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 20,
+     "total": 360,
+     "type": "51.14",
+     "complex": "산본가야2단지 영구임대주택",
+     "area": 31.59,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 60,
+     "total": 745,
+     "type": "41.74",
+     "complex": "산본매화1단지 영구임대주택",
+     "area": 26.37,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 30,
+     "total": 595,
+     "type": "49.19",
+     "complex": "산본매화1단지 영구임대주택",
+     "area": 31.32,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 군포시 곡란로 26",
+     "complex": "산본매화1",
+     "supply": 90,
+     "deposit": 2801000,
+     "rent": 55750,
+     "from": "마이홈포털",
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 군포시 번영로 353",
+     "complex": "산본가야2",
+     "supply": 80,
+     "deposit": 2808000,
+     "rent": 55850,
+     "from": "마이홈포털",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 6,
+   "unitCount": 170,
+   "recruit": null,
+   "deposit": [
+    2801000,
+    2808000
+   ],
+   "rent": [
+    55750,
+    55850
+   ],
+   "price": null,
+   "places": [
+    "경기 군포시"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021242&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026"
+    },
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021242&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21709"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": true,
+   "listFile": false,
+   "firstSeen": "2026-12-28T00:00+09:00",
+   "checked": "2027-01-01T10:56+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021245",
+   "org": "LH",
+   "title": "[경기남부] 신혼·신생아 매입임대주택Ⅰ 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021245&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-30",
+   "start": "2027-01-11T10:00",
+   "end": "2027-01-13T16:10",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": "2027-03-31",
+   "contractStart": "2027-04-01",
+   "contractEnd": "2027-05-31",
+   "docStart": "2027-01-18",
+   "docEnd": "2027-01-20",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "newlywed_buy",
+   "tier": "near",
+   "basis": "address",
+   "basisText": "경기도 화성시",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 화성시",
+     "complex": "화성병점",
+     "supply": 16,
+     "recruit": 50,
+     "tier": "near"
+    },
+    {
+     "address": "경기도 수원시",
+     "complex": "수원세류",
+     "supply": 72,
+     "recruit": 180,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 안양시",
+     "complex": "안양안양",
+     "supply": 9,
+     "recruit": 30,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 군포시",
+     "complex": "군포금정",
+     "supply": 45,
+     "recruit": 120,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 16,
+   "recruit": 50,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [
+    {
+     "name": "1.신혼·신생아Ⅰ입주자모집공고문(2026.12.30공고).pdf",
+     "url": null
+    },
+    {
+     "name": "(게시용)신혼·신생아Ⅰ주택목록(2026.12.30.공고).xlsx",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021245&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21729"
+    }
+   ],
+   "warn": [],
+   "quotes": [
+    "신청 대상: 신혼부부, 예비신혼부부, 한부모가족, 6세 이하 자녀가 있는 혼인가구, 2년 이내 출산 가구"
+   ],
+   "conditions": {
+    "income": "전년도 도시근로자 가구당 월평균소득의 70% 이하(본인과 배우자 모두 소득이 있으면 90% 이하)",
+    "asset": "총자산 34,500만원 이하"
+   },
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": true,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-01T10:56+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021246",
+   "org": "LH",
+   "title": "[경기남부] 신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021246&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-30",
+   "start": "2027-01-11T10:00",
+   "end": "2027-01-13T16:10",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": "2027-03-31",
+   "contractStart": "2027-04-01",
+   "contractEnd": "2027-05-31",
+   "docStart": "2027-01-18",
+   "docEnd": "2027-01-20",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "newlywed_buy",
+   "tier": "near",
+   "basis": "address",
+   "basisText": "경기도 오산시",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 오산시",
+     "complex": "오산오산",
+     "supply": 104,
+     "recruit": 200,
+     "tier": "near"
+    },
+    {
+     "address": "경기도 군포시",
+     "complex": "군포금정",
+     "supply": 152,
+     "recruit": 300,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 104,
+   "recruit": 200,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [
+    {
+     "name": "2.신혼·신생아Ⅱ(전세형)입주자모집공고문(2026.12.30공고).pdf",
+     "url": null
+    },
+    {
+     "name": "(게시용)신혼·신생아Ⅱ주택목록(2026.12.30.공고).xlsx",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021246&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21728"
+    }
+   ],
+   "warn": [],
+   "quotes": [
+    "신청 대상: 신혼부부(혼인 7년 이내), 예비신혼부부, 한부모가족, 유자녀 혼인가구, 신생아 가구, 혼인가구"
+   ],
+   "conditions": {
+    "income": "전년도 도시근로자 가구당 월평균소득의 130% 이하(맞벌이는 200% 이하)"
+   },
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": true,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-01T10:56+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021249",
+   "org": "LH",
+   "title": "의왕초평 A-4블록 통합공공임대주택 최초 입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021249&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026",
+   "typeRaw": "통합공공임대",
+   "posted": "2026-12-30",
+   "start": "2027-01-11",
+   "end": "2027-01-13",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": "2027-05-17",
+   "contractStart": "2027-06-08",
+   "contractEnd": "2027-06-10",
+   "docStart": "2027-01-20",
+   "docEnd": "2027-01-26",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "integrated",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "의왕초평 A-4블록 통합공공임대주택",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "supply": 73,
+     "total": 146,
+     "type": "26A",
+     "complex": "의왕초평 A-4블록 통합공공임대주택",
+     "area": 26.04,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 15,
+     "total": 31,
+     "type": "26AS",
+     "complex": "의왕초평 A-4블록 통합공공임대주택",
+     "area": 26.04,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 44,
+     "total": 87,
+     "type": "36A",
+     "complex": "의왕초평 A-4블록 통합공공임대주택",
+     "area": 36.19,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 10,
+     "total": 21,
+     "type": "36B",
+     "complex": "의왕초평 A-4블록 통합공공임대주택",
+     "area": 36.07,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 32,
+     "total": 64,
+     "type": "46A",
+     "complex": "의왕초평 A-4블록 통합공공임대주택",
+     "area": 46.44,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 8,
+     "total": 15,
+     "type": "46B",
+     "complex": "의왕초평 A-4블록 통합공공임대주택",
+     "area": 46.32,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 9,
+     "total": 17,
+     "type": "46C",
+     "complex": "의왕초평 A-4블록 통합공공임대주택",
+     "area": 46.32,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 7,
+   "unitCount": 191,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 의왕시"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021249&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21722"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-01T10:56+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021260",
+   "org": "LH",
+   "title": "[경기 군포·안산시] 26년 3차 기숙사형 청년주택 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-30",
+   "start": "2027-01-11T10:00",
+   "end": "2027-01-13T16:10",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": "2027-03-19",
+   "contractStart": "2027-03-19",
+   "contractEnd": "2027-09-19",
+   "docStart": "2027-01-18",
+   "docEnd": "2027-01-20",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "youth",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 안산시",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 안산시",
+     "complex": "안산(남성)",
+     "supply": 1,
+     "recruit": 3,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 안산시",
+     "complex": "안산(여성)",
+     "supply": 1,
+     "recruit": 3,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 군포시",
+     "complex": "군포(한림에스타워)",
+     "supply": 8,
+     "recruit": 24,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 10,
+   "recruit": 30,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21739"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-01T10:56+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "GH-863",
+   "org": "GH",
+   "title": "신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-31",
+   "start": "2027-01-14",
+   "end": "2027-01-15",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": null,
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
+   "prevId": null,
+   "type": "newlywed_buy",
+   "tier": "gyeonggi",
+   "basis": "area",
+   "basisText": "경기 경기도 전체",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [],
+   "unitRows": 0,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-31T00:00+09:00",
+   "checked": "2027-01-01T20:05+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "AH-2026000655-2026000655",
+   "org": "한국토지주택공사 경기북부지역본부",
+   "title": "고양창릉지구 S-2블록 지분적립형 분양주택",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000655&pblancNo=2026000655",
+   "typeRaw": "APT 국민",
+   "posted": "2026-12-30",
+   "start": "2027-01-25",
+   "end": "2027-01-27",
+   "officialStatus": "",
+   "moveIn": "2030-01",
+   "announce": "2027-02-18",
+   "contractStart": "2027-06-16",
+   "contractEnd": "2027-06-18",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0319432230",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록",
+     "supply": 284,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 284,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000655&pblancNo=2026000655"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-01T12:19+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "AH-2026000647-2026000647",
+   "org": "구리갈매에스원피에프브이 주식회사",
+   "title": "구리갈매역세권 S-1블록 우미 린 더 시그니처",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000647&pblancNo=2026000647",
+   "typeRaw": "APT 민영",
+   "posted": "2026-12-30",
+   "start": "2027-01-11",
+   "end": "2027-01-13",
+   "officialStatus": "",
+   "moveIn": "2029-11",
+   "announce": "2027-01-19",
+   "contractStart": "2027-02-01",
+   "contractEnd": "2027-02-04",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0315281007",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
+     "supply": 734,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 734,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 구리시 구리갈매역세권 공공주택지구 S1BL"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000647&pblancNo=2026000647"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-01T12:19+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "AH-2026000636-2026000636",
+   "org": "엘지로 지역 주택조합",
+   "title": "진위역 서희스타힐스 더 파크뷰(조합원 취소분)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000636&pblancNo=2026000636",
+   "typeRaw": "APT 민영",
+   "posted": "2026-12-28",
+   "start": "2027-01-07",
+   "end": "2027-01-11",
+   "officialStatus": "",
+   "moveIn": "2027-02",
+   "announce": "2027-01-18",
+   "contractStart": "2027-02-04",
+   "contractEnd": "2027-02-06",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "18006366",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "취소분"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
+     "supply": 52,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 52,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 평택시 진위면 갈곶리 239-60번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000636&pblancNo=2026000636"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-28T00:00+09:00",
+   "checked": "2027-01-01T12:19+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "AH-2026930052-2026930052",
+   "org": "교보자산신탁(주)",
+   "title": "평택지제역자이",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930052&pblancNo=2026930052",
+   "typeRaw": "APT잔여세대",
+   "posted": "2026-12-23",
+   "start": "2026-12-28",
+   "end": "2026-12-28",
+   "officialStatus": "",
+   "moveIn": "2027-03",
+   "announce": "2027-01-04",
+   "contractStart": "2027-01-12",
+   "contractEnd": "2027-01-12",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "07071328174",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 평택시 지제동삭3로 11(영신지구 도시개발사업구역 A3BL)",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 평택시 지제동삭3로 11(영신지구 도시개발사업구역 A3BL)",
+     "supply": 1,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 1,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 평택시 지제동삭3로 11(영신지구 도시개발사업구역 A3BL)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930052&pblancNo=2026930052"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-23T00:00+09:00",
+   "checked": "2027-01-01T12:19+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "AH-2026910326-2026910326",
+   "org": "우리자산신탁 주식회사",
+   "title": "아르뮤제자이",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910326&pblancNo=2026910326",
+   "typeRaw": "APT잔여세대",
+   "posted": "2026-12-21",
+   "start": "2026-12-28",
+   "end": "2026-12-28",
+   "officialStatus": "",
+   "moveIn": "2031-03",
+   "announce": "2027-01-04",
+   "contractStart": "2027-01-05",
+   "contractEnd": "2027-01-05",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "18333367",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 안산시 상록구 성포동 586번지 일원",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지 일원",
+     "supply": 156,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 156,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 안산시 상록구 성포동 586번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910326&pblancNo=2026910326"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-21T00:00+09:00",
+   "checked": "2027-01-01T12:19+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "AH-2026940275-2026940275",
+   "org": "(주)일레븐건설",
+   "title": "고촌센트럴자이(15차)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026940275&pblancNo=2026940275",
+   "typeRaw": "임의공급",
+   "posted": "2026-12-21",
+   "start": "2026-12-23",
+   "end": "2026-12-23",
+   "officialStatus": "",
+   "moveIn": "2027-08",
+   "announce": "2026-12-29",
+   "contractStart": "2026-12-31",
+   "contractEnd": "2026-12-31",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "16443318",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 김포시 고촌읍 신곡리 김포신곡6지구 도시개발사업구역 A3BL",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "임의공급"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 김포시 고촌읍 신곡리 김포신곡6지구 도시개발사업구역 A3BL",
+     "supply": 9,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 9,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 김포시 고촌읍 신곡리 김포신곡6지구 도시개발사업구역 A3BL"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026940275&pblancNo=2026940275"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-21T00:00+09:00",
+   "checked": "2027-01-01T12:19+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "AH-2026000642-2026000642",
+   "org": "주식회사 신영피에프브이제3호",
+   "title": "지웰 엘리움 양주 덕계역(2회차)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000642&pblancNo=2026000642",
+   "typeRaw": "APT 민영",
+   "posted": "2026-12-18",
+   "start": "2026-12-28",
+   "end": "2026-12-30",
+   "officialStatus": "",
+   "moveIn": "2029-04",
+   "announce": "2027-01-06",
+   "contractStart": "2027-01-18",
+   "contractEnd": "2027-01-20",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "15330554",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 양주시 덕계동 152번지 일원(양주 덕계공업지구 특별계획구역 복합용지2BL)",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 양주시 덕계동 152번지 일원(양주 덕계공업지구 특별계획구역 복합용지2BL)",
+     "supply": 240,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 240,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 양주시 덕계동 152번지 일원(양주 덕계공업지구 특별계획구역 복합용지2BL)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000642&pblancNo=2026000642"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-18T00:00+09:00",
+   "checked": "2027-01-01T12:19+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "AH-2026910323-2026910323",
+   "org": "(주)금강주택",
+   "title": "동탄신도시 금강펜테리움 6차 센트럴파크(A59BL)(4차)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910323&pblancNo=2026910323",
+   "typeRaw": "APT잔여세대",
+   "posted": "2026-12-18",
+   "start": "2026-12-23",
+   "end": "2026-12-23",
+   "officialStatus": "",
+   "moveIn": "2027-02",
+   "announce": "2026-12-29",
+   "contractStart": "2027-01-11",
+   "contractEnd": "2027-01-12",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0234687746",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "dongtan",
+   "basis": "address",
+   "basisText": "경기도 화성시 동탄구 동탄신리천로8길 46, 동탄신도시 금강펜테리움 6차 센트럴파크",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 화성시 동탄구 동탄신리천로8길 46, 동탄신도시 금강펜테리움 6차 센트럴파크",
+     "supply": 7,
+     "tier": "dongtan"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 7,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 화성시 동탄구 동탄신리천로8길 46, 동탄신도시 금강펜테리움 6차 센트럴파크"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910323&pblancNo=2026910323"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-18T00:00+09:00",
+   "checked": "2027-01-01T12:19+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "AH-2026000646-2026000646",
+   "org": "한국토지주택공사 경기남부지역본부,현대건설(주),금호건설주식회사,계룡건설산업(주),(주)다원앤컴퍼니,에스씨건설(주)",
+   "title": "힐스테이트 고덕엘리스트 A35BL",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000646&pblancNo=2026000646",
+   "typeRaw": "APT 국민",
+   "posted": "2026-12-17",
+   "start": "2026-12-22",
+   "end": "2026-12-24",
+   "officialStatus": "",
+   "moveIn": "2030-06",
+   "announce": "2027-01-04",
+   "contractStart": "2027-02-15",
+   "contractEnd": "2027-02-18",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "03180299099",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)",
+     "supply": 753,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 753,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000646&pblancNo=2026000646"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-17T00:00+09:00",
+   "checked": "2027-01-01T12:19+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "AH-2026000645-2026000645",
+   "org": "한국토지주택공사 경기남부지역본부,현대건설(주),금호건설주식회사,계룡건설산업(주),(주)다원앤컴퍼니,에스씨건설(주)",
+   "title": "힐스테이트 고덕엘리스트 A34BL",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000645&pblancNo=2026000645",
+   "typeRaw": "APT 국민",
+   "posted": "2026-12-17",
+   "start": "2026-12-22",
+   "end": "2026-12-24",
+   "officialStatus": "",
+   "moveIn": "2030-06",
+   "announce": "2027-01-05",
+   "contractStart": "2027-02-15",
+   "contractEnd": "2027-02-18",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "03180299099",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 평택시 고덕동 고덕면 일원(평택고덕구제화계획지구 34BL)",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕구제화계획지구 34BL)",
+     "supply": 679,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 679,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 평택시 고덕동 고덕면 일원(평택고덕구제화계획지구 34BL)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000645&pblancNo=2026000645"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-17T00:00+09:00",
+   "checked": "2027-01-01T12:19+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "AH-2026000640-2026000640",
+   "org": "한국토지주택공사 경기남부지역본부,현대건설(주),금호건설주식회사,계룡건설산업(주),(주)다원앤컴퍼니,에스씨건설(주)",
+   "title": "힐스테이트 고덕엘리스트 A31BL",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640",
+   "typeRaw": "APT 국민",
+   "posted": "2026-12-17",
+   "start": "2026-12-22",
+   "end": "2026-12-24",
+   "officialStatus": "",
+   "moveIn": "2029-07",
+   "announce": "2027-01-06",
+   "contractStart": "2027-02-15",
+   "contractEnd": "2027-02-18",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "03180299099",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
+     "supply": 690,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 690,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-17T00:00+09:00",
+   "checked": "2027-01-01T12:19+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "AH-2026000635-2026000635",
+   "org": "신극동아파트 가로주택정비사업조합",
+   "title": "시흥 은계 에피트(조합원 취소분)(2회차)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000635&pblancNo=2026000635",
+   "typeRaw": "APT 민영",
+   "posted": "2026-12-11",
+   "start": "2026-12-21",
+   "end": "2026-12-22",
+   "officialStatus": "",
+   "moveIn": "2027-01",
+   "announce": "2026-12-29",
+   "contractStart": "2027-01-09",
+   "contractEnd": "2027-01-11",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0313184998",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 시흥시 은행동 289-31번지 일원",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "취소분"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 시흥시 은행동 289-31번지 일원",
+     "supply": 3,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 3,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 시흥시 은행동 289-31번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000635&pblancNo=2026000635"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-11T00:00+09:00",
+   "checked": "2027-01-01T12:19+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "AH-2026000610-2026000610",
+   "org": "금광동4071번지가로주택정비사업조합",
+   "title": "남한산성입구역 한신더휴 아르크엘",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000610&pblancNo=2026000610",
+   "typeRaw": "APT 민영",
+   "posted": "2026-12-11",
+   "start": "2026-12-21",
+   "end": "2026-12-24",
+   "officialStatus": "",
+   "moveIn": "2030-05",
+   "announce": "2026-12-31",
+   "contractStart": "2027-01-12",
+   "contractEnd": "2027-01-14",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "16441140",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 성남시 중원구 금광동 4071번지 일원",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
+     "supply": 140,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 140,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 성남시 중원구 금광동 4071번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000610&pblancNo=2026000610"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-11T00:00+09:00",
+   "checked": "2027-01-01T12:19+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "MH-21700",
+   "org": "광명도시공사",
+   "title": "광명소하 행복주택(일자리연계형 지원주택) 입주자 추가모집",
+   "url": "https://house.gmuc.co.kr/?menu=notice",
+   "typeRaw": "행복주택",
+   "posted": "2026-12-23",
+   "start": "2027-01-04",
+   "end": "2027-01-06",
+   "officialStatus": "일반공고",
+   "moveIn": null,
+   "announce": "2027-04-02",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "02-2610-2035,2071,2039",
+   "prevId": null,
+   "type": "happy",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 광명시 소하동 1342-5",
+   "vacancy": {
+    "kind": "extra",
+    "words": [
+     "추가모집"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 광명시 소하동 1342-5",
+     "complex": "THE+광명",
+     "supply": 8,
+     "deposit": 45560000,
+     "rent": 104360,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 8,
+   "recruit": null,
+   "deposit": [
+    45560000,
+    45560000
+   ],
+   "rent": [
+    104360,
+    104360
+   ],
+   "price": null,
+   "places": [
+    "경기 광명시"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "마이홈포털",
+     "url": "https://house.gmuc.co.kr/?menu=notice"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21700"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": true,
+   "listFile": false,
+   "firstSeen": "2026-12-23T00:00+09:00",
+   "checked": "2026-12-30T12:00+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300021178",
+   "org": "LH",
+   "title": "과천주암 C2블록 신혼희망타운 행복주택 입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021178&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+   "typeRaw": "행복주택",
+   "posted": "2026-12-16",
+   "start": "2026-12-28",
+   "end": "2026-12-30",
+   "officialStatus": "일반공고",
+   "moveIn": null,
+   "announce": "2027-04-27",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "LH 콜센터 : 1600-1004 (평일 : 09:00 ~ 18:00)",
+   "prevId": null,
+   "type": "hope",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 과천시 주암동 142",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 과천시 주암동 142",
+     "complex": "과천주암 C2블록",
+     "supply": 342,
+     "deposit": 199600000,
+     "rent": 798400,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 342,
+   "recruit": null,
+   "deposit": [
+    199600000,
+    199600000
+   ],
+   "rent": [
+    798400,
+    798400
+   ],
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021178&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": true,
+   "listFile": false,
+   "firstSeen": "2026-12-16T00:00+09:00",
+   "checked": "2026-12-30T12:00+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "MH-21629",
+   "org": "안양도시공사",
+   "title": "안양시 청년임대주택(행복주택) 예비입주자(우선공급) 모집공고(삼신6차,비산초교)",
+   "url": "https://auchome.auc.or.kr",
+   "typeRaw": "행복주택",
+   "posted": "2026-11-30",
+   "start": "2026-11-30",
+   "end": "2027-03-31",
+   "officialStatus": "일반공고",
+   "moveIn": null,
+   "announce": "2027-03-31",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "",
+   "prevId": null,
+   "type": "happy",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 안양시 동안구 흥안대로58번길 14",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 안양시 동안구 흥안대로58번길 14",
+     "complex": "평촌두산위브더프라임아파트",
+     "supply": 5,
+     "deposit": 135600000,
+     "rent": 553700,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 안양시 동안구 매곡로 23",
+     "complex": "평촌엘프라우드 아파트",
+     "supply": 8,
+     "deposit": 180180000,
+     "rent": 720720,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 13,
+   "recruit": null,
+   "deposit": [
+    135600000,
+    180180000
+   ],
+   "rent": [
+    553700,
+    720720
+   ],
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "마이홈포털",
+     "url": "https://auchome.auc.or.kr"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": true,
+   "listFile": false,
+   "firstSeen": "2026-11-30T00:00+09:00",
+   "checked": "2026-12-30T12:00+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300019546",
+   "org": "LH",
+   "title": "2026 다자녀 전세임대 입주자 수시모집 공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019546&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026",
+   "typeRaw": "전세임대",
+   "posted": "2026-03-24",
+   "start": "2026-03-24",
+   "end": "2026-12-31",
+   "officialStatus": "일반공고",
+   "moveIn": null,
+   "announce": "2027-02-26",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "LH 콜센터 : 1600-1004 (평일 : 09:00 ~ 18:00)",
+   "prevId": null,
+   "type": "jeonse_lease",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도",
+   "vacancy": {
+    "kind": "extra",
+    "words": [
+     "수시모집"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019546&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-03-24T00:00+09:00",
+   "checked": "2026-12-30T12:00+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300019550",
+   "org": "LH",
+   "title": "2026년 신혼·신생아 전세임대 I 입주자 수시모집 공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019550&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026",
+   "typeRaw": "전세임대",
+   "posted": "2026-03-24",
+   "start": "2026-03-24",
+   "end": "2026-12-31",
+   "officialStatus": "일반공고",
+   "moveIn": null,
+   "announce": "2027-02-26",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "LH 콜센터 : 1600-1004 (평일 : 09:00 ~ 18:00)",
+   "prevId": null,
+   "type": "newlywed_jeonse",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도",
+   "vacancy": {
+    "kind": "extra",
+    "words": [
+     "수시모집"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019550&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-03-24T00:00+09:00",
+   "checked": "2026-12-30T12:00+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300019551",
+   "org": "LH",
+   "title": "2026년 신혼·신생아 전세임대Ⅱ 입주자 수시모집 공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019551&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026",
+   "typeRaw": "전세임대",
+   "posted": "2026-03-24",
+   "start": "2026-03-24",
+   "end": "2026-12-31",
+   "officialStatus": "일반공고",
+   "moveIn": null,
+   "announce": "2027-02-26",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "LH 콜센터 : 1600-1004 (평일 : 09:00 ~ 18:00)",
+   "prevId": null,
+   "type": "newlywed_jeonse",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도",
+   "vacancy": {
+    "kind": "extra",
+    "words": [
+     "수시모집"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019551&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-03-24T00:00+09:00",
+   "checked": "2026-12-30T12:00+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "LH-2015122300019376",
+   "org": "LH",
+   "title": "2026년 청년 전세임대 1순위 입주자 수시모집",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019376&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026",
+   "typeRaw": "전세임대",
+   "posted": "2026-02-24",
+   "start": "2026-02-24",
+   "end": "2026-12-31",
+   "officialStatus": "일반공고",
+   "moveIn": null,
+   "announce": "2027-01-31",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "LH 콜센터 : 1600-1004 (평일 : 09:00 ~ 18:00)",
+   "prevId": null,
+   "type": "youth",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도",
+   "vacancy": {
+    "kind": "extra",
+    "words": [
+     "수시모집"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019376&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-02-24T00:00+09:00",
+   "checked": "2026-12-30T12:00+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  },
+  {
+   "id": "MH-21735",
+   "org": "LH",
+   "title": "[경기남부] 수원시 청년 매입임대주택 예비입주자 모집공고",
+   "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21735",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-30",
+   "start": null,
+   "end": null,
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": null,
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "",
+   "prevId": null,
+   "type": "youth",
+   "tier": "extend",
+   "basis": "title",
+   "basisText": "[경기남부] 수원시 청년 매입임대주택 예비입주자 모집공고",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [],
+   "unitRows": 0,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21735"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-01T20:05+09:00",
+   "seed": true,
+   "baseline": true,
+   "changes": [],
+   "listed": true
+  }
+ ]
+}
