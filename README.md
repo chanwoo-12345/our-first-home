@@ -64,3 +64,23 @@ DATA_GO_KR_KEY=발급키 python -m collector.run
 python -m unittest tests.test_collector && node --test tests/calc.test.js
 python -m http.server -d public 8000
 ```
+
+## 15분마다 정확히 깨우기 (선택)
+
+GitHub 예약 실행은 늦거나 빠질 수 있습니다. 본인 구글 계정의 Apps Script가 15분마다 수집을 시작하게 할 수 있습니다.
+
+1. GitHub → Settings → Developer settings → Fine-grained tokens에서 토큰을 만듭니다. 저장소는 `our-first-home` 하나만, 권한은 **Actions: Read and write** 하나만 고릅니다.
+2. script.google.com에서 새 프로젝트를 만들고 아래 코드를 붙여 넣습니다.
+3. 프로젝트 설정 → 스크립트 속성에 이름 `GITHUB_TOKEN`, 값에 토큰을 넣습니다. 코드에는 적지 않습니다.
+4. 트리거 → 추가 → 함수 `wake`, 시간 기반, 분 단위, 15분마다.
+
+```js
+function wake() {
+  const token = PropertiesService.getScriptProperties().getProperty("GITHUB_TOKEN");
+  UrlFetchApp.fetch("https://api.github.com/repos/chanwoo-12345/our-first-home/actions/workflows/collect.yml/dispatches", {
+    method: "post", contentType: "application/json",
+    headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" },
+    payload: JSON.stringify({ ref: "main" })
+  });
+}
+```

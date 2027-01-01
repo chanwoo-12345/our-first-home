@@ -194,3 +194,4 @@ details>.in>.row{padding:12px 0}
 .filters.adv{margin-top:8px}.filters[hidden]{display:none}
 @media(max-width:350px){.quick button{flex-direction:column;gap:2px;font-size:.875rem}.menu button{font-size:.875rem}}
 @media(min-width:700px){.menu{grid-template-columns:repeat(8,minmax(0,1fr))!important}}
+@media(max-width:350px){.pic i{right:-9px}}
