@@ -1,8 +1,9 @@
 """python -m collector.run : 모든 기관을 한 번 조회해 public/data 를 갱신합니다."""
-import os, re, sys, time, urllib.request
+import json, os, re, sys, time, urllib.request
+from datetime import timedelta
 from concurrent.futures import ThreadPoolExecutor
 from . import build, geo
-from .common import CALLS, DOWN, iso_now, memo_load, memo_save
+from .common import CALLS, DOWN, MEMO, iso_now, memo_load, memo_save, now
 from .sources import SOURCES, NoKey
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public", "data")
@@ -14,12 +15,33 @@ def safe(e):
     return re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:120] or type(e).__name__
 
 
+SCREENS = {"gh", "ggportal", "hscity"}   # API가 없어 공개 화면을 읽는 기관: 서버에 부담을 주지 않도록 한 시간에 한 번만
+
+
+def hourly(sid, fn, r):
+    m, old = MEMO.get("기관:" + sid), (now() - timedelta(minutes=55)).isoformat()
+    if m and m["at"] > old:
+        m["used"] = now().isoformat()
+        r["at"] = m["at"][:16] + "+09:00"
+        if m["sig"] == "실패":
+            raise RuntimeError("사이트에 접속하지 못함 · 한 시간 뒤 다시 조회")
+        return [dict(n) for n in m["data"][0]], m["data"][1], m["data"][2]
+    try:
+        got = fn()
+    except Exception:
+        MEMO["기관:" + sid] = {"sig": "실패", "at": now().isoformat(), "used": now().isoformat(), "data": None}
+        raise
+    got = (got if isinstance(got, tuple) else (got, "", False)) + (False,)
+    MEMO["기관:" + sid] = {"sig": "성공", "at": now().isoformat(), "used": now().isoformat(), "data": json.loads(json.dumps(got[:3]))}
+    return got[:3]
+
+
 def ask(source):
     """기관 한 곳 조회. 실패해도 다른 기관에 영향을 주지 않습니다."""
     sid, name, url, fn = source
     t, items, r = time.time(), [], {"id": sid, "name": name, "url": url, "at": iso_now(), "count": None, "note": ""}
     try:
-        got = fn()
+        got = hourly(sid, fn, r) if sid in SCREENS else fn()
         got = got if isinstance(got, tuple) else (got, "", False)
         items, r["note"], part = (got + (False,))[:3]
         bad = sum(bool(n["warn"]) for n in items)

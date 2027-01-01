@@ -220,6 +220,9 @@ def combine(old, fresh, ok_sources, at):
         if names and all(x in ok_sources for x in names):
             p["listed"] = False
             p.setdefault("goneAt", at)
+        if names and not all(x in ok_sources for x in names):
+            out.append(p)  # 기관 접속에 실패한 회차에는 아무것도 지우지 않습니다.
+            continue
         if not p.get("end") and (p.get("posted") or "9") < (now() - timedelta(days=45)).date().isoformat():
             continue
         if (p.get("goneAt") or at) > limit and ((p.get("end") or "9") > limit[:10] or p.get("listed", True)):

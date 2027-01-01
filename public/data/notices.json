@@ -27550,6 +27550,76 @@
    "listed": false,
    "spots": [],
    "goneAt": "2027-01-01T22:22+09:00"
+  },
+  {
+   "id": "GH-852",
+   "org": "GH",
+   "title": "'26년 경기도형 창업특화주택 입주자 추가 모집 공고(운영기관 : 나눔과미래)",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do",
+   "typeRaw": "매입임대",
+   "posted": "2026-11-13",
+   "start": null,
+   "end": null,
+   "officialStatus": "",
+   "moveIn": null,
+   "announce": null,
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
+   "prevId": null,
+   "type": "buy",
+   "tier": "gyeonggi",
+   "basis": "title",
+   "basisText": "'26년 경기도형 창업특화주택 입주자 추가 모집 공고(운영기관 : 나눔과미래)",
+   "vacancy": {
+    "kind": "extra",
+    "words": [
+     "추가모집"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [],
+   "unitRows": 0,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [
+    {
+     "name": "붙임. 경기도형 청년창업특화주택 입주자 추가 모집 공고문(2026.11.12. 공고).pdf",
+     "url": null
+    },
+    {
+     "name": "붙임. 경기도형 청년창업특화주택 입주자 모집 공고문(2026.11.12. 공고).hwp",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T21:09+09:00",
+   "checked": "2027-01-01T22:56+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": []
   }
  ]
 }

@@ -229,6 +229,25 @@ class Keep(unittest.TestCase):
         self.assertEqual((b["start"], b["docStart"], b["contractStart"], b["unitCount"], len(b["units"]), b["changes"]), ("2027-01-11T10:00", "2027-01-18", "2027-04-01", 7, 2, []))
 
 
+    def test_failed_source_deletes_nothing(self):
+        n = done(S.notice("GH 주택청약센터", "GH", "GH-1", "창업특화주택 추가 모집", "https://apply.gh.or.kr/1", areaRaw="경기도", posted="2020-01-01"))
+        a = build.combine([], n, {"GH 주택청약센터"}, "2027-01-01T10:00+09:00")
+        self.assertEqual(len(build.combine(a, [], set(), "2027-01-01T11:00+09:00")), 1)
+
+    def test_screens_are_read_hourly(self):
+        hits = []
+        def boom():
+            hits.append(1); raise OSError("끊김")
+        with mock.patch.dict(common.MEMO, {}, clear=True), mock.patch("builtins.print"):
+            for _ in range(3):
+                self.assertEqual(run.ask(("gh", "GH", "u", boom))[1]["state"], "fail")
+            self.assertEqual(len(hits), 1)
+            common.MEMO.clear()
+            ok = lambda: (hits.append(2), [S.notice("GH", "GH", "GH-1", "행복주택", "https://apply.gh.or.kr/1")])[1]
+            got = [run.ask(("gh", "GH", "u", ok)) for _ in range(3)]
+            self.assertEqual((hits.count(2), [len(g[0]) for g in got]), (1, [1, 1, 1]))
+
+
 class Guard(unittest.TestCase):
     def test_only_official_sources(self):
         mk = lambda u: done(S.notice("x", "LH", "1", "동탄 행복주택 입주자 모집공고", u, areaRaw="경기도"))
