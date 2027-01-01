@@ -1,6 +1,7 @@
 """수집 결과 정리: 판단 → 중복 합치기 → 정정·취소 → 이전 기록과 비교 → 저장."""
 import json, os, re
 from datetime import timedelta
+from urllib.parse import urlsplit
 from .attach import sentences
 from .common import iso_now, now
 from .rules import TIERS, base_title, block_sign, house_type, is_cancelled, is_correction, place_tier, region, vacancy
@@ -60,7 +61,17 @@ def merge(ns):
     return out
 
 
+OFFICIAL = re.compile(r"(^|\.)(lh\.or\.kr|gh\.or\.kr|myhome\.go\.kr|applyhome\.co\.kr|go\.kr|gmuc\.co\.kr|auc\.or\.kr)$")
+
+
+def official(n):
+    """사람이 올린 매물이 섞이지 않도록, 공공기관 원문 주소가 있는 공고만 통과시킵니다."""
+    return bool(n["title"].strip()) and any(OFFICIAL.search(urlsplit(s["url"] or "").hostname or "") for s in n["sources"] + [{"url": n["url"]}])
+
+
 def finish(n):
+    if not official(n):
+        return None
     t, basis, text = region(n)
     if not t:
         return None

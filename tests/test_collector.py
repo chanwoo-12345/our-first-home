@@ -53,11 +53,11 @@ class Region(unittest.TestCase):
             self.assertEqual(rules.place_tier(t), want, t)
 
     def test_south_gyeonggi_is_not_dongtan(self):
-        n = done(S.notice("x", "LH", "1", "[경기남부] 청년 매입임대 예비입주자 모집공고", "", areaRaw="경기도"))[0]
+        n = done(S.notice("x", "LH", "1", "[경기남부] 청년 매입임대 예비입주자 모집공고", "https://apply.lh.or.kr/x", areaRaw="경기도"))[0]
         self.assertEqual((n["tier"], n["basis"]), ("gyeonggi", "title"))
 
     def test_address_beats_title(self):
-        n = S.notice("x", "GH", "1", "경기행복주택 입주자 모집공고", "", units=[{"address": "경기도 화성시 동탄대로 12", "supply": 4}, {"address": "경기도 수원시 장안구", "supply": 9}])
+        n = S.notice("x", "GH", "1", "경기행복주택 입주자 모집공고", "https://apply.lh.or.kr/x", units=[{"address": "경기도 화성시 동탄대로 12", "supply": 4}, {"address": "경기도 수원시 장안구", "supply": 9}])
         n = done(n)[0]
         self.assertEqual((n["tier"], n["basis"], n["unitCount"]), ("dongtan", "address", 4))
 
@@ -98,7 +98,7 @@ class RealLH(unittest.TestCase):
         self.assertIsNone(done(lh("2015122300021238", "수원당수 행복주택 예비입주자 모집공고"))[0]["deposit"])
 
     def test_wrong_unit_from_agency_is_hidden(self):
-        n = done(S.notice("LH 청약플러스", "LH", "1", "수원당수 B-3블록 공공분양주택", "", units=[{"address": "경기도 수원시", "price": 502_000}]))[0]
+        n = done(S.notice("LH 청약플러스", "LH", "1", "수원당수 B-3블록 공공분양주택", "https://apply.lh.or.kr/x", units=[{"address": "경기도 수원시", "price": 502_000}]))[0]
         self.assertIsNone(n["price"])
         self.assertTrue(n["warn"])
 
@@ -113,14 +113,14 @@ class Pages(unittest.TestCase):
     def test_lh_pages(self):
         codes, r = next(S.lh_parse_list(LIST))
         self.assertEqual((codes["PAN_ID"], r["title"], r["end"]), ("2015", "[경기남부] 신혼 예비입주자 모집공고", "2027-01-13"))
-        n = S.notice("LH 청약플러스", "LH", "LH-2015", r["title"], "")
+        n = S.notice("LH 청약플러스", "LH", "LH-2015", r["title"], "https://apply.lh.or.kr/x")
         S.lh_parse_detail(n, DETAIL)
         o = done(n)[0]
         self.assertEqual((o["tier"], o["unitCount"], o["recruit"], o["start"]), ("near", 16, 50, "2027-01-11T10:00"))
         self.assertIsNone(n["attachments"][0]["url"], "robots가 막은 파일은 받지 않는다")
 
     def test_document_period_is_not_application_period(self):
-        n = S.notice("LH 청약플러스", "LH", "LH-1", "x", "", end="2027-01-13")
+        n = S.notice("LH 청약플러스", "LH", "LH-1", "x", "https://apply.lh.or.kr/x", end="2027-01-13")
         S.lh_parse_detail(n, "<li><strong>접수기간 :</strong> </li><li><strong>서류접수기간 :</strong> 2027.01.18 ~ 2027.01.20</li>")
         self.assertEqual((n["start"], n["end"], n["docStart"]), (None, "2027-01-13", "2027-01-18"))
 
@@ -129,7 +129,7 @@ class Pages(unittest.TestCase):
         empty = "<table><tr><td>경기도 화성시</td><td>화성병점</td><td></td><td>50</td></tr><tr><td>경기도 수원시</td><td>수원세류</td><td></td><td>180</td></tr></table>"
         page = lambda tot: empty + f"<table><tr><th>합계</th><td>{tot}</td><td>230</td><td>0</td></tr></table><table><tr><th>지자체명</th><th>주택정보</th><th>공급호수</th><th>모집인원</th></tr>{row('경기도 화성시', '화성병점', 16, 50)}{row('경기도 수원시', '수원세류', 72, 180)}</table>"
         for tot, want in ((88, 16), (99, None)):
-            n = S.notice("LH 청약플러스", "LH", "LH-1", "[경기남부] 신혼 예비입주자 모집", "")
+            n = S.notice("LH 청약플러스", "LH", "LH-1", "[경기남부] 신혼 예비입주자 모집", "https://apply.lh.or.kr/x")
             S.lh_parse_detail(n, page(tot))
             self.assertEqual(done(n)[0]["unitCount"], want)
 
@@ -220,6 +220,24 @@ class Geo(unittest.TestCase):
         self.assertEqual(geo.parse("경기도 화성시 동탄구 동탄대로 1")[2], "동탄")
 
 
+class Guard(unittest.TestCase):
+    def test_only_official_sources(self):
+        mk = lambda u: done(S.notice("x", "LH", "1", "동탄 행복주택 입주자 모집공고", u, areaRaw="경기도"))
+        for u in ("", "https://cafe.naver.com/1", "https://lh.or.kr.fake.com/1", "https://notlh.or.kr/1"):
+            self.assertEqual(mk(u), [], u)
+        self.assertEqual(len(mk("https://apply.lh.or.kr/1")), 1)
+
+    def test_detail_reuse_and_count(self):
+        hits = []
+        def fake(url, **k):
+            hits.append(url); return '{"v": %d}' % len(hits)
+        with mock.patch.object(common, "get", fake), mock.patch.dict(common.MEMO, {}, clear=True), mock.patch.dict(common.CALLS, {}, clear=True):
+            ask = lambda sig: common.get_json("https://apis.data.go.kr/B1/a/b", {"serviceKey": "SECRET", "id": 1}, sig=sig)["v"]
+            self.assertEqual([ask("마감1"), ask("마감1"), ask("마감2")], [1, 1, 2])   # 안 바뀌면 재사용, 바뀌면 즉시 다시
+            self.assertEqual(common.CALLS, {"B1/a": 2})
+            self.assertNotIn("SECRET", json.dumps(common.MEMO))
+
+
 class Flow(unittest.TestCase):
     def base(self, **kw):
         n = done(lh("0000061241", "병점복합타운 주복1블록 오피스텔 분양광고"))[0]
@@ -265,8 +283,8 @@ class Flow(unittest.TestCase):
         self.assertTrue(build.combine(build.combine([], [n], set(), at), [], {"경기주거복지포털"}, at)[0]["listed"])
 
     def test_correction_replaces_old(self):
-        a = S.notice("LH 청약플러스", "LH", "LH-1", "시흥거모 A-10블록 공공분양주택 입주자모집공고", "", areaRaw="경기도", posted="2026-12-11", officialStatus="정정공고중")
-        b = S.notice("LH 청약플러스", "LH", "LH-2", "[정정공고] 시흥거모 A-10블록 공공분양주택 입주자모집공고", "", areaRaw="경기도", posted="2026-12-14", officialStatus="접수중")
+        a = S.notice("LH 청약플러스", "LH", "LH-1", "시흥거모 A-10블록 공공분양주택 입주자모집공고", "https://apply.lh.or.kr/x", areaRaw="경기도", posted="2026-12-11", officialStatus="정정공고중")
+        b = S.notice("LH 청약플러스", "LH", "LH-2", "[정정공고] 시흥거모 A-10블록 공공분양주택 입주자모집공고", "https://apply.lh.or.kr/x", areaRaw="경기도", posted="2026-12-14", officialStatus="접수중")
         o = {n["id"]: n for n in done(a, b)}
         self.assertEqual((o["LH-1"]["superseded"], o["LH-2"]["superseded"]), ("LH-2", None))
 

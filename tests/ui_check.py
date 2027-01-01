@@ -13,11 +13,11 @@ srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, dir
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 U = f"http://127.0.0.1:{srv.server_port}/"
 N = json.load(open(ROOT + "/data/notices.json", encoding="utf-8"))["notices"]
-ROUTES = ["", "list", "fav", "cost", "plan", "sites"] + ["n/" + n["id"] for n in N[:60]]
+ROUTES = ["", "vac", "call", "soon", "types", "list", "fav", "cost", "plan", "sites"] + ["n/" + n["id"] for n in N[:60]]
 bad, ran = [], 0
 OVER = """() => { const W = document.documentElement.clientWidth, o = [];
  if (document.documentElement.scrollWidth > W) o.push('page ' + document.documentElement.scrollWidth);
- document.querySelectorAll('main *, .tabs *, .top *, dialog[open] *').forEach(e => { if (e.closest('details:not([open]) > .in') || e.closest('svg')) return; const r = e.getBoundingClientRect(), p = e.closest('.card, .ctl, .note, .rows, button, .btn');
+ document.querySelectorAll('main *, .tabs *, .top *, dialog[open] *').forEach(e => { if (e.closest('details:not([open]) > .in') || e.closest('.sl:not(:first-child)') || e.closest('.vh') || e.closest('svg')) return; const r = e.getBoundingClientRect(), p = e.closest('.card, .ctl, .note, .rows, button, .btn');
   if (r.width && (r.right > W + 1 || r.left < -1)) o.push('out ' + e.tagName + '.' + e.className + ' ' + (e.textContent || '').slice(0, 20));
   else if (p && p !== e && r.width && r.right > p.getBoundingClientRect().right + 1) o.push('leak ' + e.tagName + '.' + e.className + ' ' + (e.textContent || '').slice(0, 20));
   if (/^(BUTTON|A|TD|DD|B)$/.test(e.tagName) && e.scrollWidth > e.clientWidth + 2 && e.clientWidth && getComputedStyle(e).display !== 'inline') o.push('clip ' + e.tagName + '.' + e.className + ' ' + (e.textContent || '').slice(0, 20)); });
@@ -53,7 +53,7 @@ with sync_playwright() as p:
         q = page(w, scale=z)
         q.evaluate("localStorage['ourfirsthome.v1']=JSON.stringify({asked:true,goals:['wed'],fav:{'LH-2015122300021245':{id:'LH-2015122300021245',title:'x'},'LH-2015122300021238':{id:'LH-2015122300021238',title:'y'}},cost:{cash:'5000',months:24,a:{name:'아주 긴 이름의 전세 아파트 단지',deposit:'23500',rent:'',loan:'18800',rate:'3.1',method:'annuity',term:'120',mgmt:'15',fee:'130'},b:{name:'월세',deposit:'3000',rent:'95',loan:'',rate:'',method:'bullet',term:'',mgmt:'15',fee:'60'}}})")
         q.reload()
-        for r in (ROUTES if w in (320, 360) and not z else ROUTES[:10]):
+        for r in (ROUTES if w in (320, 360) and not z else ROUTES[:14]):
             q.evaluate("h=>{location.hash='#/'+h}", r)
             q.wait_for_timeout(25)
             check(f"{w}px {z or 100}% /{r}", not (o := q.evaluate(OVER)), o)
@@ -75,8 +75,14 @@ with sync_playwright() as p:
     q.click("#topday"); q.click("[data-goal=wed]"); q.fill("[data-d=move]", "2027-05-01"); q.click("[data-act=save]")
     q.reload(); q.wait_for_selector(".rail")
     check("입주 목표일 저장", "D-120" in q.inner_text("#topday"), q.inner_text("#topday"))
+    check("홈이 한 화면 반 안", q.evaluate("()=>document.querySelector('main').getBoundingClientRect().height") < 1000, q.evaluate("()=>document.querySelector('main').getBoundingClientRect().height"))
+    check("홈 메뉴 8개", q.locator(".menu button").count() == 8)
+    n = q.locator(".sl").count(); q.click(".cnt"); q.wait_for_timeout(900); q.clock.run_for(900); check("배너 넘기기", n < 2 or q.inner_text("#cnt") == "2", q.inner_text("#cnt"))
+    q.goto(U + "#/soon"); q.wait_for_timeout(100)
     t = q.inner_text("main"); check("시작과 마감을 말로 구분", "곧 마감해요" in t and "곧 접수를 시작해요" in t and "4일 남음" in t and "3일 뒤" in t and "D-" not in t, t[:600])
+    q.goto(U + "#/types"); q.wait_for_timeout(100)
     check("추천 표시", "먼저 볼 유형" in q.inner_text("main"))
+    q.goto(U + "#/list"); q.wait_for_selector("#res .n")
     q.locator("main .heart").first.click(); fid = q.locator("main .heart").first.get_attribute("data-id")
     q.reload(); q.goto(U + "#/fav"); q.wait_for_timeout(100)
     check("관심 저장 유지", q.locator(f'.heart[data-id="{fid}"]').count() == 1)
@@ -93,13 +99,17 @@ with sync_playwright() as p:
     check("비용 비교", "1,160만원 덜" in t and "1,420만원" in t and "2,580만원" in t, t[:300])
     q.goto(U + "#/list"); q.wait_for_timeout(100); q.fill("[data-f=q]", "병점")
     check("주소 검색", q.locator("#res .n").count() == 2, q.locator("#res .n").count())
-    q.select_option("[data-f=kind]", "any"); q.fill("[data-f=q]", ""); check("남은 집 거르기", q.locator("#res .n").count() >= 1 and q.locator("#res .b.wait").count() == 0)
+    q.click("[data-act=more]"); q.select_option("[data-f=kind]", "any"); q.fill("[data-f=q]", ""); check("남은 집 거르기", q.locator("#res .n").count() >= 1 and q.locator("#res .b.wait").count() == 0)
     q.select_option("[data-f=status]", "closed"); q.select_option("[data-f=tier]", "dongtan"); check("마감 기록 분리", "금강펜테리움" in q.inner_text("#res"))
-    q.goto(U + "#/"); q.wait_for_selector(".vacbox"); t = q.inner_text(".vacbox")
-    check("공가가 홈 맨 위", q.evaluate("()=>document.querySelector('main section').querySelector('.vacbox')!==null") and "공가·남은 집 공고" in t and "최근 남은 집이 나왔던 단지" in t and "금강펜테리움" in t, t[:400])
-    check("전화 연결", q.locator(".past a[href^='tel:']").count() >= 3)
-    q.click("[data-act=vacmap]"); q.wait_for_selector("#map .pin"); check("공가 지도", q.locator("#map .pin:not(.hot)").count() == 0)
-    q.goto(U + "#/"); q.wait_for_selector(".vacbox"); q.screenshot(path="/tmp/home390.png", full_page=True)
+    for tile, want in [("fresh", "새 공고"), ("wait", "예비입주자"), ("newly", "신혼부부 주택"), ("happy", "행복주택"), ("youth", "청년"), ("sale", "분양 주택")]:
+        q.goto(U + "#/"); q.wait_for_selector(".menu"); b1 = q.locator(f".menu [data-v={tile}]"); num = b1.locator("i").inner_text().split()[0].replace("건", "") if b1.locator("i").count() else "0"; b1.click(); q.wait_for_timeout(80)
+        check(f"홈 숫자와 목록이 같음: {tile}", q.locator("#res .n").count() == int(num) and want in q.inner_text("h1"), (num, q.locator("#res .n").count(), q.inner_text("h1")))
+    q.goto(U + "#/"); q.wait_for_selector(".menu"); num = q.locator(".pic i.hot").inner_text().split("건")[0].strip(); q.click(".menu [data-v=vac]"); q.wait_for_timeout(80)
+    check("공가 숫자와 목록이 같음", q.locator("main .rows .row").count() == int(num), num)
+    q.click("[data-act=vacmap]"); q.wait_for_selector("#map .pin"); q.screenshot(path="/tmp/vacmap390.png"); check("공가 지도", q.locator("#map .pin:not(.hot)").count() == 0)
+    q.goto(U + "#/call"); q.wait_for_timeout(100); t = q.inner_text("main")
+    check("최근 단지와 전화", "최근 남은 집이 나왔던 단지" in t and "금강펜테리움" in t and q.locator(".past a[href^='tel:']").count() >= 3)
+    q.goto(U + "#/"); q.wait_for_selector(".menu"); q.screenshot(path="/tmp/home390.png"); q.goto(U + "#/list"); q.wait_for_timeout(100); q.screenshot(path="/tmp/list390.png"); q.goto(U + "#/vac"); q.wait_for_timeout(100); q.screenshot(path="/tmp/vac390.png", full_page=True)
     with q.expect_download() as dl:
         q.goto(U + "#/plan"); q.wait_for_timeout(100); q.click("[data-act=ics]")
     cal = open(dl.value.path(), encoding="utf-8", newline="").read()
@@ -109,19 +119,27 @@ with sync_playwright() as p:
 
     for w, z in [(320, None), (390, None), (1280, None), (360, 160)]:
         q = page(w, scale=z); q.route("https://tile.openstreetmap.org/**", lambda r: r.abort())
-        q.click("[data-act=tomap]"); q.wait_for_selector("#map .pin")
-        live = q.evaluate("()=>document.querySelector('#res .head b').textContent")
+        q.click("[data-act=tomap]"); q.wait_for_selector("#map .pin"); q.wait_for_timeout(300)
+        # 이름표끼리 겹치지 않고, 아래 단추·위 조건과 화면 안에 들어오는지
+        lap = "()=>{const r=[...document.querySelectorAll('#map .pin')].map(e=>e.getBoundingClientRect());let n=0;r.forEach((a,i)=>r.slice(i+1).forEach(b=>{if(a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom)n++}));return n}"
+        check(f"{w}px 이름표 겹침", q.evaluate(lap) == 0, q.evaluate(lap))
         check(f"{w}px 지도 넘침", not q.evaluate("()=>document.documentElement.scrollWidth>innerWidth"))
-        want = {s["label"] for n in N for s in n["spots"]}
-        check(f"{w}px 핀", q.locator("#map .pin").count() >= 5 and live != "0건", live)
-        pin = q.locator("#map .pin[title^='동탄'], #map .pin[title^='병점']").first; num = pin.locator("b").inner_text(); pin.click()
-        check(f"{w}px 핀을 누르면 그 수만큼 공고", q.locator("#pin .n").count() == int(num), num)
+        check(f"{w}px 지도 단추가 하단 메뉴 위", q.evaluate("()=>document.querySelector('.mnote').getBoundingClientRect().bottom<=document.querySelector('.tabs').getBoundingClientRect().top+1"))
+        live = q.evaluate("()=>document.querySelectorAll('#map .pin').length"); check(f"{w}px 이름표", live >= 3, live)
+        pin = q.locator("#map .pin.hot").first; num = pin.locator("b").inner_text(); pin.click(); q.wait_for_selector("#sheet:not([hidden])")
+        check(f"{w}px 누르면 그 수만큼 공고", q.locator("#sheet .slist a").count() == int(num), num)
+        check(f"{w}px 공고 창이 화면 안", q.evaluate("()=>{const r=document.querySelector('#sheet').getBoundingClientRect();return r.top>=100&&r.left>=0&&r.right<=innerWidth}"))
         if w == 390:
-            q.screenshot(path="/tmp/map390.png", full_page=True)
-        q.locator("#pin .n h3 a").first.click(); q.wait_for_timeout(80); q.go_back(); q.wait_for_selector("#map .pin.on")
-        check(f"{w}px 뒤로 가도 고른 곳 유지", q.locator("#pin .n").count() == int(num))
-        q.select_option("[data-f=kind]", "any"); q.wait_for_timeout(100); check(f"{w}px 거르기와 지도 연동", q.locator("#map .pin:not(.hot)").count() == 0)
-        q.click("[data-act=mode][data-v='']"); check(f"{w}px 목록으로", q.locator("#map").count() == 0 and q.locator("#res .n").count() >= 1)
+            q.screenshot(path="/tmp/map390.png")
+        q.locator("#sheet .slist a").first.click(); q.wait_for_timeout(80); q.go_back(); q.wait_for_selector("#sheet:not([hidden])")
+        check(f"{w}px 뒤로 가도 고른 곳 유지", q.locator("#sheet .slist a").count() == int(num))
+        q.click("[data-act=shut]"); q.click(".chips [data-v=any]"); q.wait_for_selector("#map .pin"); check(f"{w}px 공가만", q.locator("#map .pin:not(.hot)").count() == 0)
+        q.click("[data-act=pick]"); q.mouse.click(w / 2, 330); q.wait_for_selector(".mine"); check(f"{w}px 내 장소는 기기에만", "place" in q.evaluate("localStorage['ourfirsthome.v1']"))
+        q.click(".mbar a"); q.wait_for_selector("#res .n"); check(f"{w}px 목록에 거리", "직선 약" in q.inner_text("#res") and not q.evaluate("()=>document.body.classList.contains('onmap')"))
+        q.goto(U + "#/map/LH-2015122300021245"); q.wait_for_selector("#map .pin"); q.wait_for_timeout(200); t = q.inner_text("#map")
+        check(f"{w}px 공고 하나의 집 수 지도", "병점" in t and "16" in t and "72" in t, t[:200])
+        if w == 390:
+            q.screenshot(path="/tmp/mapone390.png")
         q.context.close()
 
     S0 = json.load(open(ROOT + "/data/status.json", encoding="utf-8"))
@@ -129,17 +147,17 @@ with sync_playwright() as p:
     for name, status, want, nots in [
         ("전부 성공", {"at": NOW, "lastSuccess": NOW, "state": "ok", "sources": src(*["ok"] * 7), "history": []}, ["7곳 모두 조회했어요", "조회한 범위에서 확인되지 않았습니다"], ["실패"]),
         ("일부 성공", {"at": NOW, "lastSuccess": NOW, "state": "partial", "sources": src("ok", "fail", "ok", "nokey", "ok", "ok", "ok"), "history": []}, ["7곳 중 5곳만", "GH 주택청약센터, 청약홈"], ["모두 조회"]),
-        ("전부 실패", {"at": NOW, "lastSuccess": "2027-01-01T09:00+09:00", "state": "fail", "sources": src(*["fail"] * 7), "history": []}, ["최근 조회에 실패", "공고가 없다는 뜻이 아니에요", "아직 알 수 없어요"], ["확인되지 않았습니다"])]:
+        ("전부 실패", {"at": NOW, "lastSuccess": "2027-01-01T09:00+09:00", "state": "fail", "sources": src(*["fail"] * 7), "history": []}, ["최근 조회에 실패", "공고가 없다는 뜻이 아니에요", "알 수 없습니다"], ["확인되지 않았습니다"])]:
         for empty in ((True,) if "실패" == name[-2:] else (True, False)):
             c = b.new_context(viewport={"width": 390, "height": 800}); q = c.new_page(); q.clock.install(time=NOW)
             q.add_init_script("localStorage['ourfirsthome.v1']=JSON.stringify({asked:true})")
             q.route("**/data/status.json*", (lambda s: lambda r: r.fulfill(json=s))(status))
             if empty:
                 q.route("**/data/notices.json*", lambda r: r.fulfill(json={"at": NOW, "notices": []}))
-            q.goto(U); q.wait_for_selector(".state"); t = q.inner_text("main")
+            q.goto(U); q.wait_for_selector(".stat"); t = q.inner_text("main")
             check(f"{name} 안내", all(x in t for x in want[:None if empty else 1]) and not any(x in t for x in nots), t[:400])
             c.close()
-    c = b.new_context(); q = c.new_page(); q.add_init_script("localStorage['ourfirsthome.v1']=JSON.stringify({asked:true})"); q.route("**/data/*", lambda r: r.abort()); q.goto(U); q.wait_for_selector(".state")
+    c = b.new_context(); q = c.new_page(); q.add_init_script("localStorage['ourfirsthome.v1']=JSON.stringify({asked:true})"); q.route("**/data/*", lambda r: r.abort()); q.goto(U); q.wait_for_selector(".stat")
     check("파일을 못 불러옴", "불러오지 못했어요" in q.inner_text("main")); c.close()
     b.close()
 print(f"{ran}개 중 {ran - len(bad)}개 통과")

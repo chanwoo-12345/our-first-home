@@ -1,7 +1,7 @@
 name: 공고 수집과 배포
 on:
   schedule:
-    - cron: "17,47 * * * *"   # 30분마다 예약. GitHub가 한 번 건너뛰어도 매시간 조회가 되도록 두 번 겁니다.
+    - cron: "7,22,37,52 * * * *"   # 15분마다 예약. GitHub 예약은 늦거나 빠질 수 있어 README의 외부 깨우기를 함께 씁니다.
   workflow_dispatch:
   push:
     branches: [main]
@@ -31,11 +31,17 @@ jobs:
         run: |
           python -m unittest tests.test_collector
           node --test tests/calc.test.js
+      - uses: actions/cache/restore@v4   # 안 바뀐 공고의 상세 응답(인증키 없음)
+        with: { path: .cache, key: api-none, restore-keys: api- }
       - name: 공식 기관 조회
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python -m collector.run || echo "::warning::모든 기관 조회에 실패했습니다. 지난 공고를 유지합니다."
+      - uses: actions/cache/save@v4
+        if: always()
+        continue-on-error: true
+        with: { path: .cache, key: "api-${{ github.run_id }}" }
       - name: 결과 저장
         run: |
           git config user.name "github-actions[bot]"

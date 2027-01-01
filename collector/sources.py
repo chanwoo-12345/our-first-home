@@ -2,7 +2,7 @@
 import html, os, re, urllib.parse
 from datetime import timedelta
 from . import attach
-from .common import Blocked, clean, day, get, get_json, iso_now, now, number, period, tables, won
+from .common import each, Blocked, clean, day, get, get_json, iso_now, now, number, period, tables, won
 from .rules import is_housing, place_tier
 from .units import rows_to_units, table_units
 
@@ -101,35 +101,39 @@ def month(v):
 
 
 def lh_api():
-    k, y, got = key(), now().year, {}
-    for upp in ("06", "05", "39", "13"):
-        for st in ("공고중", "접수중", "정정공고중"):
-            page = 1
-            while page <= 20:
-                b = blocks(get_json(LH_API + "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1", {
-                    "ServiceKey": k, "PG_SZ": 100, "PAGE": page, "UPP_AIS_TP_CD": upp, "PAN_SS": st,
-                    "PAN_NT_ST_DT": f"{y - 1}.01.01", "CLSG_DT": f"{y + 1}.12.31"}))
-                rows = b.get("dsList") or []
-                for r in rows:
-                    got[r["PAN_ID"]] = r
-                if not rows or page * 100 >= int(rows[0].get("ALL_CNT") or 0):
-                    break
-                page += 1
-    out = []
-    for r in got.values():
+    k, y = key(), now().year
+
+    def pages(q):
+        upp, st = q
+        out, page = [], 1
+        while page <= 20:
+            b = blocks(get_json(LH_API + "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1", {
+                "ServiceKey": k, "PG_SZ": 100, "PAGE": page, "UPP_AIS_TP_CD": upp, "PAN_SS": st,
+                "PAN_NT_ST_DT": f"{y - 1}.01.01", "CLSG_DT": f"{y + 1}.12.31"}))
+            rows = b.get("dsList") or []
+            out += rows
+            if not rows or page * 100 >= int(rows[0].get("ALL_CNT") or 0):
+                return out
+            page += 1
+        return out
+
+    def one(r):
         if not re.search("경기|전국|외", r.get("CNP_CD_NM") or "") or not is_housing(r["PAN_NM"]):
-            continue
+            return None
         url = (r.get("DTL_URL") or lh_url(r)).replace("http://", "https://")
         n = notice("LH 청약플러스", "LH", "LH-" + r["PAN_ID"], r["PAN_NM"], url, typeRaw=r.get("AIS_TP_CD_NM") or "", areaRaw=r.get("CNP_CD_NM") or "",
                    posted=day(r.get("PAN_NT_ST_DT")), end=day(r.get("CLSG_DT")), officialStatus=r.get("PAN_SS") or "", contact="LH 콜센터 1600-1004")
         p = {"serviceKey": k, **{c: r.get(c) for c in ("PAN_ID", "SPL_INF_TP_CD", "CCR_CNNT_SYS_DS_CD", "UPP_AIS_TP_CD", "AIS_TP_CD") if r.get(c)}}
+        sig = "|".join(str(r.get(c)) for c in ("PAN_NM", "PAN_SS", "CLSG_DT", "PAN_NT_ST_DT"))
         for path, fn in (("lhLeaseNoticeSplInfo1/getLeaseNoticeSplInfo1", lh_apply_supply), ("lhLeaseNoticeDtlInfo1/getLeaseNoticeDtlInfo1", lh_apply_detail)):
             try:
-                fn(n, get_json(LH_API + path, p))
+                fn(n, get_json(LH_API + path, p, sig=sig, hours=3))
             except Exception:
                 n["warn"].append("세부 정보 일부를 읽지 못함")
-        out.append(n)
-    return out
+        return n
+
+    got = {r["PAN_ID"]: r for rows in each(pages, [(u, st) for u in ("06", "05", "39", "13") for st in ("공고중", "접수중", "정정공고중")]) for r in rows}
+    return [n for n in each(one, got.values()) if n]
 
 
 def lh_parse_list(page):
@@ -443,36 +447,42 @@ def applyhome_models(n, rows):
 
 
 def applyhome():
-    k, out, fails = key(), [], []
-    since = (now() - timedelta(days=60)).date().isoformat()
-    for op, (mdl, label) in AH_OPS.items():
+    k, fails = key(), []
+    since, old = (now() - timedelta(days=60)).date().isoformat(), (now() - timedelta(days=90)).date().isoformat()
+
+    def listing(op):
+        page, rows = 1, []
         try:
-            page, rows = 1, []
             while page <= 20:
                 d = get_json(AH + op, {"serviceKey": k, "page": page, "perPage": 100, "cond[RCRIT_PBLANC_DE::GTE]": since})
                 rows += d.get("data") or []
                 if not d.get("data") or len(rows) >= int(d.get("matchCount") or 0):
                     break
                 page += 1
-        except Exception as e:
+            return [(op, r) for r in rows]
+        except Exception:
             fails.append(op)
-            continue
-        for r in rows:
-            n = applyhome_notice(r, label)
-            if not place_tier(" ".join(n["places"])):
-                continue
-            if (n["end"] or n["posted"] or "9") < (now() - timedelta(days=90)).date().isoformat():
-                out.append(n)  # 오래전에 마감한 공고는 기록만 남기고 금액은 다시 묻지 않습니다.
-                continue
-            try:
-                applyhome_models(n, get_json(AH + mdl, {"serviceKey": k, "page": 1, "perPage": 100, "cond[HOUSE_MANAGE_NO::EQ]": r["HOUSE_MANAGE_NO"], "cond[PBLANC_NO::EQ]": r["PBLANC_NO"]}).get("data") or [])
-            except Exception:
-                n["warn"].append("주택형별 금액을 읽지 못함")
-            out.append(n)
+            return []
+
+    def one(x):
+        op, r = x
+        n = applyhome_notice(r, AH_OPS[op][1])
+        if not place_tier(" ".join(n["places"])):
+            return None
+        if (n["end"] or n["posted"] or "9") < old:
+            return n  # 오래전에 마감한 공고는 기록만 남기고 금액은 다시 묻지 않습니다.
+        closed = (n["end"] or "9") < now().date().isoformat()
+        try:
+            applyhome_models(n, get_json(AH + AH_OPS[op][0], {"serviceKey": k, "page": 1, "perPage": 100, "cond[HOUSE_MANAGE_NO::EQ]": r["HOUSE_MANAGE_NO"], "cond[PBLANC_NO::EQ]": r["PBLANC_NO"]},
+                                         sig=f"{n['title']}|{n['end']}", hours=72 if closed else 6).get("data") or [])
+        except Exception:
+            n["warn"].append("주택형별 금액을 읽지 못함")
+        return n
+
+    out = [n for n in each(one, [x for rows in each(listing, AH_OPS) for x in rows]) if n]
     if len(fails) == len(AH_OPS):
         raise RuntimeError("청약홈 API 전체 응답 실패")
     return out, "공식 API" + (f" · {len(fails)}개 항목 실패" if fails else ""), bool(fails)
-
 
 # ================================================================ 경기주거복지포털 (경기도)
 GGP = "https://housing.gg.go.kr/board/20080700000001/list"

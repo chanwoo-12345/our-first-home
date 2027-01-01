@@ -2,7 +2,7 @@
 import os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from . import build, geo
-from .common import iso_now
+from .common import CALLS, iso_now, memo_load, memo_save
 from .sources import SOURCES, NoKey
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public", "data")
@@ -57,8 +57,12 @@ def push(new):
 
 
 def main():
+    store = os.environ.get("MEMO") or os.path.join(OUT, "..", "..", ".cache", "api.json")
+    memo_load(store)
+    CALLS.clear()
     raw, report = collect()
     at = iso_now()
+    memo_save(store)
     live = [r for r in report if r["state"] in ("ok", "partial")]
     fresh = [n for n in map(build.finish, build.merge(raw)) if n]
     build.corrections(fresh)
@@ -69,7 +73,7 @@ def main():
     prev = build.load(f"{OUT}/status.json", {})
     hist = prev.get("history", [])
     new = [n for n in fresh if n["id"] not in known and not n["baseline"] and n["tier"] in ("dongtan", "near", "extend")]
-    hist.append({"at": at, "state": state, "ok": len(live), "all": len(report), "new": len([n for n in fresh if n["id"] not in known]), "failed": [r["name"] for r in report if r not in live]})
+    hist.append({"at": at, "state": state, "ok": len(live), "all": len(report), "new": len([n for n in fresh if n["id"] not in known]), "failed": [r["name"] for r in report if r not in live], "calls": dict(CALLS)})
     build.save(f"{OUT}/status.json", {"at": at, "lastSuccess": at if live else prev.get("lastSuccess"), "state": state, "sources": report, "history": hist[-240:]})
     cache = build.load(f"{OUT}/geo.json", {})
     geo.apply(notices, cache)

@@ -1,5 +1,6 @@
 """공통 도구: 시간, 날짜·금액 변환, HTTP(재시도·robots 확인), HTML 표 읽기."""
-import html, http.cookiejar, json, re, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
+import html, http.cookiejar, json, os, re, threading, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 
@@ -129,14 +130,50 @@ def get(url, data=None, referer=None, tries=3, timeout=40, binary=False):
         time.sleep(2 * (i + 1))
 
 
-def get_json(url, params, **kw):
+CALLS, _count = {}, threading.Lock()   # 오늘 쓴 API 호출 수(기관이 정한 하루 한도와 비교)
+MEMO = {}                              # 안 바뀐 공고의 상세 응답을 다시 쓰는 보관함
+
+
+def memo_load(path):
+    try:
+        MEMO.update(json.load(open(path, encoding="utf-8")))
+    except (OSError, ValueError):
+        pass
+
+
+def memo_save(path):
+    old = (now() - timedelta(days=7)).isoformat()
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    json.dump({k: v for k, v in MEMO.items() if v["used"] > old}, open(path, "w", encoding="utf-8"), ensure_ascii=False)
+
+
+def get_json(url, params, sig=None, hours=6, **kw):
+    """sig(제목·마감일·상태 등)가 그대로면 hours 동안 지난 응답을 씁니다. 목록은 sig 없이 늘 새로 묻습니다."""
+    secret = next((v for k, v in params.items() if k.lower() == "servicekey"), None)
+    name = url + "?" + urllib.parse.urlencode({k: v for k, v in params.items() if k.lower() != "servicekey"})
+    m = MEMO.get(name)
+    if sig and m and m["sig"] == sig and m["at"] > (now() - timedelta(hours=hours)).isoformat():
+        m["used"] = now().isoformat()
+        return m["data"]
+    with _count:
+        api = "/".join(urllib.parse.urlsplit(url).path.strip("/").split("/")[:2])
+        CALLS[api] = CALLS.get(api, 0) + 1
     text = get(url + "?" + urllib.parse.urlencode(params), **kw)
     try:
-        return json.loads(text)
+        data = json.loads(text)
     except ValueError:
         # 인증키 오류는 XML로 옵니다. 키가 섞이지 않게 메시지만 꺼냅니다.
         m = re.search(r"<(?:returnAuthMsg|errMsg)>([^<]+)", text)
         raise RuntimeError("API 응답 오류: " + (m[1] if m else "JSON이 아닌 응답"))
+    if sig and not (secret and secret in text):
+        MEMO[name] = {"sig": sig, "at": now().isoformat(), "used": now().isoformat(), "data": data}
+    return data
+
+
+def each(fn, items, n=4):
+    """같은 기관에 동시에 최대 n건만 묻습니다."""
+    with ThreadPoolExecutor(n) as ex:
+        return list(ex.map(fn, items))
 
 
 # ---------------------------------------------------------------- HTML

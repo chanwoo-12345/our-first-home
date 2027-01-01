@@ -51,8 +51,13 @@ def lookup(dong):
 def spots(n, cache, find=lookup, budget=None):
     budget = budget if budget is not None else [30]
     out, seen = [], set()
-    src = [" ".join(filter(None, [u.get("address"), u.get("complex") if not re.search(r"(동|읍|면)(\s|$)", u.get("address") or "") else None])) for u in n["units"]] + n["places"]
-    got = [p for p in map(parse, src) if p] or [p for p in [parse(re.sub(r"^\s*(\[[^\]]*\]|\([^)]*\))\s*", "", n["title"]))] if p]
+    src = [(" ".join(filter(None, [u.get("address"), u.get("complex") if not re.search(r"(동|읍|면)(\s|$)", u.get("address") or "") else None])), 0 if u.get("from") else u.get("supply") or (1 if u.get("unitNo") else 0)) for u in n["units"]] + [(p, 0) for p in n["places"]]
+    homes = {}
+    for t, c in src:
+        p = parse(t)
+        if p:
+            homes[p[0] or p[2]] = homes.get(p[0] or p[2], 0) + c
+    got = [p for p in (parse(t) for t, _ in src) if p] or [p for p in [parse(re.sub(r"^\s*(\[[^\]]*\]|\([^)]*\))\s*", "", n["title"]))] if p]
     fine = {c for d, c, r in got if d or r != c}
     for dong, city, rough in got:
         if not dong and rough == city and city in fine:   # 같은 시의 더 자세한 위치가 있으면 시 중심은 찍지 않습니다.
@@ -72,7 +77,7 @@ def spots(n, cache, find=lookup, budget=None):
         at = at or AREA.get(rough) or CITY[city]
         if label not in seen:
             seen.add(label)
-            out.append({"lat": at[0], "lng": at[1], "label": label, "level": level})
+            out.append({"lat": at[0], "lng": at[1], "label": label, "level": level, **({"homes": int(homes[dong or rough])} if homes.get(dong or rough) else {})})
     return out[:12]
 
 

@@ -110,13 +110,15 @@
      "lat": 37.1499,
      "lng": 127.0775,
      "label": "오산시",
-     "level": "city"
+     "level": "city",
+     "homes": 104
     },
     {
      "lat": 37.3617,
      "lng": 126.9352,
      "label": "군포시",
-     "level": "city"
+     "level": "city",
+     "homes": 152
     }
    ]
   },
@@ -236,25 +238,29 @@
      "lat": 37.207,
      "lng": 127.033,
      "label": "병점",
-     "level": "city"
+     "level": "city",
+     "homes": 16
     },
     {
      "lat": 37.2636,
      "lng": 127.0286,
      "label": "수원시",
-     "level": "city"
+     "level": "city",
+     "homes": 72
     },
     {
      "lat": 37.3943,
      "lng": 126.9568,
      "label": "안양시",
-     "level": "city"
+     "level": "city",
+     "homes": 9
     },
     {
      "lat": 37.3617,
      "lng": 126.9352,
      "label": "군포시",
-     "level": "city"
+     "level": "city",
+     "homes": 45
     }
    ]
   },
@@ -362,7 +368,8 @@
      "lat": 37.2636,
      "lng": 127.0286,
      "label": "수원시",
-     "level": "city"
+     "level": "city",
+     "homes": 168
     }
    ]
   },
@@ -478,13 +485,15 @@
      "lat": 37.3219,
      "lng": 126.8309,
      "label": "안산시",
-     "level": "city"
+     "level": "city",
+     "homes": 2
     },
     {
      "lat": 37.3617,
      "lng": 126.9352,
      "label": "군포시",
-     "level": "city"
+     "level": "city",
+     "homes": 8
     }
    ]
   },
@@ -1931,7 +1940,8 @@
      "lat": 37.33045,
      "lng": 126.79591,
      "label": "안산시 단원구 원곡동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 8
     }
    ]
   },
@@ -2018,7 +2028,8 @@
      "lat": 37.59627,
      "lng": 127.14198,
      "label": "구리시 수택동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 14
     }
    ]
   },
@@ -2105,7 +2116,8 @@
      "lat": 37.73935,
      "lng": 127.04646,
      "label": "의정부시 의정부동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 5
     }
    ]
   },
@@ -2192,7 +2204,8 @@
      "lat": 37.62397,
      "lng": 126.81403,
      "label": "고양시 덕양구 토당동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 4
     }
    ]
   },
@@ -2279,7 +2292,8 @@
      "lat": 37.61226,
      "lng": 127.15983,
      "label": "남양주시 다산동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 14
     }
    ]
   },
@@ -2366,7 +2380,8 @@
      "lat": 37.39769,
      "lng": 126.92257,
      "label": "안양시 만안구 안양동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 68
     }
    ]
   },
@@ -2477,7 +2492,8 @@
      "lat": 37.61226,
      "lng": 127.15983,
      "label": "남양주시 다산동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 120
     }
    ]
   },
@@ -2580,7 +2596,8 @@
      "lat": 36.9915,
      "lng": 127.17214,
      "label": "안성시 공도읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 150
     }
    ]
   },
@@ -2667,7 +2684,8 @@
      "lat": 37.73292,
      "lng": 127.08331,
      "label": "의정부시 용현동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 70
     }
    ]
   },
@@ -3083,7 +3101,8 @@
      "lat": 37.5943,
      "lng": 127.1296,
      "label": "구리시",
-     "level": "city"
+     "level": "city",
+     "homes": 734
     }
    ]
   },
@@ -3229,7 +3248,8 @@
      "lat": 37.10887,
      "lng": 127.08407,
      "label": "평택시 진위면",
-     "level": "dong"
+     "level": "dong",
+     "homes": 52
     }
    ]
   },
@@ -3325,7 +3345,8 @@
      "lat": 37.2729,
      "lng": 126.95214,
      "label": "수원시 권선구 금곡동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 394
     }
    ]
   },
@@ -3405,7 +3426,8 @@
      "lat": 37.82123,
      "lng": 127.04627,
      "label": "양주시 덕계동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 240
     }
    ]
   },
@@ -3501,7 +3523,8 @@
      "lat": 37.04809,
      "lng": 127.03636,
      "label": "평택시 고덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 753
     }
    ]
   },
@@ -3597,7 +3620,8 @@
      "lat": 37.04809,
      "lng": 127.03636,
      "label": "평택시 고덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 679
     }
    ]
   },
@@ -3693,7 +3717,8 @@
      "lat": 37.04809,
      "lng": 127.03636,
      "label": "평택시 고덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 690
     }
    ]
   },
@@ -3791,7 +3816,8 @@
      "lat": 37.43347,
      "lng": 126.80935,
      "label": "시흥시 은행동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 3
     }
    ]
   },
@@ -3919,7 +3945,8 @@
      "lat": 37.44731,
      "lng": 127.16797,
      "label": "성남시 중원구 금광동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 140
     }
    ]
   },
@@ -4023,7 +4050,8 @@
      "lat": 37.73143,
      "lng": 127.10433,
      "label": "의정부시 고산동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 354
     }
    ]
   },
@@ -4127,7 +4155,8 @@
      "lat": 37.73143,
      "lng": 127.10433,
      "label": "의정부시 고산동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 544
     }
    ]
   },
@@ -4223,7 +4252,8 @@
      "lat": 37.16651,
      "lng": 127.31338,
      "label": "용인시 처인구 원삼면",
-     "level": "dong"
+     "level": "dong",
+     "homes": 564
     }
    ]
   },
@@ -4329,7 +4359,8 @@
      "lat": 37.23549,
      "lng": 127.27986,
      "label": "용인시 처인구 양지읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 5
     }
    ]
   },
@@ -4435,7 +4466,8 @@
      "lat": 37.31948,
      "lng": 126.95704,
      "label": "의왕시 삼동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 16
     }
    ]
   },
@@ -4539,7 +4571,8 @@
      "lat": 37.16651,
      "lng": 127.31338,
      "label": "용인시 처인구 원삼면",
-     "level": "dong"
+     "level": "dong",
+     "homes": 661
     }
    ]
   },
@@ -4683,7 +4716,8 @@
      "lat": 37.20721,
      "lng": 127.04199,
      "label": "화성시 병점구 병점동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 726
     }
    ]
   },
@@ -4811,7 +4845,8 @@
      "lat": 37.47341,
      "lng": 126.79478,
      "label": "부천시 소사구 소사본동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 45
     }
    ]
   },
@@ -4907,7 +4942,8 @@
      "lat": 37.61945,
      "lng": 126.83722,
      "label": "고양시 덕양구 행신동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 102
     }
    ]
   },
@@ -5003,7 +5039,8 @@
      "lat": 37.65753,
      "lng": 127.17886,
      "label": "남양주시 진건읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 379
     }
    ]
   },
@@ -5123,7 +5160,8 @@
      "lat": 37.32169,
      "lng": 126.84957,
      "label": "안산시 상록구 성포동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 984
     }
    ]
   },
@@ -5235,7 +5273,8 @@
      "lat": 37.5035,
      "lng": 126.766,
      "label": "부천시",
-     "level": "city"
+     "level": "city",
+     "homes": 548
     }
    ]
   },
@@ -5339,7 +5378,8 @@
      "lat": 37.38,
      "lng": 126.8029,
      "label": "시흥시",
-     "level": "city"
+     "level": "city",
+     "homes": 356
     }
    ]
   },
@@ -5427,7 +5467,8 @@
      "lat": 37.4319,
      "lng": 127.22279,
      "label": "광주시 탄벌동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 572
     }
    ]
   },
@@ -5531,7 +5572,8 @@
      "lat": 37.73935,
      "lng": 127.04646,
      "label": "의정부시 의정부동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 414
     }
    ]
   },
@@ -5622,7 +5664,8 @@
      "lat": 37.72284,
      "lng": 127.19764,
      "label": "남양주시 진접읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 32
     }
    ]
   },
@@ -5706,7 +5749,8 @@
      "lat": 36.9921,
      "lng": 127.1129,
      "label": "평택시",
-     "level": "city"
+     "level": "city",
+     "homes": 1
     }
    ]
   },
@@ -5789,7 +5833,8 @@
      "lat": 37.32169,
      "lng": 126.84957,
      "label": "안산시 상록구 성포동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 156
     }
    ]
   },
@@ -5888,7 +5933,8 @@
      "lat": 37.2005,
      "lng": 127.097,
      "label": "동탄",
-     "level": "city"
+     "level": "city",
+     "homes": 7
     }
    ]
   },
@@ -5995,7 +6041,8 @@
      "lat": 37.30033,
      "lng": 127.11703,
      "label": "용인시 기흥구 마북동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 21
     }
    ]
   },
@@ -6078,7 +6125,8 @@
      "lat": 36.9921,
      "lng": 127.1129,
      "label": "평택시",
-     "level": "city"
+     "level": "city",
+     "homes": 5
     }
    ]
   },
@@ -6162,7 +6210,8 @@
      "lat": 37.38,
      "lng": 126.8029,
      "label": "시흥시",
-     "level": "city"
+     "level": "city",
+     "homes": 1
     }
    ]
   },
@@ -6277,7 +6326,8 @@
      "lat": 37.2005,
      "lng": 127.097,
      "label": "동탄",
-     "level": "city"
+     "level": "city",
+     "homes": 371
     }
    ]
   },
@@ -6384,7 +6434,8 @@
      "lat": 37.2005,
      "lng": 127.097,
      "label": "동탄",
-     "level": "city"
+     "level": "city",
+     "homes": 182
     }
    ]
   },
@@ -6467,7 +6518,8 @@
      "lat": 37.13246,
      "lng": 126.92033,
      "label": "화성시 만세구 향남읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 37
     }
    ]
   },
@@ -6550,7 +6602,8 @@
      "lat": 37.13246,
      "lng": 126.92033,
      "label": "화성시 만세구 향남읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 2
     }
    ]
   },
@@ -6634,7 +6687,8 @@
      "lat": 37.18391,
      "lng": 127.14197,
      "label": "화성시 신동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 1
     }
    ]
   },
@@ -6717,7 +6771,8 @@
      "lat": 37.42,
      "lng": 127.1267,
      "label": "성남시",
-     "level": "city"
+     "level": "city",
+     "homes": 1
     }
    ]
   },
@@ -6832,7 +6887,8 @@
      "lat": 37.36628,
      "lng": 127.11873,
      "label": "성남시 분당구 정자동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 34
     }
    ]
   },
@@ -6923,7 +6979,8 @@
      "lat": 37.2005,
      "lng": 127.097,
      "label": "동탄",
-     "level": "city"
+     "level": "city",
+     "homes": 4
     }
    ]
   },
@@ -7014,7 +7071,8 @@
      "lat": 37.27355,
      "lng": 127.05915,
      "label": "수원시 영통구 원천동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 2
     }
    ]
   },
@@ -7106,7 +7164,8 @@
      "lat": 37.2764,
      "lng": 127.46016,
      "label": "이천시 안흥동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 3
     }
    ]
   },
@@ -7198,7 +7257,8 @@
      "lat": 37.4294,
      "lng": 127.2551,
      "label": "광주시",
-     "level": "city"
+     "level": "city",
+     "homes": 2
     }
    ]
   },
@@ -7306,7 +7366,8 @@
      "lat": 37.23549,
      "lng": 127.27986,
      "label": "용인시 처인구 양지읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 19
     }
    ]
   },
@@ -7397,7 +7458,8 @@
      "lat": 36.9921,
      "lng": 127.1129,
      "label": "평택시",
-     "level": "city"
+     "level": "city",
+     "homes": 3
     }
    ]
   },
@@ -7496,7 +7558,8 @@
      "lat": 37.2887,
      "lng": 127.45587,
      "label": "이천시 증포동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 3
     }
    ]
   },
@@ -7579,7 +7642,8 @@
      "lat": 37.41389,
      "lng": 126.90941,
      "label": "안양시 만안구 석수2동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 1
     }
    ]
   },
@@ -7694,7 +7758,8 @@
      "lat": 37.48292,
      "lng": 126.763,
      "label": "부천시 소사구 송내동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 23
     }
    ]
   },
@@ -7786,7 +7851,8 @@
      "lat": 37.69388,
      "lng": 127.22304,
      "label": "남양주시 오남읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 6
     }
    ]
   },
@@ -7877,7 +7943,8 @@
      "lat": 37.44328,
      "lng": 126.88234,
      "label": "광명시 소하동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 21
     }
    ]
   },
@@ -7968,7 +8035,8 @@
      "lat": 37.19482,
      "lng": 126.94288,
      "label": "화성시 효행구 봉담읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 2
     }
    ]
   },
@@ -8059,7 +8127,8 @@
      "lat": 37.65383,
      "lng": 127.31968,
      "label": "남양주시 화도읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 5
     }
    ]
   },
@@ -8163,7 +8232,8 @@
      "lat": 37.42,
      "lng": 127.1267,
      "label": "성남시",
-     "level": "city"
+     "level": "city",
+     "homes": 142
     }
    ]
   },
@@ -8253,7 +8323,8 @@
      "lat": 37.47847,
      "lng": 127.16074,
      "label": "하남시 학암동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 576
     }
    ]
   },
@@ -8343,7 +8414,8 @@
      "lat": 37.32169,
      "lng": 126.84957,
      "label": "안산시 상록구 성포동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 370
     }
    ]
   },
@@ -8433,7 +8505,8 @@
      "lat": 37.82075,
      "lng": 127.08698,
      "label": "양주시 옥정동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 279
     }
    ]
   },
@@ -8551,7 +8624,8 @@
      "lat": 37.3448,
      "lng": 126.9683,
      "label": "의왕시",
-     "level": "city"
+     "level": "city",
+     "homes": 130
     }
    ]
   },
@@ -8662,7 +8736,8 @@
      "lat": 37.7381,
      "lng": 127.0337,
      "label": "의정부시",
-     "level": "city"
+     "level": "city",
+     "homes": 909
     }
    ]
   },
@@ -8759,7 +8834,8 @@
      "lat": 37.39612,
      "lng": 126.9877,
      "label": "의왕시 포일동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 11
     }
    ]
   },
@@ -8863,7 +8939,8 @@
      "lat": 37.16119,
      "lng": 127.0559,
      "label": "오산시 궐동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 195
     }
    ]
   },
@@ -8967,7 +9044,8 @@
      "lat": 37.39612,
      "lng": 126.9877,
      "label": "의왕시 포일동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 15
     }
    ]
   },
@@ -9085,7 +9163,8 @@
      "lat": 37.3448,
      "lng": 126.9683,
      "label": "의왕시",
-     "level": "city"
+     "level": "city",
+     "homes": 220
     }
    ]
   },
@@ -9182,7 +9261,8 @@
      "lat": 37.39612,
      "lng": 126.9877,
      "label": "의왕시 포일동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 20
     }
    ]
   },
@@ -9300,7 +9380,8 @@
      "lat": 37.16119,
      "lng": 127.0559,
      "label": "오산시 궐동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 945
     }
    ]
   },
@@ -9397,7 +9478,8 @@
      "lat": 37.39612,
      "lng": 126.9877,
      "label": "의왕시 포일동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 30
     }
    ]
   },
@@ -9522,7 +9604,8 @@
      "lat": 37.3448,
      "lng": 126.9683,
      "label": "의왕시",
-     "level": "city"
+     "level": "city",
+     "homes": 414
     }
    ]
   },
@@ -9640,7 +9723,8 @@
      "lat": 37.39612,
      "lng": 126.9877,
      "label": "의왕시 포일동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 38
     }
    ]
   },
@@ -9737,7 +9821,8 @@
      "lat": 37.39612,
      "lng": 126.9877,
      "label": "의왕시 포일동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 53
     }
    ]
   },
@@ -9841,7 +9926,8 @@
      "lat": 37.14608,
      "lng": 127.05453,
      "label": "오산시 가수동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 279
     }
    ]
   },
@@ -9966,7 +10052,8 @@
      "lat": 37.39612,
      "lng": 126.9877,
      "label": "의왕시 포일동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 160
     }
    ]
   },
@@ -10049,7 +10136,8 @@
      "lat": 36.9921,
      "lng": 127.1129,
      "label": "평택시",
-     "level": "city"
+     "level": "city",
+     "homes": 256
     }
    ]
   },
@@ -10160,7 +10248,8 @@
      "lat": 37.77449,
      "lng": 127.0365,
      "label": "양주시 남방동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 70
     }
    ]
   },
@@ -10264,7 +10353,8 @@
      "lat": 37.14608,
      "lng": 127.05453,
      "label": "오산시 가수동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 361
     }
    ]
   },
@@ -10340,7 +10430,8 @@
      "lat": 37.29588,
      "lng": 126.97892,
      "label": "수원시 장안구 천천동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 12
     }
    ]
   },
@@ -10451,7 +10542,8 @@
      "lat": 37.77449,
      "lng": 127.0365,
      "label": "양주시 남방동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 80
     }
    ]
   },
@@ -10569,7 +10661,8 @@
      "lat": 37.77449,
      "lng": 127.0365,
      "label": "양주시 남방동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 99
     }
    ]
   },
@@ -10668,7 +10761,8 @@
      "lat": 37.60599,
      "lng": 126.76195,
      "label": "김포시 고촌읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 9
     }
    ]
   },
@@ -10751,7 +10845,8 @@
      "lat": 37.61997,
      "lng": 126.72637,
      "label": "김포시 사우동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 6
     }
    ]
   },
@@ -10842,7 +10937,8 @@
      "lat": 37.36535,
      "lng": 126.93934,
      "label": "군포시 금정동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 52
     }
    ]
   },
@@ -10949,7 +11045,8 @@
      "lat": 37.24755,
      "lng": 127.22553,
      "label": "용인시 처인구 고림동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 23
     }
    ]
   },
@@ -11032,7 +11129,8 @@
      "lat": 37.272,
      "lng": 127.435,
      "label": "이천시",
-     "level": "city"
+     "level": "city",
+     "homes": 15
     }
    ]
   },
@@ -11123,7 +11221,8 @@
      "lat": 37.80919,
      "lng": 126.71015,
      "label": "파주시 탄현면",
-     "level": "dong"
+     "level": "dong",
+     "homes": 15
     }
    ]
   },
@@ -11214,7 +11313,8 @@
      "lat": 37.42,
      "lng": 127.1267,
      "label": "성남시",
-     "level": "city"
+     "level": "city",
+     "homes": 6
     }
    ]
   },
@@ -11313,7 +11413,8 @@
      "lat": 37.5035,
      "lng": 126.766,
      "label": "부천시",
-     "level": "city"
+     "level": "city",
+     "homes": 10
     }
    ]
   },
@@ -11412,7 +11513,8 @@
      "lat": 37.44328,
      "lng": 126.88234,
      "label": "광명시 소하동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 30
     }
    ]
   },
@@ -11503,7 +11605,8 @@
      "lat": 37.73935,
      "lng": 127.04646,
      "label": "의정부시 의정부동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 6
     }
    ]
   },
@@ -11602,7 +11705,8 @@
      "lat": 37.04809,
      "lng": 127.03636,
      "label": "평택시 고덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 31
     }
    ]
   },
@@ -11694,7 +11798,8 @@
      "lat": 37.23483,
      "lng": 126.86962,
      "label": "화성시 효행구 비봉면",
-     "level": "dong"
+     "level": "dong",
+     "homes": 13
     }
    ]
   },
@@ -11777,7 +11882,8 @@
      "lat": 37.31626,
      "lng": 126.98487,
      "label": "수원시 장안구 이목동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 2
     }
    ]
   },
@@ -11876,7 +11982,8 @@
      "lat": 37.60599,
      "lng": 126.76195,
      "label": "김포시 고촌읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 10
     }
    ]
   },
@@ -11983,7 +12090,8 @@
      "lat": 37.52693,
      "lng": 126.82086,
      "label": "부천시 오정구 고강동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 26
     }
    ]
   },
@@ -12066,7 +12174,8 @@
      "lat": 37.61997,
      "lng": 126.72637,
      "label": "김포시 사우동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 4
     }
    ]
   },
@@ -12149,7 +12258,8 @@
      "lat": 37.272,
      "lng": 127.435,
      "label": "이천시",
-     "level": "city"
+     "level": "city",
+     "homes": 15
     }
    ]
   },
@@ -12232,7 +12342,8 @@
      "lat": 37.008,
      "lng": 127.2797,
      "label": "안성시",
-     "level": "city"
+     "level": "city",
+     "homes": 73
     }
    ]
   },
@@ -12339,7 +12450,8 @@
      "lat": 37.2729,
      "lng": 126.95214,
      "label": "수원시 권선구 금곡동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 21
     }
    ]
   },
@@ -12438,7 +12550,8 @@
      "lat": 37.49268,
      "lng": 126.79144,
      "label": "부천시 원미구 원미동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 5
     }
    ]
   },
@@ -12537,7 +12650,8 @@
      "lat": 37.71561,
      "lng": 126.69858,
      "label": "파주시 서패동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 20
     }
    ]
   },
@@ -12636,7 +12750,8 @@
      "lat": 37.5035,
      "lng": 126.766,
      "label": "부천시",
-     "level": "city"
+     "level": "city",
+     "homes": 11
     }
    ]
   },
@@ -12727,7 +12842,8 @@
      "lat": 37.36535,
      "lng": 126.93934,
      "label": "군포시 금정동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 52
     }
    ]
   },
@@ -12818,7 +12934,8 @@
      "lat": 37.73935,
      "lng": 127.04646,
      "label": "의정부시 의정부동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 8
     }
    ]
   },
@@ -12901,7 +13018,8 @@
      "lat": 37.04809,
      "lng": 127.03636,
      "label": "평택시 고덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 35
     }
    ]
   },
@@ -13000,7 +13118,8 @@
      "lat": 37.29062,
      "lng": 126.94474,
      "label": "수원시 권선구 당수동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 8
     }
    ]
   },
@@ -13083,7 +13202,8 @@
      "lat": 37.61997,
      "lng": 126.72637,
      "label": "김포시 사우동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 6
     }
    ]
   },
@@ -13190,7 +13310,8 @@
      "lat": 37.272,
      "lng": 127.435,
      "label": "이천시",
-     "level": "city"
+     "level": "city",
+     "homes": 20
     }
    ]
   },
@@ -13281,7 +13402,8 @@
      "lat": 37.25486,
      "lng": 126.99258,
      "label": "수원시 권선구 평동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 4
     }
    ]
   },
@@ -13388,7 +13510,8 @@
      "lat": 37.04809,
      "lng": 127.03636,
      "label": "평택시 고덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 39
     }
    ]
   },
@@ -13495,7 +13618,8 @@
      "lat": 37.39769,
      "lng": 126.92257,
      "label": "안양시 만안구 안양동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 6
     }
    ]
   },
@@ -13586,7 +13710,8 @@
      "lat": 37.75708,
      "lng": 127.06571,
      "label": "의정부시 금오동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 3
     }
    ]
   },
@@ -13677,7 +13802,8 @@
      "lat": 37.42,
      "lng": 127.1267,
      "label": "성남시",
-     "level": "city"
+     "level": "city",
+     "homes": 3
     }
    ]
   },
@@ -13784,7 +13910,8 @@
      "lat": 37.49268,
      "lng": 126.79144,
      "label": "부천시 원미구 원미동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 8
     }
    ]
   },
@@ -13875,7 +14002,8 @@
      "lat": 37.5035,
      "lng": 126.766,
      "label": "부천시",
-     "level": "city"
+     "level": "city",
+     "homes": 10
     }
    ]
   },
@@ -13958,7 +14086,8 @@
      "lat": 37.32397,
      "lng": 127.09495,
      "label": "용인시 수지구 풍덕천동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 6
     }
    ]
   },
@@ -14065,7 +14194,8 @@
      "lat": 37.48216,
      "lng": 126.81148,
      "label": "부천시 소사구 괴안동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 12
     }
    ]
   },
@@ -14156,7 +14286,8 @@
      "lat": 37.7853,
      "lng": 127.0458,
      "label": "양주시",
-     "level": "city"
+     "level": "city",
+     "homes": 39
     }
    ]
   },
@@ -14263,7 +14394,8 @@
      "lat": 37.29062,
      "lng": 126.94474,
      "label": "수원시 권선구 당수동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 12
     }
    ]
   },
@@ -14378,7 +14510,8 @@
      "lat": 37.272,
      "lng": 127.435,
      "label": "이천시",
-     "level": "city"
+     "level": "city",
+     "homes": 30
     }
    ]
   },
@@ -14477,7 +14610,8 @@
      "lat": 37.29734,
      "lng": 127.44019,
      "label": "이천시 송정동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 11
     }
    ]
   },
@@ -14568,7 +14702,8 @@
      "lat": 37.25486,
      "lng": 126.99258,
      "label": "수원시 권선구 평동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 10
     }
    ]
   },
@@ -14659,7 +14794,8 @@
      "lat": 37.73935,
      "lng": 127.04646,
      "label": "의정부시 의정부동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 11
     }
    ]
   },
@@ -14766,7 +14902,8 @@
      "lat": 37.29062,
      "lng": 126.94474,
      "label": "수원시 권선구 당수동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 19
     }
    ]
   },
@@ -14873,7 +15010,8 @@
      "lat": 37.04809,
      "lng": 127.03636,
      "label": "평택시 고덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 49
     }
    ]
   },
@@ -14972,7 +15110,8 @@
      "lat": 37.28674,
      "lng": 127.46613,
      "label": "이천시 갈산동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 35
     }
    ]
   },
@@ -15063,7 +15202,8 @@
      "lat": 37.61997,
      "lng": 126.72637,
      "label": "김포시 사우동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 8
     }
    ]
   },
@@ -15163,7 +15303,8 @@
      "lat": 37.23483,
      "lng": 126.86962,
      "label": "화성시 효행구 비봉면",
-     "level": "dong"
+     "level": "dong",
+     "homes": 23
     }
    ]
   },
@@ -15262,7 +15403,8 @@
      "lat": 37.60599,
      "lng": 126.76195,
      "label": "김포시 고촌읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 10
     }
    ]
   },
@@ -15353,7 +15495,8 @@
      "lat": 37.42,
      "lng": 127.1267,
      "label": "성남시",
-     "level": "city"
+     "level": "city",
+     "homes": 4
     }
    ]
   },
@@ -15452,7 +15595,8 @@
      "lat": 37.29062,
      "lng": 126.94474,
      "label": "수원시 권선구 당수동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 11
     }
    ]
   },
@@ -15543,7 +15687,8 @@
      "lat": 37.7599,
      "lng": 126.7798,
      "label": "파주시",
-     "level": "city"
+     "level": "city",
+     "homes": 21
     }
    ]
   },
@@ -15650,7 +15795,8 @@
      "lat": 37.29062,
      "lng": 126.94474,
      "label": "수원시 권선구 당수동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 12
     }
    ]
   },
@@ -15741,7 +15887,8 @@
      "lat": 37.73935,
      "lng": 127.04646,
      "label": "의정부시 의정부동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 15
     }
    ]
   },
@@ -15840,7 +15987,8 @@
      "lat": 37.08984,
      "lng": 126.81543,
      "label": "화성시 만세구 우정읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 7
     }
    ]
   },
@@ -15931,7 +16079,8 @@
      "lat": 37.61997,
      "lng": 126.72637,
      "label": "김포시 사우동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 15
     }
    ]
   },
@@ -16022,7 +16171,8 @@
      "lat": 37.60674,
      "lng": 126.72284,
      "label": "김포시 풍무동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 6
     }
    ]
   },
@@ -16129,7 +16279,8 @@
      "lat": 37.49268,
      "lng": 126.79144,
      "label": "부천시 원미구 원미동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 8
     }
    ]
   },
@@ -16228,7 +16379,8 @@
      "lat": 37.5035,
      "lng": 126.766,
      "label": "부천시",
-     "level": "city"
+     "level": "city",
+     "homes": 16
     }
    ]
   },
@@ -16375,7 +16527,8 @@
      "lat": 37.17771,
      "lng": 127.0598,
      "label": "오산시 내삼미동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 287
     }
    ]
   },
@@ -16474,7 +16627,8 @@
      "lat": 37.29062,
      "lng": 126.94474,
      "label": "수원시 권선구 당수동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 17
     }
    ]
   },
@@ -16573,7 +16727,8 @@
      "lat": 37.42,
      "lng": 127.1267,
      "label": "성남시",
-     "level": "city"
+     "level": "city",
+     "homes": 5
     }
    ]
   },
@@ -16664,7 +16819,8 @@
      "lat": 37.61997,
      "lng": 126.72637,
      "label": "김포시 사우동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 30
     }
    ]
   },
@@ -16763,7 +16919,8 @@
      "lat": 37.31626,
      "lng": 126.98487,
      "label": "수원시 장안구 이목동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 4
     }
    ]
   },
@@ -16870,7 +17027,8 @@
      "lat": 37.7381,
      "lng": 127.0337,
      "label": "의정부시",
-     "level": "city"
+     "level": "city",
+     "homes": 23
     }
    ]
   },
@@ -16961,7 +17119,8 @@
      "lat": 37.73935,
      "lng": 127.04646,
      "label": "의정부시 의정부동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 21
     }
    ]
   },
@@ -17052,7 +17211,8 @@
      "lat": 37.60674,
      "lng": 126.72284,
      "label": "김포시 풍무동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 13
     }
    ]
   },
@@ -17151,7 +17311,8 @@
      "lat": 37.60599,
      "lng": 126.76195,
      "label": "김포시 고촌읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 11
     }
    ]
   },
@@ -17258,7 +17419,8 @@
      "lat": 37.49268,
      "lng": 126.79144,
      "label": "부천시 원미구 원미동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 10
     }
    ]
   },
@@ -17365,7 +17527,8 @@
      "lat": 37.29062,
      "lng": 126.94474,
      "label": "수원시 권선구 당수동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 17
     }
    ]
   },
@@ -17456,7 +17619,8 @@
      "lat": 37.23574,
      "lng": 127.18861,
      "label": "용인시 처인구 역북동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 15
     }
    ]
   },
@@ -17555,7 +17719,8 @@
      "lat": 37.42,
      "lng": 127.1267,
      "label": "성남시",
-     "level": "city"
+     "level": "city",
+     "homes": 7
     }
    ]
   },
@@ -17662,7 +17827,8 @@
      "lat": 37.82075,
      "lng": 127.08698,
      "label": "양주시 옥정동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 54
     }
    ]
   },
@@ -17769,7 +17935,8 @@
      "lat": 37.5035,
      "lng": 126.766,
      "label": "부천시",
-     "level": "city"
+     "level": "city",
+     "homes": 7
     }
    ]
   },
@@ -17852,7 +18019,8 @@
      "lat": 37.43347,
      "lng": 126.80935,
      "label": "시흥시 은행동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 3
     }
    ]
   },
@@ -17967,7 +18135,8 @@
      "lat": 37.2636,
      "lng": 127.0286,
      "label": "수원시",
-     "level": "city"
+     "level": "city",
+     "homes": 8
     }
    ]
   },
@@ -18050,7 +18219,8 @@
      "lat": 37.04809,
      "lng": 127.03636,
      "label": "평택시 고덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 36
     }
    ]
   },
@@ -18133,7 +18303,8 @@
      "lat": 37.40503,
      "lng": 126.9178,
      "label": "안양시 만안구 안양2동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 1
     }
    ]
   },
@@ -18232,7 +18403,8 @@
      "lat": 37.31626,
      "lng": 126.98487,
      "label": "수원시 장안구 이목동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 4
     }
    ]
   },
@@ -18331,7 +18503,8 @@
      "lat": 37.59627,
      "lng": 127.14198,
      "label": "구리시 수택동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 37
     }
    ]
   },
@@ -18430,7 +18603,8 @@
      "lat": 37.23574,
      "lng": 127.18861,
      "label": "용인시 처인구 역북동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 18
     }
    ]
   },
@@ -18537,7 +18711,8 @@
      "lat": 37.82075,
      "lng": 127.08698,
      "label": "양주시 옥정동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 72
     }
    ]
   },
@@ -18628,7 +18803,8 @@
      "lat": 37.73935,
      "lng": 127.04646,
      "label": "의정부시 의정부동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 36
     }
    ]
   },
@@ -18719,7 +18895,8 @@
      "lat": 37.11572,
      "lng": 127.15049,
      "label": "용인시 처인구 남사읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 2
     }
    ]
   },
@@ -18810,7 +18987,8 @@
      "lat": 37.44328,
      "lng": 126.88234,
      "label": "광명시 소하동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 7
     }
    ]
   },
@@ -18949,7 +19127,8 @@
      "lat": 37.62652,
      "lng": 126.712,
      "label": "김포시 북변동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 50
     }
    ]
   },
@@ -19048,7 +19227,8 @@
      "lat": 37.23574,
      "lng": 127.18861,
      "label": "용인시 처인구 역북동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 23
     }
    ]
   },
@@ -19147,7 +19327,8 @@
      "lat": 37.42,
      "lng": 127.1267,
      "label": "성남시",
-     "level": "city"
+     "level": "city",
+     "homes": 5
     }
    ]
   },
@@ -19230,7 +19411,8 @@
      "lat": 37.04809,
      "lng": 127.03636,
      "label": "평택시 고덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 38
     }
    ]
   },
@@ -19337,7 +19519,8 @@
      "lat": 37.82075,
      "lng": 127.08698,
      "label": "양주시 옥정동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 73
     }
    ]
   },
@@ -19436,7 +19619,8 @@
      "lat": 37.31626,
      "lng": 126.98487,
      "label": "수원시 장안구 이목동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 4
     }
    ]
   },
@@ -19543,7 +19727,8 @@
      "lat": 37.23549,
      "lng": 127.27986,
      "label": "용인시 처인구 양지읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 21
     }
    ]
   },
@@ -19642,7 +19827,8 @@
      "lat": 37.60674,
      "lng": 126.72284,
      "label": "김포시 풍무동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 6
     }
    ]
   },
@@ -19741,7 +19927,8 @@
      "lat": 37.60599,
      "lng": 126.76195,
      "label": "김포시 고촌읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 11
     }
    ]
   },
@@ -19824,7 +20011,8 @@
      "lat": 37.34356,
      "lng": 126.89996,
      "label": "군포시 속달동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 1
     }
    ]
   },
@@ -19931,7 +20119,8 @@
      "lat": 37.49268,
      "lng": 126.79144,
      "label": "부천시 원미구 원미동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 14
     }
    ]
   },
@@ -20030,7 +20219,8 @@
      "lat": 37.23574,
      "lng": 127.18861,
      "label": "용인시 처인구 역북동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 30
     }
    ]
   },
@@ -20169,7 +20359,8 @@
      "lat": 37.27303,
      "lng": 127.08126,
      "label": "용인시 기흥구 영덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 102
     }
    ]
   },
@@ -20268,7 +20459,8 @@
      "lat": 37.7599,
      "lng": 126.7798,
      "label": "파주시",
-     "level": "city"
+     "level": "city",
+     "homes": 20
     }
    ]
   },
@@ -20399,7 +20591,8 @@
      "lat": 37.58757,
      "lng": 127.12753,
      "label": "구리시 교문동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 20
     }
    ]
   },
@@ -20482,7 +20675,8 @@
      "lat": 37.04809,
      "lng": 127.03636,
      "label": "평택시 고덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 39
     }
    ]
   },
@@ -20589,7 +20783,8 @@
      "lat": 37.2411,
      "lng": 127.1776,
      "label": "용인시",
-     "level": "city"
+     "level": "city",
+     "homes": 23
     }
    ]
   },
@@ -20680,7 +20875,8 @@
      "lat": 37.11572,
      "lng": 127.15049,
      "label": "용인시 처인구 남사읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 6
     }
    ]
   },
@@ -20763,7 +20959,8 @@
      "lat": 37.40503,
      "lng": 126.9178,
      "label": "안양시 만안구 안양2동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 5
     }
    ]
   },
@@ -20854,7 +21051,8 @@
      "lat": 37.42,
      "lng": 127.1267,
      "label": "성남시",
-     "level": "city"
+     "level": "city",
+     "homes": 9
     }
    ]
   },
@@ -20937,7 +21135,8 @@
      "lat": 37.43347,
      "lng": 126.80935,
      "label": "시흥시 은행동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 3
     }
    ]
   },
@@ -21076,7 +21275,8 @@
      "lat": 37.39769,
      "lng": 126.92257,
      "label": "안양시 만안구 안양동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 44
     }
    ]
   },
@@ -21175,7 +21375,8 @@
      "lat": 37.27303,
      "lng": 127.08126,
      "label": "용인시 기흥구 영덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 53
     }
    ]
   },
@@ -21258,7 +21459,8 @@
      "lat": 37.23574,
      "lng": 127.18861,
      "label": "용인시 처인구 역북동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 10
     }
    ]
   },
@@ -21357,7 +21559,8 @@
      "lat": 37.2005,
      "lng": 127.097,
      "label": "동탄",
-     "level": "city"
+     "level": "city",
+     "homes": 4
     }
    ]
   },
@@ -21488,7 +21691,8 @@
      "lat": 37.58757,
      "lng": 127.12753,
      "label": "구리시 교문동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 27
     }
    ]
   },
@@ -21603,7 +21807,8 @@
      "lat": 37.23549,
      "lng": 127.27986,
      "label": "용인시 처인구 양지읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 28
     }
    ]
   },
@@ -21702,7 +21907,8 @@
      "lat": 37.31626,
      "lng": 126.98487,
      "label": "수원시 장안구 이목동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 5
     }
    ]
   },
@@ -21785,7 +21991,8 @@
      "lat": 37.43347,
      "lng": 126.80935,
      "label": "시흥시 은행동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 6
     }
    ]
   },
@@ -21892,7 +22099,8 @@
      "lat": 37.71561,
      "lng": 126.69858,
      "label": "파주시 서패동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 60
     }
    ]
   },
@@ -21975,7 +22183,8 @@
      "lat": 37.04809,
      "lng": 127.03636,
      "label": "평택시 고덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 44
     }
    ]
   },
@@ -22058,7 +22267,8 @@
      "lat": 37.04809,
      "lng": 127.03636,
      "label": "평택시 고덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 7
     }
    ]
   },
@@ -22205,7 +22415,8 @@
      "lat": 37.39769,
      "lng": 126.92257,
      "label": "안양시 만안구 안양동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 86
     }
    ]
   },
@@ -22296,7 +22507,8 @@
      "lat": 37.11572,
      "lng": 127.15049,
      "label": "용인시 처인구 남사읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 7
     }
    ]
   },
@@ -22395,7 +22607,8 @@
      "lat": 37.31626,
      "lng": 126.98487,
      "label": "수원시 장안구 이목동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 5
     }
    ]
   },
@@ -22478,7 +22691,8 @@
      "lat": 37.6153,
      "lng": 126.7156,
      "label": "김포시",
-     "level": "city"
+     "level": "city",
+     "homes": 2
     }
    ]
   },
@@ -22569,7 +22783,8 @@
      "lat": 37.7599,
      "lng": 126.7798,
      "label": "파주시",
-     "level": "city"
+     "level": "city",
+     "homes": 14
     }
    ]
   },
@@ -22684,7 +22899,8 @@
      "lat": 37.23549,
      "lng": 127.27986,
      "label": "용인시 처인구 양지읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 40
     }
    ]
   },
@@ -22799,7 +23015,8 @@
      "lat": 37.5035,
      "lng": 126.766,
      "label": "부천시",
-     "level": "city"
+     "level": "city",
+     "homes": 10
     }
    ]
   },
@@ -22890,7 +23107,8 @@
      "lat": 37.62652,
      "lng": 126.712,
      "label": "김포시 북변동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 100
     }
    ]
   },
@@ -22973,7 +23191,8 @@
      "lat": 37.43347,
      "lng": 126.80935,
      "label": "시흥시 은행동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 8
     }
    ]
   },
@@ -23056,7 +23275,8 @@
      "lat": 37.7853,
      "lng": 127.0458,
      "label": "양주시",
-     "level": "city"
+     "level": "city",
+     "homes": 1
     }
    ]
   },
@@ -23163,7 +23383,8 @@
      "lat": 37.7381,
      "lng": 127.0337,
      "label": "의정부시",
-     "level": "city"
+     "level": "city",
+     "homes": 8
     }
    ]
   },
@@ -23262,7 +23483,8 @@
      "lat": 37.60599,
      "lng": 126.76195,
      "label": "김포시 고촌읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 11
     }
    ]
   },
@@ -23345,7 +23567,8 @@
      "lat": 37.67787,
      "lng": 126.81332,
      "label": "고양시 일산동구 식사동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 1
     }
    ]
   },
@@ -23500,7 +23723,8 @@
      "lat": 37.39769,
      "lng": 126.92257,
      "label": "안양시 만안구 안양동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 130
     }
    ]
   },
@@ -23607,7 +23831,8 @@
      "lat": 37.5035,
      "lng": 126.766,
      "label": "부천시",
-     "level": "city"
+     "level": "city",
+     "homes": 14
     }
    ]
   },
@@ -23706,7 +23931,8 @@
      "lat": 37.31626,
      "lng": 126.98487,
      "label": "수원시 장안구 이목동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 5
     }
    ]
   },
@@ -23789,7 +24015,8 @@
      "lat": 37.61997,
      "lng": 126.72637,
      "label": "김포시 사우동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 3
     }
    ]
   },
@@ -23888,7 +24115,8 @@
      "lat": 37.2005,
      "lng": 127.097,
      "label": "동탄",
-     "level": "city"
+     "level": "city",
+     "homes": 8
     }
    ]
   },
@@ -23979,7 +24207,8 @@
      "lat": 37.2005,
      "lng": 127.097,
      "label": "동탄",
-     "level": "city"
+     "level": "city",
+     "homes": 7
     }
    ]
   },
@@ -24062,7 +24291,8 @@
      "lat": 37.43347,
      "lng": 126.80935,
      "label": "시흥시 은행동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 10
     }
    ]
   },
@@ -24153,7 +24383,8 @@
      "lat": 37.3553,
      "lng": 126.77519,
      "label": "시흥시 거모동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 109
     }
    ]
   },
@@ -24244,7 +24475,8 @@
      "lat": 37.11572,
      "lng": 127.15049,
      "label": "용인시 처인구 남사읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 8
     }
    ]
   },
@@ -24343,7 +24575,8 @@
      "lat": 37.44328,
      "lng": 126.88234,
      "label": "광명시 소하동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 10
     }
    ]
   },
@@ -24442,7 +24675,8 @@
      "lat": 37.31626,
      "lng": 126.98487,
      "label": "수원시 장안구 이목동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 5
     }
    ]
   },
@@ -24581,7 +24815,8 @@
      "lat": 37.58757,
      "lng": 127.12753,
      "label": "구리시 교문동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 40
     }
    ]
   },
@@ -24664,7 +24899,8 @@
      "lat": 37.04809,
      "lng": 127.03636,
      "label": "평택시 고덕동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 25
     }
    ]
   },
@@ -24747,7 +24983,8 @@
      "lat": 37.3553,
      "lng": 126.77519,
      "label": "시흥시 거모동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 77
     }
    ]
   },
@@ -24838,7 +25075,8 @@
      "lat": 37.3553,
      "lng": 126.77519,
      "label": "시흥시 거모동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 137
     }
    ]
   },
@@ -24921,7 +25159,8 @@
      "lat": 37.67787,
      "lng": 126.81332,
      "label": "고양시 일산동구 식사동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 10
     }
    ]
   },
@@ -25004,7 +25243,8 @@
      "lat": 37.48216,
      "lng": 126.81148,
      "label": "부천시 소사구 괴안동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 2
     }
    ]
   },
@@ -25103,7 +25343,8 @@
      "lat": 37.31626,
      "lng": 126.98487,
      "label": "수원시 장안구 이목동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 5
     }
    ]
   },
@@ -25186,7 +25427,8 @@
      "lat": 37.43347,
      "lng": 126.80935,
      "label": "시흥시 은행동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 13
     }
    ]
   },
@@ -25277,7 +25519,8 @@
      "lat": 37.11572,
      "lng": 127.15049,
      "label": "용인시 처인구 남사읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 10
     }
    ]
   },
@@ -25376,7 +25619,8 @@
      "lat": 37.29062,
      "lng": 126.94474,
      "label": "수원시 권선구 당수동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 16
     }
    ]
   },
@@ -25475,7 +25719,8 @@
      "lat": 37.2729,
      "lng": 126.95214,
      "label": "수원시 권선구 금곡동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 24
     }
    ]
   },
@@ -25574,7 +25819,8 @@
      "lat": 37.60599,
      "lng": 126.76195,
      "label": "김포시 고촌읍",
-     "level": "dong"
+     "level": "dong",
+     "homes": 13
     }
    ]
   },
@@ -25663,7 +25909,8 @@
      "lat": 37.44328,
      "lng": 126.88234,
      "label": "광명시 소하동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 8
     }
    ]
   },
@@ -25767,7 +26014,8 @@
      "lat": 37.62669,
      "lng": 126.86185,
      "label": "고양시 덕양구 도내동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 284
     }
    ],
    "goneAt": "2027-01-01T22:38+09:00"
@@ -25857,7 +26105,8 @@
      "lat": 37.3943,
      "lng": 126.9568,
      "label": "안양시",
-     "level": "city"
+     "level": "city",
+     "homes": 13
     }
    ]
   },
@@ -25937,7 +26186,8 @@
      "lat": 37.2005,
      "lng": 127.097,
      "label": "동탄",
-     "level": "city"
+     "level": "city",
+     "homes": 90
     }
    ]
   },
@@ -26044,7 +26294,8 @@
      "lat": 37.7381,
      "lng": 127.0337,
      "label": "의정부시",
-     "level": "city"
+     "level": "city",
+     "homes": 544
     }
    ]
   },
@@ -26151,7 +26402,8 @@
      "lat": 37.7381,
      "lng": 127.0337,
      "label": "의정부시",
-     "level": "city"
+     "level": "city",
+     "homes": 354
     }
    ]
   },
@@ -26252,7 +26504,8 @@
      "lat": 37.2636,
      "lng": 127.0286,
      "label": "수원시",
-     "level": "city"
+     "level": "city",
+     "homes": 394
     }
    ],
    "goneAt": "2027-01-01T22:22+09:00"
@@ -26589,7 +26842,8 @@
      "lat": 37.5035,
      "lng": 126.766,
      "label": "부천시",
-     "level": "city"
+     "level": "city",
+     "homes": 420
     }
    ]
   },
@@ -26745,7 +26999,8 @@
      "lat": 37.5035,
      "lng": 126.766,
      "label": "부천시",
-     "level": "city"
+     "level": "city",
+     "homes": 420
     }
    ]
   },
@@ -26904,7 +27159,8 @@
      "lat": 37.5393,
      "lng": 127.2149,
      "label": "하남시",
-     "level": "city"
+     "level": "city",
+     "homes": 50
     }
    ]
   },
@@ -26985,7 +27241,8 @@
      "lat": 37.45159,
      "lng": 127.0227,
      "label": "과천시 주암동",
-     "level": "dong"
+     "level": "dong",
+     "homes": 342
     }
    ],
    "goneAt": "2027-01-01T22:22+09:00"
