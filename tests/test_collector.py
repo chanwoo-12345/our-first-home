@@ -318,7 +318,7 @@ class Flow(unittest.TestCase):
                 return "<table></table>"
             raise OSError("연결 실패")
         rd = lambda d, f: json.load(open(os.path.join(d, f), encoding="utf-8"))
-        with tempfile.TemporaryDirectory() as d, mock.patch.object(run, "OUT", d), mock.patch.object(S, "get", fake), mock.patch.dict(os.environ, {"DATA_GO_KR_KEY": ""}), mock.patch("builtins.print"):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(run, "OUT", d), mock.patch.object(S, "get", fake), mock.patch.dict(os.environ, {"DATA_GO_KR_KEY": "", "MEMO": "/proc/nope/api.json"}), mock.patch("builtins.print"):
             self.assertEqual(run.main(), 0)
             st = rd(d, "status.json")
             self.assertEqual((st["state"], st["sources"][0]["state"], st["sources"][1]["state"], st["sources"][3]["state"]), ("partial", "ok", "fail", "nokey"))

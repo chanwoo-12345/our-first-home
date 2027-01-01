@@ -39,7 +39,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python -m collector.run || echo "::warning::모든 기관 조회에 실패했습니다. 지난 공고를 유지합니다."
       - uses: actions/cache/save@v4
-        if: always()
+        if: success()
         continue-on-error: true
         with: { path: .cache, key: "api-${{ github.run_id }}" }
       - name: 결과 저장

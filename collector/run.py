@@ -57,7 +57,7 @@ def push(new):
 
 
 def main():
-    store = os.environ.get("MEMO") or os.path.join(OUT, "..", "..", ".cache", "api.json")
+    store = os.environ.get("MEMO") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".cache", "api.json")
     memo_load(store)
     CALLS.clear()
     raw, report = collect()

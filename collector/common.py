@@ -143,11 +143,15 @@ def memo_load(path):
 
 def memo_save(path):
     old = (now() - timedelta(days=7)).isoformat()
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    json.dump({k: v for k, v in MEMO.items() if v["used"] > old}, open(path, "w", encoding="utf-8"), ensure_ascii=False)
+    try:
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({k: v for k, v in MEMO.items() if v["used"] > old}, f, ensure_ascii=False)
+    except OSError as e:
+        print("보관 파일을 쓰지 못함(수집은 계속):", type(e).__name__)
 
 
-def get_json(url, params, sig=None, hours=6, **kw):
+def get_json(url, params, sig=None, hours=6, timeout=20, **kw):
     """sig(제목·마감일·상태 등)가 그대로면 hours 동안 지난 응답을 씁니다. 목록은 sig 없이 늘 새로 묻습니다."""
     secret = next((v for k, v in params.items() if k.lower() == "servicekey"), None)
     name = url + "?" + urllib.parse.urlencode({k: v for k, v in params.items() if k.lower() != "servicekey"})
@@ -158,7 +162,7 @@ def get_json(url, params, sig=None, hours=6, **kw):
     with _count:
         api = "/".join(urllib.parse.urlsplit(url).path.strip("/").split("/")[:2])
         CALLS[api] = CALLS.get(api, 0) + 1
-    text = get(url + "?" + urllib.parse.urlencode(params), **kw)
+    text = get(url + "?" + urllib.parse.urlencode(params), timeout=timeout, **kw)
     try:
         data = json.loads(text)
     except ValueError:
