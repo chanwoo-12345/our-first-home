@@ -24,6 +24,7 @@
         const g = f => fetch(`data/${f}.json?t=${Date.now()}`, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
         const b = await g("status");
         if (!data.at || b.at !== data.seen) { const a = await g("notices"); data = a; data.seen = b.at; }
+        data.notices.forEach(n => { if (n.doubt) n.start = n.end = null; });   /* 믿기 어려운 날짜는 화면 어디에도 쓰지 않습니다. */
         st = b;
       }
       loadFail = false;
@@ -34,8 +35,9 @@
 
   /* ---------- 표시 도구 ---------- */
   const WD = "일월화수목금토";
-  const date = (d, t) => { if (!d) return ""; const x = d.slice(0, 10), w = WD[new Date(x + "T00:00:00Z").getUTCDay()]; return `${+x.slice(5, 7)}월\u00a0${+x.slice(8, 10)}일\u2060(${w})${t && d.length > 10 ? " " + d.slice(11, 16) : ""}`; };
-  const full = d => d ? (d.slice(0, 4) === K.kday(now()).slice(0, 4) ? "" : d.slice(0, 4) + "년 ") + date(d, true) : "";
+  const YEAR = () => K.kday(now()).slice(0, 4);
+  const date = (d, t) => { if (!d) return ""; const x = d.slice(0, 10), y = x.slice(0, 4) === YEAR() ? "" : x.slice(0, 4) + "년 ", w = WD[new Date(x + "T00:00:00Z").getUTCDay()]; return `${y}${+x.slice(5, 7)}월\u00a0${+x.slice(8, 10)}일\u2060(${w})${t && d.length > 10 ? " " + d.slice(11, 16) : ""}`; };
+  const full = d => date(d, true);
   const ym = s => s ? `${s.slice(0, 4)}년 ${+s.slice(5, 7)}월` : "";
   const stamp = s => s ? date(K.kday(new Date(s))) + " " + new Date(new Date(s).getTime() + 324e5).toISOString().slice(11, 16) : "기록 없음";
   const D = n => n === 0 ? "D-day" : n > 0 ? "D-" + n : "D+" + -n;
@@ -68,6 +70,7 @@
     o.push(`<span class="b ${s.urgent ? "due" : s.key === "open" || s.key === "soon" ? "open" : ""}">${s.text}</span>`);
     if (k) o.push(`<span class="b ${k}">${C.kinds[k].tag}</span>`);
     if (f && K.live(s.key)) o.push(`<span class="b new">${f}</span>`);
+    if (K.live(s.key) && !(n.checks || []).length) o.push('<span class="b warn">공고문 확인 필요</span>');
     if (n.correction && !n.superseded) o.push('<span class="b">정정 공고</span>');
     return `<div class="badges">${o.join("")}</div>`;
   }
@@ -239,13 +242,14 @@
       <button class="ctl fbtn" data-act="more" aria-expanded="${!!view.more}">상세 조건${more ? ` <b>${more}</b>` : ""}</button></div>
       <div class="filters adv"${view.more ? "" : " hidden"}>${sel("kind", "남은 집 구분", opt("", "모집 방식 전체", f.kind) + opt("any", "공가·남은 집+추가 모집", f.kind) + opt("fresh", "새 공고", f.kind) + Object.keys(C.kinds).map(x => opt(x, C.kinds[x].name, f.kind)).join(""))}
       ${sel("type", "주택 유형", opt("", "모든 유형", f.type) + Object.keys(TG).map(x => opt(x, TG[x][0] + " 전체", f.type)).join("") + all3.map(x => opt(x, C.types[x].n, f.type)).join(""))}
-      ${sel("status", "접수 상태", [["live", "모집 중·예정"], ["open", "접수 중"], ["soon", "접수 예정"], ["closed", "마감"], ["all", "전체 기록"]].map(x => opt(x[0], x[1], f.status)).join(""))}
+      ${sel("status", "접수 상태", [["live", "모집 중·예정"], ["open", "접수 중"], ["soon", "접수 예정"], ["check", "날짜 확인 필요"], ["closed", "마감"], ["all", "전체 기록"]].map(x => opt(x[0], x[1], f.status)).join(""))}
       ${sel("sort", "정렬", [["near", "동탄 가까운 순"], ["end", "마감 빠른 순"], ["new", "최근 게시 순"]].map(x => opt(x[0], x[1], f.sort)).join(""), "wide")}</div><div id="res">${results()}</div>`;
   }
   function results() {
     const r = filtered();
-    return `<div class="head"><p class="sub"><b>${r.length}건</b> · ${esc(health().t)}</p><span class="acts"><a class="more" href="#/map">지도</a><button class="more" data-act="clear">조건 지우기</button></span></div>${r.length ? paged(r, card) : none("조건에 맞는 공고", view.list.tier === "dongtan" && past().length ? `<div><button class="btn soft" data-act="pastgo">최근 남은 집이 나왔던 단지 보기</button></div>` : "")}`;
+    return `<div class="head"><p class="sub"><b>${r.length}건</b> · ${esc(health().t)}</p><span class="acts"><a class="more" href="#/map">지도</a><button class="more" data-act="clear">조건 지우기</button></span></div>${r.length ? paged(r, card) : none("조건에 맞는 공고", view.list.tier === "dongtan" && past().length ? `<div><button class="btn soft" data-act="pastgo">최근 남은 집이 나왔던 단지 보기</button></div>` : "")}${skipped()}`;
   }
+  const skipped = () => { const a = all().filter(n => S(n).key === "check"); return a.length && view.list.status === "live" ? `<p class="sub mt">날짜를 믿기 어려워 뺀 공고가 ${a.length}건 있어요. <button class="more" data-act="doubts">보기</button></p>` : ""; };
 
   /* ---------- 지도 (카카오맵) ---------- */
   /* JavaScript 키는 등록한 주소에서만 작동하는 공개용 키입니다. 카카오맵을 못 불러오면 예비 지도(OpenStreetMap)로 보여 줍니다. */
@@ -432,6 +436,7 @@
     <div class="stack mt">
     ${nu ? `<div class="alert due"><b>정정 전 공고예요</b>내용이 바뀐 새 공고를 확인하세요. <a href="#/n/${encodeURIComponent(nu.id)}">정정 공고 보기</a></div>` : ""}
     ${n.changes.filter(c => /^(start|end)$/.test(c.field) && c.from && String(c.from).slice(0, 10) !== String(c.to || "").slice(0, 10) && now() - new Date(c.at) < 7 * 864e5).map(c => `<div class="alert due"><b>${esc(c.label)} 날짜가 바뀌었어요</b>${chg(c.field, c.from)} → ${chg(c.field, c.to)}<br>공고문에서 다시 확인하세요.</div>`).join("")}
+    ${n.doubt ? `<div class="alert due"><b>접수 기간을 확인하지 못했어요</b>${esc(n.doubt)}. 이미 끝났을 수 있어 모집 중에서 뺐어요. 공식 공고에서 확인하세요.</div>` : ""}
     ${(n.conflict || []).length ? `<div class="alert due"><b>기관 자료끼리 날짜가 달라요</b>${n.conflict.map(esc).join("<br>")}<br>공고문에서 꼭 확인하세요.</div>` : ""}
     ${n.cancelled ? '<div class="alert due"><b>취소된 공고예요</b>원문에서 취소 내용을 확인하세요.</div>' : ""}
     ${n.listed === false ? `<div class="alert due"><b>기관 목록에서 사라진 공고예요</b>${stamp(n.goneAt)} 조회부터 보이지 않았어요.</div>` : ""}
@@ -440,6 +445,7 @@
       ${!sale && !n.deposit && !n.rent ? `<p class="sub mt">보증금과 월 임대료는 <b>미확인</b>이에요. 기관이 공개한 표에 금액이 없어요.${n.listFile ? " 첨부된 주택목록에 집마다 적혀 있을 수 있어요." : " 공고문에서 확인하세요."}</p>` : ""}
       ${n.repPrice ? '<p class="sub mt">마이홈포털에 올라온 대표 금액이에요. 주택형이나 계층에 따라 다를 수 있어요.</p>' : ""}
       ${n.warn.map(w => `<p class="sub mt8">확인 필요: ${esc(w)}</p>`).join("")}
+      ${K.live(s.key) && !(n.conflict || []).length ? `<p class="trust ${(n.checks || []).length ? "ok" : ""}">${(n.checks || []).length ? `<b>접수 날짜를 대조했어요</b>${esc(n.checks.join(", "))}에서 같은 날짜를 확인했어요.` : "<b>한 곳에서만 확인한 날짜예요</b>다른 공식 자료와 대조하지 못했어요. 신청 전에 공고문을 꼭 보세요."}</p>` : ""}
       <div class="btns mt"><a class="btn" href="${safe(n.url)}" target="_blank" rel="noopener">공식 공고 열기</a>${sale ? "" : `<button class="btn ghost" data-act="tocost" data-id="${esc(n.id)}">비용 비교에 넣기</button>`}</div></div>
     ${tabs("d", [["when", "일정", `<div class="card"><h2>일정</h2><dl class="kv mt">${kv("게시일", full(n.posted))}${kv("접수 시작", full(n.start))}${kv("접수 마감", full(n.end))}${kv("서류 제출", span2(n.docStart, n.docEnd))}${kv("당첨 발표", full(n.announce))}${kv("계약", span2(n.contractStart, n.contractEnd))}${kv("입주 예정", ym(n.moveIn))}</dl>${moveHint(n)}</div>`], ["home", "집", `<div class="card"><div class="head" style="margin:0"><h2>공급하는 집</h2>${(n.spots || []).length ? `<a class="more" href="#/map/${encodeURIComponent(n.id)}">지도</a>` : ""}</div><p class="sub">${basis}${n.unitRows > n.units.length ? ` · 전체 ${n.unitRows}${k === "pick" ? "채" : "줄"} 중 가까운 지역만 표시` : ""}</p>
       <div class="mt">${unitRows(near.slice(0, 6)) || '<p class="sub">주소와 면적 미확인</p>'}</div>
@@ -616,7 +622,7 @@
     kind: b => { reset({ kind: b.dataset.v }); go("#/list"); },
     type: b => { if ((C.types[b.dataset.v] || {}).ext) return go("#/sites"); reset({ type: b.dataset.v }); go("#/list"); },
     clear: () => { reset(); render(); },
-    vacmap: () => { reset({ kind: "any" }); go("#/map"); }, tomap: () => { reset(); go("#/map"); },
+    doubts: () => { reset({ status: "check" }); render(); scrollTo(0, 0); }, vacmap: () => { reset({ kind: "any" }); go("#/map"); }, tomap: () => { reset(); go("#/map"); },
     pg: b => { view.page = +b.dataset.v; const y = ($("#res") || $("#pres") || $("main")).getBoundingClientRect().top + scrollY - $(".top").offsetHeight - 12; render(); scrollTo(0, Math.max(0, y)); const c = $('.pager [aria-current]'); c && c.focus({ preventScroll: true }); },
     tab: b => { view.tab[b.dataset.k] = b.dataset.v; const y = scrollY; render(); scrollTo(0, y); const e = $(`.tabbar [data-v="${b.dataset.v}"]`); e && e.focus({ preventScroll: true }); },
     pastgo: () => { view.tab.vac = "past"; go("#/vac"); },

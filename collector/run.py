@@ -2,7 +2,7 @@
 import json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import timedelta
 from concurrent.futures import ThreadPoolExecutor
-from . import build, geo, trades
+from . import build, geo, trades, verify
 from .common import CALLS, DOWN, MEMO, iso_now, memo_load, memo_save, now
 from .sources import SOURCES, NoKey
 
@@ -19,7 +19,7 @@ SCREENS = {"gh", "ggportal", "hscity", "hug"}   # API가 없어 공개 화면을
 
 
 def hourly(sid, fn, r):
-    m, old = MEMO.get("기관2:" + sid), (now() - timedelta(minutes=55)).isoformat()
+    m, old = MEMO.get("기관3:" + sid), (now() - timedelta(minutes=55)).isoformat()
     if m and m["at"] > old:
         m["used"] = now().isoformat()
         r["at"] = m["at"][:16] + "+09:00"
@@ -29,10 +29,10 @@ def hourly(sid, fn, r):
     try:
         got = fn()
     except Exception:
-        MEMO["기관2:" + sid] = {"sig": "실패", "at": now().isoformat(), "used": now().isoformat(), "data": None}
+        MEMO["기관3:" + sid] = {"sig": "실패", "at": now().isoformat(), "used": now().isoformat(), "data": None}
         raise
     got = (got if isinstance(got, tuple) else (got, "", False)) + (False,)
-    MEMO["기관2:" + sid] = {"sig": "성공", "at": now().isoformat(), "used": now().isoformat(), "data": json.loads(json.dumps(got[:3]))}
+    MEMO["기관3:" + sid] = {"sig": "성공", "at": now().isoformat(), "used": now().isoformat(), "data": json.loads(json.dumps(got[:3]))}
     return got[:3]
 
 
@@ -93,16 +93,18 @@ def main():
             build.save(f"{OUT}/trades-status.json", {"at": at, "note": note})
         if t:
             build.save(f"{OUT}/trades.json", t)
-    memo_save(store)
     live = [r for r in report if r["state"] in ("ok", "partial")]
     fresh = [n for n in map(build.finish, build.merge(raw)) if n]
     build.corrections(fresh)
+    verify.originals(fresh, at[:10])
+    memo_save(store)
     old = build.load(f"{OUT}/notices.json", {"notices": []})["notices"]
     known = {n["id"] for n in old}
     notices = build.combine(old, fresh, {r["name"] for r in live if r["state"] == "ok"}, at)
     saved_back = build.guard(old, notices, at)
     if saved_back:
         print("이유 없이 빠진 공고를 되돌림:", ", ".join(saved_back))
+    verify.mark(notices)
     state = "ok" if len(live) == len(report) else "partial" if live else "fail"
     prev = build.load(f"{OUT}/status.json", {})
     hist = prev.get("history", [])

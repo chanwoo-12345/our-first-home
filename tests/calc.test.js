@@ -20,7 +20,7 @@ const t = s => new Date(s + "+09:00"), n = { start: "2027-01-11T10:00", end: "20
 test("접수 상태는 한국 시각 기준, 시각까지", () => {
   A.equal(C.status(n, t("2027-01-11T09:59")).key, "soon"); A.equal(C.status(n, t("2027-01-11T10:00")).text, "마감 임박");
   A.equal(C.status(n, t("2027-01-13T16:11")).key, "closed"); A.equal(C.status({ end: "2027-01-13" }, t("2027-01-13T23:00")).text, "접수 시작일 미확인");
-  A.equal(C.status({}, t("2027-01-01T00:00")).text, "일정 미확인"); A.equal(C.status({ ...n, superseded: "x" }, t("2027-01-12T00:00")).key, "old");
+  A.equal(C.status({}, t("2027-01-01T00:00")).text, "일정 미확인"); A.equal(C.live(C.status({ ...n, doubt: "x" }, t("2027-01-12T00:00")).key), false); A.equal(C.status({ ...n, superseded: "x" }, t("2027-01-12T00:00")).key, "old");
 });
 test("오래된 공고는 새 공고가 아님", () => {
   A.equal(C.fresh({ posted: "2026-12-30", baseline: true }, t("2027-01-01T20:00")), "새 공고"); A.equal(C.fresh({ posted: "2026-12-01", baseline: true, firstSeen: "2027-01-01T09:00+09:00" }, t("2027-01-01T20:00")), "");

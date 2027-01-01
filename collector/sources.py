@@ -346,7 +346,12 @@ def gh():
                 n = notice("GH 주택청약센터", "GH", "GH-" + a["pbancNo"], r["title"], path, typeRaw=r["type"], areaRaw=f"경기 {r['area']}", posted=r["posted"],
                            end=r["end"], officialStatus=r["status"], contact="GH 1588-0466", places=[] if r["area"] in ("경기도", "") else [f"경기 {r['area']}"])
                 try:
+                    listed = n["end"]
                     gh_parse_detail(n, saved(n["id"], f"{r['title']}|{r['end']}|{r['status']}", 3, lambda: get(f"{GHA}/sb/sr/{no}/selectPbancDetailView.do", {**a, "previewYn": a["previewYn"] or "N", "pageIndex": 1}, referer=path)))
+                    if listed and n["end"] and listed[:10] != n["end"][:10]:
+                        n["conflict"] = [f"접수 마감: 목록 {listed[:10]} / 상세 화면 {n['end'][:10]}"]
+                    elif listed and n["start"]:
+                        n["checks"] = ["GH 목록과 상세 화면"]
                 except Exception:
                     n["warn"].append("상세 화면을 읽지 못함")
                 out.append(n)

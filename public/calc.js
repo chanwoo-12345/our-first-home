@@ -46,6 +46,7 @@
   function status(n, now) {
     if (n.cancelled) return { key: "cancel", text: "취소된 공고" };
     if (n.superseded) return { key: "old", text: "정정 전 공고" };
+    if (n.doubt && n.listed !== false) return { key: "check", text: "접수 기간 확인 필요" };
     const s = at(n.start), e = at(n.end, true);
     if (e && now > e || /접수마감/.test(n.officialStatus || "")) return { key: "closed", text: "접수 마감" };
     if (n.listed === false) return { key: "gone", text: "목록에서 내려감" };

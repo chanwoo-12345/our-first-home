@@ -1,7 +1,7 @@
 import io, json, os, sys, unittest, zipfile
 from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from collector import attach, build, common, geo, rules, run, trades, sources as S
+from collector import attach, build, verify, common, geo, rules, run, trades, sources as S
 from collector.units import table_units
 
 FX = json.load(open(os.path.join(os.path.dirname(__file__), "fixtures/lh_api_20270101.json"), encoding="utf-8"))
@@ -316,6 +316,38 @@ class Hug(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 self.ask(p)
         self.assertEqual(self.ask({"1": self.rows([], 0)})[0], [])
+
+
+class Verify(unittest.TestCase):
+    def mk(self, **k):
+        return {"id": "MH-1", "title": "안양시 청년임대주택 예비입주자 모집공고", "url": "https://auchome.auc.or.kr", "posted": "2026-11-30", "start": "2026-11-30", "end": "2027-03-31", "announce": "2027-03-31",
+                "checks": [], "conflict": [], "attachments": [], "cancelled": False, "superseded": None, **k}
+
+    def test_year_rollover(self):
+        t = "신청 1.4.(월) 10:00 ~ 1.6.(수) 17:00, 서류 12월 30일(수), 당첨 ’27.3.24(수)"
+        self.assertEqual(verify.dates(t, "2026-12-23"), {"2027-01-04", "2027-01-06", "2026-12-30", "2027-03-24"})
+        self.assertEqual(verify.ranges(t, "2026-12-23"), {("2027-01-04", "2027-01-06")})
+        self.assertEqual(verify.ranges("’26.12.30(수) 10:00 ~ ’27.1.8(금) 17:00", "2026-12-30"), {("2026-12-30", "2027-01-08")})
+        self.assertEqual(verify.ranges("2027년 01월 04일 ~ 2027년 01월 06일 당첨자 발표일 2027년 04월 02일", "2026-12-23"), {("2027-01-04", "2027-01-06")})
+
+    def test_whole_process_is_not_receipt_period(self):
+        """마이홈이 공고일~발표일을 접수 기간처럼 준 실제 사례. 접수는 2026-12-18에 끝났습니다."""
+        n = self.mk()
+        doc = verify.read("공고일 2026.11.30.(월) 청약 접수 2026.12.14.(월) 10:00 ~ 12.18.(금) 17:00 최종 발표 2027.3.31.(수)", n["posted"])
+        self.assertFalse(verify.matches(n, doc))   # 두 날짜가 다 적혀 있어도 접수 기간으로 인정하지 않습니다.
+        verify.mark([n])
+        self.assertIn("발표일", n["doubt"])
+        ok = self.mk(start="2027-01-04", end="2027-01-06", announce="2027-04-02", posted="2026-12-23")
+        verify.mark([ok])
+        self.assertNotIn("doubt", ok)
+        verify.mark([got := self.mk(title="2027년 전세임대 수시모집", start="2027-01-10", posted="2027-01-10", end="2027-12-31", announce=None)])
+        self.assertNotIn("doubt", got)
+
+    def test_dongtan_relaxed_recruiting_is_caught(self):
+        """2026년 10월에 실제로 나왔던 동탄 공고 제목. 다시 나오면 동탄·공가로 잡혀야 합니다."""
+        n = done(S.notice("LH 청약플러스", "LH", "LH-9", "화성시 동탄지역 행복주택 입주자 모집 공고[입주자격완화/선계약후검증](‘26.10.27.)", "https://apply.lh.or.kr/?panId=9", areaRaw="경기도", posted="2027-01-02"))
+        n = n[0] if isinstance(n, list) else n
+        self.assertEqual((n["tier"], n["vacancy"]["kind"], n["type"]), ("dongtan", "extra", "happy"))
 
 
 class Refill(unittest.TestCase):
