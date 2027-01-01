@@ -149,4 +149,5 @@ def block_sign(title):
         return None
     nth = re.search(r"(\d+)\s*(차|회차)", title)
     return "|".join([place[0][:4], (m[1] + m[2]).upper(), "지분" if "지분" in title else "", "오피스텔" if "오피스텔" in title else "",
-                     "임대" if re.search("임대|행복주택", title) else "", nth[1] if nth else ""])
+                     (re.search(r"국민임대|행복주택|영구임대|통합공공|장기전세|매입임대|든든|임대", title) or [""])[0], nth[1] if nth else "",
+                     "남은집" if vacancy(title)["kind"] in ("left", "extra") else ""])   # 본모집과 잔여세대 모집은 블록이 같아도 다른 공고입니다.

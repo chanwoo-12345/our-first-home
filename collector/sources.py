@@ -20,7 +20,7 @@ def key():
 
 
 def notice(src, org, nid, title, url, **kw):
-    n = dict(id=nid, org=org, title=re.sub(r"\s+", " ", html.unescape(title)).strip(), url=url, src=src, typeRaw="", areaRaw="",
+    n = dict(id=nid, org=org, title=re.sub(r"\s+", " ", re.sub(r"</?[A-Za-z][^<>]*>", " ", html.unescape(title))).strip(), url=url, src=src, typeRaw="", areaRaw="",
              posted=None, start=None, end=None, officialStatus="", units=[], places=[], moveIn=None, announce=None,
              contractStart=None, contractEnd=None, docStart=None, docEnd=None, attachments=[], body="", contact="", prevId=None, warn=[])
     n.update(kw)

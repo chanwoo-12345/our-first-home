@@ -841,6 +841,32 @@ class SmallThings(unittest.TestCase):
         with mock.patch.dict(common.MEMO, clear=True), mock.patch.object(S, "lh_notice_api", return_value=rows), mock.patch.object(S, "lh_post_page", side_effect=lambda r, u: S.FROM_API + body[r["id"]]):
             self.assertEqual([n["id"] for n in S.lh_board()[0]], ["LHB-1"])
 
+    def test_tags_in_title_are_removed(self):
+        t = lambda x: S.notice("LH 청약플러스", "LH", "1", x, "https://apply.lh.or.kr")["title"]
+        self.assertEqual(t("<b>강조</b> 동탄2 &quot;행복주택&quot;<br/>모집"), '강조 동탄2 "행복주택" 모집')
+        self.assertEqual(t("<동탄2> 행복주택 모집"), "<동탄2> 행복주택 모집", "한글 꺾쇠는 제목의 일부")
+
+    def test_lookup_keeps_the_map_service_rule(self):
+        import inspect
+        self.assertIn("time.sleep(15)", inspect.getsource(geo.lookup))
+        asked = []
+        many = [{"id": str(i), "title": "x", "units": [{"address": f"경기도 안산시 단원구 가{'나다라마바사아자차'[i]}동 1"}], "places": []} for i in range(9)]
+        geo.apply(many, {}, lambda q: asked.append(q) or [37.33, 126.79])
+        self.assertLessEqual(len(asked), 4)
+
+    def test_new_leftover_is_not_hidden_by_old_notice(self):
+        """같은 블록의 옛 본모집과 합쳐져 새로 나온 잔여세대가 '마감'으로 숨지 않는다."""
+        u = lambda src, i: f"https://www.applyhome.co.kr/x?houseManageNo={i}" if src == "청약홈" else f"https://apply.lh.or.kr/x?panId={i}"
+        mk = lambda src, i, t, p, s, e: S.notice(src, "LH", i, t, u(src, i), posted=p, start=s, end=e, areaRaw="경기")
+        main = ("화성동탄2지구 A-106블록 공공분양주택", "2026-11-05", "2026-11-16", "2026-11-18")
+        for left, other in (("LH 청약플러스", "청약홈"), ("청약홈", "LH 청약플러스")):
+            got = done(mk(other, "1", *main), mk(left, "2", "화성동탄2 A106블록 잔여세대 추가 입주자모집", "2026-12-30", None, None))
+            self.assertEqual(sorted((n["vacancy"]["kind"] or "-", n["end"]) for n in got if n["vacancy"]["kind"]), [("left", None)])
+            self.assertEqual(len(got), 2)
+        self.assertEqual(len(done(mk("청약홈", "1", *main), mk("LH 청약플러스", "3", "화성동탄2 A106블록 공공분양주택 입주자모집공고", "2026-12-30", "2027-01-25", "2027-01-27"))), 2, "때가 다르면 다른 모집")
+        self.assertEqual(len(done(mk("청약홈", "1", *main), mk("LH 청약플러스", "3", "화성동탄2 A106블록 공공분양주택 입주자모집공고", *main[1:]))), 1, "같은 모집은 하나로")
+        self.assertEqual(len(done(mk("LH 청약플러스", "7", "화성동탄2 A106블록 국민임대 예비입주자 모집", *main[1:]), mk("청약홈", "8", "화성동탄2 A106블록 행복주택 입주자 모집", *main[1:]))), 2, "유형이 다르면 다른 모집")
+
 
 if __name__ == "__main__":
     unittest.main()

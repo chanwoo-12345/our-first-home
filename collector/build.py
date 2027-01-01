@@ -17,6 +17,14 @@ def key_of(n):
     return "LH-" + m[1] if m else n["id"]
 
 
+def same_time(a, b, days=21):
+    """블록 이름이 같아도 때가 다르면 다른 모집입니다. 옛 공고와 합쳐져 새로 나온 남은 집이 '마감'으로 숨는 일을 막습니다."""
+    for k in ("end", "posted"):
+        if a.get(k) and b.get(k):
+            return abs((datetime.fromisoformat(a[k][:10]) - datetime.fromisoformat(b[k][:10])).days) <= days
+    return True
+
+
 def merge(ns):
     """같은 공고를 하나로. 공급기관 원문을 우선하고 빈칸만 다른 출처로 채웁니다."""
     groups, alias, signs = {}, {}, {}
@@ -31,14 +39,14 @@ def merge(ns):
         fixed = is_correction(n["title"]) and n["src"] in ("LH 청약플러스", "GH 주택청약센터")
         sign = block_sign(re.sub(r"[\[(【]?\s*(정정|변경|수정)\s*(공고)?(문)?\s*[\])】]?", "", n["title"], count=1) if fixed else n["title"])
         if fixed and sign:   # 청약홈에는 정정 표시 없이 하나만 올라옵니다. 정정 전 공고가 아니라 정정공고와 잇습니다.
-            signs[sign] = (g or ks[0], {n["src"]})
+            signs[sign] = (g or ks[0], {n["src"]}, n)
         if not g and sign in signs:  # 청약홈과 다른 기관 사이에서만 블록 이름으로 잇습니다(순서 무관).
-            sg, srcs = signs[sign]
-            if n["src"] not in srcs and "청약홈" in srcs | {n["src"]}:
+            sg, srcs, first = signs[sign]
+            if n["src"] not in srcs and "청약홈" in srcs | {n["src"]} and same_time(first, n):
                 g = sg
         g = g or ks[0]
         if sign:
-            signs.setdefault(sign, (g, set()))[1].add(n["src"])
+            signs.setdefault(sign, (g, set(), n))[1].add(n["src"])
         for k in ks:
             alias.setdefault(k, g)
         groups.setdefault(g, []).append(n)
@@ -181,11 +189,13 @@ def links(n):
 def guard(old, new, at):
     """저장 직전 마지막 검문. 접수가 끝나지 않은 공고가 이유 없이 없어졌으면 되돌리고, 무엇을 되돌렸는지 알려 줍니다."""
     today, have, back = at[:10], {n["id"]: n for n in new}, []
-    signs = {(base_title(n["title"]), n["posted"]) for n in new} | {block_sign(n["title"]) for n in new if block_sign(n["title"])}
+    signs, blocks = {(base_title(n["title"]), n["posted"]) for n in new}, {}
+    for n in new:
+        blocks.setdefault(block_sign(n["title"]), []).append(n)
     seen = set().union(*map(links, new)) if new else set()
     for p in old:
         alive = p.get("listed", True) and not p.get("cancelled") and not p.get("superseded") and (p.get("end") or "")[:10] >= today
-        if alive and p["id"] not in have and not links(p) & seen and (base_title(p["title"]), p["posted"]) not in signs and block_sign(p["title"]) not in signs:
+        if alive and p["id"] not in have and not links(p) & seen and (base_title(p["title"]), p["posted"]) not in signs and not (block_sign(p["title"]) and any(same_time(p, n) for n in blocks.get(block_sign(p["title"]), []))):
             new.append(p)
             back.append(p["id"])
     return back
@@ -199,7 +209,7 @@ def combine(old, fresh, ok_sources, at):
     """이전 기록과 비교해 처음 본 시각·변경 이력을 남기고, 실패한 기관의 공고는 지우지 않습니다."""
     prev, out, first_run, moved = {n["id"]: n for n in old}, [], not old, {}
     same = lambda a, b: (a["posted"] and a["posted"] == b["posted"] and base_title(a["title"]) == base_title(b["title"]) and a["correction"] == b["correction"]
-                         or block_sign(a["title"]) and block_sign(a["title"]) == block_sign(b["title"]))
+                         or block_sign(a["title"]) and block_sign(a["title"]) == block_sign(b["title"]) and same_time(a, b))
     for n in fresh:
         p = prev.pop(n["id"], None)
         if not p:  # 출처가 바뀌어 번호만 달라진 같은 공고

@@ -44,12 +44,12 @@ def lookup(dong):
     q = urllib.parse.urlencode({"q": "경기도 " + dong, "format": "jsonv2", "limit": 1, "countrycodes": "kr", "accept-language": "ko"})
     with urllib.request.urlopen(urllib.request.Request("https://nominatim.openstreetmap.org/search?" + q, headers={"User-Agent": UA + " +https://github.com/chanwoo-12345/our-first-home"}), timeout=20) as r:
         got = json.loads(r.read())
-    time.sleep(1.1)
+    time.sleep(15)   # 정기적으로 도는 프로그램은 1분에 4번까지만(Nominatim 이용 규칙). 찾은 동네는 저장해 두고 다시 묻지 않습니다.
     return [round(float(got[0]["lat"]), 5), round(float(got[0]["lon"]), 5)] if got else None
 
 
 def spots(n, cache, find=lookup, budget=None):
-    budget = budget if budget is not None else [30]
+    budget = budget if budget is not None else [4]
     out, seen = [], set()
     src = [(" ".join(filter(None, [u.get("address"), u.get("complex") if not re.search(r"(동|읍|면)(\s|$)", u.get("address") or "") else None])), 0 if u.get("from") else u.get("supply") or (1 if u.get("unitNo") else 0)) for u in n["units"]] + [(p, 0) for p in n["places"]]
     homes = {}
@@ -82,6 +82,6 @@ def spots(n, cache, find=lookup, budget=None):
 
 
 def apply(notices, cache, find=lookup):
-    budget = [30]
+    budget = [4]   # 나머지는 다음 조회에서 찾습니다. 그동안은 시 중심에 표시합니다.
     for n in notices:
         n["spots"] = spots(n, cache, find, budget)
