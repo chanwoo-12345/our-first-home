@@ -6,7 +6,7 @@
   const TIERS = Object.keys(C.tiers);
 
   /* ---------- 이 기기에만 저장 ---------- */
-  const KEY = "ourfirsthome.v1", DEF = { move: "", wed: "", cash: "", limit: "", goals: [], fav: {}, done: {}, events: [], cost: null, place: null, asked: false };
+  const KEY = "ourfirsthome.v1", DEF = { move: "", wed: "", cash: "", limit: "", goals: [], fav: {}, done: {}, events: [], cost: null, place: null, cmp: [], asked: false };
   let me = Object.assign({}, DEF);
   try { me = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { /* 저장이 막힌 브라우저 */ }
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) { toast("이 브라우저에서는 저장할 수 없어요."); } };
@@ -139,6 +139,7 @@
     sale: '<circle class="a" cx="11" cy="12" r="7"/><path class="l" d="M11 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 17l11 11M22 23l3-3M9.5 10.5h.1"/>',
     tel: '<path class="a" d="M10 4 6 6c-1 8 7 19 16 20l4-4-6-5-3 2c-3-1.5-5-4-6-7l3-3z"/><path class="l" d="M10 4 6 6c-1 8 9 20 17 21l4-4-6-5-3 2c-3-1.5-5-4-6-7l2.5-3z"/>',
     soon: '<circle class="a" cx="16" cy="17" r="11"/><path class="l" d="M16 6a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM16 11v6l4 3M13 3h6"/>',
+    cmp: '<path class="b" d="M4 9h10v18H4z"/><path class="a" d="M18 5h10v22H18z"/><path class="l" d="M4 9h10v18H4zM18 5h10v22H18zM7 14h4M7 19h4M21 10h4M21 15h4M21 20h4"/>',
     types: '<path class="b" d="M5 5h9v9H5zM18 18h9v9h-9z"/><path class="a" d="M18 5h9v9h-9zM5 18h9v9H5z"/><path class="l" d="M5 5h9v9H5zM18 5h9v9h-9zM5 18h9v9H5zM18 18h9v9h-9z"/>'
   };
   const ico = k => `<svg class="ico" viewBox="0 0 32 32" aria-hidden="true">${P[k]}</svg>`;
@@ -161,7 +162,7 @@
       <h2 class="lab">동탄에서 가까운 순</h2>
       <div class="rail" role="group" aria-label="지역으로 찾기">${TIERS.map(t => `<button data-act="region" data-v="${t}"><b>${un ? "?" : c(n => n.tier === t)}</b><span>${C.tiers[t]}</span></button>`).join("")}</div>
       ${slides()}
-      <div class="quick"><button data-act="page" data-v="call">${ico("tel")}공가 문의</button><button data-act="page" data-v="soon">${ico("soon")}마감·시작</button><button data-act="page" data-v="types">${ico("types")}모든 유형</button></div>
+      <div class="quick"><button data-act="page" data-v="call">${ico("tel")}공가 문의</button><button data-act="page" data-v="soon">${ico("soon")}마감·시작</button><button data-act="cmpgo">${ico("cmp")}한눈에 비교</button><button data-act="page" data-v="types">${ico("types")}모든 유형</button></div>
       <div class="stat ${h.k}"><a href="#/sites"><span class="dot"></span><b>${esc(h.t)}</b><small>${esc(h.d)}</small></a><button class="more" data-act="refresh">새로고침</button></div>
       <p class="foot">공공기관 사이트가 아닌 개인 웹앱이에요. 신청 전에 공식 공고문을 꼭 확인하세요.</p>`;
   }
@@ -171,7 +172,7 @@
     const now1 = `${v.length ? `<div class="rows">${v.map(vrow).join("")}</div>` : none("모집 중인 공가·남은 집 공고")}${d ? "" : `<p class="sub">동탄에서 모집 중인 공고는 조회한 범위에서 확인되지 않았습니다.${p.length ? " ‘최근 나온 단지’를 보고 전화로 물어보세요." : ""}</p>`}
       <div class="btns"><button class="btn soft" data-act="vacmap">지도에서 보기</button><button class="btn ghost" data-act="page" data-v="call">전화로 물어보기</button></div>`;
     return `${BACK}<h1>공가·남은 집</h1><p class="sub">공고에 적힌 말로 찾아요. 실제로 비어 있는지는 꼭 확인하세요.</p>
-      ${tabs("vac", [["now", `모집 중 ${v.length}`, now1], ["past", `최근 나온 단지 ${p.length}`, pastBox()], ["etc", `확인 필요 ${o.length}`, o.length ? `<p class="sub">대상이 따로 정해졌거나 끝났을 수 있어 숫자에서 뺐어요.</p><div class="rows">${o.map(vrow).join("")}</div>` : ""]])}`;
+      ${tabs("vac", [["now", `모집 중 ${v.length}`, now1], ["past", `최근 나온 단지 ${p.length}`, pastBox()], ["etc", `확인 필요 ${o.length}`, o.length ? `<p class="sub">대상이 따로 정해졌거나 끝났을 수 있어 숫자에서 뺐어요.</p><div class="rows">${o.map(vrow).join("")}</div>` : ""], ["pri", "일반 전월세", `<p class="sub">집주인이나 부동산이 내놓은 집은 허용된 자동 연동 방법이 없어 직접 모으지 못해요. 아래에서 ‘동탄’을 검색하세요.</p><div class="lk">${C.links[2][1].map(lk).join("")}</div><div class="card"><h3>계약 전에 꼭 보세요</h3><ul class="mt8"><li>· 등기부등본의 집주인과 계약하는 사람이 같은지</li><li>· 집에 걸린 대출(근저당)이 많지 않은지</li><li>· 전세보증금 반환보증에 가입할 수 있는지</li></ul></div>`]])}`;
   }
   function callPage() {
     return `${BACK}<h1>공가 문의</h1><p class="sub">지금 몇 집이 비었는지 실시간으로 보여주는 공개 자료는 찾지 못했어요. 남은 수는 계속 바뀌니 전화로 물어보는 게 가장 빨라요.</p>
@@ -383,12 +384,30 @@
   }
 
   /* ---------- 관심 ---------- */
+  const WORDS = [["보증금", "계약할 때 맡기고 나갈 때 돌려받는 돈이에요."], ["예비입주자", "지금 들어가는 게 아니라 순번을 받고, 집이 비면 차례대로 계약해요."], ["무순위", "앞선 모집에서 남았거나 취소된 집을 다시 모집하는 거예요."], ["매입임대", "LH·GH가 산 빌라·오피스텔 등을 싸게 빌려줘요."], ["전세임대", "내가 고른 전셋집을 LH가 대신 계약해서 빌려줘요."], ["분양", "빌리는 게 아니라 집을 사는 거예요."]];
+  const wait1 = n => isLeft(n) ? "남은 집 모집이라 빠를 수 있어요" : V(n) === "wait" ? "순번을 기다려야 해요" : n.moveIn ? `${ym(n.moveIn)} 입주 예정` : "공고문에서 확인";
+  function compare() {
+    const a = all().filter(n => K.live(S(n).key) && !side(n)).sort((x, y) => !!me.fav[y.id] - !!me.fav[x.id] || TIERS.indexOf(x.tier) - TIERS.indexOf(y.tier));
+    if (a.length < 2) return none("비교할 공고");
+    const id = k => a.some(n => n.id === (me.cmp || [])[k]) ? me.cmp[k] : null, x = a.find(n => n.id === id(0)) || a[0], y = a.find(n => n.id === id(1) && n !== x) || a.find(n => n !== x);
+    const pick = (k, cur) => `<label class="ctl"><select data-cmp="${k}" aria-label="${k ? "두" : "첫"} 번째 집">${a.map(n => `<option value="${esc(n.id)}"${n === cur ? " selected" : ""}>${me.fav[n.id] ? "♥ " : ""}${esc(place(n))} ${esc(n.title.replace(/^\s*\[[^\]]*\]\s*/, ""))}</option>`).join("")}</select></label>`;
+    const low = (k, f) => { const u = f(x), v = f(y); return u != null && v != null && u !== v && (k ? v < u : u < v); };
+    const line = (t, f, num) => { const c = k => { const n = k ? y : x, v = f(n); return `<div${num && isSale(x) === isSale(y) && low(k, num) ? ' class="best"' : ""}>${v || '<span class="sub">미확인</span>'}${num && isSale(x) === isSale(y) && low(k, num) ? "<small>더 적어요</small>" : ""}</div>`; }; return `<h3>${t}</h3><div class="vs">${c(0)}${c(1)}</div>`; };
+    const mn = (r0) => r0 ? r0[0] : null;
+    return `<p class="sub">두 집을 골라 보세요. 하트를 누른 공고가 맨 위에 나와요.</p><div class="vs">${pick(0, x)}${pick(1, y)}</div>
+      <div class="card cmp">${line("사는 방식", n => isSale(n) ? "<b>사는 집</b>(분양)" : "<b>빌리는 집</b>(임대)")}${line("어디예요?", n => esc(place(n)) + (far(n) ? `<br>${far(n)}` : ""))}
+      ${isSale(x) && isSale(y) ? "" : line("처음 맡길 돈", n => isSale(n) ? "해당 없음" : range(n.deposit), n => isSale(n) ? null : mn(n.deposit)) + line("매달 낼 돈", n => isSale(n) ? "해당 없음" : range(n.rent), n => isSale(n) ? null : mn(n.rent))}
+      ${isSale(x) || isSale(y) ? line("집값", n => isSale(n) ? n.price && `${range(n.price)}<br>${plabel(n).split(" ")[0]} 기준` : "해당 없음", n => isSale(n) && isSale(x) && isSale(y) && plabel(x) === plabel(y) ? mn(n.price) : null) : ""}
+      ${line("언제 들어가요?", wait1)}${line("신청 기간", n => n.start || n.end ? `${n.start ? date(n.start) : "시작 미확인"}부터<br>${n.end ? date(n.end) : "마감 미확인"}까지` : "")}${line("집은 몇 채?", n => n.unitCount && `${n.unitCount.toLocaleString()}호`)}${line("어떤 집이에요?", n => `<b>${esc(tname(n.type))}</b><br>${(C.types[n.type] || C.types.other).s}`)}
+      <div class="vs mt"><a class="btn soft" href="#/n/${encodeURIComponent(x.id)}">자세히</a><a class="btn soft" href="#/n/${encodeURIComponent(y.id)}">자세히</a></div></div>
+      ${!isSale(x) && !isSale(y) ? `<button class="btn full" data-act="cmp" data-a="${esc(x.id)}" data-b="${esc(y.id)}">총비용 계산해 보기</button>` : ""}
+      <details><summary>처음 보는 말 풀이</summary><div class="in">${WORDS.map(w => `<p class="mt8"><b>${w[0]}</b> ${w[1]}</p>`).join("")}</div></details>`;
+  }
   function fav() {
     const ids = Object.keys(me.fav), L = ids.map(i => all().find(n => n.id === i) || Object.assign({ gone: 1 }, me.fav[i])), ok = L.filter(n => !n.gone);
-    const rent = ok.filter(n => !isSale(n));
-    return `<h1>관심 공고</h1><p class="sub">이 기기에만 저장돼요.</p><div class="mt">${ok.length ? paged(ok.sort((a, b) => K.live(S(b).key) - K.live(S(a).key) || byEnd(a, b)), card) : '<div class="note"><b>저장한 공고가 없어요</b>공고 카드의 하트를 누르면 여기에 모여요.<div><a class="btn" href="#/list">공고 찾기</a></div></div>'}</div><div class="stack mt">
-      ${L.filter(n => n.gone).map(n => `<div class="note"><b>${esc(n.title)}</b>보관 기간이 지나 목록에서 빠졌어요.<div><button class="btn ghost" data-act="fav" data-id="${esc(n.id)}">목록에서 지우기</button></div></div>`).join("")}</div>
-      ${rent.length > 1 ? `<section class="card"><h2>두 집 비용 비교</h2><div class="stack mt">${[0, 1].map(i => `<label class="f"><span>${i ? "두 번째 집" : "첫 번째 집"}</span><span class="ctl"><select id="cmp${i}">${rent.map((n, j) => `<option value="${esc(n.id)}"${j === i ? " selected" : ""}>${esc(n.title)}</option>`).join("")}</select></span></label>`).join("")}<button class="btn" data-act="cmp">비교하기</button></div></section>` : ""}`;
+    const mine = `${ok.length ? paged(ok.sort((a, b) => K.live(S(b).key) - K.live(S(a).key) || byEnd(a, b)), card) : '<div class="note"><b>저장한 공고가 없어요</b>공고의 하트를 누르면 여기에 모이고, 비교할 때 맨 위에 나와요.<div><a class="btn" href="#/list">공고 찾기</a></div></div>'}
+      ${L.filter(n => n.gone).map(n => `<div class="note"><b>${esc(n.title)}</b>보관 기간이 지나 목록에서 빠졌어요.<div><button class="btn ghost" data-act="fav" data-id="${esc(n.id)}">목록에서 지우기</button></div></div>`).join("")}`;
+    return `<h1>관심·비교</h1><p class="sub">이 기기에만 저장돼요.</p>${tabs("fav", [["mine", `관심 공고 ${ok.length}`, mine], ["cmp", "한눈에 비교", compare()]])}`;
   }
 
   /* ---------- 비용 비교 (입력은 만원) ---------- */
@@ -508,7 +527,7 @@
     ics: () => { const u = URL.createObjectURL(new Blob([ics(agenda())], { type: "text/calendar;charset=utf-8" })), a = document.createElement("a"); a.href = u; a.download = "our-first-home.ics"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 6e4); toast("받은 파일을 열면 캘린더에 추가돼요."); }, back: () => history.length > 1 ? history.back() : go("#/"),
     fav: b => { const id = b.dataset.id, n = all().find(x => x.id === id); if (me.fav[id]) delete me.fav[id]; else me.fav[id] = { id, title: n.title, at: Date.now() }; keep(); document.querySelectorAll(`.heart[data-id="${CSS.escape(id)}"]`).forEach(x => x.setAttribute("aria-pressed", !!me.fav[id])); toast(me.fav[id] ? "관심에 저장했어요. 일정에도 들어가요." : "관심에서 뺐어요."); if (last === "fav") render(); },
     tocost: b => { const n = all().find(x => x.id === b.dataset.id), c = me.cost || (me.cost = BLANK()), s = f(c.a.deposit) || f(c.a.rent) ? "b" : "a"; putCost(s, n); go("#/cost"); toast(n.deposit || n.rent ? "가장 낮은 금액을 넣었어요. 집에 맞게 고쳐 주세요." : "금액이 미확인이라 직접 입력해 주세요."); },
-    cmp: () => { const g = i => all().find(n => n.id === $("#cmp" + i).value); if (g(0) === g(1)) return toast("서로 다른 집을 골라 주세요."); putCost("a", g(0)); putCost("b", g(1)); go("#/cost"); },
+    cmp: b => { const g = i => all().find(n => n.id === i); putCost("a", g(b.dataset.a)); putCost("b", g(b.dataset.b)); go("#/cost"); }, cmpgo: () => { view.tab.fav = "cmp"; go("#/fav"); },
     costreset: () => { me.cost = BLANK(); keep(); render(); }, skip: () => { me.asked = true; keep(); $("#dlg").close(); },
     save: () => { Object.assign(me, draft, { asked: true }); if (me.cost && !me.cost.cash) me.cost.cash = me.cash; keep(); $("#dlg").close(); render(); toast("저장했어요."); },
     addev: () => { const d = $("#evd").value, t = $("#evt").value.trim(); if (!d || !t) return toast("날짜와 내용을 모두 넣어 주세요."); me.events.push({ d, t }); keep(); render(); toast("일정을 추가했어요."); },
@@ -522,6 +541,7 @@
     const t = e.target;
     if (t.dataset.c) { const p = t.dataset.c.split("."), c = me.cost; p[1] ? c[p[0]][p[1]] = t.value : c[p[0]] = t.value; keep(); if (p[1] === "method") { const y = scrollY; render(); scrollTo(0, y); } else $("#costres").innerHTML = costRes(); }
     if (t.dataset.f) { view.list[t.dataset.f] = t.value; view.page = 1; view.pin = null; view.at = null; if (t.dataset.f === "q") $("#res").innerHTML = results(); else { const y = scrollY; render(); scrollTo(0, y); } }
+    if (t.dataset.cmp) { const v = [...document.querySelectorAll("[data-cmp]")].map(e => e.value); if (v[0] === v[1]) { toast("서로 다른 집을 골라 주세요."); render(); return; } me.cmp = v; keep(); const y = scrollY; render(); scrollTo(0, y); }
     if (t.dataset.done) { me.done[t.dataset.done] = t.checked; keep(); const y = scrollY; render(); scrollTo(0, y); }
   });
   setInterval(() => document.visibilityState === "visible" && load(), 12e4);

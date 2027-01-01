@@ -183,8 +183,8 @@ details>.in>.row{padding:12px 0}
 .sl b{font-size:1.125rem;font-weight:800;line-height:1.35}.sl span{font-size:.9375rem}.sl strong{margin-top:auto;font-size:1rem;padding-right:84px}
 .cnt{position:absolute;right:4px;bottom:4px;min-height:44px;padding:0 12px;color:#fff;font-size:.9375rem;font-weight:700;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:4px}
 .cnt i{width:8px;height:8px;border:solid #fff;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:4px}
-.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.quick button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px;min-width:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px;font-weight:700;font-size:.9375rem;line-height:1.25}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(4.4rem,22%),1fr));gap:8px;margin-top:12px}
+.quick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px;text-align:center;min-width:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px;font-weight:700;font-size:.9375rem;line-height:1.25}
 .quick .ico{width:24px;height:24px;flex:none}
 .stat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:14px}
 .stat a{color:var(--ink);text-decoration:none;min-height:44px;font-size:.9375rem;line-height:1.4}.stat small{display:block;color:var(--sub);font-size:.875rem}
@@ -210,3 +210,5 @@ details>.in>.row{padding:12px 0}
 .tabbar [aria-selected=true]{color:var(--pri);border-bottom-color:var(--pri)}
 .tabsec section{margin-top:0}.tabsec .card>.past:first-child{border-top:0;margin-top:0;padding-top:2px}
 .acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 16px}.acts .more{max-width:none}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vs>*{min-width:0}.vs .ctl{padding:0 10px}
+.cmp h3{font-size:.875rem;color:var(--sub);font-weight:600;margin:12px 0 4px}.cmp h3:first-child{margin-top:0}.cmp .vs>div{background:var(--soft);border-radius:10px;padding:9px 11px;line-height:1.45;overflow-wrap:anywhere}.cmp .best{background:var(--new-bg)}.cmp .best small{display:block;color:var(--new);font-weight:800;font-size:.8125rem}
