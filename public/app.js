@@ -303,7 +303,7 @@
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>', referrerPolicy: "strict-origin-when-cross-origin" }).addTo(m);
         return {
           at: p => m.project([p.lat, p.lng], m.getZoom()),
-          tag(p, el, z, y) { const w = el.classList.contains("mine") ? [64, 30] : [68, 54]; L.marker([p.lat, p.lng], { zIndexOffset: z, keyboard: false, icon: L.divIcon({ className: "", html: el, iconSize: w, iconAnchor: [w[0] / 2, w[1] * (y == null ? .5 : y)] }) }).addTo(g); },
+          tag(p, el, z, y) { const w = el.classList.contains("mine") ? [92, 30] : [68, 54]; L.marker([p.lat, p.lng], { zIndexOffset: z, keyboard: false, icon: L.divIcon({ className: "", html: el, iconSize: w, iconAnchor: [w[0] / 2, w[1] * (y == null ? .5 : y)] }) }).addTo(g); },
           clear: () => g.clearLayers(), view: () => ({ c: { lat: m.getCenter().lat, lng: m.getCenter().lng }, z: m.getZoom() }), go: v => m.setView([v.c.lat, v.c.lng], v.z),
           fit: (ps, top, low) => m.fitBounds(ps.map(p => [p.lat, p.lng]), { paddingTopLeft: [44, top], paddingBottomRight: [44, low], maxZoom: 12 }),
           on(zoom, move, click) { m.on("zoomend", zoom); m.on("moveend", move); m.on("click", e => click(e.latlng)); },
@@ -376,7 +376,12 @@
       const hot = [...p.ns].some(isLeft), num = o ? p.homes || "·" : p.ns.size, more = p.ps.length > 1, say = `${p.label}${more ? ` 외 ${p.ps.length - 1}곳` : ""} ${o ? (p.homes ? `공급 ${p.homes}호` : "") : `공고 ${p.ns.size}건`}`, on = view.pin === p.lat + "," + p.lng;
       map.tag(p, tagEl(`pin${hot ? " hot" : ""}${on ? " on" : ""}`, `<span>${esc(p.label + (more ? " 외" : ""))}</span><b>${num.toLocaleString()}</b>`, say, () => { if (view.pick) return; openSheet(p); paintPins(); }), on ? 999 : hot ? 500 : 1);
     });
-    if (me.place) map.tag(me.place, tagEl("mine", "내 장소", "내 장소"), 900, 1);
+    if (me.place) {
+      const e = document.createElement("div"); e.className = "mine"; e.textContent = "내 장소";
+      e.append(tagEl("", "✕", "내 장소 지우기", () => { me.place = null; keep(); act.shut(); toast("내 장소를 지웠어요."); }));
+      map.tag(me.place, e, 900, 1);
+    }
+    const b = $("[data-act=pick]"); if (b) b.textContent = me.place ? "내 장소 바꾸기" : "내 장소 찍기";
   }
   const fitMap = () => { const d = document.documentElement.style; d.setProperty("--head", $(".top").offsetHeight + "px"); d.setProperty("--tab", $(".tabs").offsetHeight + "px"); const e = $(".mnote"); if (e) d.setProperty("--note", e.offsetHeight + "px"); if (map) map.resize(); };
   window.addEventListener("resize", () => $("#map") && fitMap());
