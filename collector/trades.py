@@ -31,14 +31,14 @@ def region(city, dong):
 
 def call(url):
     try:
-        return get(url, timeout=30, tries=2)
+        return get(url, timeout=30, tries=4)
     except urllib.error.HTTPError as e:
         body = e.read().decode("utf-8", "replace")
         m = re.search(r"<(?:returnAuthMsg|errMsg|resultMsg)>([^<]+)", body)
         raise RuntimeError(f"HTTP {e.code} {m[1] if m else re.sub(r'<[^>]+>', ' ', body)[:60]}".strip()) from None
 
 
-def fetch(k, errors=None):
+def fetch(k, errors, kinds=None):
     d, months = now(), []
     for _ in range(4):
         months.append(d.strftime("%Y%m"))
@@ -58,13 +58,11 @@ def fetch(k, errors=None):
         return out
 
     got = []
-    for kind in KINDS:
+    for kind in kinds or KINDS:
         try:
-            one((kind, "41370", months[1]))   # 한 번 물어보고 승인된 종류만 이어서 조회
-            got += [x for part in each(one, [(kind, c, m) for c in CODES for m in months], 3) for x in part]
+            one((kind, "41370", months[1]))   # 한 번 물어보고 답이 오는 종류만 이어서 조회
+            got += [x for part in each(one, [(kind, c, m) for c in CODES for m in months], 2) for x in part]
         except Exception as e:
-            if errors is None:
-                raise
             errors[kind] = re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:90] or type(e).__name__
     return got
 
@@ -97,19 +95,20 @@ def group(rows):
 
 
 def update(k, old):
-    """(새 자료 또는 None, 안내). 성공은 20시간, 실패는 55분 동안 다시 묻지 않습니다."""
-    m = MEMO.get("시세2")
-    if m and m["at"] > (now() - (timedelta(hours=20) if m["sig"] == "성공" else timedelta(minutes=55))).isoformat() and (old or m["sig"] == "실패"):
-        m["used"] = now().isoformat()
+    """(새 자료 또는 None, 안내). 종류별로 성공하면 20시간 동안 쉬고, 실패한 종류만 다음 회차에 다시 묻습니다. 실패해도 지난 자료는 남깁니다."""
+    fresh = (now() - timedelta(hours=20)).isoformat()
+    need = [x for x in KINDS if not (MEMO.get("시세:" + x, {}).get("at", "") > fresh and any(o["k"] == x for o in old or []))]
+    if not need:
         return None, "건너뜀"
+    errors = {}
     try:
-        errors = {}
-        rows = group(fetch(k, errors))
-        if not rows:
-            raise RuntimeError(str(errors or "받은 계약이 없음"))
-        res, sig = {"at": now().isoformat(timespec="minutes"), "errors": errors, "rows": rows}, "일부" if errors else "성공"
+        rows = group(fetch(k, errors, need))
     except Exception as e:
-        res, sig = None, "실패"
-        note = type(e).__name__ + " " + re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:300]
-    MEMO["시세2"] = {"sig": sig, "at": now().isoformat(), "used": now().isoformat(), "data": None}
-    return res, f"{len(rows)}곳 {errors or ''}" if res else note
+        return None, type(e).__name__ + " " + str(e).replace(k, "***")[:100]
+    good = {o["k"] for o in rows} - set(errors)
+    for x in good:
+        MEMO["시세:" + x] = {"sig": "성공", "at": now().isoformat(), "used": now().isoformat(), "data": None}
+    note = ", ".join(f"{x} {sum(o['k'] == x for o in rows)}곳" if x in good else f"{x} 실패({errors.get(x, '받은 계약 없음')})" for x in need)
+    if not good:
+        return None, note
+    return {"at": now().isoformat(timespec="minutes"), "rows": [o for o in old or [] if o["k"] not in good] + [o for o in rows if o["k"] in good]}, note

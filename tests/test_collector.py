@@ -292,6 +292,61 @@ class Trades(unittest.TestCase):
             trades.parse("<OpenAPI_ServiceResponse><cmmMsgHeader><returnReasonCode>30</returnReasonCode><returnAuthMsg>SERVICE KEY IS NOT REGISTERED</returnAuthMsg></cmmMsgHeader></OpenAPI_ServiceResponse>")
 
 
+class Chaos(unittest.TestCase):
+    """실제 공고로 기관 서버의 온갖 고장을 흉내 냅니다. 접수 중인 공고는 사라지거나 내용이 비면 안 됩니다."""
+
+    def setUp(self):
+        import copy
+        self.AT = common.iso_now()
+        d = json.load(open(os.path.join(os.path.dirname(__file__), "../public/data/notices.json"), encoding="utf-8"))["notices"]
+        self.copy, self.old = copy.deepcopy, [n for n in d if n.get("listed", True)]
+        self.live = {n["id"]: n for n in self.old if not n["superseded"] and not n["cancelled"] and (n["end"] or "9") >= self.AT[:10]}
+        self.names = {"LH 청약플러스", "GH 주택청약센터", "마이홈포털", "청약홈"}
+
+    def check(self, fresh, label):
+        old = self.copy(self.old)
+        for n in old:
+            n.pop("miss", None), n.pop("missAt", None)
+        new = build.combine(self.copy(old), fresh, self.names, self.AT)
+        build.guard(old, new, self.AT)
+        got = {n["id"]: n for n in new}
+        for i, n in self.live.items():
+            self.assertTrue(i in got, f"{label}: {n['title']}")
+            self.assertTrue(got[i]["listed"], f"{label}: {n['title']}")
+            for k in ("start", "end", "announce", "deposit", "rent", "price", "unitCount", "units"):
+                if n.get(k):
+                    self.assertTrue(got[i].get(k), f"{label}: {n['title']}의 {k}")
+
+    def test_empty_lists(self):
+        self.check([], "모든 기관이 빈 목록")
+        for name in self.names:
+            self.check([n for n in self.copy(self.old) if all(s["name"] != name for s in n["sources"])], f"{name} 빈 목록")
+
+    def test_half_lists(self):
+        self.check(self.copy(self.old)[::2], "절반만 옴")
+
+    def test_blank_fields(self):
+        for warn in ([], ["세부 정보 일부를 읽지 못함"]):
+            f = self.copy(self.old)
+            for n in f:
+                n.update({k: None for k in ("start", "end", "announce", "docStart", "deposit", "rent", "price", "unitCount", "moveIn")}, units=[], warn=list(warn))
+            self.check(f, "내용이 빈칸으로 옴")
+
+    def test_guard_catches_lost_notice(self):
+        back = build.guard(self.copy(self.old), [], self.AT)
+        self.assertTrue({i for i, n in self.live.items() if n["end"]} <= set(back))
+
+    def test_prices_survive_failure(self):
+        old = [{"k": "offi", "n": "가"}, {"k": "apt", "n": "나"}]
+        def partial(k, errors, kinds):
+            errors["apt"] = errors["villa"] = "연결 끊김"
+            return [("offi", "41597", {"umdNm": "반송동", "excluUseAr": "30", "deposit": "500", "monthlyRent": "50", "dealYear": "2026", "dealMonth": "12", "dealDay": "1"}, "새오피스텔")]
+        with mock.patch.object(trades, "fetch", partial), mock.patch.dict(common.MEMO, {}, clear=True):
+            r, note = trades.update("K", old)
+            self.assertEqual(sorted(o["n"] for o in r["rows"]), ["나", "새오피스텔"])
+            self.assertEqual([x for x in trades.KINDS if "시세:" + x in common.MEMO], ["offi"])
+
+
 class Guard(unittest.TestCase):
     def test_only_official_sources(self):
         mk = lambda u: done(S.notice("x", "LH", "1", "동탄 행복주택 입주자 모집공고", u, areaRaw="경기도"))

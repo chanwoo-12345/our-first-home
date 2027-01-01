@@ -162,6 +162,22 @@ def corrections(ns):
                     n["superseded"] = top["id"]
 
 
+DAYS = {"start", "docStart", "docEnd", "announce", "contractStart", "contractEnd", "moveIn"}
+KEEP = ("start", "end", "docStart", "docEnd", "announce", "contractStart", "contractEnd", "moveIn", "posted", "contact", "deposit", "rent", "price", "units", "unitRows", "unitCount", "recruit", "places", "attachments", "quotes", "url")
+
+
+def guard(old, new, at):
+    """저장 직전 마지막 검문. 접수가 끝나지 않은 공고가 이유 없이 없어졌으면 되돌리고, 무엇을 되돌렸는지 알려 줍니다."""
+    today, have, back = at[:10], {n["id"]: n for n in new}, []
+    signs = {(base_title(n["title"]), n["posted"]) for n in new} | {block_sign(n["title"]) for n in new if block_sign(n["title"])}
+    for p in old:
+        alive = p.get("listed", True) and not p.get("cancelled") and not p.get("superseded") and (p.get("end") or "")[:10] >= today
+        if alive and p["id"] not in have and (base_title(p["title"]), p["posted"]) not in signs and block_sign(p["title"]) not in signs:
+            new.append(p)
+            back.append(p["id"])
+    return back
+
+
 def combine(old, fresh, ok_sources, at):
     """이전 기록과 비교해 처음 본 시각·변경 이력을 남기고, 실패한 기관의 공고는 지우지 않습니다."""
     prev, out, first_run, moved = {n["id"]: n for n in old}, [], not old, {}
@@ -188,6 +204,14 @@ def combine(old, fresh, ok_sources, at):
                     n[k] = v
             n["url"], have = p["url"], {s["name"] for s in n["sources"]}
             n["sources"] = n["sources"] + [s for s in p["sources"] if s["name"] not in have]
+        if p:
+            # 원칙: 한 번 공식 자료에서 확인한 값은 '빈칸'으로 덮지 않습니다. 다른 값이 왔을 때만 바꾸고 이력을 남깁니다.
+            moved_end = n.get("end") and p.get("end") and n["end"][:10] != p["end"][:10]   # 마감일이 바뀐 공고에는 옛 일정을 섞지 않습니다.
+            for k in KEEP:
+                if moved_end and k in DAYS:
+                    continue
+                if n.get(k) in (None, "", [], {}) and p.get(k) not in (None, "", [], {}):
+                    n[k] = p[k]
         if p and not n["cancelled"] and (p.get("end") or "x")[:10] == (n.get("end") or "y")[:10]:
             # 마감일이 그대로면, 이번 화면에 비어 있는 값은 전에 공식 자료에서 확인한 값을 유지합니다.
             if len(p["end"]) > len(n["end"]):
@@ -235,7 +259,7 @@ def combine(old, fresh, ok_sources, at):
         if names and not all(x in ok_sources for x in names):
             out.append(p)  # 기관 접속에 실패한 회차에는 아무것도 지우지 않습니다.
             continue
-        if not p.get("end") and (p.get("posted") or "9") < (now() - timedelta(days=45)).date().isoformat():
+        if not (names and p.get("listed", True)) and not p.get("end") and (p.get("posted") or "9") < (now() - timedelta(days=45)).date().isoformat():
             continue
         if (p.get("goneAt") or at) > limit and ((p.get("end") or "9") > limit[:10] or p.get("listed", True)):
             out.append(p)

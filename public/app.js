@@ -113,10 +113,10 @@
     if (loadFail || !st) return { k: "fail", t: "공고를 불러오지 못했어요", d: "공고가 없다는 뜻이 아니에요. 잠시 후 다시 시도해 주세요." };
     const src = st.sources || [], good = src.filter(s => s.state === "ok" || s.state === "partial"), bad = src.filter(s => s.state === "fail" || s.state === "nokey");
     if (st.state === "seed") return { k: "seed", t: "자동 수집 시작 전", d: `${stamp(st.at)}에 확인한 공식 자료예요. 서버를 배포하면 매시간 갱신돼요.` };
-    const age = (now() - new Date(st.at)) / 36e5, late = age > 3 ? ` 마지막 조회가 ${Math.floor(age)}시간 전이에요.` : "";
+    const age = (now() - new Date(st.at)) / 36e5, late = age > 1.5 ? ` 마지막 조회가 ${Math.floor(age)}시간 전이라 최신이 아닐 수 있어요.` : "";
     if (st.state === "fail") return { k: "fail", t: "최근 조회에 실패했어요", d: `공고가 없다는 뜻이 아니에요. ${stamp(st.lastSuccess)}에 확인한 공고를 보여드려요.` };
     if (bad.length) return { k: "partial", t: `${src.length}곳 중 ${good.length}곳만 조회했어요`, d: `${stamp(st.at)} · 확인 못 한 곳: ${bad.map(s => s.name).join(", ")}${late}` };
-    return { k: age > 3 ? "partial" : "ok", t: `${src.length}곳 모두 조회했어요`, d: stamp(st.at) + late };
+    return { k: age > 1.5 ? "partial" : "ok", t: `${src.length}곳 모두 조회했어요`, d: stamp(st.at) + late };
   }
   function none(what, extra) {
     const h = health();
@@ -425,6 +425,7 @@
     <div style="position:relative">${badges(n).replace('class="badges"', 'class="badges" style="padding-right:52px"')}${heart(n).replace('class="heart"', 'class="heart" style="right:-8px;top:-10px"')}<h1 class="mt8">${esc(n.title)}</h1><p class="meta">${esc(n.org)} · ${esc(tname(n.type))} · ${esc(place(n))}</p></div>
     <div class="stack mt">
     ${nu ? `<div class="alert due"><b>정정 전 공고예요</b>내용이 바뀐 새 공고를 확인하세요. <a href="#/n/${encodeURIComponent(nu.id)}">정정 공고 보기</a></div>` : ""}
+    ${n.changes.filter(c => /^(start|end)$/.test(c.field) && c.from && String(c.from).slice(0, 10) !== String(c.to || "").slice(0, 10) && now() - new Date(c.at) < 7 * 864e5).map(c => `<div class="alert due"><b>${esc(c.label)} 날짜가 바뀌었어요</b>${chg(c.field, c.from)} → ${chg(c.field, c.to)}<br>공고문에서 다시 확인하세요.</div>`).join("")}
     ${(n.conflict || []).length ? `<div class="alert due"><b>기관 자료끼리 날짜가 달라요</b>${n.conflict.map(esc).join("<br>")}<br>공고문에서 꼭 확인하세요.</div>` : ""}
     ${n.cancelled ? '<div class="alert due"><b>취소된 공고예요</b>원문에서 취소 내용을 확인하세요.</div>' : ""}
     ${n.listed === false ? `<div class="alert due"><b>기관 목록에서 사라진 공고예요</b>${stamp(n.goneAt)} 조회부터 보이지 않았어요.</div>` : ""}

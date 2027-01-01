@@ -100,6 +100,9 @@ def main():
     old = build.load(f"{OUT}/notices.json", {"notices": []})["notices"]
     known = {n["id"] for n in old}
     notices = build.combine(old, fresh, {r["name"] for r in live if r["state"] == "ok"}, at)
+    saved_back = build.guard(old, notices, at)
+    if saved_back:
+        print("이유 없이 빠진 공고를 되돌림:", ", ".join(saved_back))
     state = "ok" if len(live) == len(report) else "partial" if live else "fail"
     prev = build.load(f"{OUT}/status.json", {})
     hist = prev.get("history", [])
