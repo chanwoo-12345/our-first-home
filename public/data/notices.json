@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T22:22+09:00",
+ "at": "2027-01-01T22:32+09:00",
  "notices": [
   {
    "id": "LH-2015122300021249",
@@ -174,7 +174,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -292,7 +292,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-29T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -444,7 +444,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-28T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -547,7 +547,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -699,7 +699,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -832,7 +832,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-14T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -970,7 +970,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1107,7 +1107,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1280,7 +1280,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1406,7 +1406,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1514,7 +1514,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1636,7 +1636,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1677,7 +1677,7 @@
    "type": "newlywed_buy",
    "tier": "near",
    "basis": "address",
-   "basisText": "경기도 화성시 만세구 화성병점",
+   "basisText": "경기도 화성시 병점구",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -1686,41 +1686,29 @@
    },
    "units": [
     {
-     "place": "경기도 화성시 만세구",
-     "complex": "화성병점",
+     "address": "경기도 화성시 병점구",
      "supply": 16,
-     "recruit": 50,
-     "address": "경기도 화성시 만세구 화성병점",
      "tier": "near"
     },
     {
-     "place": "경기도 수원시 팔달구",
-     "complex": "수원세류",
+     "address": "경기도 수원시 권선구",
      "supply": 72,
-     "recruit": 180,
-     "address": "경기도 수원시 팔달구 수원세류",
      "tier": "extend"
     },
     {
-     "place": "경기도 안양시",
-     "complex": "안양안양",
+     "address": "경기도 안양시 만안구",
      "supply": 9,
-     "recruit": 30,
-     "address": "경기도 안양시 안양안양",
      "tier": "gyeonggi"
     },
     {
-     "place": "경기도 군포시",
-     "complex": "군포금정",
+     "address": "경기도 군포시",
      "supply": 45,
-     "recruit": 120,
-     "address": "경기도 군포시 군포금정",
      "tier": "gyeonggi"
     }
    ],
    "unitRows": 4,
    "unitCount": 16,
-   "recruit": 50,
+   "recruit": null,
    "deposit": null,
    "rent": null,
    "price": null,
@@ -1757,7 +1745,9 @@
      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21729"
     }
    ],
-   "warn": [],
+   "warn": [
+    "세부 정보 일부를 읽지 못함"
+   ],
    "quotes": [
     "예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람",
     "1순위가 아닌, 미성년 자녀가 있는 신혼부부 및 예비신혼부부, 6세 이하 자녀가 있는 한부모가족",
@@ -1773,7 +1763,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1878,7 +1868,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -1965,7 +1955,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2052,7 +2042,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2139,7 +2129,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2226,7 +2216,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2313,7 +2303,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2424,7 +2414,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2527,7 +2517,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2614,7 +2604,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2697,7 +2687,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-31T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2727,8 +2717,10 @@
    "basis": "title",
    "basisText": "'26년 경기도형 창업특화주택 입주자 추가(2차) 모집 공고(운영기관 : 나눔과미래)",
    "vacancy": {
-    "kind": null,
-    "words": [],
+    "kind": "extra",
+    "words": [
+     "추가모집"
+    ],
     "bodyWords": [],
     "immediate": false
    },
@@ -2765,7 +2757,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2845,7 +2837,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2877,7 +2869,7 @@
    "vacancy": {
     "kind": "extra",
     "words": [
-     "추가 모집"
+     "추가모집"
     ],
     "bodyWords": [],
     "immediate": false
@@ -2915,7 +2907,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3012,7 +3004,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3132,7 +3124,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3278,7 +3270,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-28T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3374,7 +3366,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-18T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3454,7 +3446,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-18T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3550,7 +3542,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3646,7 +3638,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3742,7 +3734,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3840,7 +3832,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3968,7 +3960,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -4072,7 +4064,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-04T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -4176,7 +4168,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-04T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -4272,7 +4264,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4378,7 +4370,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4484,7 +4476,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4588,7 +4580,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4732,7 +4724,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4860,7 +4852,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4956,7 +4948,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5052,7 +5044,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5172,7 +5164,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5284,7 +5276,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5388,7 +5380,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5476,17 +5468,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.4294,
-     "lng": 127.2551,
-     "label": "광주시",
-     "level": "city"
+     "lat": 37.4319,
+     "lng": 127.22279,
+     "label": "광주시 탄벌동",
+     "level": "dong"
     }
    ]
   },
@@ -5580,7 +5572,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5671,17 +5663,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.636,
-     "lng": 127.2165,
-     "label": "남양주시",
-     "level": "city"
+     "lat": 37.72284,
+     "lng": 127.19764,
+     "label": "남양주시 진접읍",
+     "level": "dong"
     }
    ]
   },
@@ -5755,7 +5747,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -5838,7 +5830,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-21T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -5937,7 +5929,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-18T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -6044,17 +6036,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.2411,
-     "lng": 127.1776,
-     "label": "용인시",
-     "level": "city"
+     "lat": 37.30033,
+     "lng": 127.11703,
+     "label": "용인시 기흥구 마북동",
+     "level": "dong"
     }
    ]
   },
@@ -6127,7 +6119,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6211,7 +6203,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6326,7 +6318,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6433,7 +6425,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6516,17 +6508,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.1995,
-     "lng": 126.8312,
-     "label": "화성시",
-     "level": "city"
+     "lat": 37.13246,
+     "lng": 126.92033,
+     "label": "화성시 만세구 향남읍",
+     "level": "dong"
     }
    ]
   },
@@ -6599,17 +6591,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.1995,
-     "lng": 126.8312,
-     "label": "화성시",
-     "level": "city"
+     "lat": 37.13246,
+     "lng": 126.92033,
+     "label": "화성시 만세구 향남읍",
+     "level": "dong"
     }
    ]
   },
@@ -6683,17 +6675,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.2005,
-     "lng": 127.097,
-     "label": "동탄",
-     "level": "city"
+     "lat": 37.18391,
+     "lng": 127.14197,
+     "label": "화성시 신동",
+     "level": "dong"
     }
    ]
   },
@@ -6766,7 +6758,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6881,17 +6873,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.42,
-     "lng": 127.1267,
-     "label": "성남시",
-     "level": "city"
+     "lat": 37.36628,
+     "lng": 127.11873,
+     "label": "성남시 분당구 정자동",
+     "level": "dong"
     }
    ]
   },
@@ -6972,7 +6964,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7063,17 +7055,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.2636,
-     "lng": 127.0286,
-     "label": "수원시",
-     "level": "city"
+     "lat": 37.27355,
+     "lng": 127.05915,
+     "label": "수원시 영통구 원천동",
+     "level": "dong"
     }
    ]
   },
@@ -7155,17 +7147,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.272,
-     "lng": 127.435,
-     "label": "이천시",
-     "level": "city"
+     "lat": 37.2764,
+     "lng": 127.46016,
+     "label": "이천시 안흥동",
+     "level": "dong"
     }
    ]
   },
@@ -7247,7 +7239,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7355,7 +7347,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7446,7 +7438,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7545,17 +7537,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.272,
-     "lng": 127.435,
-     "label": "이천시",
-     "level": "city"
+     "lat": 37.2887,
+     "lng": 127.45587,
+     "label": "이천시 증포동",
+     "level": "dong"
     }
    ]
   },
@@ -7628,17 +7620,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.3943,
-     "lng": 126.9568,
-     "label": "안양시",
-     "level": "city"
+     "lat": 37.41389,
+     "lng": 126.90941,
+     "label": "안양시 만안구 석수2동",
+     "level": "dong"
     }
    ]
   },
@@ -7743,17 +7735,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.5035,
-     "lng": 126.766,
-     "label": "부천시",
-     "level": "city"
+     "lat": 37.48292,
+     "lng": 126.763,
+     "label": "부천시 소사구 송내동",
+     "level": "dong"
     }
    ]
   },
@@ -7835,17 +7827,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.636,
-     "lng": 127.2165,
-     "label": "남양주시",
-     "level": "city"
+     "lat": 37.69388,
+     "lng": 127.22304,
+     "label": "남양주시 오남읍",
+     "level": "dong"
     }
    ]
   },
@@ -7926,17 +7918,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.4786,
-     "lng": 126.8646,
-     "label": "광명시",
-     "level": "city"
+     "lat": 37.44328,
+     "lng": 126.88234,
+     "label": "광명시 소하동",
+     "level": "dong"
     }
    ]
   },
@@ -8017,17 +8009,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.1995,
-     "lng": 126.8312,
-     "label": "화성시",
-     "level": "city"
+     "lat": 37.19482,
+     "lng": 126.94288,
+     "label": "화성시 효행구 봉담읍",
+     "level": "dong"
     }
    ]
   },
@@ -8108,17 +8100,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.636,
-     "lng": 127.2165,
-     "label": "남양주시",
-     "level": "city"
+     "lat": 37.65383,
+     "lng": 127.31968,
+     "label": "남양주시 화도읍",
+     "level": "dong"
     }
    ]
   },
@@ -8212,7 +8204,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8302,17 +8294,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.5393,
-     "lng": 127.2149,
-     "label": "하남시",
-     "level": "city"
+     "lat": 37.47847,
+     "lng": 127.16074,
+     "label": "하남시 학암동",
+     "level": "dong"
     }
    ]
   },
@@ -8392,7 +8384,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8482,17 +8474,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.7853,
-     "lng": 127.0458,
-     "label": "양주시",
-     "level": "city"
+     "lat": 37.82075,
+     "lng": 127.08698,
+     "label": "양주시 옥정동",
+     "level": "dong"
     }
    ]
   },
@@ -8600,7 +8592,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8711,7 +8703,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8808,17 +8800,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.3448,
-     "lng": 126.9683,
-     "label": "의왕시",
-     "level": "city"
+     "lat": 37.39612,
+     "lng": 126.9877,
+     "label": "의왕시 포일동",
+     "level": "dong"
     }
    ]
   },
@@ -8912,17 +8904,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.1499,
-     "lng": 127.0775,
-     "label": "오산시",
-     "level": "city"
+     "lat": 37.16119,
+     "lng": 127.0559,
+     "label": "오산시 궐동",
+     "level": "dong"
     }
    ]
   },
@@ -9016,17 +9008,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.3448,
-     "lng": 126.9683,
-     "label": "의왕시",
-     "level": "city"
+     "lat": 37.39612,
+     "lng": 126.9877,
+     "label": "의왕시 포일동",
+     "level": "dong"
     }
    ]
   },
@@ -9134,7 +9126,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9231,17 +9223,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.3448,
-     "lng": 126.9683,
-     "label": "의왕시",
-     "level": "city"
+     "lat": 37.39612,
+     "lng": 126.9877,
+     "label": "의왕시 포일동",
+     "level": "dong"
     }
    ]
   },
@@ -9349,17 +9341,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.1499,
-     "lng": 127.0775,
-     "label": "오산시",
-     "level": "city"
+     "lat": 37.16119,
+     "lng": 127.0559,
+     "label": "오산시 궐동",
+     "level": "dong"
     }
    ]
   },
@@ -9446,17 +9438,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.3448,
-     "lng": 126.9683,
-     "label": "의왕시",
-     "level": "city"
+     "lat": 37.39612,
+     "lng": 126.9877,
+     "label": "의왕시 포일동",
+     "level": "dong"
     }
    ]
   },
@@ -9571,7 +9563,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9689,17 +9681,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.3448,
-     "lng": 126.9683,
-     "label": "의왕시",
-     "level": "city"
+     "lat": 37.39612,
+     "lng": 126.9877,
+     "label": "의왕시 포일동",
+     "level": "dong"
     }
    ]
   },
@@ -9786,17 +9778,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.3448,
-     "lng": 126.9683,
-     "label": "의왕시",
-     "level": "city"
+     "lat": 37.39612,
+     "lng": 126.9877,
+     "label": "의왕시 포일동",
+     "level": "dong"
     }
    ]
   },
@@ -9890,17 +9882,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.1499,
-     "lng": 127.0775,
-     "label": "오산시",
-     "level": "city"
+     "lat": 37.14608,
+     "lng": 127.05453,
+     "label": "오산시 가수동",
+     "level": "dong"
     }
    ]
   },
@@ -10015,17 +10007,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.3448,
-     "lng": 126.9683,
-     "label": "의왕시",
-     "level": "city"
+     "lat": 37.39612,
+     "lng": 126.9877,
+     "label": "의왕시 포일동",
+     "level": "dong"
     }
    ]
   },
@@ -10098,7 +10090,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10209,17 +10201,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.7853,
-     "lng": 127.0458,
-     "label": "양주시",
-     "level": "city"
+     "lat": 37.77449,
+     "lng": 127.0365,
+     "label": "양주시 남방동",
+     "level": "dong"
     }
    ]
   },
@@ -10313,17 +10305,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.1499,
-     "lng": 127.0775,
-     "label": "오산시",
-     "level": "city"
+     "lat": 37.14608,
+     "lng": 127.05453,
+     "label": "오산시 가수동",
+     "level": "dong"
     }
    ]
   },
@@ -10389,17 +10381,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.2636,
-     "lng": 127.0286,
-     "label": "수원시",
-     "level": "city"
+     "lat": 37.29588,
+     "lng": 126.97892,
+     "label": "수원시 장안구 천천동",
+     "level": "dong"
     }
    ]
   },
@@ -10500,17 +10492,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.7853,
-     "lng": 127.0458,
-     "label": "양주시",
-     "level": "city"
+     "lat": 37.77449,
+     "lng": 127.0365,
+     "label": "양주시 남방동",
+     "level": "dong"
     }
    ]
   },
@@ -10618,17 +10610,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.7853,
-     "lng": 127.0458,
-     "label": "양주시",
-     "level": "city"
+     "lat": 37.77449,
+     "lng": 127.0365,
+     "label": "양주시 남방동",
+     "level": "dong"
     }
    ]
   },
@@ -10717,17 +10709,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-21T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.6153,
-     "lng": 126.7156,
-     "label": "김포시",
-     "level": "city"
+     "lat": 37.60599,
+     "lng": 126.76195,
+     "label": "김포시 고촌읍",
+     "level": "dong"
     }
    ]
   },
@@ -10800,17 +10792,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.6153,
-     "lng": 126.7156,
-     "label": "김포시",
-     "level": "city"
+     "lat": 37.61997,
+     "lng": 126.72637,
+     "label": "김포시 사우동",
+     "level": "dong"
     }
    ]
   },
@@ -10891,17 +10883,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.3617,
-     "lng": 126.9352,
-     "label": "군포시",
-     "level": "city"
+     "lat": 37.36535,
+     "lng": 126.93934,
+     "label": "군포시 금정동",
+     "level": "dong"
     }
    ]
   },
@@ -10998,17 +10990,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.2411,
-     "lng": 127.1776,
-     "label": "용인시",
-     "level": "city"
+     "lat": 37.24755,
+     "lng": 127.22553,
+     "label": "용인시 처인구 고림동",
+     "level": "dong"
     }
    ]
   },
@@ -11081,7 +11073,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11172,17 +11164,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.7599,
-     "lng": 126.7798,
-     "label": "파주시",
-     "level": "city"
+     "lat": 37.80919,
+     "lng": 126.71015,
+     "label": "파주시 탄현면",
+     "level": "dong"
     }
    ]
   },
@@ -11263,7 +11255,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11362,7 +11354,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11461,17 +11453,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.4786,
-     "lng": 126.8646,
-     "label": "광명시",
-     "level": "city"
+     "lat": 37.44328,
+     "lng": 126.88234,
+     "label": "광명시 소하동",
+     "level": "dong"
     }
    ]
   },
@@ -11552,7 +11544,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11651,7 +11643,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11743,17 +11735,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.1995,
-     "lng": 126.8312,
-     "label": "화성시",
-     "level": "city"
+     "lat": 37.23483,
+     "lng": 126.86962,
+     "label": "화성시 효행구 비봉면",
+     "level": "dong"
     }
    ]
   },
@@ -11826,7 +11818,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11925,17 +11917,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.6153,
-     "lng": 126.7156,
-     "label": "김포시",
-     "level": "city"
+     "lat": 37.60599,
+     "lng": 126.76195,
+     "label": "김포시 고촌읍",
+     "level": "dong"
     }
    ]
   },
@@ -12032,7 +12024,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12115,17 +12107,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.6153,
-     "lng": 126.7156,
-     "label": "김포시",
-     "level": "city"
+     "lat": 37.61997,
+     "lng": 126.72637,
+     "label": "김포시 사우동",
+     "level": "dong"
     }
    ]
   },
@@ -12198,7 +12190,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12281,7 +12273,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12388,7 +12380,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12487,7 +12479,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12586,7 +12578,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12685,7 +12677,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12776,17 +12768,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.3617,
-     "lng": 126.9352,
-     "label": "군포시",
-     "level": "city"
+     "lat": 37.36535,
+     "lng": 126.93934,
+     "label": "군포시 금정동",
+     "level": "dong"
     }
    ]
   },
@@ -12867,7 +12859,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12950,7 +12942,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13049,7 +13041,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13132,17 +13124,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.6153,
-     "lng": 126.7156,
-     "label": "김포시",
-     "level": "city"
+     "lat": 37.61997,
+     "lng": 126.72637,
+     "label": "김포시 사우동",
+     "level": "dong"
     }
    ]
   },
@@ -13239,7 +13231,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13330,7 +13322,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13437,7 +13429,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13544,7 +13536,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13635,7 +13627,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13726,7 +13718,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13833,7 +13825,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13924,7 +13916,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14007,7 +13999,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14114,7 +14106,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14205,7 +14197,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14312,7 +14304,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14427,7 +14419,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14526,7 +14518,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14617,7 +14609,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14708,7 +14700,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14815,7 +14807,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14922,7 +14914,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15021,7 +15013,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15112,17 +15104,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.6153,
-     "lng": 126.7156,
-     "label": "김포시",
-     "level": "city"
+     "lat": 37.61997,
+     "lng": 126.72637,
+     "label": "김포시 사우동",
+     "level": "dong"
     }
    ]
   },
@@ -15212,17 +15204,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.1995,
-     "lng": 126.8312,
-     "label": "화성시",
-     "level": "city"
+     "lat": 37.23483,
+     "lng": 126.86962,
+     "label": "화성시 효행구 비봉면",
+     "level": "dong"
     }
    ]
   },
@@ -15311,17 +15303,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.6153,
-     "lng": 126.7156,
-     "label": "김포시",
-     "level": "city"
+     "lat": 37.60599,
+     "lng": 126.76195,
+     "label": "김포시 고촌읍",
+     "level": "dong"
     }
    ]
   },
@@ -15402,7 +15394,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15501,7 +15493,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15592,7 +15584,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15699,7 +15691,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15790,7 +15782,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15889,7 +15881,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15980,17 +15972,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.6153,
-     "lng": 126.7156,
-     "label": "김포시",
-     "level": "city"
+     "lat": 37.61997,
+     "lng": 126.72637,
+     "label": "김포시 사우동",
+     "level": "dong"
     }
    ]
   },
@@ -16071,7 +16063,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16178,7 +16170,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16277,7 +16269,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16424,7 +16416,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16523,7 +16515,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16622,7 +16614,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16713,17 +16705,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.6153,
-     "lng": 126.7156,
-     "label": "김포시",
-     "level": "city"
+     "lat": 37.61997,
+     "lng": 126.72637,
+     "label": "김포시 사우동",
+     "level": "dong"
     }
    ]
   },
@@ -16812,7 +16804,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16919,7 +16911,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17010,7 +17002,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17101,7 +17093,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17200,17 +17192,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.6153,
-     "lng": 126.7156,
-     "label": "김포시",
-     "level": "city"
+     "lat": 37.60599,
+     "lng": 126.76195,
+     "label": "김포시 고촌읍",
+     "level": "dong"
     }
    ]
   },
@@ -17307,7 +17299,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17414,7 +17406,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17505,7 +17497,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17604,7 +17596,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17711,17 +17703,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.7853,
-     "lng": 127.0458,
-     "label": "양주시",
-     "level": "city"
+     "lat": 37.82075,
+     "lng": 127.08698,
+     "label": "양주시 옥정동",
+     "level": "dong"
     }
    ]
   },
@@ -17818,7 +17810,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17901,7 +17893,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18016,7 +18008,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18099,7 +18091,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18182,7 +18174,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18281,7 +18273,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18380,7 +18372,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18479,7 +18471,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18586,17 +18578,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.7853,
-     "lng": 127.0458,
-     "label": "양주시",
-     "level": "city"
+     "lat": 37.82075,
+     "lng": 127.08698,
+     "label": "양주시 옥정동",
+     "level": "dong"
     }
    ]
   },
@@ -18677,7 +18669,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18768,7 +18760,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18859,17 +18851,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.4786,
-     "lng": 126.8646,
-     "label": "광명시",
-     "level": "city"
+     "lat": 37.44328,
+     "lng": 126.88234,
+     "label": "광명시 소하동",
+     "level": "dong"
     }
    ]
   },
@@ -18998,7 +18990,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19097,7 +19089,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19196,7 +19188,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19279,7 +19271,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19386,17 +19378,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.7853,
-     "lng": 127.0458,
-     "label": "양주시",
-     "level": "city"
+     "lat": 37.82075,
+     "lng": 127.08698,
+     "label": "양주시 옥정동",
+     "level": "dong"
     }
    ]
   },
@@ -19485,7 +19477,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19592,7 +19584,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19691,7 +19683,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19790,17 +19782,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.6153,
-     "lng": 126.7156,
-     "label": "김포시",
-     "level": "city"
+     "lat": 37.60599,
+     "lng": 126.76195,
+     "label": "김포시 고촌읍",
+     "level": "dong"
     }
    ]
   },
@@ -19873,7 +19865,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19980,7 +19972,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20079,7 +20071,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20218,7 +20210,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20317,7 +20309,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20448,7 +20440,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20531,7 +20523,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20638,7 +20630,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20729,7 +20721,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20812,7 +20804,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20903,7 +20895,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20986,7 +20978,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -21125,7 +21117,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -21224,7 +21216,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -21307,7 +21299,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -21406,7 +21398,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -21537,7 +21529,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -21652,7 +21644,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -21751,7 +21743,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -21834,7 +21826,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -21941,7 +21933,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -22024,7 +22016,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -22107,7 +22099,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -22254,7 +22246,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -22345,7 +22337,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -22444,7 +22436,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -22527,7 +22519,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -22618,7 +22610,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -22733,7 +22725,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -22848,7 +22840,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -22939,7 +22931,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -23022,7 +23014,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -23105,7 +23097,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -23212,7 +23204,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -23311,17 +23303,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.6153,
-     "lng": 126.7156,
-     "label": "김포시",
-     "level": "city"
+     "lat": 37.60599,
+     "lng": 126.76195,
+     "label": "김포시 고촌읍",
+     "level": "dong"
     }
    ]
   },
@@ -23394,7 +23386,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -23549,7 +23541,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -23656,7 +23648,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -23755,7 +23747,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -23838,17 +23830,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.6153,
-     "lng": 126.7156,
-     "label": "김포시",
-     "level": "city"
+     "lat": 37.61997,
+     "lng": 126.72637,
+     "label": "김포시 사우동",
+     "level": "dong"
     }
    ]
   },
@@ -23937,7 +23929,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -24028,7 +24020,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -24111,7 +24103,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -24202,7 +24194,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -24293,7 +24285,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -24392,17 +24384,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.4786,
-     "lng": 126.8646,
-     "label": "광명시",
-     "level": "city"
+     "lat": 37.44328,
+     "lng": 126.88234,
+     "label": "광명시 소하동",
+     "level": "dong"
     }
    ]
   },
@@ -24491,7 +24483,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -24630,7 +24622,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -24713,7 +24705,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -24796,7 +24788,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -24887,7 +24879,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -24970,7 +24962,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -25053,7 +25045,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -25152,7 +25144,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -25235,7 +25227,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -25326,7 +25318,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -25425,7 +25417,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -25524,7 +25516,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -25623,17 +25615,17 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.6153,
-     "lng": 126.7156,
-     "label": "김포시",
-     "level": "city"
+     "lat": 37.60599,
+     "lng": 126.76195,
+     "label": "김포시 고촌읍",
+     "level": "dong"
     }
    ]
   },
@@ -25712,17 +25704,17 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.4786,
-     "lng": 126.8646,
-     "label": "광명시",
-     "level": "city"
+     "lat": 37.44328,
+     "lng": 126.88234,
+     "label": "광명시 소하동",
+     "level": "dong"
     }
    ]
   },
@@ -25801,7 +25793,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-11-30T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -25877,7 +25869,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-01T22:32+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
