@@ -308,10 +308,14 @@ def lh_posts(page):
 
 
 def lh_board():
-    rows = [r for pg in (1, 2, 3) for r in lh_posts(get(f"{LHN}&listCo=100&currPage={pg}"))]
+    page = get(f"{LHN}&listCo=300&currPage=1")
+    rows = list(lh_posts(page))
     if not rows:
         raise RuntimeError("게시판 구조가 달라져 글을 읽지 못함")
-    print("LH 공지 글 모양:", re.sub(r"\s+", " ", rows[0]["tag"])[:400], flush=True)
+    print("글 수:", len(rows), rows[0]["no"], rows[-1]["no"], rows[-1]["posted"])
+    print("입력칸:", re.findall(r'<input[^>]*type="hidden"[^>]*>', page)[:25])
+    for m in re.finditer(r"slpaInfoBtn|noti/an/view\.do", page):
+        print("모양:", re.sub(r"\s+", " ", page[max(0, m.start() - 120):m.end() + 420]) if 'class="slpaInfoBtn"' not in page[m.start() - 10:m.end() + 5] else "-")
     return [], f"최근 글 {len(rows)}건"
 
 
