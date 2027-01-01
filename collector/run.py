@@ -2,7 +2,7 @@
 import json, os, re, sys, time, urllib.parse
 from datetime import timedelta
 from concurrent.futures import ThreadPoolExecutor
-from . import alarm, build, geo, trades, verify
+from . import alarm, build, complexes, geo, trades, verify
 from .common import CALLS, DOWN, MEMO, iso_now, memo_load, memo_path, memo_save, now
 from .sources import SOURCES, NoKey
 
@@ -65,30 +65,19 @@ def collect(sources=SOURCES):
     return [n for items, _ in done for n in items], [r for _, r in done]
 
 
-def _probe():
-    import urllib.parse
-    from .common import get_json
-    k = urllib.parse.unquote((os.environ.get("DATA_GO_KR_KEY") or "").strip())
-    def t(name, url, p):
-        try:
-            r = get_json(url, p)
-            print("PROBE", name, json.dumps(r, ensure_ascii=False)[:1500], flush=True)
-            return r
-        except Exception as e:
-            print("PROBE", name, "ERR", safe(e), flush=True)
-    b = "https://apis.data.go.kr/1613000/"
-    t("wait41", b + "HWSPR03/moveWaitStsList", {"serviceKey": k, "brtcCode": "41", "numOfRows": 3, "pageNo": 1})
-    for c in ("590", "591", "593", "595", "597", "370"):
-        t("wait" + c, b + "HWSPR03/moveWaitStsList", {"serviceKey": k, "brtcCode": "41", "signguCode": c, "numOfRows": 2, "pageNo": 1})
-        t("info" + c, b + "HWSPR04/rentalHouseGwList", {"serviceKey": k, "brtcCode": "41", "signguCode": c, "numOfRows": 2, "pageNo": 1})
-    l = "https://apis.data.go.kr/B552555/"
-    t("lhlist", l + "lhNoticeInfo1/getNoticeInfo1", {"ServiceKey": k, "PG_SZ": 2, "PAGE": 1, "SCH_ST_DT": "20261201", "SCH_ED_DT": "20270102"})
-
-
 def main():
-    _probe()
     store = memo_path()
     memo_load(store)
+    from .common import get_json as _g
+    from .sources import LH_API as _L
+    _k = urllib.parse.unquote((os.environ.get("DATA_GO_KR_KEY") or "").strip())
+    for _p in ({"SCH_ST_DT": "2026.12.01", "SCH_ED_DT": "2027.01.02"}, {"SCH_ST_DT": "2026-12-01", "SCH_ED_DT": "2027-01-02"}, {"SCH_ST_DT": "2026.12.01", "SCH_ED_DT": "2027.01.02", "SL_BBS_KD_CD": "01"}, {"SL_BBS_KD_CD": "01"}, {}, {"SCH_ST_DT": "2026.12.01", "SCH_ED_DT": "2027.01.02", "SL_BBS_KD_CD": ""}):
+        for _n in ("PAGE",):
+            try: print("PROBE", _p, json.dumps(_g(_L + "lhNoticeInfo1/getNoticeInfo1", {"ServiceKey": _k, "PG_SZ": 2, _n: 1, **_p}), ensure_ascii=False)[:900], flush=True)
+            except Exception as e: print("PROBE", _p, "ERR", safe(e), flush=True)
+    for _i, _s in (("90000001", "01"), ("15058449", "02")):
+        try: print("PROBE dtl", json.dumps(_g(_L + "lhNoticeDtlInfo1/getNoticeDtlInfo1", {"serviceKey": _k, "CCR_CNNT_SYS_DS_CD": _s, "BBS_SN": _i}), ensure_ascii=False)[:700], flush=True)
+        except Exception as e: print("PROBE dtl ERR", safe(e), flush=True)
     CALLS.clear()
     DOWN.clear()
     raw, report = collect()
@@ -101,6 +90,10 @@ def main():
             build.save(f"{OUT}/trades-status.json", {"at": at, "note": note})
         if t:
             build.save(f"{OUT}/trades.json", t)
+        c, note = complexes.update(k, build.load(f"{OUT}/complexes.json", {}))
+        print("공공임대 단지:", note)
+        if c:
+            build.save(f"{OUT}/complexes.json", c)
     live = [r for r in report if r["state"] in ("ok", "partial")]
     fresh = [n for n in map(build.finish, build.merge(raw)) if n]
     build.corrections(fresh)

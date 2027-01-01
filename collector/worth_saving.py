@@ -19,7 +19,7 @@ def changed(a, b, was, at):
 if __name__ == "__main__":
     new = lambda name: json.load(open(f"public/data/{name}.json", encoding="utf-8"))
     try:
-        yes = any(old(n) != new(n) for n in ("trades", "geo")) or changed(old("notices"), new("notices"), old("status")["at"], new("status")["at"]) or old("status").get("alarm") != new("status").get("alarm")
+        yes = any(old(n) != new(n) for n in ("trades", "geo", "complexes")) or changed(old("notices"), new("notices"), old("status")["at"], new("status")["at"]) or old("status").get("alarm") != new("status").get("alarm")
     except Exception as e:
         print("비교하지 못해 그대로 기록:", type(e).__name__)
         yes = True
