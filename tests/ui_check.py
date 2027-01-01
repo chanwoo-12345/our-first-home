@@ -69,6 +69,7 @@ with sync_playwright() as p:
     q = page(390, seen=False)
     check("첫 방문 안내", q.is_visible("#dlg"))
     q.click("[data-act=skip]")
+    check("개인 날짜가 기본값으로 들어 있지 않음", "D-" not in q.inner_text("#topday"), q.inner_text("#topday"))
     q.reload(); q.wait_for_selector(".rail")
     check("건너뛰면 다시 안 뜸", not q.is_visible("#dlg"))
     q.click("#topday"); q.click("[data-goal=wed]"); q.fill("[data-d=move]", "2027-05-01"); q.click("[data-act=save]")

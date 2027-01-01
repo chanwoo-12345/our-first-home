@@ -6,7 +6,7 @@
   const TIERS = Object.keys(C.tiers);
 
   /* ---------- 이 기기에만 저장 ---------- */
-  const KEY = "ourfirsthome.v1", DEF = { move: "2027-06-30", wed: "2027-12-01", cash: "", limit: "", goals: [], fav: {}, done: {}, events: [], cost: null, asked: false };
+  const KEY = "ourfirsthome.v1", DEF = { move: "", wed: "", cash: "", limit: "", goals: [], fav: {}, done: {}, events: [], cost: null, asked: false };
   let me = Object.assign({}, DEF);
   try { me = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { /* 저장이 막힌 브라우저 */ }
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) { toast("이 브라우저에서는 저장할 수 없어요."); } };
@@ -133,7 +133,7 @@
     <section>${recommend()}</section>
     <section><div class="two"><a class="card" style="text-decoration:none;color:inherit" href="#/cost"><h3>전세·월세 비교</h3><p class="sub mt8">내 돈으로 얼마나 드는지 계산해요</p></a>
       <a class="card" style="text-decoration:none;color:inherit" href="#/plan"><h3>입주 준비 ${pg.n}/${pg.all}</h3><div class="bar"><i style="width:${pg.p}%"></i></div><p class="sub">서류와 일정</p></a></div></section>
-    <p class="foot">공고 정보는 참고용이에요. 빈집 여부, 자격, 금액, 입주일은 신청 전에 공식 공고문에서 꼭 확인하세요.</p>`;
+    <p class="foot">공공기관이 운영하는 사이트가 아니라 공개된 공고를 모은 개인 웹앱이에요. 빈집 여부, 자격, 금액, 입주일은 신청 전에 공식 공고문에서 꼭 확인하세요.</p>`;
   }
   /* 빈집·남은 집은 지역 선택과 상관없이 항상 맨 위에 */
   function vac(L, h) {
@@ -302,7 +302,8 @@
       <section><div class="card state ${h.k}"><div><h2><span class="dot"></span>${esc(h.t)}</h2><p class="sub">${esc(h.d)}</p></div><button class="btn ghost" data-act="refresh">새로고침</button></div>
       <details class="mt8"><summary>기관별 조회 결과</summary><div class="in">${src.map(s => { const x = s.at ? SN[s.state] : ["조회 전", "mid"]; return `<div class="src"><b>${esc(s.name)}</b><b class="${x[1]}">${x[0]}${s.count != null && s.state !== "fail" ? ` ${s.count}건` : ""}</b><small>${s.at ? stamp(s.at) : "-"} · ${esc(s.note || "이상 없음")}</small></div>`; }).join("") || "기록이 없어요."}</div></details>
       <details><summary>최근 조회 기록</summary><div class="in">${hist.map(x => `<div class="src"><b>${stamp(x.at)}</b><b class="${SN[x.state][1]}">${x.ok}/${x.all}곳</b><small>처음 본 공고 ${x.new}건${x.failed.length ? " · 실패: " + esc(x.failed.join(", ")) : ""}</small></div>`).join("") || '<p class="sub">자동 수집이 시작되면 시간별 기록이 쌓여요.</p>'}</div></details>
-      <details><summary>새로고침은 무엇을 하나요?</summary><div class="in"><p>서버가 매시간 기관을 조회해 저장한 결과 중 가장 최근 것을 불러와요. 누를 때마다 기관에 직접 접속하지는 않아요.</p></div></details></section>
+      <details><summary>새로고침은 무엇을 하나요?</summary><div class="in"><p>서버가 매시간 기관을 조회해 저장한 결과 중 가장 최근 것을 불러와요. 누를 때마다 기관에 직접 접속하지는 않아요.</p></div></details>
+      <details><summary>자료 출처와 이용 기준</summary><div class="in"><p>LH, GH, 마이홈, 청약홈, 경기도, 화성시가 공개한 공고를 출처와 함께 보여줘요. 기관이 자동 접근을 막은 페이지와 파일은 가져오지 않아요.</p><p class="mt8">이 앱은 공공기관이나 부동산 중개업소와 관계가 없고, 신청이나 계약을 대신하지 않아요.</p></div></details></section>
       <section><h2>내 정보</h2><p class="sub">예산, 날짜, 관심 공고, 체크리스트는 서버로 보내지 않고 이 브라우저에만 저장해요. 브라우저 기록을 지우면 함께 사라져요.</p><details class="mt"><summary>홈 화면에 추가하기</summary><div class="in"><p>아이폰: Safari 공유 버튼 → 홈 화면에 추가</p><p class="mt8">갤럭시: Chrome 또는 삼성 인터넷 메뉴 → 홈 화면에 추가</p></div></details>${window.top === window ? '<button class="btn ghost full mt" data-act="share">링크 공유하기</button>' : ""}<button class="btn ghost full mt8" data-act="wipe">저장한 내 정보 모두 지우기</button></section>`;
   }
 
