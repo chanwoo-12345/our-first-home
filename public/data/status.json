@@ -1,77 +1,77 @@
 {
- "at": "2027-01-02T00:51+09:00",
- "lastSuccess": "2027-01-02T00:51+09:00",
+ "at": "2027-01-02T00:56+09:00",
+ "lastSuccess": "2027-01-02T00:56+09:00",
  "state": "partial",
  "sources": [
   {
    "id": "lh",
    "name": "LH 청약플러스",
    "url": "https://apply.lh.or.kr",
-   "at": "2027-01-02T00:51+09:00",
-   "count": 19,
-   "note": "공식 API",
+   "at": "2027-01-02T00:53+09:00",
+   "count": 20,
+   "note": "공개 목록 화면 (API 오류로 대체)",
    "state": "ok",
-   "sec": 4.8
+   "sec": 151.8
   },
   {
    "id": "gh",
    "name": "GH 주택청약센터",
    "url": "https://apply.gh.or.kr",
-   "at": "2027-01-02T00:05+09:00",
+   "at": "2027-01-02T00:53+09:00",
    "count": 13,
    "note": "",
    "state": "ok",
-   "sec": 0.0
+   "sec": 10.7
   },
   {
    "id": "myhome",
    "name": "마이홈포털",
    "url": "https://www.myhome.go.kr",
-   "at": "2027-01-02T00:51+09:00",
-   "count": 16,
-   "note": "",
-   "state": "ok",
-   "sec": 2.7
+   "at": "2027-01-02T00:53+09:00",
+   "count": null,
+   "note": "정부 API 서버가 응답하지 않음",
+   "state": "fail",
+   "sec": 42.4
   },
   {
    "id": "applyhome",
    "name": "청약홈",
    "url": "https://www.applyhome.co.kr",
-   "at": "2027-01-02T00:51+09:00",
+   "at": "2027-01-02T00:53+09:00",
    "count": 202,
    "note": "공식 API · 1개 항목 실패",
    "state": "partial",
-   "sec": 5.0
+   "sec": 5.8
   },
   {
    "id": "ggportal",
    "name": "경기주거복지포털",
    "url": "https://housing.gg.go.kr/board/20080700000001/list",
-   "at": "2027-01-02T00:05+09:00",
+   "at": "2027-01-02T00:53+09:00",
    "count": 10,
    "note": "최신 10건 목록",
    "state": "ok",
-   "sec": 0.0
+   "sec": 4.7
   },
   {
    "id": "hscity",
    "name": "화성시 시정알림",
    "url": "https://www.hscity.go.kr/www/user/bbs/BD_selectBbsList.do?q_bbsCode=1019",
-   "at": "2027-01-02T00:06+09:00",
+   "at": "2027-01-02T00:53+09:00",
    "count": 0,
    "note": "최근 3쪽에서 주택 관련 글만",
    "state": "ok",
-   "sec": 0.0
+   "sec": 23.6
   },
   {
    "id": "hug",
    "name": "HUG 안심전세포털",
    "url": "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp",
-   "at": "2027-01-02T00:48+09:00",
-   "count": null,
-   "note": "사이트에 접속하지 못함 · 한 시간 뒤 다시 조회",
-   "state": "fail",
-   "sec": 0.0
+   "at": "2027-01-02T00:53+09:00",
+   "count": 1,
+   "note": "경기도 142채",
+   "state": "ok",
+   "sec": 46.2
   }
  ],
  "history": [
@@ -474,6 +474,21 @@
     "1613000/HWSPR02": 2,
     "api/ApplyhomeInfoDetailSvc": 7,
     "B552555/lhLeaseNoticeInfo1": 12
+   }
+  },
+  {
+   "at": "2027-01-02T00:56+09:00",
+   "state": "partial",
+   "ok": 6,
+   "all": 7,
+   "new": 1,
+   "failed": [
+    "마이홈포털"
+   ],
+   "calls": {
+    "1613000/HWSPR02": 1,
+    "B552555/lhLeaseNoticeInfo1": 8,
+    "api/ApplyhomeInfoDetailSvc": 7
    }
   }
  ]
