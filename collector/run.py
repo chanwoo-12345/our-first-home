@@ -1,6 +1,6 @@
 """python -m collector.run : 모든 기관을 한 번 조회해 public/data 를 갱신합니다."""
 import os, re, sys, time, urllib.request
-from . import build
+from . import build, geo
 from .common import Blocked, iso_now
 from .sources import SOURCES, NoKey
 
@@ -66,6 +66,9 @@ def main():
     new = [n for n in fresh if n["id"] not in known and not n["baseline"] and n["tier"] in ("dongtan", "near", "extend")]
     hist.append({"at": at, "state": state, "ok": len(live), "all": len(report), "new": len([n for n in fresh if n["id"] not in known]), "failed": [r["name"] for r in report if r not in live]})
     build.save(f"{OUT}/status.json", {"at": at, "lastSuccess": at if live else prev.get("lastSuccess"), "state": state, "sources": report, "history": hist[-240:]})
+    cache = build.load(f"{OUT}/geo.json", {})
+    geo.apply(notices, cache)
+    build.save(f"{OUT}/geo.json", cache)
     if live:  # 전부 실패하면 지난 공고를 그대로 둡니다.
         build.save(f"{OUT}/notices.json", {"at": at, "notices": notices})
     push(new)

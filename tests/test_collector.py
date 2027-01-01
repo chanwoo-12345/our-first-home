@@ -1,7 +1,7 @@
 import io, json, os, sys, unittest, zipfile
 from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from collector import attach, build, common, rules, run, sources as S
+from collector import attach, build, common, geo, rules, run, sources as S
 from collector.units import table_units
 
 FX = json.load(open(os.path.join(os.path.dirname(__file__), "fixtures/lh_api_20270101.json"), encoding="utf-8"))
@@ -186,6 +186,33 @@ class Files(unittest.TestCase):
         b = io.BytesIO()
         SimpleDocTemplate(b).build([Table(self.ROWS, style=[("GRID", (0, 0), (-1, -1), 1, "black"), ("FONT", (0, 0), (-1, -1), "HYSMyeongJo-Medium")])])
         self.check(attach.read("공고문.pdf", b.getvalue())[0])
+
+
+class Geo(unittest.TestCase):
+    def n(self, *us, **kw):
+        return {"title": "", "places": [], "units": [{"address": a} for a in us], **kw}
+
+    def test_office_is_not_a_home(self):
+        n = S.notice("GH", "GH", "GH-1", "초지역 장기전세주택", "https://apply.gh.or.kr", places=["경기 안산시"])
+        S.gh_parse_detail(n, """상세정보<table><tr><th>지구명</th><td>초지역</td><th>소재지</th><td>경기도 안산시 단원구 원곡동 1002</td></tr></table>
+          <table><tr><th>접수처</th><td>세교</td><th>소재지</th><td>경기도 오산시 내삼미동 861-16</td></tr><tr><th>전화번호</th><td>031-1</td></tr></table>""")
+        self.assertEqual(n["places"], ["경기 안산시", "경기도 안산시 단원구 원곡동 1002"])
+        self.assertEqual(rules.region(n)[0], "gyeonggi")
+
+    def test_levels(self):
+        s = geo.spots(self.n("경기도 안산시 단원구 원곡동 1002", "경기도 안산시"), {}, lambda q: [37.33, 126.79])
+        self.assertEqual([(x["label"], x["level"]) for x in s], [("안산시 단원구 원곡동", "dong")])
+        s = geo.spots(self.n("경기도 안산시 단원구 원곡동 1002"), {}, lambda q: [35.1, 129.0])   # 같은 이름의 먼 곳
+        self.assertEqual(s[0]["level"], "city")
+
+    def test_failure_is_not_remembered_and_unknown_is_empty(self):
+        def boom(q): raise OSError()
+        c = {}
+        self.assertEqual(geo.spots(self.n("경기도 안산시 단원구 원곡동 1"), c, boom)[0]["level"], "city")
+        self.assertEqual(c, {})
+        self.assertEqual(geo.spots(self.n("경기도"), {}, boom), [])
+        self.assertEqual(geo.parse("경기도 남양주시 다산동 6076")[1], "남양주")
+        self.assertEqual(geo.parse("경기도 화성시 동탄구 동탄대로 1")[2], "동탄")
 
 
 class Flow(unittest.TestCase):

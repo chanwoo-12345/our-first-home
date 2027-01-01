@@ -12,6 +12,8 @@ COLS = [
     ("place", r"지자체|모집지역|지역명|시군|^시도"), ("moveIn", r"입주(예정|가능)"), ("total", r"^세대수|총세대"),
 ]
 
+LABEL = r"모집호수|전용면적.*|난방방식|입주예정월|전화번호|소재지|지구명|단지명|주택형"
+
 
 def field(label):
     s = re.sub(r"\s", "", str(label or ""))
@@ -45,6 +47,8 @@ def rows_to_units(labels, rows, default_unit=None):
             u.pop("type")
         if u.get("area") and not 9 <= u["area"] <= 300:
             u.pop("area")
+        if any(re.fullmatch(LABEL, str(u.get(k) or "")) for k in ("address", "complex")):
+            continue  # 표의 항목 이름을 집으로 읽지 않습니다.
         if any(k in u for k in ("address", "complex", "type", "place")):
             if "place" in u:
                 u["address"] = u.get("address") or " ".join(filter(None, [u["place"], u.get("complex")]))

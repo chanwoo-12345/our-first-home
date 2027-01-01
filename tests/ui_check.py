@@ -95,8 +95,29 @@ with sync_playwright() as p:
     check("주소 검색", q.locator("#res .n").count() == 2, q.locator("#res .n").count())
     q.select_option("[data-f=kind]", "any"); q.fill("[data-f=q]", ""); check("남은 집 거르기", q.locator("#res .n").count() >= 1 and q.locator("#res .b.wait").count() == 0)
     q.select_option("[data-f=status]", "closed"); q.select_option("[data-f=tier]", "dongtan"); check("마감 기록 분리", "금강펜테리움" in q.inner_text("#res"))
+    with q.expect_download() as dl:
+        q.goto(U + "#/plan"); q.wait_for_timeout(100); q.click("[data-act=ics]")
+    cal = open(dl.value.path(), encoding="utf-8", newline="").read()
+    check("캘린더 파일", cal.startswith("BEGIN:VCALENDAR\r\n") and cal.count("BEGIN:VEVENT") == cal.count("END:VEVENT") >= 1 and "접수" in cal and all(len(l.encode()) <= 75 for l in cal.split("\r\n")), cal[:500])
     q.goto(U + "#/sites"); q.wait_for_timeout(100); q.click("[data-act=wipe]"); check("삭제 전 한 번 더 확인", fid in q.evaluate("localStorage['ourfirsthome.v1']")); q.click("[data-act=wipe]"); check("내 정보 삭제", fid not in q.evaluate("localStorage['ourfirsthome.v1']"))
     q.context.close()
+
+    for w, z in [(320, None), (390, None), (1280, None), (360, 160)]:
+        q = page(w, scale=z); q.route("https://tile.openstreetmap.org/**", lambda r: r.abort())
+        q.click("[data-act=tomap]"); q.wait_for_selector("#map .pin")
+        live = q.evaluate("()=>document.querySelector('#res .head b').textContent")
+        check(f"{w}px 지도 넘침", not q.evaluate("()=>document.documentElement.scrollWidth>innerWidth"))
+        want = {s["label"] for n in N for s in n["spots"]}
+        check(f"{w}px 핀", q.locator("#map .pin").count() >= 5 and live != "0건", live)
+        pin = q.locator("#map .pin[title^='동탄'], #map .pin[title^='병점']").first; num = pin.locator("b").inner_text(); pin.click()
+        check(f"{w}px 핀을 누르면 그 수만큼 공고", q.locator("#pin .n").count() == int(num), num)
+        if w == 390:
+            q.screenshot(path="/tmp/map390.png", full_page=True)
+        q.locator("#pin .n h3 a").first.click(); q.wait_for_timeout(80); q.go_back(); q.wait_for_selector("#map .pin.on")
+        check(f"{w}px 뒤로 가도 고른 곳 유지", q.locator("#pin .n").count() == int(num))
+        q.select_option("[data-f=kind]", "any"); q.wait_for_timeout(100); check(f"{w}px 거르기와 지도 연동", q.locator("#map .pin:not(.hot)").count() == 0)
+        q.click("[data-act=mode][data-v='']"); check(f"{w}px 목록으로", q.locator("#map").count() == 0 and q.locator("#res .n").count() >= 1)
+        q.context.close()
 
     S0 = json.load(open(ROOT + "/data/status.json", encoding="utf-8"))
     src = lambda *st: [{**s, "state": x, "at": NOW, "count": 3 if x == "ok" else None} for s, x in zip((S0["sources"] * 2)[:7], st)]

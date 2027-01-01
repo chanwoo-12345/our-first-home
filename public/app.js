@@ -12,7 +12,7 @@
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) { toast("이 브라우저에서는 저장할 수 없어요."); } };
 
   let data = { notices: [], at: null }, st = null, loadFail = false;
-  const view = { tier: null, seg: null, list: { q: "", tier: "", type: "", kind: "", status: "live", sort: "near" } };
+  const view = { tier: null, seg: null, map: false, at: null, pin: null, list: { q: "", tier: "", type: "", kind: "", status: "live", sort: "near" } };
   const now = () => new Date();
 
   /* ---------- 불러오기 ---------- */
@@ -118,6 +118,7 @@
     const pg = progress();
     return `<section><h1>오늘 볼 집</h1>
       ${vac(L, h)}
+      <a class="btn ghost full mapgo" href="#/list" data-act="tomap">지도에서 보기</a>
       <div class="rail" role="group" aria-label="지역 선택">${TIERS.map(t => `<button data-act="tier" data-v="${t}" aria-pressed="${t === tier}"><b>${cnt(t)}</b><span>${C.tiers[t]}</span></button>`).join("")}</div>
       ${cnt("dongtan") ? "" : `<p class="sub" style="margin-bottom:12px">${h.k === "fail" ? "동탄 공고가 있는지 아직 알 수 없어요." : "동탄 주소가 확인된 모집 공고는 조회한 범위에서 확인되지 않았습니다."}</p>`}
       <div class="seg" role="group" aria-label="공고 종류">${Object.keys(SEG).map(k => `<button data-act="seg" data-v="${k}" aria-pressed="${k === seg}">${SEG[k][0]} <b>${c(k).length}</b></button>`).join("")}</div>
@@ -178,9 +179,69 @@
       ${sel("status", "접수 상태", [["live", "모집 중·예정"], ["open", "접수 중"], ["soon", "접수 예정"], ["closed", "마감"], ["all", "전체 기록"]].map(x => opt(x[0], x[1], f.status)).join(""))}
       ${sel("sort", "정렬", [["near", "동탄 가까운 순"], ["end", "마감 빠른 순"], ["new", "최근 게시 순"]].map(x => opt(x[0], x[1], f.sort)).join(""), "wide")}</div><div id="res">${results()}</div>`;
   }
+  const modes = () => `<div class="seg two" role="group" aria-label="보기 방식"><button data-act="mode" data-v="" aria-pressed="${!view.map}">목록</button><button data-act="mode" data-v="map" aria-pressed="${view.map}">지도</button></div>`;
   function results() {
     const r = filtered();
-    return `<div class="head"><p class="sub"><b>${r.length}건</b> · ${esc(health().t)}</p><button class="more" data-act="clear">조건 지우기</button></div><div class="stack cols">${r.map(card).join("") || none("조건에 맞는 공고")}</div>`;
+    if (view.map) {
+      const off = r.filter(n => !(n.spots || []).length);
+      return `${modes()}<div class="head"><p class="sub"><b>${r.length - off.length}건</b>을 지도에 표시했어요</p><button class="more" data-act="clear">조건 지우기</button></div>
+        <div id="map" role="region" aria-label="공고 지도"><p class="loading">지도를 불러오고 있어요.</p></div>
+        <p class="legend"><span class="k hot"></span>남은 집·추가 모집 있음 <span class="k"></span>그 밖의 공고</p>
+        <p class="sub">숫자는 공고 수예요. 건물 위치가 아니라 <b>동네나 시의 중심</b>에 표시했어요.</p>
+        <div id="pin" class="mt" aria-live="polite">${pinBox()}</div>
+        ${off.length ? `<details class="mt"><summary>지도에 표시하지 못한 공고 ${off.length}건</summary><div class="in"><p class="sub">공고에서 시나 동네를 확인하지 못했거나 경기도 전체에서 모집하는 공고예요.</p><div class="stack mt">${off.map(card).join("")}</div></div></details>` : ""}`;
+    }
+    return `${modes()}<div class="head"><p class="sub"><b>${r.length}건</b> · ${esc(health().t)}</p><button class="more" data-act="clear">조건 지우기</button></div><div class="stack cols">${r.map(card).join("") || none("조건에 맞는 공고")}</div>`;
+  }
+
+  /* ---------- 지도 (OpenStreetMap) ---------- */
+  let lf, map;
+  const needMap = () => lf || (lf = new Promise((ok, no) => {
+    const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "vendor/leaflet.css"; document.head.append(c);
+    const s = document.createElement("script"); s.src = "vendor/leaflet.js"; s.onload = ok; s.onerror = () => { lf = null; no(); }; document.head.append(s);
+  }));
+  function groups() {
+    const g = new Map();
+    filtered().forEach(n => (n.spots || []).forEach(s => { const k = s.lat + "," + s.lng; if (!g.has(k)) g.set(k, { k, lat: s.lat, lng: s.lng, label: s.label, level: s.level, ns: [] }); if (!g.get(k).ns.includes(n)) g.get(k).ns.push(n); }));
+    return [...g.values()];
+  }
+  function pinBox() {
+    const g = groups().find(x => x.k === view.pin);
+    if (!g) return '<div class="note">지도에서 숫자를 누르면 그 동네 공고가 여기에 나와요.</div>';
+    return `<h2>${esc(g.label)} ${g.ns.length}건</h2><p class="sub">${g.level === "dong" ? "동네 중심에 표시했어요." : "자세한 동네를 확인하지 못해 대략적인 중심에 표시했어요."}</p><div class="stack cols mt">${g.ns.map(card).join("")}</div>`;
+  }
+  async function mountMap() {
+    if (map) { map.remove(); map = null; }
+    const box = $("#map"); if (!box) return;
+    try { await needMap(); } catch (e) { box.innerHTML = '<div class="note"><b>지도를 불러오지 못했어요</b>목록에서는 공고를 그대로 볼 수 있어요.</div>'; return; }
+    if (!box.isConnected || box !== $("#map") || map) return;
+    const L = window.L, gs = groups(); box.innerHTML = "";
+    map = L.map(box, { zoomControl: false, maxBounds: [[36.3, 125.9], [38.5, 128.3]], minZoom: 8 });
+    L.control.zoom({ zoomInTitle: "확대", zoomOutTitle: "축소", position: "topright" }).addTo(map);
+    map.attributionControl.setPrefix(false);
+    let miss = 0, tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>', referrerPolicy: "strict-origin-when-cross-origin" }).addTo(map);
+    tiles.on("tileerror", () => { if (++miss === 4) toast("지도 배경을 불러오지 못했어요. 숫자는 눌러서 볼 수 있어요."); });
+    gs.forEach(g => {
+      const hot = g.ns.some(n => V(n) === "left" || V(n) === "extra");
+      const m = L.marker([g.lat, g.lng], { title: `${g.label} 공고 ${g.ns.length}건`, alt: `${g.label} 공고 ${g.ns.length}건`, zIndexOffset: hot ? 500 : 0, icon: L.divIcon({ className: `pin${hot ? " hot" : ""}${g.k === view.pin ? " on" : ""}`, html: `<b>${g.ns.length}</b><span>${esc(g.label.split(" ").pop())}</span>`, iconSize: [48, 48], iconAnchor: [24, 24] }) }).addTo(map);
+      m.on("click", () => { view.pin = g.k; box.querySelectorAll(".pin.on").forEach(x => x.classList.remove("on")); m.getElement().classList.add("on"); $("#pin").innerHTML = pinBox(); $("#pin").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+    });
+    const near = gs.filter(g => g.ns.some(n => n.tier !== "gyeonggi")), fit = near.length ? near : gs;
+    view.at ? map.setView(view.at.c, view.at.z) : fit.length ? map.fitBounds(fit.map(g => [g.lat, g.lng]).concat([[37.2005, 127.097]]), { padding: [44, 44], maxZoom: 11 }) : map.setView([37.2005, 127.097], 10);
+    map.on("moveend", () => { view.at = { c: map.getCenter(), z: map.getZoom() }; });
+  }
+
+  /* ---------- 휴대폰 캘린더로 보내기 (.ics) ---------- */
+  function ics(items) {
+    const e = s => String(s).replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n"), pad = d => d.toISOString().replace(/[-:]|\.\d+/g, ""), enc = new TextEncoder();
+    const fold = l => { let o = "", n = 0; for (const c of l) { const b = enc.encode(c).length; if (n + b > 73) { o += "\r\n "; n = 1; } o += c; n += b; } return o; };
+    const ev = items.flatMap((x, i) => {
+      const day = x.d.slice(0, 10), t = x.d.length > 10, a = new Date(x.d.slice(0, 16) + ":00+09:00");
+      const when = t ? [`DTSTART:${pad(a)}`, `DTEND:${pad(new Date(+a + 18e5))}`] : [`DTSTART;VALUE=DATE:${day.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${new Date(+new Date(day + "T00:00:00Z") + 864e5).toISOString().slice(0, 10).replace(/-/g, "")}`];
+      const n = x.id && all().find(y => y.id === x.id);
+      return ["BEGIN:VEVENT", `UID:${(x.id || "my" + i) + "-" + (x.k || day)}@our-first-home`, `DTSTAMP:${pad(now())}`, ...when, `SUMMARY:${e(x.t + (x.sub ? " - " + x.sub : ""))}`, ...(n ? [`DESCRIPTION:${e("공식 공고: " + n.url + "\n일정은 바뀔 수 있으니 공고문을 확인하세요.")}`] : []), "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${e(x.t)}`, "TRIGGER:-P1D", "END:VALARM", "END:VEVENT"];
+    });
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//our-first-home//KO", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
   }
 
   /* ---------- 상세 ---------- */
@@ -281,13 +342,14 @@
   const progress = () => { const a = C.steps.flatMap(s => s[1]).map(x => x.split("|")[0]), n = a.filter(k => me.done[k]).length; return { n, all: a.length, p: Math.round(n / a.length * 100) }; };
   function agenda() {
     const t = K.kday(now()), o = me.events.map((e, i) => ({ d: e.d, t: e.t, i }));
-    Object.keys(me.fav).forEach(id => { const n = all().find(x => x.id === id); if (!n || n.superseded) return; [["start", "접수 시작"], ["end", "접수 마감"], ["docStart", "서류 제출 시작"], ["docEnd", "서류 제출 마감"], ["announce", "당첨 발표"], ["contractStart", "계약 시작"]].forEach(([k, l]) => n[k] && o.push({ d: n[k], t: l, sub: n.title, id })); });
+    Object.keys(me.fav).forEach(id => { const n = all().find(x => x.id === id); if (!n || n.superseded) return; [["start", "접수 시작"], ["end", "접수 마감"], ["docStart", "서류 제출 시작"], ["docEnd", "서류 제출 마감"], ["announce", "당첨 발표"], ["contractStart", "계약 시작"]].forEach(([k, l]) => n[k] && o.push({ d: n[k], t: l, k, sub: n.title, id })); });
     return o.filter(x => x.d.slice(0, 10) >= t).sort((a, b) => a.d.localeCompare(b.d));
   }
   function plan() {
     const p = progress(), a = agenda(), dd1 = (l, v) => `<div class="card dd"><span class="sub">${l}</span><strong>${v ? D(K.dday(v, now())) : "미정"}</strong><span class="sub">${v ? full(v) : "날짜를 정해 주세요"}</span></div>`;
     return `<h1>일정과 입주 준비</h1><div class="two mt">${dd1("입주 목표", me.move)}${dd1("결혼 예정", me.wed)}</div><button class="btn ghost full mt" data-act="settings">날짜 바꾸기</button>
       <section><h2>다가오는 일정</h2><p class="sub">관심 공고의 일정이 자동으로 들어와요.</p>${a.length ? `<div class="rows mt">${a.map((x, i) => `${i === 6 ? '</div><details class="mt8"><summary>이후 일정 ' + (a.length - 6) + '개</summary><div class="in">' : ""}<div class="row calm"><strong>${later(K.dday(x.d, now()))}</strong><div><p>${esc(x.t)} <span class="nw sub">${date(x.d, true)}</span></p>${x.id ? `<a class="clamp evl" href="#/n/${encodeURIComponent(x.id)}">${esc(x.sub)}</a>` : ""}${x.id ? "" : `<button class="more" data-act="delev" data-i="${x.i}">지우기</button>`}</div></div>`).join("")}</div>${a.length > 6 ? "</details>" : ""}` : '<div class="note mt"><b>예정된 일정이 없어요</b>공고를 관심에 저장하거나 아래에서 직접 추가하세요.</div>'}
+      ${a.length ? `<button class="btn soft full mt" data-act="ics">휴대폰 캘린더에 넣기</button><p class="sub mt8">일정 ${a.length}개를 하루 전 알림과 함께 저장해요. 공고가 바뀌어도 캘린더는 저절로 고쳐지지 않아요.</p>` : ""}
       <details class="mt"><summary>일정 직접 추가</summary><div class="in stack"><label class="f"><span>날짜</span><span class="ctl"><input type="date" id="evd"></span></label><label class="f"><span>내용</span><span class="ctl"><input id="evt" maxlength="60" placeholder="예: 집 보러 가기"></span></label><button class="btn" data-act="addev">추가하기</button></div></details></section>
       <section><h2>준비 체크리스트 ${p.n}/${p.all}</h2><div class="bar" role="progressbar" aria-valuenow="${p.p}" aria-valuemin="0" aria-valuemax="100" aria-label="준비 진행률"><i style="width:${p.p}%"></i></div><div class="stack mt">${C.steps.map(([g, it]) => `<div class="card"><h3>${g}</h3><div class="mt8">${it.map(x => { const [k, t] = x.split("|"); return `<label class="check"><input type="checkbox" data-done="${k}"${me.done[k] ? " checked" : ""}><span>${t}</span></label>`; }).join("")}</div></div>`).join("")}</div></section>
       <section class="card"><h2>혼인신고, 언제 해야 하나요?</h2><p class="mt8">미리 정답을 정해 드릴 수 없어요. 공고마다 혼인 사실을 증명해야 하는 날짜가 다르고, 혼인신고를 하면 소득·자산을 부부 합산으로 보는 등 유불리가 달라질 수 있어요.</p><p class="mt8">관심 공고의 공고문에서 이 세 가지를 확인하세요.</p><ul class="mt8"><li>· 예비신혼부부로 신청할 수 있는지</li><li>· 혼인관계증명서를 언제까지 내야 하는지</li><li>· 기한을 넘기면 계약이 취소되는지</li></ul></section>`;
@@ -303,7 +365,7 @@
       <details class="mt8"><summary>기관별 조회 결과</summary><div class="in">${src.map(s => { const x = s.at ? SN[s.state] : ["조회 전", "mid"]; return `<div class="src"><b>${esc(s.name)}</b><b class="${x[1]}">${x[0]}${s.count != null && s.state !== "fail" ? ` ${s.count}건` : ""}</b><small>${s.at ? stamp(s.at) : "-"} · ${esc(s.note || "이상 없음")}</small></div>`; }).join("") || "기록이 없어요."}</div></details>
       <details><summary>최근 조회 기록</summary><div class="in">${hist.map(x => `<div class="src"><b>${stamp(x.at)}</b><b class="${SN[x.state][1]}">${x.ok}/${x.all}곳</b><small>처음 본 공고 ${x.new}건${x.failed.length ? " · 실패: " + esc(x.failed.join(", ")) : ""}</small></div>`).join("") || '<p class="sub">자동 수집이 시작되면 시간별 기록이 쌓여요.</p>'}</div></details>
       <details><summary>새로고침은 무엇을 하나요?</summary><div class="in"><p>서버가 매시간 기관을 조회해 저장한 결과 중 가장 최근 것을 불러와요. 누를 때마다 기관에 직접 접속하지는 않아요.</p></div></details>
-      <details><summary>자료 출처와 이용 기준</summary><div class="in"><p>LH, GH, 마이홈, 청약홈, 경기도, 화성시가 공개한 공고를 출처와 함께 보여줘요. 기관이 자동 접근을 막은 페이지와 파일은 가져오지 않아요.</p><p class="mt8">이 앱은 공공기관이나 부동산 중개업소와 관계가 없고, 신청이나 계약을 대신하지 않아요.</p></div></details></section>
+      <details><summary>자료 출처와 이용 기준</summary><div class="in"><p>LH, GH, 마이홈, 청약홈, 경기도, 화성시가 공개한 공고를 출처와 함께 보여줘요. 기관이 자동 접근을 막은 페이지와 파일은 가져오지 않아요.</p><p class="mt8">지도 배경과 동네 위치는 OpenStreetMap 자료예요. 지도를 열면 그쪽 서버에 접속 기록(IP 주소와 보고 있는 지역)이 남을 수 있어요. 내 조건과 관심 공고는 보내지 않아요.</p><p class="mt8">이 앱은 공공기관이나 부동산 중개업소와 관계가 없고, 신청이나 계약을 대신하지 않아요.</p></div></details></section>
       <section><h2>내 정보</h2><p class="sub">예산, 날짜, 관심 공고, 체크리스트는 서버로 보내지 않고 이 브라우저에만 저장해요. 브라우저 기록을 지우면 함께 사라져요.</p><details class="mt"><summary>홈 화면에 추가하기</summary><div class="in"><p>아이폰: Safari 공유 버튼 → 홈 화면에 추가</p><p class="mt8">갤럭시: Chrome 또는 삼성 인터넷 메뉴 → 홈 화면에 추가</p></div></details>${window.top === window ? '<button class="btn ghost full mt" data-act="share">링크 공유하기</button>' : ""}<button class="btn ghost full mt8" data-act="wipe">저장한 내 정보 모두 지우기</button></section>`;
   }
 
@@ -336,6 +398,7 @@
     $("#tabs").innerHTML = TAB.map(([p, t, i]) => `<a href="#/${p}"${(p === r || p === "" && (r === "list" || r === "n")) ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg>${t}</a>`).join("");
     if (last !== h) { window.scrollTo(0, pos[h] && back ? pos[h] : 0); if (last !== null) $("#main").focus({ preventScroll: true }); }
     back = false; last = h;
+    mountMap();
   }
   const pos = {}; let back = false, tt;
   window.addEventListener("scroll", () => { if (last !== null) pos[last] = window.scrollY; }, { passive: true });
@@ -343,14 +406,16 @@
   window.addEventListener("hashchange", () => render());
   function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2800); }
   const go = h => { if (location.hash === h) render(); else location.hash = h; };
-  const reset = o => { view.list = Object.assign({ q: "", tier: "", type: "", kind: "", status: "live", sort: "near" }, o); };
+  const reset = o => { view.map = false; view.pin = view.at = null; view.list = Object.assign({ q: "", tier: "", type: "", kind: "", status: "live", sort: "near" }, o); };
 
   const act = {
     settings: () => settings(false), refresh: b => { b.disabled = true; load(true); },
     tier: b => { view.tier = b.dataset.v; view.seg = null; const y = scrollY; render(); scrollTo(0, y); }, seg: b => { view.seg = b.dataset.v; view.tier = view.tier || $(".rail [aria-pressed=true]").dataset.v; const y = scrollY; render(); scrollTo(0, y); },
     seeall: b => reset({ tier: b.dataset.tier || "", status: b.dataset.status || "live", sort: b.dataset.tier ? "near" : "end" }), kind: b => { reset({ kind: b.dataset.v }); go("#/list"); },
     type: b => { if (C.types[b.dataset.v].ext) return go("#/sites"); reset({ type: b.dataset.v }); go("#/list"); },
-    clear: () => { reset(); render(); }, back: () => history.length > 1 ? history.back() : go("#/"),
+    clear: () => { const m = view.map; reset(); view.map = m; render(); },
+    mode: b => { view.map = !!b.dataset.v; const y = scrollY; render(); scrollTo(0, y); }, tomap: () => { reset(); view.map = true; },
+    ics: () => { const u = URL.createObjectURL(new Blob([ics(agenda())], { type: "text/calendar;charset=utf-8" })), a = document.createElement("a"); a.href = u; a.download = "our-first-home.ics"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 6e4); toast("받은 파일을 열면 캘린더에 추가돼요."); }, back: () => history.length > 1 ? history.back() : go("#/"),
     fav: b => { const id = b.dataset.id, n = all().find(x => x.id === id); if (me.fav[id]) delete me.fav[id]; else me.fav[id] = { id, title: n.title, at: Date.now() }; keep(); document.querySelectorAll(`.heart[data-id="${CSS.escape(id)}"]`).forEach(x => x.setAttribute("aria-pressed", !!me.fav[id])); toast(me.fav[id] ? "관심에 저장했어요. 일정에도 들어가요." : "관심에서 뺐어요."); if (last === "fav") render(); },
     tocost: b => { const n = all().find(x => x.id === b.dataset.id), c = me.cost || (me.cost = BLANK()), s = f(c.a.deposit) || f(c.a.rent) ? "b" : "a"; putCost(s, n); go("#/cost"); toast(n.deposit || n.rent ? "가장 낮은 금액을 넣었어요. 집에 맞게 고쳐 주세요." : "금액이 미확인이라 직접 입력해 주세요."); },
     cmp: () => { const g = i => all().find(n => n.id === $("#cmp" + i).value); if (g(0) === g(1)) return toast("서로 다른 집을 골라 주세요."); putCost("a", g(0)); putCost("b", g(1)); go("#/cost"); },
@@ -365,7 +430,7 @@
   document.addEventListener("input", e => {
     const t = e.target;
     if (t.dataset.c) { const p = t.dataset.c.split("."), c = me.cost; p[1] ? c[p[0]][p[1]] = t.value : c[p[0]] = t.value; keep(); if (p[1] === "method") { const y = scrollY; render(); scrollTo(0, y); } else $("#costres").innerHTML = costRes(); }
-    if (t.dataset.f) { view.list[t.dataset.f] = t.value; if (t.dataset.f === "q") $("#res").innerHTML = results(); else { const y = scrollY; render(); scrollTo(0, y); } }
+    if (t.dataset.f) { view.list[t.dataset.f] = t.value; view.pin = null; view.at = null; if (t.dataset.f === "q") { $("#res").innerHTML = results(); mountMap(); } else { const y = scrollY; render(); scrollTo(0, y); } }
     if (t.dataset.done) { me.done[t.dataset.done] = t.checked; keep(); const y = scrollY; render(); scrollTo(0, y); }
   });
   setInterval(() => document.visibilityState === "visible" && load(), 3e5);

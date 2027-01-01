@@ -102,7 +102,21 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.1499,
+     "lng": 127.0775,
+     "label": "오산시",
+     "level": "city"
+    },
+    {
+     "lat": 37.3617,
+     "lng": 126.9352,
+     "label": "군포시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-2015122300021245",
@@ -222,7 +236,33 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.207,
+     "lng": 127.033,
+     "label": "병점",
+     "level": "city"
+    },
+    {
+     "lat": 37.2636,
+     "lng": 127.0286,
+     "label": "수원시",
+     "level": "city"
+    },
+    {
+     "lat": 37.3943,
+     "lng": 126.9568,
+     "label": "안양시",
+     "level": "city"
+    },
+    {
+     "lat": 37.3617,
+     "lng": 126.9352,
+     "label": "군포시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-2015122300021250",
@@ -305,7 +345,15 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.2636,
+     "lng": 127.0286,
+     "label": "수원시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-2015122300021260",
@@ -410,7 +458,21 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.3219,
+     "lng": 126.8309,
+     "label": "안산시",
+     "level": "city"
+    },
+    {
+     "lat": 37.3617,
+     "lng": 126.9352,
+     "label": "군포시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-2015122300021249",
@@ -562,7 +624,15 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.3448,
+     "lng": 126.9683,
+     "label": "의왕시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-2015122300021232",
@@ -658,7 +728,15 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.7599,
+     "lng": 126.7798,
+     "label": "파주시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-2015122300021242",
@@ -768,7 +846,15 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.3617,
+     "lng": 126.9352,
+     "label": "군포시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-2015122300021238",
@@ -907,7 +993,15 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.2636,
+     "lng": 127.0286,
+     "label": "수원시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-0000061241",
@@ -998,7 +1092,15 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.207,
+     "lng": 127.033,
+     "label": "병점",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-0000061242",
@@ -1131,7 +1233,15 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.6584,
+     "lng": 126.832,
+     "label": "고양시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-0000061244",
@@ -1260,7 +1370,15 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.6584,
+     "lng": 126.832,
+     "label": "고양시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-0000061243",
@@ -1377,7 +1495,15 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.3219,
+     "lng": 126.8309,
+     "label": "안산시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-0000061230",
@@ -1494,7 +1620,15 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.38,
+     "lng": 126.8029,
+     "label": "시흥시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-0000061220",
@@ -1611,7 +1745,15 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.38,
+     "lng": 126.8029,
+     "label": "시흥시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "GH-931",
@@ -1632,9 +1774,9 @@
    "contact": "GH 1588-0466",
    "prevId": null,
    "type": "longjeonse",
-   "tier": "near",
+   "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 오산시 내삼미동 861-16 세교프라자 401호",
+   "basisText": "경기도 안산시 단원구 원곡동 1002 (원곡동, e편한세상 초지역 센트럴포레)",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -1642,16 +1784,6 @@
     "immediate": false
    },
    "units": [
-    {
-     "complex": "전용면적(m²)",
-     "address": "모집호수",
-     "tier": "near"
-    },
-    {
-     "complex": "난방방식",
-     "address": "입주예정월",
-     "tier": "near"
-    },
     {
      "type": "59형",
      "area": 59.974,
@@ -1661,16 +1793,15 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
-   "unitCount": null,
+   "unitRows": 1,
+   "unitCount": 8,
    "recruit": null,
    "deposit": null,
    "rent": null,
    "price": null,
    "places": [
     "경기 안산시",
-    "경기도 안산시 단원구 원곡동 1002 (원곡동, e편한세상 초지역 센트럴포레)",
-    "경기도 오산시 내삼미동 861-16 세교프라자 401호"
+    "경기도 안산시 단원구 원곡동 1002 (원곡동, e편한세상 초지역 센트럴포레)"
    ],
    "attachments": [
     {
@@ -1701,7 +1832,15 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.3219,
+     "lng": 126.8309,
+     "label": "안산시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "GH-930",
@@ -1722,9 +1861,9 @@
    "contact": "GH 1588-0466",
    "prevId": null,
    "type": "longjeonse",
-   "tier": "near",
+   "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 오산시 내삼미동 861-16 세교프라자 401호",
+   "basisText": "경기도 구리시 수택동 890 힐스테이트구리역",
    "vacancy": {
     "kind": null,
     "words": [],
@@ -1732,16 +1871,6 @@
     "immediate": false
    },
    "units": [
-    {
-     "complex": "전용면적(m²)",
-     "address": "모집호수",
-     "tier": "near"
-    },
-    {
-     "complex": "난방방식",
-     "address": "입주예정월",
-     "tier": "near"
-    },
     {
      "type": "59B",
      "area": 59.81,
@@ -1751,16 +1880,15 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
-   "unitCount": null,
+   "unitRows": 1,
+   "unitCount": 14,
    "recruit": null,
    "deposit": null,
    "rent": null,
    "price": null,
    "places": [
     "경기 구리시",
-    "경기도 구리시 수택동 890 힐스테이트구리역",
-    "경기도 오산시 내삼미동 861-16 세교프라자 401호"
+    "경기도 구리시 수택동 890 힐스테이트구리역"
    ],
    "attachments": [
     {
@@ -1791,7 +1919,15 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.5943,
+     "lng": 127.1296,
+     "label": "구리시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "GH-929",
@@ -1812,9 +1948,9 @@
    "contact": "GH 1588-0466",
    "prevId": null,
    "type": "longjeonse",
-   "tier": "near",
+   "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 오산시 내삼미동 861-16 세교프라자 401호",
+   "basisText": "경기도 의정부시 의정부동 755 의정부역 푸르지오 더 센트럴 (의정부동)",
    "vacancy": {
     "kind": null,
     "words": [],
@@ -1822,16 +1958,6 @@
     "immediate": false
    },
    "units": [
-    {
-     "complex": "전용면적(m²)",
-     "address": "모집호수",
-     "tier": "near"
-    },
-    {
-     "complex": "난방방식",
-     "address": "입주예정월",
-     "tier": "near"
-    },
     {
      "type": "39",
      "area": 39.67,
@@ -1841,16 +1967,15 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
-   "unitCount": null,
+   "unitRows": 1,
+   "unitCount": 5,
    "recruit": null,
    "deposit": null,
    "rent": null,
    "price": null,
    "places": [
     "경기 의정부시",
-    "경기도 의정부시 의정부동 755 의정부역 푸르지오 더 센트럴 (의정부동)",
-    "경기도 오산시 내삼미동 861-16 세교프라자 401호"
+    "경기도 의정부시 의정부동 755 의정부역 푸르지오 더 센트럴 (의정부동)"
    ],
    "attachments": [
     {
@@ -1881,7 +2006,15 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.7381,
+     "lng": 127.0337,
+     "label": "의정부시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "GH-928",
@@ -1902,9 +2035,9 @@
    "contact": "GH 1588-0466",
    "prevId": null,
    "type": "longjeonse",
-   "tier": "near",
+   "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 오산시 내삼미동 861-16 세교프라자 401호",
+   "basisText": "경기도 고양시 덕양구 토당동 914 (토당동,대곡역두산위브2단지)",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -1912,16 +2045,6 @@
     "immediate": false
    },
    "units": [
-    {
-     "complex": "전용면적(m²)",
-     "address": "모집호수",
-     "tier": "near"
-    },
-    {
-     "complex": "난방방식",
-     "address": "입주예정월",
-     "tier": "near"
-    },
     {
      "type": "34형",
      "area": 34.99,
@@ -1931,16 +2054,15 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
-   "unitCount": null,
+   "unitRows": 1,
+   "unitCount": 4,
    "recruit": null,
    "deposit": null,
    "rent": null,
    "price": null,
    "places": [
     "경기 고양시",
-    "경기도 고양시 덕양구 토당동 914 (토당동,대곡역두산위브2단지)",
-    "경기도 오산시 내삼미동 861-16 세교프라자 401호"
+    "경기도 고양시 덕양구 토당동 914 (토당동,대곡역두산위브2단지)"
    ],
    "attachments": [
     {
@@ -1971,7 +2093,15 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.6584,
+     "lng": 126.832,
+     "label": "고양시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "GH-864",
@@ -1992,9 +2122,9 @@
    "contact": "GH 1588-0466",
    "prevId": null,
    "type": "longjeonse",
-   "tier": "near",
+   "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 오산시 내삼미동 861-16 세교프라자 401호",
+   "basisText": "경기도 남양주시 다산동 4435 부영사랑으로7단지아파트 (다산동)",
    "vacancy": {
     "kind": null,
     "words": [],
@@ -2002,16 +2132,6 @@
     "immediate": false
    },
    "units": [
-    {
-     "complex": "전용면적(m²)",
-     "address": "모집호수",
-     "tier": "near"
-    },
-    {
-     "complex": "난방방식",
-     "address": "입주예정월",
-     "tier": "near"
-    },
     {
      "type": "59형",
      "area": 59.94,
@@ -2021,16 +2141,15 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
-   "unitCount": null,
+   "unitRows": 1,
+   "unitCount": 14,
    "recruit": null,
    "deposit": null,
    "rent": null,
    "price": null,
    "places": [
     "경기 남양주시",
-    "경기도 남양주시 다산동 4435 부영사랑으로7단지아파트 (다산동)",
-    "경기도 오산시 내삼미동 861-16 세교프라자 401호"
+    "경기도 남양주시 다산동 4435 부영사랑으로7단지아파트 (다산동)"
    ],
    "attachments": [
     {
@@ -2061,7 +2180,15 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.636,
+     "lng": 127.2165,
+     "label": "남양주시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "GH-844",
@@ -2082,9 +2209,9 @@
    "contact": "GH 1588-0466",
    "prevId": null,
    "type": "happy",
-   "tier": "extend",
+   "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 용인시 기흥구 영덕동 1333 용인영덕 경기행복주택 1층 102호 경기행복주택 공급센터",
+   "basisText": "경기도 안양시 만안구 안양동 708-238 안양어반포레자연앤이편한세상 2단지 201동",
    "vacancy": {
     "kind": null,
     "words": [],
@@ -2093,40 +2220,23 @@
    },
    "units": [
     {
-     "complex": "전용면적(m²)",
-     "address": "모집호수",
-     "tier": "extend"
-    },
-    {
-     "complex": "난방방식",
-     "address": "입주예정월",
-     "tier": "extend"
-    },
-    {
      "type": "39 대학생,청년,신혼부부, 한부모가족",
      "area": 39.7926,
      "supply": 68,
      "complex": "안양냉천 행복주택",
      "address": "경기도 안양시 만안구 안양동 708-238 안양어반포레자연앤이편한세상 2단지 201동",
      "tier": "gyeonggi"
-    },
-    {
-     "address": "전화번호",
-     "floor": "031-226-3130",
-     "complex": "안양냉천 행복주택",
-     "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
-   "unitCount": null,
+   "unitRows": 1,
+   "unitCount": 68,
    "recruit": null,
    "deposit": null,
    "rent": null,
    "price": null,
    "places": [
     "경기 안양시",
-    "경기도 안양시 만안구 안양동 708-238 안양어반포레자연앤이편한세상 2단지 201동",
-    "경기도 용인시 기흥구 영덕동 1333 용인영덕 경기행복주택 1층 102호 경기행복주택 공급센터"
+    "경기도 안양시 만안구 안양동 708-238 안양어반포레자연앤이편한세상 2단지 201동"
    ],
    "attachments": [
     {
@@ -2157,7 +2267,15 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.3943,
+     "lng": 126.9568,
+     "label": "안양시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "GH-850",
@@ -2189,16 +2307,6 @@
    },
    "units": [
     {
-     "complex": "전용면적(m²)",
-     "address": "모집호수",
-     "tier": "gyeonggi"
-    },
-    {
-     "complex": "난방방식",
-     "address": "입주예정월",
-     "tier": "gyeonggi"
-    },
-    {
      "type": "32B",
      "area": 32.5579,
      "supply": 40,
@@ -2229,15 +2337,9 @@
      "complex": "다산 메트로3단지(진건A1) 국민임대주택",
      "address": "경기도 남양주시 다산동 6076 다산 메트로3단지",
      "tier": "gyeonggi"
-    },
-    {
-     "address": "전화번호",
-     "floor": "031-510-7180",
-     "complex": "다산 메트로3단지(진건A1) 국민임대주택",
-     "tier": "gyeonggi"
     }
    ],
-   "unitRows": 7,
+   "unitRows": 4,
    "unitCount": 120,
    "recruit": null,
    "deposit": null,
@@ -2277,7 +2379,15 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.636,
+     "lng": 127.2165,
+     "label": "남양주시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "GH-843",
@@ -2309,16 +2419,6 @@
    },
    "units": [
     {
-     "complex": "전용면적(m²)",
-     "address": "모집호수",
-     "tier": "gyeonggi"
-    },
-    {
-     "complex": "난방방식",
-     "address": "입주예정월",
-     "tier": "gyeonggi"
-    },
-    {
      "type": "39",
      "area": 39.58,
      "supply": 60,
@@ -2341,15 +2441,9 @@
      "complex": "안성공도 국민 참아름 2단지",
      "address": "경기도 안성시 공도읍 만정리 783-2 경기도시공사참아름",
      "tier": "gyeonggi"
-    },
-    {
-     "address": "전화번호",
-     "floor": "031-656-5822",
-     "complex": "안성공도 국민 참아름 2단지",
-     "tier": "gyeonggi"
     }
    ],
-   "unitRows": 6,
+   "unitRows": 3,
    "unitCount": 150,
    "recruit": null,
    "deposit": null,
@@ -2389,7 +2483,15 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.008,
+     "lng": 127.2797,
+     "label": "안성시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "GH-845",
@@ -2410,9 +2512,9 @@
    "contact": "GH 1588-0466",
    "prevId": null,
    "type": "longjeonse",
-   "tier": "near",
+   "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 오산시 내삼미동 861-16 세교프라자 401호",
+   "basisText": "경기도 의정부시 용현동 567 탑석센트럴자이",
    "vacancy": {
     "kind": null,
     "words": [],
@@ -2420,16 +2522,6 @@
     "immediate": false
    },
    "units": [
-    {
-     "complex": "전용면적(m²)",
-     "address": "모집호수",
-     "tier": "near"
-    },
-    {
-     "complex": "난방방식",
-     "address": "입주예정월",
-     "tier": "near"
-    },
     {
      "type": "49형",
      "area": 49.93,
@@ -2439,16 +2531,15 @@
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
-   "unitCount": null,
+   "unitRows": 1,
+   "unitCount": 70,
    "recruit": null,
    "deposit": null,
    "rent": null,
    "price": null,
    "places": [
     "경기 의정부시",
-    "경기도 의정부시 용현동 567 탑석센트럴자이",
-    "경기도 오산시 내삼미동 861-16 세교프라자 401호"
+    "경기도 의정부시 용현동 567 탑석센트럴자이"
    ],
    "attachments": [
     {
@@ -2479,7 +2570,15 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.7381,
+     "lng": 127.0337,
+     "label": "의정부시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "GH-863",
@@ -2502,7 +2601,7 @@
    "type": "newlywed_buy",
    "tier": "gyeonggi",
    "basis": "area",
-   "basisText": "경기 경기도",
+   "basisText": "경기",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -2556,7 +2655,8 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": []
   },
   {
    "id": "GH-949",
@@ -2625,7 +2725,8 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": []
   },
   {
    "id": "GH-855",
@@ -2648,7 +2749,7 @@
    "type": "youth",
    "tier": "gyeonggi",
    "basis": "area",
-   "basisText": "경기 경기도",
+   "basisText": "경기",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -2706,7 +2807,8 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": []
   },
   {
    "id": "GH-852",
@@ -2777,7 +2879,8 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": []
   },
   {
    "id": "MH-21700",
@@ -2858,7 +2961,15 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.4786,
+     "lng": 126.8646,
+     "label": "광명시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-0000061218",
@@ -2930,7 +3041,15 @@
    "baseline": true,
    "changes": [],
    "listed": false,
-   "goneAt": "2027-01-01T21:09+09:00"
+   "goneAt": "2027-01-01T21:09+09:00",
+   "spots": [
+    {
+     "lat": 37.2005,
+     "lng": 127.097,
+     "label": "동탄",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-0000061221",
@@ -3034,7 +3153,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.7381,
+     "lng": 127.0337,
+     "label": "의정부시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-0000061222",
@@ -3138,7 +3265,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.7381,
+     "lng": 127.0337,
+     "label": "의정부시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-0000061232",
@@ -3237,7 +3372,15 @@
    "baseline": true,
    "changes": [],
    "listed": false,
-   "goneAt": "2027-01-01T21:09+09:00"
+   "goneAt": "2027-01-01T21:09+09:00",
+   "spots": [
+    {
+     "lat": 37.7381,
+     "lng": 127.0337,
+     "label": "의정부시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-0000061233",
@@ -3336,7 +3479,15 @@
    "baseline": true,
    "changes": [],
    "listed": false,
-   "goneAt": "2027-01-01T21:09+09:00"
+   "goneAt": "2027-01-01T21:09+09:00",
+   "spots": [
+    {
+     "lat": 37.7381,
+     "lng": 127.0337,
+     "label": "의정부시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-0000061235",
@@ -3431,7 +3582,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.2636,
+     "lng": 127.0286,
+     "label": "수원시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-0000061239",
@@ -3524,7 +3683,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.2636,
+     "lng": 127.0286,
+     "label": "수원시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-2015122300021150",
@@ -3583,7 +3750,8 @@
    "baseline": true,
    "changes": [],
    "listed": false,
-   "goneAt": "2027-01-01T21:09+09:00"
+   "goneAt": "2027-01-01T21:09+09:00",
+   "spots": []
   },
   {
    "id": "LH-2015122300021154",
@@ -3642,7 +3810,8 @@
    "baseline": true,
    "changes": [],
    "listed": false,
-   "goneAt": "2027-01-01T21:09+09:00"
+   "goneAt": "2027-01-01T21:09+09:00",
+   "spots": []
   },
   {
    "id": "LH-2015122300021166",
@@ -3701,7 +3870,8 @@
    "baseline": true,
    "changes": [],
    "listed": false,
-   "goneAt": "2027-01-01T21:09+09:00"
+   "goneAt": "2027-01-01T21:09+09:00",
+   "spots": []
   },
   {
    "id": "LH-2015122300021172",
@@ -3849,7 +4019,15 @@
    "baseline": true,
    "changes": [],
    "listed": false,
-   "goneAt": "2027-01-01T21:09+09:00"
+   "goneAt": "2027-01-01T21:09+09:00",
+   "spots": [
+    {
+     "lat": 37.5035,
+     "lng": 126.766,
+     "label": "부천시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-2015122300021191",
@@ -3997,7 +4175,15 @@
    "baseline": true,
    "changes": [],
    "listed": false,
-   "goneAt": "2027-01-01T21:09+09:00"
+   "goneAt": "2027-01-01T21:09+09:00",
+   "spots": [
+    {
+     "lat": 37.5035,
+     "lng": 126.766,
+     "label": "부천시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-2015122300021213",
@@ -4056,7 +4242,15 @@
    "baseline": true,
    "changes": [],
    "listed": false,
-   "goneAt": "2027-01-01T21:09+09:00"
+   "goneAt": "2027-01-01T21:09+09:00",
+   "spots": [
+    {
+     "lat": 37.6153,
+     "lng": 126.7156,
+     "label": "김포시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-2015122300021224",
@@ -4140,7 +4334,15 @@
    "baseline": true,
    "changes": [],
    "listed": false,
-   "goneAt": "2027-01-01T21:09+09:00"
+   "goneAt": "2027-01-01T21:09+09:00",
+   "spots": [
+    {
+     "lat": 37.5393,
+     "lng": 127.2149,
+     "label": "하남시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "AH-2026000647-2026000647",
@@ -4206,7 +4408,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.5943,
+     "lng": 127.1296,
+     "label": "구리시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "AH-2026000636-2026000636",
@@ -4274,7 +4484,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 36.9921,
+     "lng": 127.1129,
+     "label": "평택시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "AH-2026930052-2026930052",
@@ -4342,7 +4560,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 36.9921,
+     "lng": 127.1129,
+     "label": "평택시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "AH-2026910326-2026910326",
@@ -4410,7 +4636,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.3219,
+     "lng": 126.8309,
+     "label": "안산시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "AH-2026940275-2026940275",
@@ -4478,7 +4712,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.6153,
+     "lng": 126.7156,
+     "label": "김포시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "AH-2026000642-2026000642",
@@ -4544,7 +4786,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.7853,
+     "lng": 127.0458,
+     "label": "양주시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "AH-2026910323-2026910323",
@@ -4612,7 +4862,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.2005,
+     "lng": 127.097,
+     "label": "동탄",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "AH-2026000646-2026000646",
@@ -4678,7 +4936,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 36.9921,
+     "lng": 127.1129,
+     "label": "평택시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "AH-2026000645-2026000645",
@@ -4744,7 +5010,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 36.9921,
+     "lng": 127.1129,
+     "label": "평택시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "AH-2026000640-2026000640",
@@ -4810,7 +5084,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 36.9921,
+     "lng": 127.1129,
+     "label": "평택시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "AH-2026000635-2026000635",
@@ -4878,7 +5160,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.38,
+     "lng": 126.8029,
+     "label": "시흥시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "AH-2026000610-2026000610",
@@ -4944,7 +5234,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.42,
+     "lng": 127.1267,
+     "label": "성남시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-2015122300021178",
@@ -5017,7 +5315,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.4292,
+     "lng": 126.9876,
+     "label": "과천시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "MH-21629",
@@ -5098,7 +5404,15 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.3943,
+     "lng": 126.9568,
+     "label": "안양시",
+     "level": "city"
+    }
+   ]
   },
   {
    "id": "LH-2015122300019546",
@@ -5163,7 +5477,8 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": []
   },
   {
    "id": "LH-2015122300019550",
@@ -5228,7 +5543,8 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": []
   },
   {
    "id": "LH-2015122300019551",
@@ -5293,7 +5609,8 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": []
   },
   {
    "id": "LH-2015122300019376",
@@ -5358,7 +5675,8 @@
    "seed": true,
    "baseline": true,
    "changes": [],
-   "listed": true
+   "listed": true,
+   "spots": []
   }
  ]
 }

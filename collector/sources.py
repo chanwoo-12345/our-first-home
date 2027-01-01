@@ -269,9 +269,15 @@ def gh_parse_detail(n, page):
     name = ""
     for tb in tables(page):
         flat = [c for r in tb["rows"] for c in r]
+        homes = flat.count("지구명")
+        if not homes and re.search(r"전화번호|접수처|접수\s*장소", " ".join(map(str, flat))):
+            continue  # 접수처 안내 표: 여기 소재지는 집이 아니라 사무실 주소입니다.
         for i, c in enumerate(flat[:-1]):
             if c == "소재지" and flat[i + 1]:
+                if homes == 0 and "지구명" in flat:
+                    continue
                 n["places"].append(flat[i + 1])
+                homes -= homes > 0
             if c == "지구명":
                 name = flat[i + 1]
             if c.startswith("입주예정"):
