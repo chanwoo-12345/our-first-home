@@ -1,4 +1,4 @@
 {
- "at": "2027-01-02T04:12+09:00",
- "note": "apt 실패(<urlopen error timed out>), offi 실패(<urlopen error timed out>), villa 실패(<urlopen error timed out>)"
+ "at": "2027-01-02T04:20+09:00",
+ "note": "apt 실패(Remote end closed connection without response), offi 실패(Remote end closed connection without response), villa 537곳"
 }
