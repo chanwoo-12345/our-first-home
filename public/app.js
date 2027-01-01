@@ -85,7 +85,7 @@
   /* 이번 조회에서 다시 확인하지 못한 공고는 그 사실을 적습니다. */
   const old = n => { const h = st && st.at && n.checked ? (new Date(st.at) - new Date(n.checked)) / 36e5 : 0; return h >= 1 && K.live(S(n).key) ? `<br>마지막 확인 ${stamp(n.checked)}` : ""; };
   /* 제목에 대상이 적힌 공고. 숨기지 않고, 공가 숫자에서만 빼고 이유를 적습니다. */
-  const WHO = [[/창업/, "창업하는 분"], [/장애인/, "장애인"], [/기숙사/, "대학생·청년"], [/고령자/, "고령자"], [/다자녀/, "다자녀 가구"], [/영구임대/, "수급자 등"], [/국가유공/, "국가유공자"], [/일자리연계/, "일자리 조건이 있는 분"]];
+  const WHO = [[/창업/, "창업하는 분"], [/장애인/, "장애인"], [/기숙사/, "대학생·청년"], [/고령자/, "고령자"], [/다자녀/, "다자녀 가구"], [/영구임대/, "수급자 등"], [/국가유공/, "국가유공자"], [/일자리연계/, "일자리 조건에 맞는 분"]];
   const who = n => (WHO.find(x => x[0].test(n.title)) || [])[1] || "";
   const stale = n => !n.end && (n.posted || "") < K.kday(new Date(+now() - 30 * 864e5));
   const side = n => /창업|장애인|고령자|국가유공/.test(n.title) ? `${who(n)} 대상` : stale(n) ? "오래된 공고라 끝났을 수 있어요" : "";
@@ -206,7 +206,7 @@
     return `<p class="sub">LH 동탄 행복주택은 2026년 8월과 11월에 자격을 낮춰 다시 모집했어요. 또 나오면 모집 중에 떠요.</p><p class="sub mt8">아래는 동탄·병점·화성·오산에서 6개월 안에 모집했고 <b>지금은 마감</b>됐어요. 계약이 안 된 집이 또 나오기도 해요.</p><div class="card">${p.map(prow).join("")}</div>`;
   }
   const why = n => (n.vacancy.words || []).slice(0, 3).join(", ");
-  const vrow = n => { const s = S(n), go = s.key === "soon"; return `<a class="row ${go ? "start" : "end"}" href="#/n/${encodeURIComponent(n.id)}"><div class="left"><small>${go ? "시작" : n.end ? "마감" : "접수"}</small><strong>${go ? later(s.d) : n.end ? remain(s.d) : "미확인"}</strong></div><div><p class="clamp">${esc(n.title)}</p><small>${esc(place(n))} · ${isSale(n) ? "분양(사는\u00a0집)" : "임대"}${side(n) ? ` · <b class="who">${esc(side(n))}</b>` : V(n) === "pick" ? ` · 가까운 집 ${n.unitCount || ""}채` : why(n) ? ` · “${esc(why(n))}”` : ""}</small></div></a>`; };
+  const vrow = n => { const s = S(n), go = s.key === "soon"; return `<a class="row ${go ? "start" : "end"}" href="#/n/${encodeURIComponent(n.id)}"><div class="left"><small>${go ? "시작" : n.end ? "마감" : "접수"}</small><strong>${go ? later(s.d) : n.end ? remain(s.d) : "미확인"}</strong></div><div><p class="clamp">${esc(n.title)}</p><small>${esc(place(n))} · ${isSale(n) ? "분양(사는\u00a0집)" : "임대"}${side(n) ? ` · <b class="who">${esc(side(n))}</b>` : V(n) === "pick" ? ` · 가까운 집 ${n.unitCount || ""}채` : why(n) ? ` · “${esc(why(n))}”` : ""}${!side(n) && who(n) ? `<br><b class="who">${esc(who(n))}만 신청</b>` : ""}</small></div></a>`; };
   const typeCard = t => { const i = C.types[t], n = lives().filter(x => x.type === t).length; return `<button data-act="type" data-v="${t}"><b>${i.n}</b><small>${i.s}</small>${i.ext ? "<i>사이트로 가기</i>" : `<i class="${n ? "" : "z"}">${n ? n + "건" : "지금은 없음"}</i>`}</button>`; };
   function recs() {
     const sc = {};

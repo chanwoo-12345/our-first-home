@@ -350,6 +350,32 @@ class Verify(unittest.TestCase):
         self.assertEqual((n["tier"], n["vacancy"]["kind"], n["type"]), ("dongtan", "extra", "happy"))
 
 
+class Alarm(unittest.TestCase):
+    def n(self, i, tier, kind=None, **k):
+        return {"id": i, "title": "화성시 동탄지역 행복주택 모집", "tier": tier, "vacancy": {"kind": kind}, "start": "2027-01-10", "end": "2027-01-12", "cancelled": False, "superseded": None, **k}
+
+    def test_only_dongtan_and_near_vacancy_once(self):
+        ns = [self.n("A", "dongtan"), self.n("B", "near", "left"), self.n("C", "near", "wait"), self.n("D", "gyeonggi", "left"), self.n("E", "dongtan", end="2026-12-30"), self.n("F", "dongtan", doubt="x")]
+        common.MEMO.clear()
+        sent = []
+        with mock.patch.dict(os.environ, {"NTFY_TOPIC": "t"}), mock.patch.object(run, "send", lambda *a: sent.append(a)):
+            run.push(ns, "2027-01-02")
+            run.push(ns, "2027-01-02")
+        self.assertEqual([x[1] for x in sent], ["우리의 첫 집 알림이 연결됐어요", "동탄 새 공고", "병점·화성·오산 공가"])
+        self.assertTrue(sent[1][3].endswith("#/n/A"))
+        common.MEMO.clear()
+
+    def test_save_only_real_changes(self):
+        from collector.worth_saving import changed
+        a = {"notices": [{"id": "A", "end": "2027-01-12", "checked": "1", "units": [{"applied": 1}]}]}
+        b = {"notices": [{"id": "A", "end": "2027-01-12", "checked": "2", "units": [{"applied": 5}]}]}
+        c = {"notices": [{"id": "A", "end": "2027-01-13", "checked": "2", "units": [{"applied": 5}]}]}
+        t = "2027-01-02T02:00+09:00"
+        self.assertFalse(changed(a, b, t, "2027-01-02T02:15+09:00"))
+        self.assertTrue(changed(a, b, t, "2027-01-02T03:00+09:00"))
+        self.assertTrue(changed(a, c, t, "2027-01-02T02:15+09:00"))
+
+
 class Refill(unittest.TestCase):
     def test_thin_screen_does_not_erase_homes(self):
         mk = lambda units, **k: build.finish({**S.notice("LH 청약플러스", "LH", "LH-1", "[경기남부] 신혼 매입임대 예비입주자 모집", "https://apply.lh.or.kr/?panId=1", areaRaw="경기도", posted="2026-12-30", end="2027-01-13", units=units, **k), "sources": [{"name": "LH 청약플러스", "url": "https://apply.lh.or.kr"}]})

@@ -46,6 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m collector.worth_saving || exit 0
           cp -r public/data /tmp/data
           for i in 1 2 3; do   # 그사이 다른 저장이 있었으면 최신본 위에 이번 결과만 다시 얹습니다.
             git fetch -q origin main && git reset -q --hard origin/main
