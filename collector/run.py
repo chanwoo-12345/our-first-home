@@ -19,7 +19,7 @@ SCREENS = {"gh", "ggportal", "hscity", "hug"}   # API가 없어 공개 화면을
 
 
 def hourly(sid, fn, r):
-    m, old = MEMO.get("기관:" + sid), (now() - timedelta(minutes=55)).isoformat()
+    m, old = MEMO.get("기관2:" + sid), (now() - timedelta(minutes=55)).isoformat()
     if m and m["at"] > old:
         m["used"] = now().isoformat()
         r["at"] = m["at"][:16] + "+09:00"
@@ -29,10 +29,10 @@ def hourly(sid, fn, r):
     try:
         got = fn()
     except Exception:
-        MEMO["기관:" + sid] = {"sig": "실패", "at": now().isoformat(), "used": now().isoformat(), "data": None}
+        MEMO["기관2:" + sid] = {"sig": "실패", "at": now().isoformat(), "used": now().isoformat(), "data": None}
         raise
     got = (got if isinstance(got, tuple) else (got, "", False)) + (False,)
-    MEMO["기관:" + sid] = {"sig": "성공", "at": now().isoformat(), "used": now().isoformat(), "data": json.loads(json.dumps(got[:3]))}
+    MEMO["기관2:" + sid] = {"sig": "성공", "at": now().isoformat(), "used": now().isoformat(), "data": json.loads(json.dumps(got[:3]))}
     return got[:3]
 
 
