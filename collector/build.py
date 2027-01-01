@@ -1,6 +1,6 @@
 """수집 결과 정리: 판단 → 중복 합치기 → 정정·취소 → 이전 기록과 비교 → 저장."""
 import json, os, re
-from datetime import timedelta
+from datetime import datetime, timedelta
 from urllib.parse import urlsplit
 from .attach import sentences
 from .common import iso_now, now
@@ -225,9 +225,13 @@ def combine(old, fresh, ok_sources, at):
     for p in prev.values():
         # 최신 몇 건만 보여 주는 목록(경기포털·게시판)은 빠졌다고 사라진 공고로 보지 않습니다.
         names = [s["name"] for s in p["sources"] if s["name"] in COMPLETE]
-        if names and all(x in ok_sources for x in names):
-            p["listed"] = False
-            p.setdefault("goneAt", at)
+        if names and all(x in ok_sources for x in names) and p.get("listed", True):
+            # 한두 번 안 보였다고 지우지 않습니다. 한 시간 넘게, 네 번 이상 계속 없을 때만 내려간 공고로 봅니다.
+            p["miss"] = p.get("miss", 0) + 1
+            p.setdefault("missAt", at)
+            if p["miss"] >= 4 and (datetime.fromisoformat(at) - datetime.fromisoformat(p["missAt"])) >= timedelta(hours=1):
+                p["listed"] = False
+                p["goneAt"] = at
         if names and not all(x in ok_sources for x in names):
             out.append(p)  # 기관 접속에 실패한 회차에는 아무것도 지우지 않습니다.
             continue

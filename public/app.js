@@ -273,7 +273,7 @@
           clear() { tags.splice(0).forEach(o => o.setMap(null)); },
           view: () => ({ c: { lat: m.getCenter().getLat(), lng: m.getCenter().getLng() }, z: m.getLevel() }),
           go(v) { m.setLevel(v.z); m.setCenter(LL(v.c)); last.z = m.getLevel(); },
-          fit(ps, top) { const b = new k.LatLngBounds(); ps.forEach(p => b.extend(LL(p))); m.setBounds(b, top, 44, 80, 44); if (m.getLevel() < 7) m.setLevel(7); last.z = m.getLevel(); },
+          fit(ps, top, low) { const b = new k.LatLngBounds(); ps.forEach(p => b.extend(LL(p))); m.setBounds(b, top, 44, low, 44); if (m.getLevel() < 7) m.setLevel(7); last.z = m.getLevel(); },
           on(zoom, move, click) { k.event.addListener(m, "idle", () => { if (m.getLevel() !== last.z) { last.z = m.getLevel(); zoom(); } move(); }); k.event.addListener(m, "click", e => click({ lat: e.latLng.getLat(), lng: e.latLng.getLng() })); },
           resize: () => m.relayout(), remove() { this.clear(); box.innerHTML = ""; }
         };
@@ -293,7 +293,7 @@
           at: p => m.project([p.lat, p.lng], m.getZoom()),
           tag(p, el, z, y) { const w = el.classList.contains("mine") ? [64, 30] : [68, 54]; L.marker([p.lat, p.lng], { zIndexOffset: z, keyboard: false, icon: L.divIcon({ className: "", html: el, iconSize: w, iconAnchor: [w[0] / 2, w[1] * (y == null ? .5 : y)] }) }).addTo(g); },
           clear: () => g.clearLayers(), view: () => ({ c: { lat: m.getCenter().lat, lng: m.getCenter().lng }, z: m.getZoom() }), go: v => m.setView([v.c.lat, v.c.lng], v.z),
-          fit: (ps, top) => m.fitBounds(ps.map(p => [p.lat, p.lng]), { paddingTopLeft: [44, top], paddingBottomRight: [44, 80], maxZoom: 12 }),
+          fit: (ps, top, low) => m.fitBounds(ps.map(p => [p.lat, p.lng]), { paddingTopLeft: [44, top], paddingBottomRight: [44, low], maxZoom: 12 }),
           on(zoom, move, click) { m.on("zoomend", zoom); m.on("moveend", move); m.on("click", e => click(e.latlng)); },
           resize: () => m.invalidateSize(), remove: () => m.remove()
         };
@@ -376,7 +376,7 @@
     if (!box.isConnected || box !== $("#map") || map) return;
     box.innerHTML = ""; map = kit.make(box);
     const ps = points(), o = only(), near = ps.filter(p => [...p.ns].some(n => n.tier !== "gyeonggi")), fit = o || !near.length ? ps : near;
-    if (!o && view.at) map.go(view.at); else if (fit.length) map.fit(o ? fit : fit.concat([{ lat: 37.2005, lng: 127.097 }]), 90);
+    if (!o && view.at) map.go(view.at); else if (fit.length) map.fit(o ? fit : fit.concat([{ lat: 37.2005, lng: 127.097 }]), 90, o ? 84 : 130);
     map.on(() => { view.pin = null; if ($("#sheet")) $("#sheet").hidden = true; paintPins(); }, () => { if (!o && map) view.at = map.view(); }, p => {
       if (!view.pick) { if (!$("#sheet").hidden) act.shut(); return; }
       view.pick = false; document.body.classList.remove("picking"); me.place = { lat: +p.lat.toFixed(4), lng: +p.lng.toFixed(4) }; keep(); paintPins(); toast("내 장소를 이 기기에 저장했어요. 공고마다 직선거리가 나와요.");

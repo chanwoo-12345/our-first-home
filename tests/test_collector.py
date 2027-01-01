@@ -347,7 +347,17 @@ class Flow(unittest.TestCase):
         at = common.iso_now()
         old = build.combine([], [self.base(end="2099-01-01")], {"LH 청약플러스"}, at)
         self.assertTrue(build.combine(old, [], set(), at)[0]["listed"])
-        self.assertFalse(build.combine(old, [], {"LH 청약플러스"}, at)[0]["listed"])
+        x, seen = old, []
+        for t in ("00:06", "00:20", "00:35", "00:50", "01:10"):   # 자정에 한 번 빈 목록이 와도 지우지 않고, 한 시간 넘게 없을 때만 내립니다
+            x = build.combine(x, [], {"LH 청약플러스"}, f"2027-01-02T{t}+09:00")
+            seen.append(x[0]["listed"])
+        self.assertEqual(seen, [True, True, True, True, False])
+
+    def test_midnight_empty_list_is_failure(self):
+        empty = lambda url, p, **k: {"data": [], "matchCount": 0}
+        with mock.patch.object(S, "get_json", empty), mock.patch.object(S, "key", lambda: "k"):
+            out, note, part = S.applyhome()
+        self.assertTrue(part); self.assertIn("실패", note)
 
     def test_short_list_drop_is_not_gone(self):
         at = common.iso_now()

@@ -484,6 +484,9 @@ def applyhome_models(n, rows):
         n["units"].append({k: v for k, v in u.items() if v})
 
 
+ALWAYS = {"getAPTLttotPblancDetail", "getRemndrLttotPblancDetail"}
+
+
 def applyhome():
     k, fails = key(), []
     since, old = (now() - timedelta(days=60)).date().isoformat(), (now() - timedelta(days=90)).date().isoformat()
@@ -497,6 +500,8 @@ def applyhome():
                 if not d.get("data") or len(rows) >= int(d.get("matchCount") or 0):
                     break
                 page += 1
+            if not rows and op in ALWAYS:   # 전국 60일치가 0건일 수는 없습니다. 자정 점검 등으로 빈 목록이 온 것이라 실패로 봅니다.
+                fails.append(op)
             return [(op, r) for r in rows]
         except Exception:
             fails.append(op)

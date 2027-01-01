@@ -21007,7 +21007,7 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.62669,
@@ -21016,8 +21016,7 @@
      "level": "dong",
      "homes": 284
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000647-2026000647",
@@ -21131,7 +21130,7 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.5943,
@@ -21140,8 +21139,7 @@
      "level": "city",
      "homes": 734
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000636-2026000636",
@@ -21281,7 +21279,7 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.10887,
@@ -21290,8 +21288,7 @@
      "level": "dong",
      "homes": 52
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000648-2026000648",
@@ -21381,7 +21378,7 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.2729,
@@ -21390,8 +21387,7 @@
      "level": "dong",
      "homes": 394
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000642-2026000642",
@@ -21465,7 +21461,7 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.82123,
@@ -21474,8 +21470,7 @@
      "level": "dong",
      "homes": 240
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000646-2026000646",
@@ -21565,7 +21560,7 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.04809,
@@ -21574,8 +21569,7 @@
      "level": "dong",
      "homes": 753
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000645-2026000645",
@@ -21665,7 +21659,7 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.04809,
@@ -21674,8 +21668,7 @@
      "level": "dong",
      "homes": 679
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000640-2026000640",
@@ -21765,7 +21758,7 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.04809,
@@ -21774,8 +21767,7 @@
      "level": "dong",
      "homes": 690
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000635-2026000635",
@@ -21867,7 +21859,7 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.43347,
@@ -21876,8 +21868,7 @@
      "level": "dong",
      "homes": 3
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000610-2026000610",
@@ -21999,7 +21990,7 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.44731,
@@ -22008,8 +21999,7 @@
      "level": "dong",
      "homes": 140
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000621-2026000621",
@@ -22107,7 +22097,7 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.73143,
@@ -22116,8 +22106,7 @@
      "level": "dong",
      "homes": 354
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000617-2026000617",
@@ -22215,7 +22204,7 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.73143,
@@ -22224,8 +22213,7 @@
      "level": "dong",
      "homes": 544
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000595-2026000595",
@@ -22315,7 +22303,7 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.16651,
@@ -22324,8 +22312,7 @@
      "level": "dong",
      "homes": 564
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000619-2026000619",
@@ -22425,7 +22412,7 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.23549,
@@ -22434,8 +22421,7 @@
      "level": "dong",
      "homes": 5
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000618-2026000618",
@@ -22535,7 +22521,7 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.31948,
@@ -22544,8 +22530,7 @@
      "level": "dong",
      "homes": 16
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000612-2026000612",
@@ -22643,7 +22628,7 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.16651,
@@ -22652,8 +22637,7 @@
      "level": "dong",
      "homes": 661
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026000611-2026000611",
@@ -22791,7 +22775,7 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.20721,
@@ -22800,8 +22784,7 @@
      "level": "dong",
      "homes": 726
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026930052-2026930052",
@@ -22879,7 +22862,7 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 36.9921,
@@ -22888,8 +22871,7 @@
      "level": "city",
      "homes": 1
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026910326-2026910326",
@@ -22966,7 +22948,7 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.32169,
@@ -22975,8 +22957,7 @@
      "level": "dong",
      "homes": 156
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026910323-2026910323",
@@ -23069,7 +23050,7 @@
    "seed": false,
    "baseline": true,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.2005,
@@ -23078,8 +23059,7 @@
      "level": "city",
      "homes": 7
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026910315-2026910315",
@@ -23180,7 +23160,7 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.30033,
@@ -23189,8 +23169,7 @@
      "level": "dong",
      "homes": 21
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026910320-2026910320",
@@ -23267,7 +23246,7 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 36.9921,
@@ -23276,8 +23255,7 @@
      "level": "city",
      "homes": 5
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026930049-2026930049",
@@ -23355,7 +23333,7 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.38,
@@ -23364,8 +23342,7 @@
      "level": "city",
      "homes": 1
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026910313-2026910313",
@@ -23474,7 +23451,7 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.2005,
@@ -23483,8 +23460,7 @@
      "level": "city",
      "homes": 371
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026910312-2026910312",
@@ -23585,7 +23561,7 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.2005,
@@ -23594,8 +23570,7 @@
      "level": "city",
      "homes": 182
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026910308-2026910308",
@@ -23672,7 +23647,7 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.13246,
@@ -23681,8 +23656,7 @@
      "level": "dong",
      "homes": 37
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026950101-2026950101",
@@ -23780,7 +23754,7 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.42,
@@ -23789,8 +23763,7 @@
      "level": "city",
      "homes": 142
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "AH-2026950100-2026950100",
@@ -23874,7 +23847,7 @@
    "seed": false,
    "baseline": false,
    "changes": [],
-   "listed": false,
+   "listed": true,
    "spots": [
     {
      "lat": 37.47847,
@@ -23883,8 +23856,7 @@
      "level": "dong",
      "homes": 576
     }
-   ],
-   "goneAt": "2027-01-02T00:06+09:00"
+   ]
   },
   {
    "id": "LH-0000061218",
@@ -25290,6 +25262,2801 @@
    "listed": false,
    "spots": [],
    "goneAt": "2027-01-01T22:22+09:00"
+  },
+  {
+   "id": "AH-2026000591-2026000591",
+   "org": "소사본동277의30번지일원가로주택정비사업조합",
+   "title": "소사 휴먼빌",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000591&pblancNo=2026000591",
+   "typeRaw": "APT 민영",
+   "posted": "2026-11-20",
+   "start": "2026-11-30",
+   "end": "2026-12-02",
+   "officialStatus": "",
+   "moveIn": "2028-05",
+   "announce": "2026-12-08",
+   "contractStart": "2026-12-21",
+   "contractEnd": "2026-12-23",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0326750022",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+     "type": "059.9906A",
+     "area": 59.9906,
+     "supply": 9,
+     "price": 559320000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+     "type": "059.2735B",
+     "area": 59.2735,
+     "supply": 12,
+     "price": 549860000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+     "type": "059.2599C",
+     "area": 59.2599,
+     "supply": 2,
+     "price": 550510000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+     "type": "059.1615D",
+     "area": 59.1615,
+     "supply": 1,
+     "price": 493550000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+     "type": "084.5869A",
+     "area": 84.5869,
+     "supply": 10,
+     "price": 782560000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+     "type": "084.6433B",
+     "area": 84.6433,
+     "supply": 10,
+     "price": 783070000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+     "type": "084.9848C",
+     "area": 84.9848,
+     "supply": 1,
+     "price": 788470000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 7,
+   "unitCount": 45,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    493550000,
+    788470000
+   ],
+   "places": [
+    "경기도 부천시 소사구 소사본동 277-30번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000591&pblancNo=2026000591"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.47341,
+     "lng": 126.79478,
+     "label": "부천시 소사구 소사본동",
+     "level": "dong",
+     "homes": 45
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000585-2026000585",
+   "org": "행신2의1구역재건축정비사업조합",
+   "title": "고양 한신더휴 퍼스트원",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000585&pblancNo=2026000585",
+   "typeRaw": "APT 민영",
+   "posted": "2026-11-19",
+   "start": "2026-11-30",
+   "end": "2026-12-02",
+   "officialStatus": "",
+   "moveIn": "2029-05",
+   "announce": "2026-12-09",
+   "contractStart": "2026-12-21",
+   "contractEnd": "2026-12-23",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0231593428",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 고양시 덕양구 행신동 173-1번지 일원",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 고양시 덕양구 행신동 173-1번지 일원",
+     "type": "059.8728 ",
+     "area": 59.8728,
+     "supply": 26,
+     "price": 644720000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 고양시 덕양구 행신동 173-1번지 일원",
+     "type": "071.9348 ",
+     "area": 71.9348,
+     "supply": 45,
+     "price": 729440000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 고양시 덕양구 행신동 173-1번지 일원",
+     "type": "084.9614 ",
+     "area": 84.9614,
+     "supply": 31,
+     "price": 845790000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 102,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    644720000,
+    845790000
+   ],
+   "places": [
+    "경기도 고양시 덕양구 행신동 173-1번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000585&pblancNo=2026000585"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.61945,
+     "lng": 126.83722,
+     "label": "고양시 덕양구 행신동",
+     "level": "dong",
+     "homes": 102
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000575-2026000575",
+   "org": "한신공영(주)",
+   "title": "왕숙 한신더휴 센텀(남양주 왕숙 A-17BL) 공공분양주택",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000575&pblancNo=2026000575",
+   "typeRaw": "APT 국민",
+   "posted": "2026-11-19",
+   "start": "2026-11-30",
+   "end": "2026-12-02",
+   "officialStatus": "",
+   "moveIn": "2029-07",
+   "announce": "2026-12-08",
+   "contractStart": "2027-02-15",
+   "contractEnd": "2027-02-17",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "18336650",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL",
+     "type": "059.9600A",
+     "area": 59.96,
+     "supply": 241,
+     "price": 607500000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL",
+     "type": "059.7100B",
+     "area": 59.71,
+     "supply": 63,
+     "price": 604960000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL",
+     "type": "059.1400C",
+     "area": 59.14,
+     "supply": 75,
+     "price": 599190000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 379,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    599190000,
+    607500000
+   ],
+   "places": [
+    "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000575&pblancNo=2026000575"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.65753,
+     "lng": 127.17886,
+     "label": "남양주시 진건읍",
+     "level": "dong",
+     "homes": 379
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000576-2026000576",
+   "org": "우리자산신탁 주식회사",
+   "title": "아르뮤제자이",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000576&pblancNo=2026000576",
+   "typeRaw": "APT 민영",
+   "posted": "2026-11-12",
+   "start": "2026-11-23",
+   "end": "2026-11-25",
+   "officialStatus": "",
+   "moveIn": "2031-03",
+   "announce": "2026-12-01",
+   "contractStart": "2026-12-13",
+   "contractEnd": "2026-12-15",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "18333367",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 안산시 상록구 성포동 586번지 일원",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지 일원",
+     "type": "084.8861A",
+     "area": 84.8861,
+     "supply": 180,
+     "price": 1105000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지 일원",
+     "type": "084.9580B",
+     "area": 84.958,
+     "supply": 88,
+     "price": 1105000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지 일원",
+     "type": "084.8700C",
+     "area": 84.87,
+     "supply": 90,
+     "price": 1099000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지 일원",
+     "type": "099.9001A",
+     "area": 99.9001,
+     "supply": 180,
+     "price": 1272000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지 일원",
+     "type": "099.9015B",
+     "area": 99.9015,
+     "supply": 272,
+     "price": 1242000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지 일원",
+     "type": "104.8286 ",
+     "area": 104.8286,
+     "supply": 174,
+     "price": 1408400000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 6,
+   "unitCount": 984,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    1099000000,
+    1408400000
+   ],
+   "places": [
+    "경기도 안산시 상록구 성포동 586번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000576&pblancNo=2026000576"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.32169,
+     "lng": 126.84957,
+     "label": "안산시 상록구 성포동",
+     "level": "dong",
+     "homes": 984
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000457-2026000457",
+   "org": "남광토건 주식회사",
+   "title": "부천대장 하우스토리 디센트(부천대장지구 A2BL) 공공분양주택",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000457&pblancNo=2026000457",
+   "typeRaw": "APT 국민",
+   "posted": "2026-11-12",
+   "start": "2026-11-23",
+   "end": "2026-11-25",
+   "officialStatus": "",
+   "moveIn": "2029-06",
+   "announce": "2026-12-01",
+   "contractStart": "2027-01-25",
+   "contractEnd": "2027-01-29",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0323220548",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
+     "type": "059.7100A",
+     "area": 59.71,
+     "supply": 242,
+     "price": 613450000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
+     "type": "059.9900B",
+     "area": 59.99,
+     "supply": 126,
+     "price": 615200000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
+     "type": "059.9900C",
+     "area": 59.99,
+     "supply": 14,
+     "price": 615150000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
+     "type": "074.9800A",
+     "area": 74.98,
+     "supply": 50,
+     "price": 754230000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
+     "type": "084.9500A",
+     "area": 84.95,
+     "supply": 116,
+     "price": 854060000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 5,
+   "unitCount": 548,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    613450000,
+    854060000
+   ],
+   "places": [
+    "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000457&pblancNo=2026000457"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.5035,
+     "lng": 126.766,
+     "label": "부천시",
+     "level": "city",
+     "homes": 548
+    }
+   ]
+  },
+  {
+   "id": "AH-2026820015-2026820015",
+   "org": "한국토지주택공사경기남부지역본부",
+   "title": "시흥 거모 아테라(시흥거모 A-6BL) 신혼희망타운(공공분양)(본청약)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820015&pblancNo=2026820015",
+   "typeRaw": "신혼희망타운 국민",
+   "posted": "2026-11-06",
+   "start": "2026-11-16",
+   "end": "2026-11-27",
+   "officialStatus": "",
+   "moveIn": "2029-09",
+   "announce": "2026-12-08",
+   "contractStart": "2027-03-11",
+   "contractEnd": "2027-03-14",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "16615596",
+   "prevId": null,
+   "type": "hope",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 시흥시 거모지구 내 A-6블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 시흥시 거모지구 내 A-6블록",
+     "type": "055.0000A",
+     "area": 55,
+     "supply": 277,
+     "price": 433900000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 시흥시 거모지구 내 A-6블록",
+     "type": "059.0000A",
+     "area": 59,
+     "supply": 26,
+     "price": 464360000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 시흥시 거모지구 내 A-6블록",
+     "type": "059.0000B",
+     "area": 59,
+     "supply": 24,
+     "price": 463590000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 시흥시 거모지구 내 A-6블록",
+     "type": "059.0000C",
+     "area": 59,
+     "supply": 29,
+     "price": 463280000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 356,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    433900000,
+    464360000
+   ],
+   "places": [
+    "경기도 시흥시 거모지구 내 A-6블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820015&pblancNo=2026820015"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.38,
+     "lng": 126.8029,
+     "label": "시흥시",
+     "level": "city",
+     "homes": 356
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000557-2026000557",
+   "org": "주식회사 브랜드뉴탄벌",
+   "title": "제일풍경채 광주 포에듀",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000557&pblancNo=2026000557",
+   "typeRaw": "APT 민영",
+   "posted": "2026-11-06",
+   "start": "2026-11-16",
+   "end": "2026-11-18",
+   "officialStatus": "",
+   "moveIn": "2029-11",
+   "announce": "2026-11-24",
+   "contractStart": "2026-12-07",
+   "contractEnd": "2026-12-09",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "15337767",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 광주시 탄벌동 203-4번지 일원 (탄벌A지구 A5블럭)",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 광주시 탄벌동 203-4번지 일원 (탄벌A지구 A5블럭)",
+     "type": "084.9904A",
+     "area": 84.9904,
+     "supply": 419,
+     "price": 691000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 광주시 탄벌동 203-4번지 일원 (탄벌A지구 A5블럭)",
+     "type": "084.9732B",
+     "area": 84.9732,
+     "supply": 153,
+     "price": 691000000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 572,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    691000000,
+    691000000
+   ],
+   "places": [
+    "경기도 광주시 탄벌동 203-4번지 일원 (탄벌A지구 A5블럭)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000557&pblancNo=2026000557"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.4319,
+     "lng": 127.22279,
+     "label": "광주시 탄벌동",
+     "level": "dong",
+     "homes": 572
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000553-2026000553",
+   "org": "의정부동지역주택조합,양우건설(주)",
+   "title": "의정부역 펠리스타워 양우내안애",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000553&pblancNo=2026000553",
+   "typeRaw": "APT 민영",
+   "posted": "2026-11-06",
+   "start": "2026-11-16",
+   "end": "2026-11-18",
+   "officialStatus": "",
+   "moveIn": "2031-01",
+   "announce": "2026-11-24",
+   "contractStart": "2026-12-07",
+   "contractEnd": "2026-12-09",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "15773197",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 의정부시 의정부동 424번지 일원 ",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 의정부시 의정부동 424번지 일원 ",
+     "type": "059.9777 ",
+     "area": 59.9777,
+     "supply": 26,
+     "price": 637200000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의정부시 의정부동 424번지 일원 ",
+     "type": "084.7415A",
+     "area": 84.7415,
+     "supply": 177,
+     "price": 856920000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의정부시 의정부동 424번지 일원 ",
+     "type": "084.8836B",
+     "area": 84.8836,
+     "supply": 123,
+     "price": 836780000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의정부시 의정부동 424번지 일원 ",
+     "type": "084.9911C",
+     "area": 84.9911,
+     "supply": 88,
+     "price": 863140000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 414,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    637200000,
+    863140000
+   ],
+   "places": [
+    "경기도 의정부시 의정부동 424번지 일원 "
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000553&pblancNo=2026000553"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.73935,
+     "lng": 127.04646,
+     "label": "의정부시 의정부동",
+     "level": "dong",
+     "homes": 414
+    }
+   ]
+  },
+  {
+   "id": "AH-2026820014-2026820014",
+   "org": "한국토지주택공사 경기북부지역본부",
+   "title": "남양주왕숙 A-2블록 신혼희망타운(공공분양) 잔여세대 추가입주자모집공고",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820014&pblancNo=2026820014",
+   "typeRaw": "신혼희망타운 국민",
+   "posted": "2026-11-03",
+   "start": "2026-11-11",
+   "end": "2026-11-12",
+   "officialStatus": "",
+   "moveIn": "2028-08",
+   "announce": "2026-11-19",
+   "contractStart": "2027-02-01",
+   "contractEnd": "2027-02-02",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "16001004",
+   "prevId": null,
+   "type": "hope",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 남양주시 진접읍, 진건읍, 퇴계원읍 일원, 남양주왕숙 공공주택지구 내 A-2블록",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "추가입주자"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 남양주시 진접읍, 진건읍, 퇴계원읍 일원, 남양주왕숙 공공주택지구 내 A-2블록",
+     "type": "046.0000O",
+     "area": 46,
+     "supply": 18,
+     "price": 352760000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 남양주시 진접읍, 진건읍, 퇴계원읍 일원, 남양주왕숙 공공주택지구 내 A-2블록",
+     "type": "055.0000O",
+     "area": 55,
+     "supply": 14,
+     "price": 419080000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 32,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    352760000,
+    419080000
+   ],
+   "places": [
+    "경기도 남양주시 진접읍, 진건읍, 퇴계원읍 일원, 남양주왕숙 공공주택지구 내 A-2블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820014&pblancNo=2026820014"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.72284,
+     "lng": 127.19764,
+     "label": "남양주시 진접읍",
+     "level": "dong",
+     "homes": 32
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910311-2026910311",
+   "org": "대신자산신탁 주식회사",
+   "title": "향남역 그로브 스위첸",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910311&pblancNo=2026910311",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-26",
+   "start": "2026-12-01",
+   "end": "2026-12-01",
+   "officialStatus": "",
+   "moveIn": "2029-06",
+   "announce": "2026-12-04",
+   "contractStart": "2026-12-11",
+   "contractEnd": "2026-12-11",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "18441050",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "near",
+   "basis": "address",
+   "basisText": "경기도 화성특례시 만세구 향남읍 하길리 404-2번지 일원",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 화성특례시 만세구 향남읍 하길리 404-2번지 일원",
+     "type": "071.8178 ",
+     "area": 71.8178,
+     "supply": 2,
+     "price": 449400000,
+     "tier": "near"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 2,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    449400000,
+    449400000
+   ],
+   "places": [
+    "경기도 화성특례시 만세구 향남읍 하길리 404-2번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910311&pblancNo=2026910311"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.13246,
+     "lng": 126.92033,
+     "label": "화성시 만세구 향남읍",
+     "level": "dong",
+     "homes": 2
+    }
+   ]
+  },
+  {
+   "id": "AH-2026930048-2026930048",
+   "org": "주식회사 하이아트이앤씨",
+   "title": "동탄신도시 금강펜테리움 7차 센트럴파크 불법행위재공급",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930048&pblancNo=2026930048",
+   "typeRaw": "불법행위 재공급 무순위·잔여세대",
+   "posted": "2026-11-23",
+   "start": "2026-11-30",
+   "end": "2026-11-30",
+   "officialStatus": "",
+   "moveIn": "2027-01",
+   "announce": "2026-12-03",
+   "contractStart": "2026-12-10",
+   "contractEnd": "2026-12-10",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0234687746",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "dongtan",
+   "basis": "address",
+   "basisText": "경기도 화성시 신동 동탄2택지개발지구(A57-2블럭)",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위",
+     "재공급"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 화성시 신동 동탄2택지개발지구(A57-2블럭)",
+     "type": "084.9676A",
+     "area": 84.9676,
+     "supply": 1,
+     "price": 553200000,
+     "tier": "dongtan"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 1,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    553200000,
+    553200000
+   ],
+   "places": [
+    "경기도 화성시 신동 동탄2택지개발지구(A57-2블럭)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930048&pblancNo=2026930048"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.18391,
+     "lng": 127.14197,
+     "label": "화성시 신동",
+     "level": "dong",
+     "homes": 1
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910305-2026910305",
+   "org": "(주)하이아트",
+   "title": "판교TH212(2차)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910305&pblancNo=2026910305",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-23",
+   "start": "2026-11-30",
+   "end": "2026-11-30",
+   "officialStatus": "",
+   "moveIn": "2027-01",
+   "announce": "2026-12-03",
+   "contractStart": "2026-12-10",
+   "contractEnd": "2026-12-10",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0234687746",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 성남시 분당구 판교대장지구 B2, B3BL",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 성남시 분당구 판교대장지구 B2, B3BL",
+     "type": "128.8329C",
+     "area": 128.8329,
+     "supply": 1,
+     "price": 1593000000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 1,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    1593000000,
+    1593000000
+   ],
+   "places": [
+    "경기도 성남시 분당구 판교대장지구 B2, B3BL"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910305&pblancNo=2026910305"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.42,
+     "lng": 127.1267,
+     "label": "성남시",
+     "level": "city",
+     "homes": 1
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910304-2026910304",
+   "org": "느티마을4단지 리모델링주택조합",
+   "title": "더샵 분당하이스트(2차)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910304&pblancNo=2026910304",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-23",
+   "start": "2026-11-30",
+   "end": "2026-11-30",
+   "officialStatus": "",
+   "moveIn": "2027-12",
+   "announce": "2026-12-03",
+   "contractStart": "2026-12-05",
+   "contractEnd": "2026-12-05",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "18001430",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 성남시 분당구 정자동 90번지",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 성남시 분당구 정자동 90번지",
+     "type": "074.0000A",
+     "area": 74,
+     "supply": 1,
+     "price": 2342000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 성남시 분당구 정자동 90번지",
+     "type": "074.4400D",
+     "area": 74.44,
+     "supply": 1,
+     "price": 2302000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 성남시 분당구 정자동 90번지",
+     "type": "084.0000A",
+     "area": 84,
+     "supply": 18,
+     "price": 2981000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 성남시 분당구 정자동 90번지",
+     "type": "084.0000C",
+     "area": 84,
+     "supply": 2,
+     "price": 2739000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 성남시 분당구 정자동 90번지",
+     "type": "084.6400G",
+     "area": 84.64,
+     "supply": 12,
+     "price": 2920000000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 5,
+   "unitCount": 34,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    2302000000,
+    2981000000
+   ],
+   "places": [
+    "경기도 성남시 분당구 정자동 90번지"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910304&pblancNo=2026910304"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.36628,
+     "lng": 127.11873,
+     "label": "성남시 분당구 정자동",
+     "level": "dong",
+     "homes": 34
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910303-2026910303",
+   "org": "주식회사 하이아트이앤씨",
+   "title": "동탄신도시 금강펜테리움 7차 센트럴파크(2차)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910303&pblancNo=2026910303",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-23",
+   "start": "2026-11-30",
+   "end": "2026-11-30",
+   "officialStatus": "",
+   "moveIn": "2027-01",
+   "announce": "2026-12-03",
+   "contractStart": "2026-12-10",
+   "contractEnd": "2026-12-10",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0234687746",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "dongtan",
+   "basis": "address",
+   "basisText": "경기도 화성시 동탄구 동탄신리천로8길 17, 동탄신도시 금강펜테리움 7차 센트럴파크",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 화성시 동탄구 동탄신리천로8길 17, 동탄신도시 금강펜테리움 7차 센트럴파크",
+     "type": "084.9676A",
+     "area": 84.9676,
+     "supply": 1,
+     "price": 553200000,
+     "tier": "dongtan"
+    },
+    {
+     "address": "경기도 화성시 동탄구 동탄신리천로8길 17, 동탄신도시 금강펜테리움 7차 센트럴파크",
+     "type": "084.9264B",
+     "area": 84.9264,
+     "supply": 3,
+     "price": 558100000,
+     "tier": "dongtan"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 4,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    553200000,
+    558100000
+   ],
+   "places": [
+    "경기도 화성시 동탄구 동탄신리천로8길 17, 동탄신도시 금강펜테리움 7차 센트럴파크"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910303&pblancNo=2026910303"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.2005,
+     "lng": 127.097,
+     "label": "동탄",
+     "level": "city",
+     "homes": 4
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910302-2026910302",
+   "org": "(주)한화",
+   "title": "한화포레나 영흥숲(4차)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910302&pblancNo=2026910302",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-23",
+   "start": "2026-12-01",
+   "end": "2026-12-01",
+   "officialStatus": "",
+   "moveIn": "2026-12",
+   "announce": "2026-12-04",
+   "contractStart": "2026-12-11",
+   "contractEnd": "2026-12-11",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0318989447",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 수원시 영통구 원천동 333-1번지 일원",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 수원시 영통구 원천동 333-1번지 일원",
+     "type": "066.8113 ",
+     "area": 66.8113,
+     "supply": 1,
+     "price": 512200000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 수원시 영통구 원천동 333-1번지 일원",
+     "type": "068.9883 ",
+     "area": 68.9883,
+     "supply": 1,
+     "price": 576000000,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 2,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    512200000,
+    576000000
+   ],
+   "places": [
+    "경기도 수원시 영통구 원천동 333-1번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910302&pblancNo=2026910302"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.27355,
+     "lng": 127.05915,
+     "label": "수원시 영통구 원천동",
+     "level": "dong",
+     "homes": 2
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910301-2026910301",
+   "org": "안흥동 지역주택조합",
+   "title": "이천 서희스타힐스 SKY (조합원 취소분)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910301&pblancNo=2026910301",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-23",
+   "start": "2026-12-01",
+   "end": "2026-12-01",
+   "officialStatus": "",
+   "moveIn": "2029-01",
+   "announce": "2026-12-04",
+   "contractStart": "2026-12-08",
+   "contractEnd": "2026-12-08",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "15776803",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 이천시 안흥동 279-1번지 일원",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위",
+     "취소분"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 이천시 안흥동 279-1번지 일원",
+     "type": "084.9800A",
+     "area": 84.98,
+     "supply": 2,
+     "price": 654600000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 이천시 안흥동 279-1번지 일원",
+     "type": "084.9900C",
+     "area": 84.99,
+     "supply": 1,
+     "price": 630500000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 3,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    630500000,
+    654600000
+   ],
+   "places": [
+    "경기도 이천시 안흥동 279-1번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910301&pblancNo=2026910301"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.2764,
+     "lng": 127.46016,
+     "label": "이천시 안흥동",
+     "level": "dong",
+     "homes": 3
+    }
+   ]
+  },
+  {
+   "id": "AH-2026930046-2026930046",
+   "org": "송정파크 주식회사",
+   "title": "광주 송정 중흥S-클래스 파크뷰",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930046&pblancNo=2026930046",
+   "typeRaw": "불법행위 재공급 무순위·잔여세대",
+   "posted": "2026-11-18",
+   "start": "2026-11-23",
+   "end": "2026-11-23",
+   "officialStatus": "",
+   "moveIn": "2026-12",
+   "announce": "2026-11-26",
+   "contractStart": "2026-12-03",
+   "contractEnd": "2026-12-03",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0312163840",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 광주시 광주대로 142 ",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위",
+     "재공급"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 광주시 광주대로 142 ",
+     "type": "059.8670A",
+     "area": 59.867,
+     "supply": 1,
+     "price": 416680000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 광주시 광주대로 142 ",
+     "type": "059.7670C",
+     "area": 59.767,
+     "supply": 1,
+     "price": 409680000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 2,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    409680000,
+    416680000
+   ],
+   "places": [
+    "경기도 광주시 광주대로 142 "
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930046&pblancNo=2026930046"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.4294,
+     "lng": 127.2551,
+     "label": "광주시",
+     "level": "city",
+     "homes": 2
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910299-2026910299",
+   "org": "양지지구 2블럭 지역주택조합",
+   "title": "용인 양지 서희스타힐스 하이뷰 (조합원 취소분)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910299&pblancNo=2026910299",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-13",
+   "start": "2026-11-18",
+   "end": "2026-11-18",
+   "officialStatus": "",
+   "moveIn": "2030-09",
+   "announce": "2026-11-23",
+   "contractStart": "2026-11-26",
+   "contractEnd": "2026-11-26",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "15447885",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위",
+     "취소분"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+     "type": "059.9671A",
+     "area": 59.9671,
+     "supply": 12,
+     "price": 445000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+     "type": "074.9936A",
+     "area": 74.9936,
+     "supply": 3,
+     "price": 532000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+     "type": "084.9999A",
+     "area": 84.9999,
+     "supply": 3,
+     "price": 579000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+     "type": "084.9989B",
+     "area": 84.9989,
+     "supply": 1,
+     "price": 553000000,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 19,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    445000000,
+    579000000
+   ],
+   "places": [
+    "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910299&pblancNo=2026910299"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.23549,
+     "lng": 127.27986,
+     "label": "용인시 처인구 양지읍",
+     "level": "dong",
+     "homes": 19
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910297-2026910297",
+   "org": "(주)덕원이앤씨",
+   "title": "평택 고덕 국제신도시 A-55 대광로제비앙 모아엘가(4차)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910297&pblancNo=2026910297",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-11",
+   "start": "2026-11-16",
+   "end": "2026-11-16",
+   "officialStatus": "",
+   "moveIn": "2027-02",
+   "announce": "2026-11-19",
+   "contractStart": "2026-11-26",
+   "contractEnd": "2026-11-26",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "18118500",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 평택시 고덕국제8로 10(고덕동 2705-1)",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 평택시 고덕국제8로 10(고덕동 2705-1)",
+     "type": "084.9452A",
+     "area": 84.9452,
+     "supply": 2,
+     "price": 506000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 고덕국제8로 10(고덕동 2705-1)",
+     "type": "084.9704B",
+     "area": 84.9704,
+     "supply": 1,
+     "price": 506000000,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 3,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    506000000,
+    506000000
+   ],
+   "places": [
+    "경기도 평택시 고덕국제8로 10(고덕동 2705-1)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910297&pblancNo=2026910297"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 36.9921,
+     "lng": 127.1129,
+     "label": "평택시",
+     "level": "city",
+     "homes": 3
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910293-2026910293",
+   "org": "교보자산신탁(주)",
+   "title": "이천자이 더 리체",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910293&pblancNo=2026910293",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-11",
+   "start": "2026-11-16",
+   "end": "2026-11-16",
+   "officialStatus": "",
+   "moveIn": "2026-11",
+   "announce": "2026-11-19",
+   "contractStart": "2026-11-26",
+   "contractEnd": "2026-11-26",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0220520180",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 이천시 증포동 502번지",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 이천시 증포동 502번지",
+     "type": "084.9400B",
+     "area": 84.94,
+     "supply": 1,
+     "price": 492900000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 이천시 증포동 502번지",
+     "type": "084.9400C",
+     "area": 84.94,
+     "supply": 1,
+     "price": 513900000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 이천시 증포동 502번지",
+     "type": "120.5800 ",
+     "area": 120.58,
+     "supply": 1,
+     "price": 697000000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 3,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    492900000,
+    697000000
+   ],
+   "places": [
+    "경기도 이천시 증포동 502번지"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910293&pblancNo=2026910293"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.2887,
+     "lng": 127.45587,
+     "label": "이천시 증포동",
+     "level": "dong",
+     "homes": 3
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910288-2026910288",
+   "org": "화창지구재개발정비사업조합",
+   "title": "안양자이 더 포레스트",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910288&pblancNo=2026910288",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-11",
+   "start": "2026-11-16",
+   "end": "2026-11-16",
+   "officialStatus": "",
+   "moveIn": "2026-11",
+   "announce": "2026-11-19",
+   "contractStart": "2026-11-26",
+   "contractEnd": "2026-11-26",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0220520180",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 안양시 만안구 석수2동 38번지 일대",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 안양시 만안구 석수2동 38번지 일대",
+     "type": "059.9871A",
+     "area": 59.9871,
+     "supply": 1,
+     "price": 682700000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 1,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    682700000,
+    682700000
+   ],
+   "places": [
+    "경기도 안양시 만안구 석수2동 38번지 일대"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910288&pblancNo=2026910288"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.41389,
+     "lng": 126.90941,
+     "label": "안양시 만안구 석수2동",
+     "level": "dong",
+     "homes": 1
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910284-2026910284",
+   "org": "송내동 성우아파트 소규모재건축정비사업조합",
+   "title": "중동역 다채로움 더원",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910284&pblancNo=2026910284",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-10",
+   "start": "2026-11-16",
+   "end": "2026-11-16",
+   "officialStatus": "",
+   "moveIn": "2028-08",
+   "announce": "2026-11-19",
+   "contractStart": "2026-11-24",
+   "contractEnd": "2026-11-24",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0326132355",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 부천시 소사구 송내동 365-1번지 일원",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 부천시 소사구 송내동 365-1번지 일원",
+     "type": "054.8244 ",
+     "area": 54.8244,
+     "supply": 7,
+     "price": 549000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 송내동 365-1번지 일원",
+     "type": "059.9935B",
+     "area": 59.9935,
+     "supply": 2,
+     "price": 592000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 송내동 365-1번지 일원",
+     "type": "060.7403 ",
+     "area": 60.7403,
+     "supply": 5,
+     "price": 612000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 송내동 365-1번지 일원",
+     "type": "084.9888A",
+     "area": 84.9888,
+     "supply": 2,
+     "price": 753000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 송내동 365-1번지 일원",
+     "type": "084.9933B",
+     "area": 84.9933,
+     "supply": 7,
+     "price": 793000000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 5,
+   "unitCount": 23,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    549000000,
+    793000000
+   ],
+   "places": [
+    "경기도 부천시 소사구 송내동 365-1번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910284&pblancNo=2026910284"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.48292,
+     "lng": 126.763,
+     "label": "부천시 소사구 송내동",
+     "level": "dong",
+     "homes": 23
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910280-2026910280",
+   "org": "양지7지구 3단지 지역주택조합",
+   "title": "오남역 서희스타힐스 여의재 3단지 (조합원 취소분)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910280&pblancNo=2026910280",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-06",
+   "start": "2026-11-11",
+   "end": "2026-11-11",
+   "officialStatus": "",
+   "moveIn": "2029-01",
+   "announce": "2026-11-16",
+   "contractStart": "2026-11-18",
+   "contractEnd": "2026-11-18",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "15550074",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 남양주시 오남읍 양지리 186-10번지 일원",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위",
+     "취소분"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 남양주시 오남읍 양지리 186-10번지 일원",
+     "type": "075.4603 ",
+     "area": 75.4603,
+     "supply": 4,
+     "price": 649000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 남양주시 오남읍 양지리 186-10번지 일원",
+     "type": "084.9596 ",
+     "area": 84.9596,
+     "supply": 2,
+     "price": 709000000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 6,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    649000000,
+    709000000
+   ],
+   "places": [
+    "경기도 남양주시 오남읍 양지리 186-10번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910280&pblancNo=2026910280"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.69388,
+     "lng": 127.22304,
+     "label": "남양주시 오남읍",
+     "level": "dong",
+     "homes": 6
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910282-2026910282",
+   "org": "(주)시티글로벌",
+   "title": "광명 시티프라디움 에듀하임",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910282&pblancNo=2026910282",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-05",
+   "start": "2026-11-10",
+   "end": "2026-11-10",
+   "officialStatus": "",
+   "moveIn": "2029-03",
+   "announce": "2026-11-13",
+   "contractStart": "2026-11-20",
+   "contractEnd": "2026-11-20",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "18996851",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 광명시 소하동 광명 구름산지구 도시개발사업지구 A6BL",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 광명시 소하동 광명 구름산지구 도시개발사업지구 A6BL",
+     "type": "059.7421B",
+     "area": 59.7421,
+     "supply": 4,
+     "price": 827000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 광명시 소하동 광명 구름산지구 도시개발사업지구 A6BL",
+     "type": "084.9796D",
+     "area": 84.9796,
+     "supply": 17,
+     "price": 1198000000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 21,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    827000000,
+    1198000000
+   ],
+   "places": [
+    "경기도 광명시 소하동 광명 구름산지구 도시개발사업지구 A6BL"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910282&pblancNo=2026910282"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.44328,
+     "lng": 126.88234,
+     "label": "광명시 소하동",
+     "level": "dong",
+     "homes": 21
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910279-2026910279",
+   "org": "디에스디삼호(주)",
+   "title": "봉담자이 프라이드시티",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910279&pblancNo=2026910279",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-05",
+   "start": "2026-11-10",
+   "end": "2026-11-10",
+   "officialStatus": "",
+   "moveIn": "2026-12",
+   "announce": "2026-11-13",
+   "contractStart": "2026-11-20",
+   "contractEnd": "2026-11-20",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0312784145",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "near",
+   "basis": "address",
+   "basisText": "경기도 화성특례시 효행구 봉담읍 삼봉안길 30 (봉담내리지구 A1블록 봉담자이 프라이드시티)",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 화성특례시 효행구 봉담읍 삼봉안길 30 (봉담내리지구 A1블록 봉담자이 프라이드시티)",
+     "type": "084.7822A",
+     "area": 84.7822,
+     "supply": 1,
+     "price": 462200000,
+     "tier": "near"
+    },
+    {
+     "address": "경기도 화성특례시 효행구 봉담읍 삼봉안길 30 (봉담내리지구 A1블록 봉담자이 프라이드시티)",
+     "type": "084.3879B",
+     "area": 84.3879,
+     "supply": 1,
+     "price": 457700000,
+     "tier": "near"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 2,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    457700000,
+    462200000
+   ],
+   "places": [
+    "경기도 화성특례시 효행구 봉담읍 삼봉안길 30 (봉담내리지구 A1블록 봉담자이 프라이드시티)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910279&pblancNo=2026910279"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.19482,
+     "lng": 126.94288,
+     "label": "화성시 효행구 봉담읍",
+     "level": "dong",
+     "homes": 2
+    }
+   ]
+  },
+  {
+   "id": "AH-2026910281-2026910281",
+   "org": "(주)에코월드이엔씨",
+   "title": "빌리브센트하이(2차)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910281&pblancNo=2026910281",
+   "typeRaw": "무순위 무순위·잔여세대",
+   "posted": "2026-11-02",
+   "start": "2026-11-09",
+   "end": "2026-11-09",
+   "officialStatus": "",
+   "moveIn": "2026-12",
+   "announce": "2026-11-12",
+   "contractStart": "2026-11-14",
+   "contractEnd": "2026-11-14",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "15884940",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 남양주시 화도읍 마석우리 295-32번지 일원",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "무순위"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 남양주시 화도읍 마석우리 295-32번지 일원",
+     "type": "084.9760B",
+     "area": 84.976,
+     "supply": 4,
+     "price": 677000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 남양주시 화도읍 마석우리 295-32번지 일원",
+     "type": "098.9850B",
+     "area": 98.985,
+     "supply": 1,
+     "price": 782000000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 5,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    677000000,
+    782000000
+   ],
+   "places": [
+    "경기도 남양주시 화도읍 마석우리 295-32번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910281&pblancNo=2026910281"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.65383,
+     "lng": 127.31968,
+     "label": "남양주시 화도읍",
+     "level": "dong",
+     "homes": 5
+    }
+   ]
+  },
+  {
+   "id": "AH-2026950098-2026950098",
+   "org": "우리자산신탁(주)",
+   "title": "아르뮤제자이",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do?houseManageNo=2026950098&pblancNo=2026950098&houseSecd=02",
+   "typeRaw": "도시형/오피스텔/생활숙박시설/민간임대 오피스텔",
+   "posted": "2026-11-19",
+   "start": "2026-11-24",
+   "end": "2026-11-24",
+   "officialStatus": "",
+   "moveIn": "2031-03",
+   "announce": "2026-12-01",
+   "contractStart": "2026-12-04",
+   "contractEnd": "2026-12-05",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "18333367",
+   "prevId": null,
+   "type": "officetel",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 안산시 상록구 성포동 586번지",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지",
+     "type": "NEO84A",
+     "area": 84.9808,
+     "supply": 148,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지",
+     "type": "NEO84C",
+     "area": 84.9584,
+     "supply": 148,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지",
+     "type": "NEO84B",
+     "area": 84.9212,
+     "supply": 74,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 370,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 안산시 상록구 성포동 586번지"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do?houseManageNo=2026950098&pblancNo=2026950098&houseSecd=02"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.32169,
+     "lng": 126.84957,
+     "label": "안산시 상록구 성포동",
+     "level": "dong",
+     "homes": 370
+    }
+   ]
+  },
+  {
+   "id": "AH-2026950096-2026950096",
+   "org": "대방건설 주식회사",
+   "title": "옥정중앙역 대방 디에트르Ⅱ",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do?houseManageNo=2026950096&pblancNo=2026950096&houseSecd=02",
+   "typeRaw": "도시형/오피스텔/생활숙박시설/민간임대 오피스텔",
+   "posted": "2026-11-04",
+   "start": "2026-11-09",
+   "end": "2026-11-09",
+   "officialStatus": "",
+   "moveIn": "2030-06",
+   "announce": "2026-11-12",
+   "contractStart": "2026-11-14",
+   "contractEnd": "2026-11-14",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "16887002",
+   "prevId": null,
+   "type": "officetel",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 양주시 옥정동 962-9,8번지(옥정지구 중상1, 복합1블록)",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 양주시 옥정동 962-9,8번지(옥정지구 중상1, 복합1블록)",
+     "type": "119OA",
+     "area": 119.9569,
+     "supply": 124,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 양주시 옥정동 962-9,8번지(옥정지구 중상1, 복합1블록)",
+     "type": "119OC",
+     "area": 119.9734,
+     "supply": 43,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 양주시 옥정동 962-9,8번지(옥정지구 중상1, 복합1블록)",
+     "type": "119OB",
+     "area": 119.8284,
+     "supply": 112,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 279,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기도 양주시 옥정동 962-9,8번지(옥정지구 중상1, 복합1블록)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do?houseManageNo=2026950096&pblancNo=2026950096&houseSecd=02"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:00+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.82075,
+     "lng": 127.08698,
+     "label": "양주시 옥정동",
+     "level": "dong",
+     "homes": 279
+    }
+   ]
   }
  ]
 }

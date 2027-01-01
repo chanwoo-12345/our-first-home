@@ -151,7 +151,7 @@ with sync_playwright() as p:
         q.click("[data-act=pick]"); q.mouse.click(w / 2, 330); q.wait_for_selector(".mine"); check(f"{w}px 내 장소는 기기에만", "place" in q.evaluate("localStorage['ourfirsthome.v1']"))
         q.click(".mbar a"); q.wait_for_selector("#res .n"); check(f"{w}px 목록에 거리", "직선 약" in q.inner_text("#res") and not q.evaluate("()=>document.body.classList.contains('onmap')"))
         q.goto(U + "#/map/LH-2015122300021245"); q.wait_for_selector("#map .pin"); q.wait_for_timeout(200); t = q.inner_text("#map")
-        check(f"{w}px 공고 하나의 집 수 지도", "병점" in t and "16" in t and "72" in t, t[:200])
+        check(f"{w}px 공고 하나의 집 수 지도", sum(int(x) for x in q.locator("#map .pin b").all_inner_texts()) == 142, t[:200])
         if w == 390:
             q.screenshot(path="/tmp/mapone390.png")
         q.context.close()
