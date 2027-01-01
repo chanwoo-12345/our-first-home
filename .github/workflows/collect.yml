@@ -57,6 +57,17 @@ jobs:
         with: { path: public }
       - id: deploy
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: 잠시 뒤 다시 준비   # 깃허브가 방금 올린 파일을 못 찾는 일시 오류가 가끔 있어, 한 번은 스스로 다시 올립니다.
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.deploy.outcome == 'failure'
+        with: { path: public, name: github-pages-again }
+      - id: again
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with: { artifact_name: github-pages-again }
       - name: 휴대폰 알림   # 새 화면이 올라간 뒤에 보내야 알림을 눌렀을 때 공고가 보입니다.
         env:
           PUSH_CODE: ${{ secrets.PUSH_CODE }}

@@ -1,11 +1,12 @@
 """이미 지어진 공공임대 단지의 대기자 수·1년 퇴거 건수·임대료(국토교통부 마이홈 공식 API). 지금 신청할 수 있는 빈집 목록이 아니라,
-어느 단지의 집이 자주 비고 줄이 짧은지 보는 자료입니다. 하루 한 번만 조회합니다."""
+어느 단지의 집이 자주 비고 줄이 짧은지 보는 자료입니다. 대기자 수는 세 시간마다, 잘 안 바뀌는 임대료는 하루 한 번 조회합니다."""
 import re
 from datetime import timedelta
 from .common import MEMO, clean, get_json, now
 
 API = "https://apis.data.go.kr/1613000/"
 OPS = {"wait": "HWSPR03/moveWaitStsList", "info": "HWSPR04/rentalHouseGwList"}
+REST = {"wait": 2.9, "info": 20}   # 쉬는 시간(시간). 대기자 수는 하루 약 100번 조회로, 정해진 한도 1,000번보다 훨씬 적습니다.
 CODES = {"597": "dongtan", "595": "byeongjeom", "370": "osan", "593": "hwaseong", "591": "hwaseong"}   # 동탄구·병점구·오산시·효행구·만세구
 
 
@@ -66,9 +67,9 @@ def pack(op, rows):
 
 
 def update(k, old):
-    """(새 자료 또는 None, 안내). 성공한 조각은 20시간, 실패한 조각은 2시간 쉬고 다시 묻습니다. 실패해도 지난 자료는 남깁니다."""
+    """(새 자료 또는 None, 안내). 성공한 조각은 REST만큼, 실패한 조각은 2시간 쉬고 다시 묻습니다. 실패해도 지난 자료는 남깁니다."""
     parts = dict((old or {}).get("parts") or {})
-    need = [(op, c) for op in OPS for c in CODES if MEMO.get(f"단지2:{op}{c}", {}).get("at", "") <= (now() - timedelta(hours=20 if f"{op}{c}" in parts and MEMO.get(f"단지2:{op}{c}", {}).get("sig") == "성공" else 2)).isoformat()]
+    need = [(op, c) for op in OPS for c in CODES if MEMO.get(f"단지2:{op}{c}", {}).get("at", "") <= (now() - timedelta(hours=REST[op] if f"{op}{c}" in parts and MEMO.get(f"단지2:{op}{c}", {}).get("sig") == "성공" else 2)).isoformat()]
     if not need:
         return None, "건너뜀"
     good, bad = [], []
