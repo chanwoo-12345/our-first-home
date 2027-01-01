@@ -443,10 +443,11 @@
    },
    "units": [
     {
-     "type": "39",
-     "area": 39.64,
-     "total": 178,
      "supply": 30,
+     "total": 178,
+     "type": "39",
+     "complex": "문산당동1단지",
+     "area": 39.64,
      "tier": "gyeonggi"
     },
     {
@@ -478,19 +479,19 @@
    "attachments": [
     {
      "name": "2026000663문산당동1단지50년공공임대주택예비입주자모집입주자모집공고문.hwpx",
-     "url": null
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70188773"
     },
     {
      "name": "2026000663문산당동1단지50년공공임대주택예비입주자모집입주자모집공고문.pdf",
-     "url": null
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70188775"
     },
     {
      "name": "39.64(평면도).pdf",
-     "url": null
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70054395"
     },
     {
      "name": "39.94(평면도).pdf",
-     "url": null
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70054396"
     }
    ],
    "sources": [
@@ -514,8 +515,8 @@
    "cancelled": false,
    "superseded": null,
    "checks": [
-    "마이홈포털",
-    "LH 공고 화면"
+    "LH 공고 화면",
+    "마이홈포털"
    ],
    "conflict": [],
    "repPrice": true,
@@ -731,9 +732,7 @@
    "vacancy": {
     "kind": null,
     "words": [],
-    "bodyWords": [
-     "무순위"
-    ],
+    "bodyWords": [],
     "immediate": false
    },
    "units": [
@@ -762,20 +761,20 @@
    ],
    "attachments": [
     {
+     "name": "(양식)위임장(병점복합타운주복1블록오피스텔).hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221852"
+    },
+    {
      "name": "☆병점복합타운_주복1블록_오피스텔_분양광고문(최종).hwpx",
-     "url": null
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221832"
     },
     {
      "name": "☆병점복합타운_주복1블록_오피스텔_분양광고문(최종).pdf",
-     "url": null
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221837"
     },
     {
      "name": "☆병점복합타운_주복1블록_오피스텔_팸플릿(최종).pdf",
-     "url": null
-    },
-    {
-     "name": "(양식)위임장(병점복합타운주복1블록오피스텔).hwpx",
-     "url": null
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221848"
     }
    ],
    "sources": [
@@ -788,9 +787,7 @@
      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061241&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
     }
    ],
-   "warn": [
-    "세부 정보 일부를 읽지 못함"
-   ],
+   "warn": [],
    "quotes": [],
    "conditions": {},
    "correction": false,
@@ -1012,7 +1009,7 @@
    "type": "public_sale",
    "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 시흥시 거모동 1268 ",
+   "basisText": "시흥거모(공공주택) A10",
    "vacancy": {
     "kind": null,
     "words": [],
@@ -1101,9 +1098,7 @@
      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061230&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
     }
    ],
-   "warn": [
-    "세부 정보 일부를 읽지 못함"
-   ],
+   "warn": [],
    "quotes": [],
    "conditions": {},
    "correction": true,
@@ -1669,7 +1664,7 @@
    "type": "youth",
    "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 군포시",
+   "basisText": "경기도 안산(남성)",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -1743,9 +1738,7 @@
      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21739"
     }
    ],
-   "warn": [
-    "세부 정보 일부를 읽지 못함"
-   ],
+   "warn": [],
    "quotes": [],
    "conditions": {
     "income": "전년도 도시근로자 가구당 월평균소득 100% 이하인 대학생·대학원생"
@@ -1803,8 +1796,8 @@
    "prevId": null,
    "type": "youth",
    "tier": "extend",
-   "basis": "title",
-   "basisText": "[경기남부] 수원시 청년 매입임대주택 예비입주자 모집공고",
+   "basis": "address",
+   "basisText": "경기도 수원평동",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -1813,9 +1806,12 @@
    },
    "units": [
     {
-     "address": "경기도",
+     "complex": "수원평동",
      "supply": 168,
-     "tier": "gyeonggi"
+     "place": "경기도",
+     "recruit": 420,
+     "address": "경기도 수원평동",
+     "tier": "extend"
     }
    ],
    "unitRows": 1,
@@ -1859,9 +1855,7 @@
      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21735"
     }
    ],
-   "warn": [
-    "세부 정보 일부를 읽지 못함"
-   ],
+   "warn": [],
    "quotes": [],
    "conditions": {
     "income": "전년도 도시근로자 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자 2"
@@ -1895,7 +1889,8 @@
      "lat": 37.2636,
      "lng": 127.0286,
      "label": "수원시",
-     "level": "city"
+     "level": "city",
+     "homes": 168
     }
    ]
   },
@@ -1920,7 +1915,7 @@
    "type": "newlywed_buy",
    "tier": "near",
    "basis": "address",
-   "basisText": "경기도 오산시",
+   "basisText": "경기도 오산시 오산",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -1929,13 +1924,17 @@
    },
    "units": [
     {
-     "address": "경기도 오산시",
+     "place": "경기도 오산시",
      "supply": 104,
+     "recruit": 200,
+     "address": "경기도 오산시 오산",
      "tier": "near"
     },
     {
-     "address": "경기도 군포시",
+     "place": "경기도 군포시",
      "supply": 152,
+     "recruit": 300,
+     "address": "경기도 군포시 금정",
      "tier": "gyeonggi"
     }
    ],
@@ -1981,9 +1980,7 @@
      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21728"
     }
    ],
-   "warn": [
-    "세부 정보 일부를 읽지 못함"
-   ],
+   "warn": [],
    "quotes": [
     "예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람",
     "1순위가 아닌, 미성년 자녀가 있는 신혼부부 및 예비신혼부부, 6세 이하 자녀가 있는 한부모가족",
@@ -27015,7 +27012,7 @@
      "level": "dong"
     }
    ],
-   "miss": 2,
+   "miss": 3,
    "missAt": "2027-01-02T01:41+09:00"
   },
   {
