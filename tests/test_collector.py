@@ -361,6 +361,14 @@ class Refill(unittest.TestCase):
         new = build.combine(full, [mk([{"address": "경기도 화성시 병점", "supply": 9}])], {"LH 청약플러스"}, at)[0]   # API가 값을 바꾸면 새 값을 씁니다.
         self.assertEqual(new["unitCount"], 9)
 
+    def test_checks_survive_outage_but_not_date_change(self):
+        mk = lambda end, checks: {**build.finish({**S.notice("LH 청약플러스", "LH", "LH-1", "[경기남부] 신혼 매입임대 예비입주자 모집", "https://apply.lh.or.kr/?panId=1", areaRaw="경기도", posted="2026-12-30", start="2027-01-11", end=end), "sources": [{"name": "LH 청약플러스", "url": "https://apply.lh.or.kr"}]}), "checks": checks}
+        at = "2027-01-02T00:00+09:00"
+        old = build.combine([], [mk("2027-01-13", ["마이홈포털"])], {"LH 청약플러스"}, at)
+        self.assertEqual(build.combine(old, [mk("2027-01-13T16:10", [])], {"LH 청약플러스"}, at)[0]["checks"], ["마이홈포털"])
+        old = build.combine([], [mk("2027-01-13", ["마이홈포털"])], {"LH 청약플러스"}, at)
+        self.assertEqual(build.combine(old, [mk("2027-01-20", [])], {"LH 청약플러스"}, at)[0]["checks"], [])
+
 
 class Chaos(unittest.TestCase):
     """실제 공고로 기관 서버의 온갖 고장을 흉내 냅니다. 접수 중인 공고는 사라지거나 내용이 비면 안 됩니다."""

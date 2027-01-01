@@ -248,6 +248,9 @@ def combine(old, fresh, ok_sources, at):
                     n[k] = p[k]
             if n["warn"] and not n["units"]:
                 n["units"] = p["units"]
+        if p and not n.get("conflict") and all((p.get(k) or "")[:10] == (n.get(k) or "")[:10] for k in ("start", "end")):
+            # 접수 날짜가 그대로면 전에 대조한 기록도 유효합니다. 날짜가 하루라도 바뀌면 처음부터 다시 대조합니다.
+            n["checks"] = list(dict.fromkeys(n.get("checks", []) + p.get("checks", [])))
         if p and not p.get("seed"):
             for k, label in WATCH.items():
                 if p.get(k) != n.get(k) and not (p.get(k) is None or n.get(k) is None and k != "end"):
