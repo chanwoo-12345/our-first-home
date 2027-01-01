@@ -250,14 +250,16 @@
    "units": [
     {
      "place": "경기도 오산시",
-     "complex": "오산오산",
-     "address": "경기도 오산시 오산오산",
+     "supply": 104,
+     "recruit": 200,
+     "address": "경기도 오산시 오산",
      "tier": "near"
     },
     {
      "place": "경기도 군포시",
-     "complex": "군포금정",
-     "address": "경기도 군포시 군포금정",
+     "supply": 152,
+     "recruit": 300,
+     "address": "경기도 군포시 금정",
      "tier": "gyeonggi"
     }
    ],
@@ -326,13 +328,15 @@
      "lat": 37.1499,
      "lng": 127.0775,
      "label": "오산시",
-     "level": "city"
+     "level": "city",
+     "homes": 104
     },
     {
      "lat": 37.3617,
      "lng": 126.9352,
      "label": "군포시",
-     "level": "city"
+     "level": "city",
+     "homes": 152
     }
    ]
   },
@@ -366,27 +370,31 @@
    },
    "units": [
     {
-     "place": "경기도 화성시",
-     "complex": "화성병점",
-     "address": "경기도 화성시 화성병점",
+     "place": "경기도 화성시 만세구",
+     "supply": 16,
+     "recruit": 50,
+     "address": "경기도 화성시 병점",
      "tier": "near"
     },
     {
-     "place": "경기도 수원시",
-     "complex": "수원세류",
-     "address": "경기도 수원시 수원세류",
+     "place": "경기도 수원시 팔달구",
+     "supply": 72,
+     "recruit": 180,
+     "address": "경기도 수원시 세류",
      "tier": "extend"
     },
     {
      "place": "경기도 안양시",
-     "complex": "안양안양",
-     "address": "경기도 안양시 안양안양",
+     "supply": 9,
+     "recruit": 30,
+     "address": "경기도 안양시 안양",
      "tier": "gyeonggi"
     },
     {
      "place": "경기도 군포시",
-     "complex": "군포금정",
-     "address": "경기도 군포시 군포금정",
+     "supply": 45,
+     "recruit": 120,
+     "address": "경기도 군포시 금정",
      "tier": "gyeonggi"
     }
    ],
@@ -458,25 +466,29 @@
      "lat": 37.207,
      "lng": 127.033,
      "label": "병점",
-     "level": "city"
+     "level": "city",
+     "homes": 16
     },
     {
      "lat": 37.2636,
      "lng": 127.0286,
      "label": "수원시",
-     "level": "city"
+     "level": "city",
+     "homes": 72
     },
     {
      "lat": 37.3943,
      "lng": 126.9568,
      "label": "안양시",
-     "level": "city"
+     "level": "city",
+     "homes": 9
     },
     {
      "lat": 37.3617,
      "lng": 126.9352,
      "label": "군포시",
-     "level": "city"
+     "level": "city",
+     "homes": 45
     }
    ]
   },
@@ -747,56 +759,72 @@
    },
    "units": [
     {
-     "type": "26A",
-     "area": 26.04,
-     "total": 146,
      "supply": 73,
-     "tier": "gyeonggi"
-    },
-    {
-     "type": "26AS",
+     "total": 146,
+     "type": "26A",
+     "complex": "의왕초평 A-4블록 통합공공임대주택",
      "area": 26.04,
-     "total": 31,
+     "tier": "gyeonggi"
+    },
+    {
      "supply": 15,
+     "total": 31,
+     "type": "26AS",
+     "complex": "의왕초평 A-4블록 통합공공임대주택",
+     "area": 26.04,
      "tier": "gyeonggi"
     },
     {
-     "type": "36A",
-     "area": 36.19,
-     "total": 87,
      "supply": 44,
+     "total": 87,
+     "type": "36A",
+     "complex": "의왕초평 A-4블록 통합공공임대주택",
+     "area": 36.19,
      "tier": "gyeonggi"
     },
     {
-     "type": "36B",
-     "area": 36.07,
-     "total": 21,
      "supply": 10,
+     "total": 21,
+     "type": "36B",
+     "complex": "의왕초평 A-4블록 통합공공임대주택",
+     "area": 36.07,
      "tier": "gyeonggi"
     },
     {
-     "type": "46A",
-     "area": 46.44,
-     "total": 64,
      "supply": 32,
+     "total": 64,
+     "type": "46A",
+     "complex": "의왕초평 A-4블록 통합공공임대주택",
+     "area": 46.44,
      "tier": "gyeonggi"
     },
     {
-     "type": "46B",
-     "area": 46.32,
-     "total": 15,
      "supply": 8,
+     "total": 15,
+     "type": "46B",
+     "complex": "의왕초평 A-4블록 통합공공임대주택",
+     "area": 46.32,
      "tier": "gyeonggi"
     },
     {
-     "type": "46C",
-     "area": 46.32,
-     "total": 17,
      "supply": 9,
+     "total": 17,
+     "type": "46C",
+     "complex": "의왕초평 A-4블록 통합공공임대주택",
+     "area": 46.32,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의왕시 초평동 71-3 ",
+     "complex": "의왕초평 A-4블록",
+     "supply": 191,
+     "deposit": 19087000,
+     "rent": 144740,
+     "from": "마이홈포털",
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 7,
+   "unitRows": 8,
    "unitCount": 191,
    "recruit": null,
    "deposit": [
@@ -915,14 +943,24 @@
    },
    "units": [
     {
-     "type": "39",
-     "area": 39.64,
-     "total": 178,
      "supply": 30,
+     "total": 178,
+     "type": "39",
+     "complex": "문산당동1단지",
+     "area": 39.64,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 파주시 문산읍 방촌로 1660 ",
+     "complex": "문산당동1단지",
+     "supply": 30,
+     "deposit": 26744000,
+     "rent": 68100,
+     "from": "마이홈포털",
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 1,
+   "unitRows": 2,
    "unitCount": 30,
    "recruit": null,
    "deposit": [
@@ -1043,35 +1081,57 @@
    },
    "units": [
     {
-     "type": "42.68",
-     "area": 26.37,
+     "supply": 60,
      "total": 540,
-     "supply": 60,
-     "tier": "gyeonggi"
-    },
-    {
-     "type": "51.14",
-     "area": 31.59,
-     "total": 360,
-     "supply": 20,
-     "tier": "gyeonggi"
-    },
-    {
-     "type": "41.74",
+     "type": "42.68",
+     "complex": "산본가야2단지 영구임대주택",
      "area": 26.37,
-     "total": 745,
-     "supply": 60,
      "tier": "gyeonggi"
     },
     {
-     "type": "49.19",
-     "area": 31.32,
-     "total": 595,
+     "supply": 20,
+     "total": 360,
+     "type": "51.14",
+     "complex": "산본가야2단지 영구임대주택",
+     "area": 31.59,
+     "tier": "gyeonggi"
+    },
+    {
+     "supply": 60,
+     "total": 745,
+     "type": "41.74",
+     "complex": "산본매화1단지 영구임대주택",
+     "area": 26.37,
+     "tier": "gyeonggi"
+    },
+    {
      "supply": 30,
+     "total": 595,
+     "type": "49.19",
+     "complex": "산본매화1단지 영구임대주택",
+     "area": 31.32,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 군포시 곡란로 26 ",
+     "complex": "산본매화1",
+     "supply": 90,
+     "deposit": 2801000,
+     "rent": 55750,
+     "from": "마이홈포털",
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 군포시 번영로 353 ",
+     "complex": "산본가야2",
+     "supply": 80,
+     "deposit": 2808000,
+     "rent": 55850,
+     "from": "마이홈포털",
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 4,
+   "unitRows": 6,
    "unitCount": 170,
    "recruit": null,
    "deposit": [
@@ -1165,43 +1225,64 @@
    },
    "units": [
     {
+     "supply": 20,
+     "total": 5,
      "type": "46A-s(주거약자용)",
+     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
      "area": 46.9,
-     "supply": 20,
      "tier": "extend"
     },
     {
-     "type": "46B",
-     "area": 46.75,
      "supply": 10,
+     "total": 6,
+     "type": "46B",
+     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "area": 46.75,
      "tier": "extend"
     },
     {
+     "supply": 20,
+     "total": 5,
      "type": "55A-s(주거약자용)",
+     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
      "area": 55.87,
-     "supply": 20,
      "tier": "extend"
     },
     {
+     "supply": 20,
+     "total": 5,
      "type": "55B-s(주거약자용)",
+     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
      "area": 55.91,
-     "supply": 20,
      "tier": "extend"
     },
     {
-     "type": "55D",
-     "area": 55.75,
      "supply": 30,
+     "total": 42,
+     "type": "55D",
+     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "area": 55.75,
      "tier": "extend"
     },
     {
-     "type": "55D-s(주거약자용)",
-     "area": 55.75,
      "supply": 20,
+     "total": 5,
+     "type": "55D-s(주거약자용)",
+     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "area": 55.75,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 수원시 권선구 당수로 178 ",
+     "complex": "수원당수 A-5블록",
+     "supply": 120,
+     "deposit": 87600000,
+     "rent": 372300,
+     "from": "마이홈포털",
      "tier": "extend"
     }
    ],
-   "unitRows": 6,
+   "unitRows": 7,
    "unitCount": 120,
    "recruit": null,
    "deposit": [

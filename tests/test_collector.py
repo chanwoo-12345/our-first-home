@@ -318,6 +318,18 @@ class Hug(unittest.TestCase):
         self.assertEqual(self.ask({"1": self.rows([], 0)})[0], [])
 
 
+class Refill(unittest.TestCase):
+    def test_thin_screen_does_not_erase_homes(self):
+        mk = lambda units, **k: build.finish({**S.notice("LH 청약플러스", "LH", "LH-1", "[경기남부] 신혼 매입임대 예비입주자 모집", "https://apply.lh.or.kr/?panId=1", areaRaw="경기도", posted="2026-12-30", end="2027-01-13", units=units, **k), "sources": [{"name": "LH 청약플러스", "url": "https://apply.lh.or.kr"}]})
+        at = "2027-01-02T00:00+09:00"
+        full = build.combine([], [mk([{"address": "경기도 화성시 병점", "supply": 16, "recruit": 50}])], {"LH 청약플러스"}, at)
+        thin = lambda: mk([{"address": "경기도 화성시 화성병점", "complex": "화성병점"}], thin=True)
+        got = build.combine(full, [thin()], {"LH 청약플러스"}, at)[0]
+        self.assertEqual((got["units"][0]["supply"], got["unitCount"], "thin" in got), (16, 16, False))
+        new = build.combine(full, [mk([{"address": "경기도 화성시 병점", "supply": 9}])], {"LH 청약플러스"}, at)[0]   # API가 값을 바꾸면 새 값을 씁니다.
+        self.assertEqual(new["unitCount"], 9)
+
+
 class Chaos(unittest.TestCase):
     """실제 공고로 기관 서버의 온갖 고장을 흉내 냅니다. 접수 중인 공고는 사라지거나 내용이 비면 안 됩니다."""
 

@@ -284,7 +284,7 @@ def lh():
     try:
         return lh_api(), "공식 API"
     except Exception as e:
-        return lh_web(), "공개 목록 화면" + ("" if isinstance(e, NoKey) else " (API 오류로 대체)")
+        return [{**n, "thin": True} for n in lh_web()], "공개 목록 화면" + ("" if isinstance(e, NoKey) else " (API 오류로 대체)")
 
 
 # ================================================================ GH
@@ -612,7 +612,7 @@ def hug_doc(text, posted):
     t = re.sub(r"\s+", " ", text or "")
     no = re.search(r"(\d{1,2})\s*차\s*입주자\s*모집", t)
     d = {"no": no and no[1], "announce": None, "body": (text or "")[:15000]}
-    for m in re.finditer(r"(\d{1,2})\.\s*(\d{1,2})\.?\s*\(([월화수목금토일])\)\s*14:00", t):   # 발표 시각이 14:00인 줄
+    for m in re.finditer(r"(\d{1,2})\.\s*(\d{1,2})\.?\s*\(([월화수목금토일])\)(?:(?!\d\.\s*\d+\.?\s*\().){0,90}?14:00", t):   # 발표 시각이 14:00인 줄
         for y in (int(posted[:4]), int(posted[:4]) + 1):
             x = day(f"{y}-{m[1]}-{m[2]}")
             if x and x > posted and "월화수목금토일"[date.fromisoformat(x).weekday()] == m[3]:
@@ -645,7 +645,7 @@ def hug():
         doc = {}
         if pdf and dt[2:] in pdf:
             try:
-                doc = saved("HUG 공고문|" + pdf, dt, 24 * 30, lambda: hug_doc(attach.read(pdf.rsplit("/", 1)[-1], get(pdf, binary=True))[1], day(dt)))
+                doc = saved("HUG 공고문2|" + pdf, dt, 24 * 30, lambda: hug_doc(attach.read(pdf.rsplit("/", 1)[-1], get(pdf, binary=True))[1], day(dt)))
             except Exception as e:
                 print("HUG 공고문:", type(e).__name__, str(e)[:80])
         out.append(notice("HUG 안심전세포털", "주택도시보증공사(HUG)", f"HUG-{dt}", "HUG 든든전세주택 " + (f"제{doc['no']}차 " if doc.get("no") else "") + "입주자 모집", HUG + "s070102.jsp", typeRaw="든든전세주택", areaRaw="경기도",

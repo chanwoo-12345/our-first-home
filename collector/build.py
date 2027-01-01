@@ -122,6 +122,8 @@ def finish(n):
     if o["moveIn"] and o["posted"] and o["moveIn"] < o["posted"][:7]:
         o["moveIn"] = None  # 기존 단지의 최초 입주월이라 지금 공고의 입주 예정이 아닙니다.
     o["checks"], o["conflict"] = list(dict.fromkeys(n.get("checks", []))), list(dict.fromkeys(n.get("conflict", [])))
+    if n.get("thin"):
+        o["thin"] = True
     o["repPrice"] = bool(money) and (n["src"] == "마이홈포털" or all(u.get("from") for u in money))
     o["listFile"] = any(re.search(r"목록|내역", a["name"]) for a in o["attachments"])
     return o
@@ -180,6 +182,10 @@ def guard(old, new, at):
     return back
 
 
+VALUES = ("supply", "recruit", "area", "deposit", "rent", "price")
+detail = lambda us: sum(1 for u in us or [] for k in VALUES if u.get(k))
+
+
 def combine(old, fresh, ok_sources, at):
     """이전 기록과 비교해 처음 본 시각·변경 이력을 남기고, 실패한 기관의 공고는 지우지 않습니다."""
     prev, out, first_run, moved = {n["id"]: n for n in old}, [], not old, {}
@@ -214,6 +220,10 @@ def combine(old, fresh, ok_sources, at):
                     continue
                 if n.get(k) in (None, "", [], {}) and p.get(k) not in (None, "", [], {}):
                     n[k] = p[k]
+        # API가 멈춰 덜 자세한 화면을 읽은 회차에는, 같은 공고라면 전에 공식 API에서 확인한 집별 호수·면적·금액을 지킵니다.
+        if n.pop("thin", False) and p and not n["cancelled"] and (p.get("end") or "x")[:10] == (n.get("end") or "y")[:10] and base_title(p["title"]) == base_title(n["title"]) and detail(p.get("units")) > detail(n["units"]):
+            for k in ("units", "unitRows", "unitCount", "recruit", "deposit", "rent", "price"):
+                n[k] = p.get(k) if p.get(k) is not None else n.get(k)
         if p and not n["cancelled"] and (p.get("end") or "x")[:10] == (n.get("end") or "y")[:10]:
             # 마감일이 그대로면, 이번 화면에 비어 있는 값은 전에 공식 자료에서 확인한 값을 유지합니다.
             if len(p["end"]) > len(n["end"]):
