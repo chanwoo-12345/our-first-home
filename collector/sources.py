@@ -1,6 +1,6 @@
 """기관별 수집기. 각 함수는 공고 목록을 돌려주고, 실패하면 예외를 냅니다(실패를 0건으로 숨기지 않기 위해)."""
 import html, os, re, urllib.parse
-from datetime import timedelta
+from datetime import date, timedelta
 from . import attach
 from .common import each, Blocked, clean, day, get, get_json, iso_now, now, number, page as saved, period, tables, won
 from .rules import is_housing, place_tier
@@ -575,8 +575,87 @@ def hscity():
     return out, "최근 3쪽에서 주택 관련 글만"
 
 
+# ================================================================ HUG 든든전세 (집을 한 채씩 공개)
+HUG = "https://www.khug.or.kr/jeonse/web/s07/"
+HUG_LIST = HUG + "s070102.jsp?BJAMT=ALL&sbGugun=ALL&view_Count=Y&BJAREA=ALL&BJORDER=ALL&CMB_SIDO=07&cur_page="   # 07 = 경기도
+
+
+def hug_parse(page):
+    """(전체 채수, 공고문 주소, 집 목록). 안내 문구도 표도 없으면 화면이 바뀐 것이라 실패로 봅니다."""
+    m = re.search(r"총\s*([\d,]+)\s*건", clean(page))
+    if not m:
+        raise RuntimeError("목록 화면 구조가 달라져 집을 읽지 못함")
+    pdf = re.search(r"https://www\.khug\.or\.kr/[^\"'\s]+jeonse_notice_\d+\.pdf", page)
+    rows = []
+    for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
+        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)</td>", tr, re.S | re.I)]
+        a = re.search(r"s070103\.jsp\?dt=(\d{8})(?:&amp;|&)no=(\d+)", tr)
+        if len(c) < 11 or not a:
+            continue
+        rows.append({"dt": a[1], "no": a[2], "period": c[2], "addr": c[5], "kind": c[6], "area": number(c[8]), "deposit": won(c[9], 1), "applied": int(c[10].replace(",", "")) if re.fullmatch(r"[\d,]+", c[10]) else None})
+    return int(m[1].replace(",", "")), pdf and pdf[0], rows
+
+
+def hug_unit(r):
+    """'경기도 화성시 병점동 1-2외 1필지 ○○빌 제2층 제201호' → 번지까지의 주소, 건물 이름, 동·층·호."""
+    m = re.match(r"(.*?(?:동|리|가|로|길)\s+(?:산\s*)?\d+(?:-\d+)?)(?:\s*외\s*\d+\s*필지)?(?:\s+(.*))?$", r["addr"])
+    addr, rest = (m[1], m[2] or "") if m else (r["addr"], "")
+    h = re.search(r"(?:\S+동\s+)?(?:제?\S+층\s+)?제?\S+호$", rest)
+    u = {"address": addr, "complex": (rest[:h.start()] if h else rest).strip(), "unitNo": h[0].replace("제", "") if h else r["no"], "type": r["kind"], "area": r["area"], "deposit": r["deposit"], "applied": r["applied"],
+         "url": f"{HUG}s070103.jsp?dt={r['dt']}&no={r['no']}"}
+    return {k: v for k, v in u.items() if v not in (None, "")}
+
+
+def hug_doc(text, posted):
+    """공고문에서 회차·당첨 발표일·본문. 날짜는 요일까지 맞을 때만 씁니다. 문구를 찾지 못하면 비워 둡니다."""
+    t = re.sub(r"\s+", " ", text or "")
+    no = re.search(r"(\d{1,2})\s*차\s*입주자\s*모집", t)
+    d = {"no": no and no[1], "announce": None, "body": (text or "")[:15000]}
+    for m in re.finditer(r"(\d{1,2})\.\s*(\d{1,2})\.?\s*\(([월화수목금토일])\)\s*14:00", t):   # 발표 시각이 14:00인 줄
+        for y in (int(posted[:4]), int(posted[:4]) + 1):
+            x = day(f"{y}-{m[1]}-{m[2]}")
+            if x and x > posted and "월화수목금토일"[date.fromisoformat(x).weekday()] == m[3]:
+                d["announce"] = x
+                return d
+    return d
+
+
+def hug():
+    total, pdf, rows = hug_parse(get(HUG_LIST + "1"))
+    if not total:
+        return [], "지금 모집 중인 경기도 집 없음", False
+    if not rows:
+        raise RuntimeError("목록 화면 구조가 달라져 집을 읽지 못함")
+
+    def rest():
+        out = []
+        for p in range(2, -(-total // len(rows)) + 1):
+            out += hug_parse(get(HUG_LIST + str(p)))[2]
+        return out
+
+    rows += saved("HUG 목록", f"{rows[0]['dt']}|{total}", 3, rest) if total > len(rows) else []
+    homes = list({r["no"]: r for r in rows}.values())
+    if len(homes) < total:   # 일부만 읽었으면 전체인 것처럼 보이지 않게 실패로 처리하고 지난 자료를 유지합니다.
+        raise RuntimeError(f"{total}채 중 {len(homes)}채만 읽음")
+    out = []
+    for dt in sorted({r["dt"] for r in homes}):
+        mine = [r for r in homes if r["dt"] == dt]
+        start, end = period(mine[0]["period"])
+        doc = {}
+        if pdf and dt[2:] in pdf:
+            try:
+                doc = saved("HUG 공고문|" + pdf, dt, 24 * 30, lambda: hug_doc(attach.read(pdf.rsplit("/", 1)[-1], get(pdf, binary=True))[1], day(dt)))
+            except Exception as e:
+                print("HUG 공고문:", type(e).__name__, str(e)[:80])
+        out.append(notice("HUG 안심전세포털", "주택도시보증공사(HUG)", f"HUG-{dt}", "HUG 든든전세주택 " + (f"제{doc['no']}차 " if doc.get("no") else "") + "입주자 모집", HUG + "s070102.jsp", typeRaw="든든전세주택", areaRaw="경기도",
+                          posted=day(dt), announce=doc.get("announce"), body=doc.get("body", ""), start=start, end=end, units=[hug_unit(r) for r in mine], contact="1566-9009",
+                          attachments=[{"name": "입주자 모집공고문.pdf", "url": pdf}] if pdf else []))
+    return out, f"경기도 {total}채", False
+
+
 SOURCES = [
     ("lh", "LH 청약플러스", "https://apply.lh.or.kr", lh), ("gh", "GH 주택청약센터", GHA, gh), 
     ("myhome", "마이홈포털", "https://www.myhome.go.kr", myhome), ("applyhome", "청약홈", "https://www.applyhome.co.kr", applyhome),
     ("ggportal", "경기주거복지포털", GGP, ggportal), ("hscity", "화성시 시정알림", HS + "BD_selectBbsList.do?q_bbsCode=1019", hscity),
+    ("hug", "HUG 안심전세포털", HUG + "s070102.jsp", hug),
 ]

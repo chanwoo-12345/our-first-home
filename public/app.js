@@ -34,7 +34,7 @@
 
   /* ---------- 표시 도구 ---------- */
   const WD = "일월화수목금토";
-  const date = (d, t) => { if (!d) return ""; const x = d.slice(0, 10), w = WD[new Date(x + "T00:00:00Z").getUTCDay()]; return `${+x.slice(5, 7)}월 ${+x.slice(8, 10)}일(${w})${t && d.length > 10 ? " " + d.slice(11, 16) : ""}`; };
+  const date = (d, t) => { if (!d) return ""; const x = d.slice(0, 10), w = WD[new Date(x + "T00:00:00Z").getUTCDay()]; return `${+x.slice(5, 7)}월\u00a0${+x.slice(8, 10)}일\u2060(${w})${t && d.length > 10 ? "\u00a0" + d.slice(11, 16) : ""}`; };
   const full = d => d ? (d.slice(0, 4) === K.kday(now()).slice(0, 4) ? "" : d.slice(0, 4) + "년 ") + date(d, true) : "";
   const ym = s => s ? `${s.slice(0, 4)}년 ${+s.slice(5, 7)}월` : "";
   const stamp = s => s ? date(K.kday(new Date(s))) + " " + new Date(new Date(s).getTime() + 324e5).toISOString().slice(11, 16) : "기록 없음";
@@ -127,7 +127,7 @@
   }
 
   /* ---------- 홈: 아이콘 메뉴 + 넘기는 배너 + 바로가기. 긴 내용은 각 페이지로 ---------- */
-  const leftAll = n => V(n) === "left" || V(n) === "extra", isLeft = n => leftAll(n) && !side(n), isNew = n => !!K.fresh(n, now());
+  const leftAll = n => /^(left|extra|pick)$/.test(V(n)), isLeft = n => leftAll(n) && !side(n), isNew = n => !!K.fresh(n, now());
   const TG = { newly: ["신혼부부 주택", ["newlywed_buy", "newlywed_jeonse", "hope"]], sale: ["분양 주택", ["public_sale", "private_sale", "officetel"]] };
   const typeHit = (n, t) => TG[t] ? TG[t][1].includes(n.type) : n.type === t;
   const P = { // 32칸 그림: l 선, a 강조색, b 바탕색
@@ -196,13 +196,13 @@
     all().filter(n => V(n) === "left" && !K.live(S(n).key) && !n.cancelled && /^(dongtan|near)$/.test(n.tier) && (n.end || "") >= since).sort((a, b) => b.end.localeCompare(a.end)).forEach(n => { const k = name(n); g.has(k) ? g.get(k).ns.push(n) : g.set(k, { k, n, ns: [n] }); });
     return [...g.values()].sort((a, b) => TIERS.indexOf(a.n.tier) - TIERS.indexOf(b.n.tier) || b.n.end.localeCompare(a.n.end));
   }
-  const prow = ({ k, n, ns }) => { const r = (n.title.match(/\((\d+)(?:회)?차\)/) || [])[1], tel = (String(n.contact).match(/\d{2,4}-?\d{3,4}-?\d{4}|\d{4}-?\d{4}/) || [""])[0]; return `<div class="past"><div><a href="#/n/${encodeURIComponent(n.id)}">${esc(k)}</a><small>${esc(place(n))} · ${isSale(n) ? "분양(사는 집)" : "임대"} · ${date(n.end)} 마감${r ? ` · ${r}차 모집이었어요` : ns.length > 1 ? ` · 최근 ${ns.length}번 나왔어요` : ""}</small></div>${tel ? `<a class="btn ghost" href="tel:${tel.replace(/-/g, "")}" aria-label="${esc(k)}에 전화하기">전화</a>` : ""}</div>`; };
+  const prow = ({ k, n, ns }) => { const r = (n.title.match(/\((\d+)(?:회)?차\)/) || [])[1], tel = (String(n.contact).match(/\d{2,4}-?\d{3,4}-?\d{4}|\d{4}-?\d{4}/) || [""])[0]; return `<div class="past"><div><a href="#/n/${encodeURIComponent(n.id)}">${esc(k)}</a><small>${esc(place(n))} · ${isSale(n) ? "분양(사는 집)" : "임대"} · ${date(n.end)}\u00a0마감${r ? ` · ${r}차 모집이었어요` : ns.length > 1 ? ` · 최근 ${ns.length}번 나왔어요` : ""}</small></div>${tel ? `<a class="btn ghost" href="tel:${tel.replace(/-/g, "")}" aria-label="${esc(k)}에 전화하기">전화</a>` : ""}</div>`; };
   function pastBox() {
     const p = past(); if (!p.length) return "";
-    return `<p class="sub">동탄·병점·화성·오산에서 6개월 안에 모집했고 <b>지금은 마감</b>됐어요. 계약이 안 된 집이 또 나오기도 해요.</p><div class="card">${p.map(prow).join("")}</div>`;
+    return `<p class="sub">LH 동탄 행복주택은 2026년 8월과 11월에 자격을 낮춰 다시 모집했어요. 또 나오면 모집 중에 떠요.</p><p class="sub mt8">아래는 동탄·병점·화성·오산에서 6개월 안에 모집했고 <b>지금은 마감</b>됐어요. 계약이 안 된 집이 또 나오기도 해요.</p><div class="card">${p.map(prow).join("")}</div>`;
   }
   const why = n => (n.vacancy.words || []).slice(0, 3).join(", ");
-  const vrow = n => { const s = S(n), go = s.key === "soon"; return `<a class="row ${go ? "start" : "end"}" href="#/n/${encodeURIComponent(n.id)}"><div class="left"><small>${go ? "시작" : n.end ? "마감" : "접수"}</small><strong>${go ? later(s.d) : n.end ? remain(s.d) : "미확인"}</strong></div><div><p class="clamp">${esc(n.title)}</p><small>${esc(place(n))} · ${isSale(n) ? "분양(사는 집)" : "임대"}${side(n) ? ` · <b class="who">${esc(side(n))}</b>` : why(n) ? ` · “${esc(why(n))}”` : ""}</small></div></a>`; };
+  const vrow = n => { const s = S(n), go = s.key === "soon"; return `<a class="row ${go ? "start" : "end"}" href="#/n/${encodeURIComponent(n.id)}"><div class="left"><small>${go ? "시작" : n.end ? "마감" : "접수"}</small><strong>${go ? later(s.d) : n.end ? remain(s.d) : "미확인"}</strong></div><div><p class="clamp">${esc(n.title)}</p><small>${esc(place(n))} · ${isSale(n) ? "분양(사는 집)" : "임대"}${side(n) ? ` · <b class="who">${esc(side(n))}</b>` : V(n) === "pick" ? ` · 집 ${n.unitCount || ""}채 중 골라 신청` : why(n) ? ` · “${esc(why(n))}”` : ""}</small></div></a>`; };
   const typeCard = t => { const i = C.types[t], n = lives().filter(x => x.type === t).length; return `<button data-act="type" data-v="${t}"><b>${i.n}</b><small>${i.s}</small>${i.ext ? "<i>사이트로 가기</i>" : `<i class="${n ? "" : "z"}">${n ? n + "건" : "지금은 없음"}</i>`}</button>`; };
   function recs() {
     const sc = {};
@@ -308,7 +308,7 @@
   const ask = q => { if (!found.has(q)) { if (asked++ >= 150) return Promise.resolve(null); found.set(q, kit.find(q)); } return found.get(q); };
   const tidy = a => a.replace(/\([^)]*\)/g, " ").replace(/,.*$/, "").replace(/번지.*$|\s일원.*$/, "").replace(/\s+/g, " ").trim();
   async function locate(n) {
-    const out = [], homes = new Map(); n.units.forEach(u => { if (u.address && /\d/.test(tidy(u.address)) && !/블록|BL/i.test(tidy(u.address))) homes.set(tidy(u.address), (homes.get(tidy(u.address)) || 0) + (u.supply || 0)); });
+    const out = [], homes = new Map(); n.units.forEach(u => { if (u.address && /\d/.test(tidy(u.address)) && !/블록|BL/i.test(tidy(u.address))) homes.set(tidy(u.address), (homes.get(tidy(u.address)) || 0) + (u.supply || (u.unitNo ? 1 : 0))); });
     for (const s of n.spots || []) {
       const city = (s.label.match(/^([가-힣]+?)[시군](\s|$)/) || [0, /동탄|병점/.test(s.label) ? "화성" : s.label])[1], key = s.level === "dong" ? s.label.split(" ").pop() : city, got = [];
       for (const [a, c] of [...homes].filter(x => x[0].includes(key) && x[0].includes(city)).slice(0, 8)) { const p = await ask(a); if (p && p.exact && p.name.includes(city)) got.push(Object.assign({}, s, { lat: p.lat, lng: p.lng, level: "addr", homes: c })); }
@@ -407,11 +407,13 @@
   const unitRows = us => { const g = new Map(); us.forEach(u => { const k = uname(u); g.has(k) ? g.get(k).push(u) : g.set(k, [u]); }); return [...g].map(([k, a]) => `<div class="unit"><p>${esc(k)}</p>${a.map(unitRow).join("")}</div>`).join(""); };
   const utype = t => t.replace(/^(\d+\.\d*?[1-9])0*([A-Z])$/, "$1$2");
   function unitRow(u) {
-    const bits = [u.unitNo && esc(u.unitNo), u.type && !/^\d+(\.\d+)?$/.test(u.type) && esc(utype(u.type)), u.area && `전용 <b>${u.area}㎡</b>`, u.floor && esc(u.floor), u.supply && `공급 <b>${u.supply}호</b>`, u.recruit && `예비 <b>${u.recruit}명</b>`, u.deposit && `보증금 <b>${K.won(u.deposit)}</b>`, u.rent && `월 <b>${K.won(u.rent)}</b>`, u.price && `분양가 <b>${K.won(u.price)}</b>`].filter(Boolean);
-    return `<ul>${bits.map(b => `<li>${b}</li>`).join("")}${u.from ? `<li>출처 ${esc(u.from)}</li>` : ""}</ul>`;
+    const bits = [u.unitNo && esc(u.unitNo), u.type && !/^\d+(\.\d+)?$/.test(u.type) && esc(utype(u.type)), u.area && `전용 <b>${u.area}㎡</b>`, u.floor && esc(u.floor), u.supply && `공급 <b>${u.supply}호</b>`, u.recruit && `예비 <b>${u.recruit}명</b>`, u.deposit && `보증금 <b>${K.won(u.deposit)}</b>`, u.rent && `월 <b>${K.won(u.rent)}</b>`, u.price && `분양가 <b>${K.won(u.price)}</b>`, u.applied != null && `지금까지 신청 <b>${u.applied}명</b>`].filter(Boolean);
+    return `<ul>${bits.map(b => `<li>${b}</li>`).join("")}${u.from ? `<li>출처 ${esc(u.from)}</li>` : ""}${u.url ? `<li><a href="${safe(u.url)}" target="_blank" rel="noopener" aria-label="${esc(uname(u))} 공식 화면">이 집 자세히</a></li>` : ""}</ul>`;
   }
+  const fname = s => esc(s).replace(/(\.[a-z]{3,4})$/i, '<wbr><span class="nw">$1</span>');
   const KN = {
     left: ["남은 집을 공급하는 공고예요", "지금 비어 있는지, 바로 들어갈 수 있는지는 공고문에서 확인해야 해요."],
+    pick: ["주소가 정해진 집을 골라 신청해요", "나이·소득·자산을 따지지 않고 무주택 세대면 신청할 수 있어요. 한 세대에 한 채만 신청할 수 있고, 두 채 이상 넣으면 모두 무효예요. 당첨된 뒤에 집을 보고 계약하므로 바로 입주하는 집은 아니에요."],
     extra: ["추가·수시 모집 공고예요", "남은 물량일 수 있지만 빈집이라고 확인된 것은 아니에요."],
     wait: ["순번을 받는 예비입주자 모집이에요", "당첨돼도 바로 입주하는 것이 아니라, 집이 나오면 순번대로 계약해요."]
   };
@@ -444,7 +446,7 @@
       ${n.listFile && n.tier !== "dongtan" ? '<p class="sub mt">집별 주소는 첨부된 주택목록에 있어요. 동탄에 있는 집이 섞여 있는지는 원문에서 확인하세요.</p>' : ""}</div>`], ["can", "자격", `<div class="card"><h2>신청 자격</h2>${kvs([["소득 기준", esc(n.conditions.income)], ["자산 기준", esc(n.conditions.asset)], ["예비신혼부부", quoteP.length ? "공고에 관련 내용 있음" : ""], ["혼인 증빙", quoteM.length ? "공고에 관련 내용 있음" : ""], ["관리비", ""]])}
       ${n.quotes.map(q => `<p class="q">${esc(q)}</p>`).join("")}
       <p class="sub mt">혼인신고 시점과 서류 기한은 공고마다 달라요. 공고문에서 신청 자격과 제출 서류 부분을 확인하세요.</p></div>`], ["doc", "서류·기록", `<details><summary>준비 서류</summary><div class="in"><p class="sub">공고별 필수 서류는 공고문에 있어요. 아래는 자주 요구되는 서류예요.</p><ul class="mt8">${C.steps[1][1].map(x => `<li>· ${x.split("|")[1]}</li>`).join("")}</ul><a class="more" href="#/plan">체크리스트로 가기</a></div></details>
-    ${!n.attachments.length ? "" : `<details><summary>첨부파일 ${n.attachments.length}개</summary><div class="in">${n.attachments.map(a => `<p class="mt8">${a.url ? `<a href="${safe(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a>` : esc(a.name)}${a.read ? `<br><span class="sub">${esc(a.read)}</span>` : ""}</p>`).join("") || '<p class="sub">확인된 첨부파일이 없어요.</p>'}<p class="sub mt">파일은 공식 공고 화면에서 내려받을 수 있어요.</p></div></details>`}
+    ${!n.attachments.length ? "" : `<details><summary>첨부파일 ${n.attachments.length}개</summary><div class="in">${n.attachments.map(a => `<p class="mt8">${a.url ? `<a href="${safe(a.url)}" target="_blank" rel="noopener">${fname(a.name)}</a>` : fname(a.name)}${a.read ? `<br><span class="sub">${esc(a.read)}</span>` : ""}</p>`).join("") || '<p class="sub">확인된 첨부파일이 없어요.</p>'}<p class="sub mt">파일은 공식 공고 화면에서 내려받을 수 있어요.</p></div></details>`}
     <details><summary>변경 이력과 출처</summary><div class="in">${n.changes.slice().reverse().map(c => `<p class="mt8"><b>${esc(c.label)}</b> ${chg(c.field, c.from)} → ${chg(c.field, c.to)}<br><span class="sub">${stamp(c.at)} 감지</span></p>`).join("") || '<p class="sub">기록된 변경이 없어요.</p>'}
       <p class="mt">${n.sources.map(x => `<a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(" · ")}</p><p class="sub">${(n.checks || []).length && !(n.conflict || []).length ? `${esc(n.checks.join(", "))}와 날짜를 대조해 일치했어요.<br>` : ""}마지막 확인 ${stamp(n.checked)}${n.contact ? ` · 문의 ${esc(n.contact)}` : ""}</p></div></details>`]])}</div>`;
   }
@@ -560,8 +562,8 @@
       <section><div class="card state ${h.k}"><div><h2><span class="dot"></span>${esc(h.t)}</h2><p class="sub">${esc(h.d)}</p></div><button class="btn ghost" data-act="refresh">새로고침</button></div>
       <details class="mt8"><summary>기관별 조회 결과</summary><div class="in">${src.map(s => { const x = s.at ? SN[s.state] : ["조회 전", "mid"]; return `<div class="src"><b>${esc(s.name)}</b><b class="${x[1]}">${x[0]}${s.count != null && s.state !== "fail" ? ` ${s.count}건` : ""}</b><small>${s.at ? stamp(s.at) : "-"} · ${esc(s.note || "이상 없음")}</small></div>`; }).join("") || "기록이 없어요."}</div></details>
       <details><summary>최근 조회 기록</summary><div class="in">${hist.map(x => `<div class="src"><b>${stamp(x.at)}</b><b class="${SN[x.state][1]}">${x.ok}/${x.all}곳</b><small>처음 본 공고 ${x.new}건${x.failed.length ? " · 실패: " + esc(x.failed.join(", ")) : ""}</small></div>`).join("") || '<p class="sub">자동 수집이 시작되면 시간별 기록이 쌓여요.</p>'}</div></details>
-      <details><summary>새로고침은 무엇을 하나요?</summary><div class="in"><p>서버가 기관을 조회해 저장한 결과 중 가장 최근 것을 불러와요. 화면을 열어 두면 2분마다 새 결과가 있는지 확인해요. GH·경기포털·화성시는 한 시간에 한 번만 조회해요. 누를 때마다 기관에 직접 접속하지는 않아요.</p></div></details>
-      <details><summary>자료 출처와 이용 기준</summary><div class="in"><p>LH, GH, 마이홈, 청약홈, 경기도, 화성시가 공개한 공고를 출처와 함께 보여줘요. 기관이 자동 접근을 막은 페이지와 파일은 가져오지 않아요.</p><p class="mt8">지도는 카카오맵이에요(안 열릴 때만 OpenStreetMap). 지도를 열면 그쪽 서버에 접속 기록(IP 주소와 보고 있는 지역)이 남을 수 있어요. 공고에 적힌 집 주소로 위치를 찾지만, 내 조건·내 장소·관심 공고는 보내지 않아요.</p><p class="mt8">이 앱은 공공기관이나 부동산 중개업소와 관계가 없고, 신청이나 계약을 대신하지 않아요.</p></div></details></section>
+      <details><summary>새로고침은 무엇을 하나요?</summary><div class="in"><p>서버가 기관을 조회해 저장한 결과 중 가장 최근 것을 불러와요. 화면을 열어 두면 2분마다 새 결과가 있는지 확인해요. GH·경기포털·화성시·HUG는 한 시간에 한 번만 조회해요. 누를 때마다 기관에 직접 접속하지는 않아요.</p></div></details>
+      <details><summary>자료 출처와 이용 기준</summary><div class="in"><p>LH, GH, 마이홈, 청약홈, 경기도, 화성시, HUG가 공개한 공고를 출처와 함께 보여줘요. 기관이 자동 접근을 막은 페이지와 파일은 가져오지 않아요.</p><p class="mt8">지도는 카카오맵이에요(안 열릴 때만 OpenStreetMap). 지도를 열면 그쪽 서버에 접속 기록(IP 주소와 보고 있는 지역)이 남을 수 있어요. 공고에 적힌 집 주소로 위치를 찾지만, 내 조건·내 장소·관심 공고는 보내지 않아요.</p><p class="mt8">이 앱은 공공기관이나 부동산 중개업소와 관계가 없고, 신청이나 계약을 대신하지 않아요.</p></div></details></section>
       <section><h2>내 정보</h2><p class="sub">예산, 날짜, 관심 공고, 체크리스트는 서버로 보내지 않고 이 브라우저에만 저장해요. 브라우저 기록을 지우면 함께 사라져요.</p><details class="mt"><summary>홈 화면에 추가하기</summary><div class="in"><p>아이폰: Safari 공유 버튼 → 홈 화면에 추가</p><p class="mt8">갤럭시: Chrome 또는 삼성 인터넷 메뉴 → 홈 화면에 추가</p></div></details>${window.top === window ? '<button class="btn ghost full mt" data-act="share">링크 공유하기</button>' : ""}<button class="btn ghost full mt8" data-act="wipe">저장한 내 정보 모두 지우기</button></section>`;
   }
 
@@ -592,7 +594,7 @@
     if (stay && last === h && /^(cost|list|price)$/.test(r) && document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName)) return;
     $("#topday").innerHTML = me.move ? `입주 <b>${D(K.dday(me.move, now()))}</b>` : "내 조건";
     if (last !== h && r === "n" && !back) view.tab.d = "when";
-    $("#main").innerHTML = ({ list, fav, cost, plan, sites, vac: vacPage, call: callPage, soon: soonPage, map: mapPage, price, types: typesPage, n: () => detail(id) }[r] || home)();
+    $("#main").innerHTML = (({ list, fav, cost, plan, sites, vac: vacPage, call: callPage, soon: soonPage, map: mapPage, price, types: typesPage, n: () => detail(id) }[r] || home)()).replace(/ · /g, "\u00a0· ");
     $("#tabs").innerHTML = TAB.map(([p, t, i]) => `<a href="#/${p}"${(p === r || p === "" && /^(list|n|vac|call|soon|types|map|price)$/.test(r)) ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg>${t}</a>`).join("");
     if (last !== h) { window.scrollTo(0, pos[h] && back ? pos[h] : 0); if (last !== null) $("#main").focus({ preventScroll: true }); }
     back = false; last = h;

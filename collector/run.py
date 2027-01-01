@@ -15,7 +15,7 @@ def safe(e):
     return re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:120] or type(e).__name__
 
 
-SCREENS = {"gh", "ggportal", "hscity"}   # API가 없어 공개 화면을 읽는 기관: 서버에 부담을 주지 않도록 한 시간에 한 번만
+SCREENS = {"gh", "ggportal", "hscity", "hug"}   # API가 없어 공개 화면을 읽는 기관: 서버에 부담을 주지 않도록 한 시간에 한 번만
 
 
 def hourly(sid, fn, r):

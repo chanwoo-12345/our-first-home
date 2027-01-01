@@ -292,6 +292,32 @@ class Trades(unittest.TestCase):
             trades.parse("<OpenAPI_ServiceResponse><cmmMsgHeader><returnReasonCode>30</returnReasonCode><returnAuthMsg>SERVICE KEY IS NOT REGISTERED</returnAuthMsg></cmmMsgHeader></OpenAPI_ServiceResponse>")
 
 
+class Hug(unittest.TestCase):
+    def rows(self, n, total, dt="20261230"):
+        tr = "".join(f'<tr><td>{i}</td><td>{dt}</td><td>2026.12.30. 10:00 ~ 2027.01.08. 17:00</td><td>경기도</td><td>경기 화성시 병점구</td><td class="l"><a href="s070103.jsp?dt={dt}&amp;no={i}">경기도 화성시 병점구 병점동 {i}-2외 1필지 행복빌 101동 제2층 제20{i}호</a></td><td>다세대주택</td><td>경매등매입형</td><td>45.03</td><td>86,400,000</td><td>2</td></tr>' for i in n)
+        return f'<a href="https://www.khug.or.kr/hug/homepage_file_upload/jeonse_notice_261230.pdf">공고문</a><p>총 <strong>{total}</strong>건</p><table>{tr}</table>'
+
+    def ask(self, pages):
+        common.MEMO.clear()
+        with mock.patch.object(S, "get", lambda u, **k: pages[u.rsplit("=", 1)[-1]] if "cur_page" in u else b"x"), \
+                mock.patch.object(S.attach, "read", lambda n, b: ([], "HUG 든든전세주택 13차 입주자 모집 공고 서류제출대상자 1.11(월) 17:00 당첨자 발표 3.24(수) 14:00 (예정)")):
+            return S.hug()
+
+    def test_homes(self):
+        got, _, _ = self.ask({"1": self.rows([1, 2], 3), "2": self.rows([3], 3)})
+        n = build.finish(build.merge(got)[0])
+        self.assertEqual((n["title"], n["announce"], n["start"], n["end"]), ("HUG 든든전세주택 제13차 입주자 모집", "2027-03-24", "2026-12-30T10:00", "2027-01-08T17:00"))
+        self.assertEqual((n["vacancy"]["kind"], n["type"], n["tier"], n["unitCount"], n["deposit"]), ("pick", "dundun", "near", 3, [86400000, 86400000]))
+        u = n["units"][0]
+        self.assertEqual((u["address"], u["complex"], u["unitNo"], u["applied"]), ("경기도 화성시 병점구 병점동 1-2", "행복빌", "101동 2층 201호", 2))
+
+    def test_partial_or_changed_screen_is_failure(self):
+        for p in ({"1": self.rows([1, 2], 3), "2": self.rows([2], 3)}, {"1": "<html>점검 중</html>"}, {"1": self.rows([], 3)}):
+            with self.assertRaises(RuntimeError):
+                self.ask(p)
+        self.assertEqual(self.ask({"1": self.rows([], 0)})[0], [])
+
+
 class Chaos(unittest.TestCase):
     """실제 공고로 기관 서버의 온갖 고장을 흉내 냅니다. 접수 중인 공고는 사라지거나 내용이 비면 안 됩니다."""
 

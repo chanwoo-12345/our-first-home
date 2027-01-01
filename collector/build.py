@@ -7,8 +7,8 @@ from .common import iso_now, now
 from .rules import TIERS, base_title, block_sign, house_type, is_cancelled, is_correction, place_tier, region, vacancy
 from .units import span
 
-RANK = ["LH 청약플러스", "GH 주택청약센터", "청약홈", "마이홈포털", "GH 공사 게시판", "화성시 시정알림", "경기주거복지포털"]
-COMPLETE = {"LH 청약플러스", "GH 주택청약센터", "마이홈포털", "청약홈"}  # 진행 중 공고를 빠짐없이 주는 출처
+RANK = ["HUG 안심전세포털", "LH 청약플러스", "GH 주택청약센터", "청약홈", "마이홈포털", "GH 공사 게시판", "화성시 시정알림", "경기주거복지포털"]
+COMPLETE = {"HUG 안심전세포털", "LH 청약플러스", "GH 주택청약센터", "마이홈포털", "청약홈"}  # 진행 중 공고를 빠짐없이 주는 출처
 WATCH = {"title": "공고명", "start": "접수 시작", "end": "접수 마감", "deposit": "보증금", "rent": "월 임대료", "price": "분양가", "announce": "당첨 발표", "cancelled": "취소 여부", "unitCount": "공급 수"}
 
 
@@ -68,7 +68,7 @@ def merge(ns):
     return out
 
 
-OFFICIAL = re.compile(r"(^|\.)(lh\.or\.kr|gh\.or\.kr|myhome\.go\.kr|applyhome\.co\.kr|go\.kr|gmuc\.co\.kr|auc\.or\.kr)$")
+OFFICIAL = re.compile(r"(^|\.)(lh\.or\.kr|gh\.or\.kr|myhome\.go\.kr|applyhome\.co\.kr|go\.kr|gmuc\.co\.kr|auc\.or\.kr|khug\.or\.kr)$")
 
 
 def official(n):
@@ -108,6 +108,8 @@ def finish(n):
     if odd:
         n["warn"] = n["warn"] + ["원문의 금액 단위가 이상해 표시하지 않음"]
     v = vacancy(n["title"], n["typeRaw"], n["body"])
+    if n["src"] == "HUG 안심전세포털":   # 주소가 정해진 집을 한 채씩 골라 신청하는 공고
+        v["kind"] = "pick"
     supply = [u.get("supply") for u in near if u.get("supply") and not u.get("from")]
     o = {k: n[k] for k in ("id", "org", "title", "url", "typeRaw", "posted", "start", "end", "officialStatus", "moveIn", "announce", "contractStart", "contractEnd", "docStart", "docEnd", "contact", "prevId")}
     o.update(type=kind_of(n), tier=t, basis=basis, basisText=(text or "")[:90], vacancy=v, units=keep[:120], unitRows=len(units),
