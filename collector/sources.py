@@ -2,7 +2,7 @@
 import html, os, re, urllib.parse
 from datetime import timedelta
 from . import attach
-from .common import each, Blocked, clean, day, get, get_json, iso_now, now, number, period, tables, won
+from .common import each, Blocked, clean, day, get, get_json, iso_now, now, number, page as saved, period, tables, won
 from .rules import is_housing, place_tier
 from .units import rows_to_units, table_units
 
@@ -316,7 +316,7 @@ def gh():
                 n = notice("GH 주택청약센터", "GH", "GH-" + a["pbancNo"], r["title"], path, typeRaw=r["type"], areaRaw=f"경기 {r['area']}", posted=r["posted"],
                            end=r["end"], officialStatus=r["status"], contact="GH 1588-0466", places=[] if r["area"] in ("경기도", "") else [f"경기 {r['area']}"])
                 try:
-                    gh_parse_detail(n, get(f"{GHA}/sb/sr/{no}/selectPbancDetailView.do", {**a, "previewYn": a["previewYn"] or "N", "pageIndex": 1}, referer=path))
+                    gh_parse_detail(n, saved(n["id"], f"{r['title']}|{r['end']}|{r['status']}", 3, lambda: get(f"{GHA}/sb/sr/{no}/selectPbancDetailView.do", {**a, "previewYn": a["previewYn"] or "N", "pageIndex": 1}, referer=path)))
                 except Exception:
                     n["warn"].append("상세 화면을 읽지 못함")
                 out.append(n)

@@ -185,6 +185,17 @@ def get_json(url, params, sig=None, hours=6, timeout=20, **kw):
     return data
 
 
+def page(name, sig, hours, fetch):
+    """공고 상세 화면도 제목·마감일·상태가 그대로면 hours 동안 다시 읽지 않습니다."""
+    m = MEMO.get(name)
+    if m and m["sig"] == sig and m["at"] > (now() - timedelta(hours=hours)).isoformat():
+        m["used"] = now().isoformat()
+        return m["data"]
+    data = fetch()
+    MEMO[name] = {"sig": sig, "at": now().isoformat(), "used": now().isoformat(), "data": data}
+    return data
+
+
 def each(fn, items, n=4):
     """같은 기관에 동시에 최대 n건만 묻습니다."""
     with ThreadPoolExecutor(n) as ex:
