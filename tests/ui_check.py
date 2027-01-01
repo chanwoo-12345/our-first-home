@@ -13,7 +13,7 @@ srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, dir
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 U = f"http://127.0.0.1:{srv.server_port}/"
 N = json.load(open(ROOT + "/data/notices.json", encoding="utf-8"))["notices"]
-ROUTES = ["", "price", "vac", "call", "soon", "types", "list", "fav", "cost", "plan", "sites"] + ["n/" + n["id"] for n in N[:60]]
+ROUTES = ["", "price", "vac", "call", "soon", "types", "list", "fav", "cost", "plan", "sites", "alarm"] + ["n/" + n["id"] for n in N[:60]]
 bad, ran = [], 0
 OVER = """() => { const W = document.documentElement.clientWidth, o = [];
  if (document.documentElement.scrollWidth > W) o.push('page ' + document.documentElement.scrollWidth);
@@ -53,7 +53,7 @@ with sync_playwright() as p:
         q = page(w, scale=z)
         q.evaluate("localStorage['ourfirsthome.v1']=JSON.stringify({asked:true,goals:['wed'],fav:{'LH-2015122300021245':{id:'LH-2015122300021245',title:'x'},'LH-2015122300021238':{id:'LH-2015122300021238',title:'y'}},cost:{cash:'5000',months:24,a:{name:'아주 긴 이름의 전세 아파트 단지',deposit:'23500',rent:'',loan:'18800',rate:'3.1',method:'annuity',term:'120',mgmt:'15',fee:'130'},b:{name:'월세',deposit:'3000',rent:'95',loan:'',rate:'',method:'bullet',term:'',mgmt:'15',fee:'60'}}})")
         q.reload()
-        for r in (ROUTES if w in (320, 360) and not z else ROUTES[:15]):
+        for r in (ROUTES if w in (320, 360) and not z else ROUTES[:16]):
             q.evaluate("h=>{location.hash='#/'+h}", r)
             q.wait_for_timeout(25)
             check(f"{w}px {z or 100}% /{r}", not (o := q.evaluate(OVER)), o)

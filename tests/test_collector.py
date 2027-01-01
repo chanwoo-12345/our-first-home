@@ -432,8 +432,8 @@ class Alarm(unittest.TestCase):
 class LhBoard(unittest.TestCase):
     TR = lambda self, i, kind, title, dept, day: f'<tr><td>{i}</td><td>LH</td><td>{kind}</td><td><a href="javascript:" data-id1="{i}" data-id2="02" class="slpaInfoBtn"><span>{title}</span></a></td><td>{dept}</td><td></td><td>{day}</td><td>3,272</td></tr>'
     OSAN = "경기남부권(오산) 공가 일반매각 선착순계약 잔여세대 및 분양유치금 안내(12.18.)"
-    BODY = ("<ul><li>유형 : 분양주택</li><li>조회수 : 3,272</li></ul> 내용 : ■ 잔여세대 안내 2025.4.29. 게시된 [경기남부권(수원·안양·오산) 공가세대 일반매각 공고] * 잔여세대(군포 당동 잔여세대 소진) - 오산세교 서희스타힐스 : 2호 ※ 개별 문의 ■ 문의 : LH 경기남부지역본부 분양전환상담센터(☎031-738-4534, 4535) "
-            '다운로드 : <a href="/lhapply/lhFile.do?fileid=70028301">(첨부1)대상세대.pdf</a> 목록 관련사이트 대표번호 1600-1004')
+    BODY = ("<ul><li>유형 : 분양주택</li><li>조회수 3,272</li></ul> 내용 ■ 잔여세대 안내 2025.4.29. 게시된 [경기남부권(수원·안양·오산) 공가세대 일반매각 공고] * 잔여세대(군포 당동 잔여세대 소진) - 오산세교 서희스타힐스 : 2호 ※ 개별 문의 ■ 문의 : LH 경기남부지역본부 분양전환상담센터(☎031-738-4534, 4535) "
+            '다운로드 <a href="/lhapply/lhFile.do?fileid=70028301">(첨부1)대상세대.pdf</a> 목록 관련사이트 대표번호 1600-1004')
 
     def board(self, *rows, body=None):
         common.MEMO.clear()
@@ -464,6 +464,13 @@ class LhBoard(unittest.TestCase):
         other = self.OSAN.replace("오산", "성남")
         got = self.board(self.TR(202, "분양주택", other, "경기남부지역본부", "2027.01.15"), self.TR(145, "분양주택", self.OSAN, "경기남부지역본부", "2026.12.18"))
         self.assertEqual([n["officialStatus"] for n in got], ["", ""])
+
+    def test_winner_guides_and_closed_posts_are_not_vacancies(self):
+        """2026년 12월에 실제로 올라온 글. 이미 뽑힌 사람의 계약 안내와 '마감' 안내를 공가로 올리면 안 됩니다."""
+        contract = "조회수 1,644 내용 고양지축 B-1블록 공공분양주택 잔여세대 계약체결 관련사항을 안내드리오니 □ 계약체결기간 : (전자계약) ‘26.12.22.(화) □ 관련문의 : 031-573-2228 다운로드 03_당첨자세대사전방문.pdf"
+        self.assertEqual(self.board(self.TR(1, "분양주택", "[안내] 고양지축 B-1블록 공공분양주택 잔여세대 계약체결 안내", "경기북부지역본부", "2026.12.09"), body=contract), [])
+        self.assertEqual(self.board(self.TR(2, "분양주택", "[선착순 동호지정 마감게시]양주회천 A24블록 공공분양주택 선착순 동호지정 마감", "경기북부지역본부", "2026.12.03")), [])
+        self.assertEqual(self.board(self.TR(3, "분양주택", "양주회천 A24블록 선착순 동호지정 안내", "경기북부지역본부", "2026.12.03"), body="조회수 1 내용 선착순 동호지정 계약을 2026.12.04. 16:00 마감함을 알려드리며 다운로드"), [])
 
     def test_period_only_when_labeled(self):
         got = self.board(self.TR(7, "행복주택", "화성동탄2 행복주택 추가모집 안내", "경기남부지역본부", "2026.12.30"), body="조회수 : 1 내용 : 서류접수기간 : 2027.02.01.(월) ~ 2027.02.03.(수) 청약 접수기간 : 2027.01.11.(월) 10:00 ~ 01.13.(수) 17:00 문의 관련사이트")

@@ -292,14 +292,15 @@ def lh():
 LHN = "https://apply.lh.or.kr/lhapply/apply/noti/an/"
 LEFT_POST = r"공가|빈집|잔여\s*(세대|물량|주택|호)|선착순|일반매각|동\s*[·ㆍ,]?\s*호\s*지정|미계약|미임대|추가\s*(입주자\s*|예비자\s*)?모집|자격\s*완화"
 NOT_POST = r"결과|발표|당첨|현황|상가|점포|업무시설|용지|토지|어린이집|개찰|입찰|서류|대지권|마감\s*여부|예비\s*(입주)?자\s*동호|입점|홍보물|관리동|주차장|희망상가|운영자|일정\s*(변경|안내)"
-ENDED = r"중단|종료|소진|완료|취소"
+ENDED = r"중단|종료|소진|완료|취소|마감"
+OPEN_POST = r"선착순|수의계약|일반매각|동\s*[·ㆍ,]?\s*호\s*지정|추가\s*(입주자\s*|예비자\s*)?모집|자격\s*완화"   # 지금 신청을 받는다는 말
 
 
 def series(title):
     """(뼈대, 지역 묶음). 같은 안내가 날짜만 바뀌어 다시 올라오는지, 끝났다는 글인지 견주기 위한 이름입니다."""
     spots = set(re.findall(r"[가-힣]{2,}", " ".join(re.findall(r"\(([^)]*)\)", title))))
     stem = re.sub(r"\([^)]*\)|\[[^\]]*\]", "", title)
-    return re.sub(r"분양유치금|선착순|계약|잔여\s*세대|공고|안내|재?게시|및|중단|종료|소진|완료|취소|공급|[^0-9A-Za-z가-힣]", "", stem), spots
+    return re.sub(r"분양유치금|선착순|계약|잔여\s*세대|공고|안내|재?게시|및|중단|종료|소진|완료|취소|마감|게시|공급|[^0-9A-Za-z가-힣]", "", stem), spots
 
 
 def same_series(a, b):
@@ -318,8 +319,10 @@ def lh_posts(page):
 def lh_post_detail(n, page):
     """글 본문에서 남은 집 수, 접수 기간, 전화번호를 적힌 그대로만 옮깁니다."""
     t = clean(page)
-    m = re.search(r"조회수\s*:.*?내용\s*:(.*?)(?:다운로드\s*:|관련사이트|$)", t)
+    m = re.search(r"조회수\s*:?\s*[\d,]+.{0,40}?내용\s*:?\s*(.*?)(?:다운로드|관련사이트|$)", t)
     if not m:
+        i = t.find("조회수")
+        print("본문 모양:", t[max(0, i - 80):i + 160], flush=True)
         raise RuntimeError("글 본문을 찾지 못함")
     n["body"] = body = m[1].strip()
     for name, num in re.findall(r"[-·•○ㅇ*]\s*([가-힣][가-힣A-Za-z0-9\- ]{2,28}?)\s*[:：]\s*(\d{1,3})\s*(?:호|세대)(?![가-힣])", body):
@@ -354,9 +357,20 @@ def lh_board():
             n["officialStatus"] = "접수마감"
         try:
             lh_post_detail(n, saved("LH공지:" + r["id"], r["title"], 3, lambda: get(url)))
-        except Exception:
+        except Exception as e:
+            print("LH 공지 본문을 읽지 못함:", r["id"], type(e).__name__, flush=True)
             n["warn"].append("글 본문을 읽지 못함")
+        # '잔여세대 계약체결 안내'는 이미 뽑힌 사람에게 하는 안내입니다. 지금 신청을 받는 글만 올립니다.
+        if not re.search(OPEN_POST, r["title"]) and (not re.search(r"선착순|(접수|신청)\s*(기간|방법|일시)", n["body"]) or "당첨자" in n["body"]):
+            continue
+        if re.search(r"(마감|종료|중단)(함|됨|되었|하였|했|합니다|됩니다)", n["body"]):
+            continue
         out.append(n)
+    try:
+        k = get("https://www.kohom.or.kr/web/mainComm/HM001002002.do", tries=1, timeout=30)
+        print("관리공단 시험:", len(k), [clean(x)[:150] for x in re.findall(r"<tr\b.*?</tr>", k, re.S | re.I)][:6], re.findall(r"<a\b[^>]*>", k)[60:64], flush=True)
+    except Exception as e:
+        print("관리공단 시험 실패:", type(e).__name__, str(e)[:80], flush=True)
     return out, f"최근 한 달 글 {len(rows)}건 확인"
 
 
