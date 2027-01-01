@@ -104,10 +104,11 @@
       <p class="meta">${meta}</p><p class="key">${w[1] ? `<b>${w[0].slice(3) || "접수"}</b> ${w[1]}` : "접수 기간 미확인"}</p>
       ${cash(n) ? `<p class="cash">${cash(n)}</p>` : ""}${far(n) || old(n) ? `<p class="meta">${far(n)}${old(n)}</p>` : ""}</article>`;
   }
-  /* 긴 목록은 5건씩 넘기고, 긴 설명은 탭으로 나눕니다. */
-  const PER = 5;
+  /* 긴 목록은 나눠서 넘깁니다. 휴대폰은 한 줄에 하나라 5건, 두 줄로 보이는 넓은 화면은 빈칸이 안 생기게 8건입니다. */
+  const wide = matchMedia("(min-width:600px)");
+  wide.addEventListener && wide.addEventListener("change", () => { if (last !== null && $(".pager")) { view.page = 1; render(); } });
   function paged(a, draw) {
-    const last = Math.max(1, Math.ceil(a.length / PER)), p = view.page = Math.min(Math.max(1, view.page || 1), last);
+    const PER = wide.matches ? 8 : 5, last = Math.max(1, Math.ceil(a.length / PER)), p = view.page = Math.min(Math.max(1, view.page || 1), last);
     const nav = last < 2 ? "" : `<nav class="pager" aria-label="페이지"><button data-act="pg" data-v="${p - 1}"${p === 1 ? " disabled" : ""} aria-label="이전 페이지">이전</button>${Array.from({ length: last }, (_, i) => i + 1).filter(i => last < 6 || i === 1 || i === last || Math.abs(i - p) < 2).map((i, k, l) => `${k && i - l[k - 1] > 1 ? "<span>…</span>" : ""}<button data-act="pg" data-v="${i}"${i === p ? ' aria-current="page"' : ""} aria-label="${i}페이지">${i}</button>`).join("")}<button data-act="pg" data-v="${p + 1}"${p === last ? " disabled" : ""} aria-label="다음 페이지">다음</button></nav>`;
     return `<div class="stack cols">${a.slice((p - 1) * PER, p * PER).map(draw).join("")}</div>${nav}`;
   }
@@ -266,8 +267,10 @@
   const KAKAO = "ace53b07d50c7bce616aef4157a52941";
   let map, kit;
   const script = (src, ms) => new Promise((ok, no) => { const e = document.createElement("script"); e.src = src; e.referrerPolicy = "strict-origin-when-cross-origin"; const t = setTimeout(no, ms, "시간 초과"); e.onload = () => { clearTimeout(t); ok(); }; e.onerror = () => { clearTimeout(t); no("불러오기 실패"); }; document.head.append(e); });
-  async function needMap() {
-    if (kit) return kit;
+  /* 불러오는 중에 화면을 옮겨 다녀도 지도 프로그램은 한 번만 불러옵니다. 두 번 불러오면 서로 엉켜 공고가 안 보일 수 있습니다. */
+  let coming = null;
+  const needMap = () => coming || (coming = bringMap().catch(e => { coming = null; throw e; }));
+  async function bringMap() {
     try {
       await script(`https://dapi.kakao.com/v2/maps/sdk.js?appkey=${KAKAO}&autoload=false&libraries=services`, 8000);
       await new Promise((ok, no) => { setTimeout(no, 8000, "시간 초과"); window.kakao.maps.load(ok); });
@@ -286,13 +289,13 @@
         const m = new k.Map(box, { center: new k.LatLng(37.2005, 127.097), level: 9 }), tags = []; m.setMaxLevel(12);
         const last = { z: m.getLevel() };
         return {
-          at: p => m.getProjection().containerPointFromCoords(LL(p)),
+          at: p => m.getProjection().containerPointFromCoords(LL(p)), px: p => m.getProjection().containerPointFromCoords(LL(p)),
           tag(p, el, z, y) { const o = new k.CustomOverlay({ position: LL(p), content: el, xAnchor: .5, yAnchor: y == null ? .5 : y, zIndex: z, clickable: true }); o.setMap(m); tags.push(o); },
           clear() { tags.splice(0).forEach(o => o.setMap(null)); },
           view: () => ({ c: { lat: m.getCenter().getLat(), lng: m.getCenter().getLng() }, z: m.getLevel() }),
           go(v) { m.setLevel(v.z); m.setCenter(LL(v.c)); last.z = m.getLevel(); },
           fit(ps, top, low) { const b = new k.LatLngBounds(); ps.forEach(p => b.extend(LL(p))); m.setBounds(b, top, 44, low, 44); if (m.getLevel() < 7) m.setLevel(7); last.z = m.getLevel(); },
-          on(zoom, move, click) { k.event.addListener(m, "idle", () => { if (m.getLevel() !== last.z) { last.z = m.getLevel(); zoom(); } move(); }); k.event.addListener(m, "click", e => click({ lat: e.latLng.getLat(), lng: e.latLng.getLng() })); },
+          on(zoom, move, click, ready) { let first = true; k.event.addListener(m, "idle", () => { if (first) { first = false; ready(); } if (m.getLevel() !== last.z) { last.z = m.getLevel(); zoom(); } move(); }); k.event.addListener(m, "click", e => click({ lat: e.latLng.getLat(), lng: e.latLng.getLng() })); },
           resize: () => m.relayout(), remove() { this.clear(); box.innerHTML = ""; }
         };
       },
@@ -308,11 +311,11 @@
         m.attributionControl.setPrefix(false).setPosition("topright");
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>', referrerPolicy: "strict-origin-when-cross-origin" }).addTo(m);
         return {
-          at: p => m.project([p.lat, p.lng], m.getZoom()),
+          at: p => m.project([p.lat, p.lng], m.getZoom()), px: p => m.latLngToContainerPoint([p.lat, p.lng]),
           tag(p, el, z, y) { const w = el.classList.contains("mine") ? [92, 30] : [68, 54]; L.marker([p.lat, p.lng], { zIndexOffset: z, keyboard: false, icon: L.divIcon({ className: "", html: el, iconSize: w, iconAnchor: [w[0] / 2, w[1] * (y == null ? .5 : y)] }) }).addTo(g); },
           clear: () => g.clearLayers(), view: () => ({ c: { lat: m.getCenter().lat, lng: m.getCenter().lng }, z: m.getZoom() }), go: v => m.setView([v.c.lat, v.c.lng], v.z),
           fit: (ps, top, low) => m.fitBounds(ps.map(p => [p.lat, p.lng]), { paddingTopLeft: [44, top], paddingBottomRight: [44, low], maxZoom: 12 }),
-          on(zoom, move, click) { m.on("zoomend", zoom); m.on("moveend", move); m.on("click", e => click(e.latlng)); },
+          on(zoom, move, click, ready) { m.whenReady(ready); m.on("zoomend", zoom); m.on("moveend", move); m.on("click", e => click(e.latlng)); },
           resize: () => m.invalidateSize(), remove: () => m.remove()
         };
       }
@@ -391,6 +394,26 @@
   }
   const fitMap = () => { const d = document.documentElement.style; d.setProperty("--head", $(".top").offsetHeight + "px"); d.setProperty("--tab", $(".tabs").offsetHeight + "px"); const e = $(".mnote"); if (e) d.setProperty("--note", e.offsetHeight + "px"); if (map) map.resize(); };
   window.addEventListener("resize", () => $("#map") && fitMap());
+  /* 지금 보이는 곳에 공고가 하나라도 있는지. 없으면 공고가 있는 곳으로 지도를 옮깁니다. */
+  const inView = () => { const b = $("#map"), W = b.clientWidth, H = b.clientHeight, ps = points(); return !ps.length || ps.some(p => { const q = map.px(p); return q.x > 30 && q.x < W - 30 && q.y > 84 && q.y < H - 80; }); };
+  function lookAll() {
+    const ps = points(), o = only(), near = ps.filter(p => [...p.ns].some(n => n.tier !== "gyeonggi")), fit = o || !near.length ? ps : near;
+    if (fit.length) map.fit(o || fit === ps ? fit : fit.concat([{ lat: 37.2005, lng: 127.097 }]), 90, o ? 84 : 130);
+  }
+  /* 글꼴이 늦게 뜨거나 주소창이 접혀 지도 크기가 바뀌면 다시 맞춥니다. 그대로 두면 공고 위치가 어긋나거나 안 보입니다. */
+  let eye;
+  function watchBox(box) {
+    if (eye) eye.disconnect(); if (!window.ResizeObserver) return;
+    let w = box.clientWidth, h = box.clientHeight, wait;
+    eye = new ResizeObserver(() => { if (box.clientWidth === w && box.clientHeight === h) return; w = box.clientWidth; h = box.clientHeight; clearTimeout(wait); wait = setTimeout(() => { if (map && box.isConnected) { map.resize(); paintPins(); } }, 120); });
+    eye.observe(box);
+  }
+  /* 새 공고가 들어오면 지도를 새로 만들지 않고 공고 표시만 바꿉니다. */
+  function freshMap() {
+    const t = document.createElement("div"); t.innerHTML = mapPage();
+    [".mnote", ".mbar"].forEach(s => { const a = $("#main " + s), b = t.querySelector(s); if (a && b && a.innerHTML !== b.innerHTML) a.innerHTML = b.innerHTML; });
+    paintPins(); improve();
+  }
   async function mountMap() {
     if (map) { map.remove(); map = null; }
     document.body.classList.toggle("onmap", !!$("#map"));
@@ -398,12 +421,13 @@
     try { await needMap(); } catch (e) { box.innerHTML = '<div class="note mapbad"><b>지도를 불러오지 못했어요</b>목록에서는 공고를 그대로 볼 수 있어요.</div>'; return; }
     if (!box.isConnected || box !== $("#map") || map) return;
     box.innerHTML = ""; map = kit.make(box);
-    const ps = points(), o = only(), near = ps.filter(p => [...p.ns].some(n => n.tier !== "gyeonggi")), fit = o || !near.length ? ps : near;
-    if (!o && view.at) map.go(view.at); else if (fit.length) map.fit(o ? fit : fit.concat([{ lat: 37.2005, lng: 127.097 }]), 90, o ? 84 : 130);
+    const o = only();
+    if (!o && view.at) { map.go(view.at); if (!inView()) lookAll(); } else lookAll();
+    watchBox(box);
     map.on(() => { view.pin = null; if ($("#sheet")) $("#sheet").hidden = true; paintPins(); }, () => { if (!o && map) view.at = map.view(); }, p => {
       if (!view.pick) { if (!$("#sheet").hidden) act.shut(); return; }
       view.pick = false; document.body.classList.remove("picking"); me.place = { lat: +p.lat.toFixed(4), lng: +p.lng.toFixed(4) }; keep(); paintPins(); toast("내 장소를 이 기기에 저장했어요. 공고마다 직선거리가 나와요.");
-    });
+    }, () => map && paintPins());
     paintPins();
     const again = view.pin && packs().find(p => p.lat + "," + p.lng === view.pin); if (again) openSheet(again);
     improve();
@@ -489,11 +513,12 @@
     const a = all().filter(n => K.live(S(n).key) && !side(n)).sort((x, y) => !!me.fav[y.id] - !!me.fav[x.id] || TIERS.indexOf(x.tier) - TIERS.indexOf(y.tier));
     if (a.length < 2) return none("비교할 공고");
     const id = k => a.some(n => n.id === (me.cmp || [])[k]) ? me.cmp[k] : null, x = a.find(n => n.id === id(0)) || a[0], y = a.find(n => n.id === id(1) && n !== x) || a.find(n => n !== x);
-    const pick = (k, cur) => `<label class="ctl"><select data-cmp="${k}" aria-label="${k ? "두" : "첫"} 번째 집">${a.map(n => `<option value="${esc(n.id)}"${n === cur ? " selected" : ""}>${me.fav[n.id] ? "♥ " : ""}${esc((t => t.includes(place(n)) ? t : place(n) + " " + t)(n.title.replace(/^\s*\[[^\]]*\]\s*/, "")))}</option>`).join("")}</select></label>`;
+    const name = n => (t => t.includes(place(n)) ? t : place(n) + " " + t)(n.title.replace(/^\s*\[[^\]]*\]\s*/, "")), abc = a.slice().sort((m, n) => !!me.fav[n.id] - !!me.fav[m.id] || name(m).localeCompare(name(n), "ko"));
+    const pick = (k, cur) => `<label class="ctl"><select data-cmp="${k}" aria-label="${k ? "두" : "첫"} 번째 집">${abc.map(n => `<option value="${esc(n.id)}"${n === cur ? " selected" : ""}>${me.fav[n.id] ? "♥ " : ""}${esc(name(n))}</option>`).join("")}</select></label>`;
     const low = (k, f) => { const u = f(x), v = f(y); return u != null && v != null && u !== v && (k ? v < u : u < v); };
     const line = (t, f, num) => { const c = k => { const n = k ? y : x, v = f(n); return `<div${num && isSale(x) === isSale(y) && low(k, num) ? ' class="best"' : ""}>${v || '<span class="sub">미확인</span>'}${num && isSale(x) === isSale(y) && low(k, num) ? "<small>더 적어요</small>" : ""}</div>`; }; return `<h3>${t}</h3><div class="vs">${c(0)}${c(1)}</div>`; };
     const mn = (r0) => r0 ? r0[0] : null;
-    return `<p class="sub">두 집을 골라 보세요. 하트를 누른 공고가 맨 위에 나와요.</p><div class="vs">${pick(0, x)}${pick(1, y)}</div>
+    return `<p class="sub">두 집을 골라 보세요. 하트를 누른 공고가 맨 위에, 나머지는 가나다순으로 나와요.</p><div class="vs">${pick(0, x)}${pick(1, y)}</div>
       <div class="card cmp">${line("사는 방식", n => isSale(n) ? "<b>사는 집</b>(분양)" : "<b>빌리는 집</b>(임대)")}${line("어디예요?", n => esc(place(n)) + (far(n) ? `<br>${far(n)}` : ""))}
       ${isSale(x) && isSale(y) ? "" : line("처음 맡길 돈", n => isSale(n) ? "해당 없음" : range(n.deposit), n => isSale(n) ? null : mn(n.deposit)) + line("매달 낼 돈", n => isSale(n) ? "해당 없음" : V(n) === "pick" ? "없음 (전세)" : range(n.rent), n => isSale(n) ? null : mn(n.rent))}
       ${isSale(x) || isSale(y) ? line("집값", n => isSale(n) ? n.price && `${range(n.price)}<br>${plabel(n).split(" ")[0]} 기준` : "해당 없음", n => isSale(n) && isSale(x) && isSale(y) && plabel(x) === plabel(y) ? mn(n.price) : null) : ""}
@@ -676,7 +701,7 @@
     draft = { goals: me.goals.slice(), move: me.move, wed: me.wed, cash: me.cash, limit: me.limit };
     const d = $("#dlg");
     const paint = () => { d.innerHTML = `<div class="in"><h2>${first ? "어떤 집을 찾고 있나요?" : "내 조건"}</h2><p class="sub">여러 개 골라도 돼요. 이 기기에만 저장돼요.</p>
-      <div class="pick">${Object.entries(C.goals).map(([k, g]) => `<button data-goal="${k}" aria-pressed="${draft.goals.includes(k)}">${g.t}</button>`).join("")}</div>
+      <div class="goals">${Object.entries(C.goals).map(([k, g]) => `<button data-goal="${k}" aria-pressed="${draft.goals.includes(k)}">${g.t}</button>`).join("")}</div>
       <div class="grid2"><label class="f"><span>입주 목표일</span><span class="ctl"><input type="date" data-d="move" value="${esc(draft.move)}"></span></label><label class="f"><span>결혼 예정일</span><span class="ctl"><input type="date" data-d="wed" value="${esc(draft.wed)}"></span></label>
       <label class="f"><span>집에 쓸 수 있는 돈</span><span class="ctl"><input inputmode="numeric" data-d="cash" value="${esc(draft.cash)}" placeholder="선택"><i>만원</i></span></label><label class="f"><span>월 주거비 한도</span><span class="ctl"><input inputmode="numeric" data-d="limit" value="${esc(draft.limit)}" placeholder="선택"><i>만원</i></span></label></div>
       <div class="btns mt" style="margin-top:20px"><button class="btn ghost" data-act="skip">${first ? "건너뛰기" : "취소"}</button><button class="btn" data-act="save">저장</button></div></div>`; };
@@ -693,7 +718,8 @@
   let last = null;
   function render(stay) {
     const h = location.hash.replace(/^#\/?/, ""), [r, id] = [h.split("/")[0], decodeURIComponent(h.split("/").slice(1).join("/"))];
-    if (stay && last === h && (/^(map)$/.test(r) && !$("#sheet").hidden || view.pick)) return;
+    if (stay && last === h && (/^(map)$/.test(r) && $("#sheet") && !$("#sheet").hidden || view.pick)) return;
+    if (stay && last === h && r === "map" && map && $("#map")) return freshMap();
     if (stay && last === h && /^(cost|list|price|line)$/.test(r) && document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName)) return;
     $("#topday").innerHTML = me.move ? `입주 <b>${D(K.dday(me.move, now()))}</b>` : "내 조건";
     if (last !== h && r === "n" && !back) view.tab.d = "when";
@@ -719,7 +745,10 @@
     type: b => { if ((C.types[b.dataset.v] || {}).ext) return go("#/sites"); reset({ type: b.dataset.v }); go("#/list"); },
     clear: () => { reset(); render(); },
     doubts: () => { reset({ status: "check" }); render(); scrollTo(0, 0); }, vacmap: () => { reset({ kind: "any" }); go("#/map"); }, tomap: () => { reset(); go("#/map"); },
-    pg: b => { view.page = +b.dataset.v; const y = ($("#res") || $("#pres") || $("#lres") || $("main")).getBoundingClientRect().top + scrollY - $(".top").offsetHeight - 12; render(); scrollTo(0, Math.max(0, y)); const c = $('.pager [aria-current]'); c && c.focus({ preventScroll: true }); },
+    pg: b => { view.page = +b.dataset.v; const box = () => $("#res") || $("#pres") || $("#lres") || $("main"), y = box().getBoundingClientRect().top + scrollY - $(".top").offsetHeight - 12; render();
+      /* 마지막 쪽이 짧아도 목록이 늘 같은 높이에서 시작하게 합니다. */
+      if (box().id) box().style.minHeight = innerHeight - $(".top").offsetHeight - $(".tabs").offsetHeight + "px";
+      scrollTo(0, Math.max(0, y)); const c = $('.pager [aria-current]'); c && c.focus({ preventScroll: true }); },
     tab: b => { view.tab[b.dataset.k] = b.dataset.v; const y = scrollY; render(); scrollTo(0, y); const e = $(`.tabbar [data-v="${b.dataset.v}"]`); e && e.focus({ preventScroll: true }); },
     pastgo: () => { view.tab.vac = "past"; go("#/vac"); },
     chip: b => { const k = b.dataset.k, v = b.dataset.v; view.list[k] = view.list[k] === v ? "" : v; view.pin = null; view.at = map ? map.view() : null; render(); const e = $(`.chips [data-v="${v}"]`); e && e.scrollIntoView({ block: "nearest", inline: "center" }); },

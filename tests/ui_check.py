@@ -119,6 +119,7 @@ with sync_playwright() as p:
     q.locator("#res .n h3 a").first.click(); q.wait_for_timeout(80); q.go_back(); q.wait_for_timeout(80); check("뒤로 오면 보던 페이지", tot <= 5 or q.inner_text(".pager [aria-current]") == str((tot - 1) // 5 + 1))
     q.goto(U + "#/"); q.wait_for_selector(".menu"); q.click("[data-act=cmpgo]"); q.wait_for_selector(".cmp"); t = q.inner_text(".cmp")
     check("한눈에 비교", all(x in t for x in ("사는 방식", "언제 들어가요?", "신청 기간", "어떤 집이에요?")), t[:300]); q.screenshot(path="/tmp/cmp390.png", full_page=True)
+    o = q.evaluate("()=>{const a=[...document.querySelectorAll('[data-cmp=\"0\"] option')].map(x=>x.textContent),h=a.filter(x=>x.startsWith('♥')),r=a.slice(h.length);return [a.slice(0,h.length).every(x=>x.startsWith('♥')),JSON.stringify(r)===JSON.stringify(r.slice().sort((x,y)=>x.localeCompare(y,'ko')))]}"); check("비교 목록은 하트 먼저, 가나다순", all(o), o)
     q.select_option("[data-cmp='1']", index=4); old = q.input_value("[data-cmp='1']"); q.reload(); q.wait_for_timeout(200); q.goto(U + "#/"); q.wait_for_selector(".menu"); q.click("[data-act=cmpgo]"); check("비교 선택 기억", q.input_value("[data-cmp='1']") == old)
     q.goto(U + "#/"); q.wait_for_selector(".menu"); q.click(".quick [data-v=price]"); q.wait_for_selector(".deal"); t = q.inner_text("main")
     check("실거래가 안내", "지금 나온 집은 아니에요" in t and "전세" in t and q.locator(".deal").count() <= 5, t[:300]); q.screenshot(path="/tmp/price390.png", full_page=True)
@@ -129,12 +130,34 @@ with sync_playwright() as p:
     for z in ("dongtan", "byeongjeom", "osan", "hwaseong"):
         q.select_option("[data-l=r]", z); q.select_option("[data-l=m]", "0"); q.wait_for_timeout(40)
         for w in (320, 360, 412, 1280):
-            q.set_viewport_size({"width": w, "height": 800}); pages = q.locator(".pager [data-act=pg]").evaluate_all("a=>Math.max(1,...a.map(x=>+x.dataset.v))") if q.locator(".pager").count() else 1
+            q.set_viewport_size({"width": w, "height": 800}); q.wait_for_timeout(80); pages = q.locator(".pager [data-act=pg]").evaluate_all("a=>Math.max(1,...a.map(x=>+x.dataset.v))") if q.locator(".pager").count() else 1
             for k in range(1, pages + 1):
-                if k > 1: q.locator(f".pager [data-v='{k}']").last.click(); q.wait_for_timeout(20)
+                if k > 1: q.click(f".pager [aria-label='{k}페이지']"); q.wait_for_timeout(20)
                 check(f"단지 현황 {z} {w}px {k}쪽", not (o := q.evaluate(OVER)), o)
-            if pages > 1: q.locator(".pager [data-v='1']").first.click(); q.wait_for_timeout(20)
+            if pages > 1: q.click(".pager [aria-label='1페이지']"); q.wait_for_timeout(20)
     q.set_viewport_size({"width": 390, "height": 800})
+    # 넓은 화면: 두 줄이 꽉 차고, 카드 줄이 맞고, 쪽을 넘겨도 옆·위아래로 움직이지 않는다
+    w2 = page(1060, 900); w2.goto(U + "#/list"); w2.wait_for_selector("#res .n"); all_n = int(w2.inner_text("#res .head b").replace("건", "")); xs, ys = set(), set()
+    for k in range(1, (all_n + 7) // 8 + 1):
+        if k > 1: w2.click(f".pager [aria-label='{k}페이지']"); w2.wait_for_timeout(60)
+        g = w2.evaluate("()=>[...document.querySelectorAll('#res .n')].map(c=>{const r=c.getBoundingClientRect(),b=c.querySelector('.badges').getBoundingClientRect(),h=c.querySelector('h3').getBoundingClientRect();return [Math.round(r.top),Math.round(b.top-r.top),Math.round(h.top-b.bottom)]})")
+        check(f"넓은 화면 {k}쪽 개수", len(g) == min(8, all_n - (k - 1) * 8), len(g)); check(f"넓은 화면 {k}쪽 카드 줄맞춤", len({(a[1], a[2]) for a in g}) == 1, g)
+        xs.add(round(w2.evaluate("document.querySelector('#res').getBoundingClientRect().left")))
+        if k > 1: ys.add(round(w2.evaluate("document.querySelector('#res').getBoundingClientRect().top")))
+    check("쪽을 넘겨도 제자리", len(xs) == 1 and len(ys) <= 1, (xs, ys)); w2.screenshot(path="/tmp/wide.png"); w2.context.close()
+    # 지도: 확대해 둔 곳 밖에만 공고가 있으면 그곳으로 옮겨 보여 주고, 새 공고 확인 때는 지도를 새로 만들지 않는다
+    q.goto(U + "#/map"); q.wait_for_selector(".pin", timeout=30000); IN = "()=>{const b=document.querySelector('#map').getBoundingClientRect();return [...document.querySelectorAll('.pin')].filter(p=>{const r=p.getBoundingClientRect();return r.width&&r.right>b.left&&r.left<b.right&&r.bottom>b.top+60&&r.top<b.bottom}).length}"
+    check("지도 첫 화면에 공고", q.evaluate(IN) > 0)
+    for v in ("any", "newly", "happy", "sale", "fresh"):
+        q.mouse.move(40, 600)
+        for _ in range(3): q.mouse.wheel(0, -400); q.wait_for_timeout(350)
+        q.evaluate("v=>document.querySelector(`.chips [data-v=${v}]`).click()", v); q.wait_for_timeout(600)
+        cnt = int(__import__("re").search(r"(\d+)건", q.inner_text(".mbar")).group(1))
+        check(f"확대한 채 {v} 버튼을 눌러도 공고가 보임", q.evaluate(IN) > 0 or not cnt, (cnt, q.evaluate(IN)))
+        q.evaluate("v=>document.querySelector(`.chips [data-v=${v}]`).click()", v); q.wait_for_timeout(300)
+    q.evaluate("document.querySelector('#map').dataset.same='1'"); before = q.locator(".pin").count(); q.evaluate("document.dispatchEvent(new Event('visibilitychange'))"); q.wait_for_timeout(400)
+    check("새 공고 확인 때 지도 유지", q.evaluate("document.querySelector('#map').dataset.same") == "1" and q.locator(".pin").count() == before)
+    q.set_viewport_size({"width": 390, "height": 640}); q.wait_for_timeout(400); check("화면 크기가 바뀌어도 공고", q.locator(".pin").count() > 0); q.set_viewport_size({"width": 390, "height": 800})
     q.goto(U + "#/vac"); q.wait_for_timeout(80); q.click("[data-v=pri]"); check("일반 전월세도 한곳에", "네이버 부동산" in q.inner_text("main"))
     q.goto(U + "#/call"); q.wait_for_timeout(100); q.click("[data-act=pastgo]"); q.wait_for_timeout(80); t = q.inner_text("main")
     check("최근 단지와 전화", "지금은 마감" in t and "금강펜테리움" in t and q.locator(".past a[href^='tel:']").count() >= 3)
