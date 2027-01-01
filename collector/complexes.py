@@ -55,6 +55,9 @@ def pack(op, rows):
         if op == "wait":
             u = {"s": clean(str(r.get("styleNm") or "")), "q": clean(str(r.get("drwtUnit") or "")), "w": count(r.get("waitCo")), "x": count(r.get("trmnatCo"))}
         else:
+            lot = re.fullmatch(r"\d{10}[12](\d{4})(\d{4})", str(r.get("pnu") or ""))
+            if lot:
+                x["j"] = str(int(lot[1])) + (f"-{int(lot[2])}" if int(lot[2]) else "")
             x["h"], x["y"] = count(r.get("hshldCo")) or x.get("h"), clean(str(r.get("competDe") or ""))[:4] or x.get("y")
             u = {"s": clean(str(r.get("styleNm") or "")), "m": area(r.get("suplyPrvuseAr")), "d": count(r.get("bassRentGtn")) or None, "r": count(r.get("bassMtRntchrg")) or None}
         if u not in x["u"]:
@@ -65,7 +68,7 @@ def pack(op, rows):
 def update(k, old):
     """(새 자료 또는 None, 안내). 성공한 조각은 20시간, 실패한 조각은 2시간 쉬고 다시 묻습니다. 실패해도 지난 자료는 남깁니다."""
     parts = dict((old or {}).get("parts") or {})
-    need = [(op, c) for op in OPS for c in CODES if MEMO.get(f"단지:{op}{c}", {}).get("at", "") <= (now() - timedelta(hours=20 if f"{op}{c}" in parts and MEMO.get(f"단지:{op}{c}", {}).get("sig") == "성공" else 2)).isoformat()]
+    need = [(op, c) for op in OPS for c in CODES if MEMO.get(f"단지2:{op}{c}", {}).get("at", "") <= (now() - timedelta(hours=20 if f"{op}{c}" in parts and MEMO.get(f"단지2:{op}{c}", {}).get("sig") == "성공" else 2)).isoformat()]
     if not need:
         return None, "건너뜀"
     good, bad = [], []
@@ -78,6 +81,16 @@ def update(k, old):
             good.append(op + c)
         except Exception as e:
             bad.append(f"{op}{c}({type(e).__name__} {re.sub(r'https?://[^ ]+', '', str(e).replace(k, '***'))[:50]})")
-        MEMO[f"단지:{op}{c}"] = {"sig": "실패" if bad and bad[-1].startswith(op + c) else "성공", "at": at, "used": at, "data": None}
+        MEMO[f"단지2:{op}{c}"] = {"sig": "실패" if bad and bad[-1].startswith(op + c) else "성공", "at": at, "used": at, "data": None}
     note = f"{len(good)}개 지역 자료 새로 받음" + (", 실패 " + ", ".join(bad) if bad else "")
     return ({"parts": parts} if good else None), note
+
+
+def lots(c):
+    """지번 → 공공임대 면적들. 실거래가에 섞인 공공임대 계약을 가려내는 데 씁니다."""
+    g = {}
+    for name, part in ((c or {}).get("parts") or {}).items():
+        for x in part["rows"].values() if name.startswith("info") else ():
+            if x.get("j"):
+                g.setdefault(x["j"], set()).update(u["m"] for u in x["u"] if u.get("m"))
+    return g

@@ -139,6 +139,7 @@ def get(url, data=None, referer=None, tries=3, timeout=40, binary=False):
         time.sleep(2 * (i + 1))
 
 
+BOARD_DAYS = 45   # LH 공지사항을 읽는 기간. 마감일 없는 선착순 글은 한 달 뒤 화면에서 '오래된 공고'로 옮겨지고, 이 기간이 지나면 기록에서 뺍니다.
 DOWN = {}   # 서버별 연속 실패 횟수
 CALLS, _count = {}, threading.Lock()   # 오늘 쓴 API 호출 수(기관이 정한 하루 한도와 비교)
 MEMO = {}                              # 안 바뀐 공고의 상세 응답을 다시 쓰는 보관함

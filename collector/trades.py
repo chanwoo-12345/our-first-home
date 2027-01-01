@@ -25,8 +25,17 @@ def num(s):
     return float(s) if s else 0
 
 
-def region(city, dong):
-    return "osan" if city == "오산" else "dongtan" if re.fullmatch(DT_DONG, dong) else "hwaseong"
+def region(code, dong):
+    """동탄구 코드로 온 계약은 동 이름이 새로 바뀌어도 동탄입니다. 옛 화성시 코드(41590)일 때만 동 이름으로 가립니다."""
+    return "osan" if CODES[code] == "오산" else "dongtan" if code == "41597" or code == "41590" and re.fullmatch(DT_DONG, dong) else "hwaseong"
+
+
+PUBLIC = r"행복주택|국민임대|영구임대|공공임대|통합공공|LH\s*\d+\s*단지"
+
+
+def is_public(name, jibun, area, homes):
+    """공공임대 계약인지. 시세보다 훨씬 싸서 섞이면 시세가 낮아 보입니다. 이름이나, 마이홈 단지정보의 지번·면적으로 확인합니다."""
+    return bool(re.search(PUBLIC, name)) or any(abs(area - m) < 0.3 for m in homes.get(jibun, ()))
 
 
 def call(url):
@@ -67,7 +76,7 @@ def fetch(k, errors, kinds=None):
     return got
 
 
-def group(rows):
+def group(rows, homes=None):
     g, seen = {}, set()
     for kind, code, r, name in rows:
         dep, rent, area, dong = num(r.get("deposit")) * 1e4, num(r.get("monthlyRent")) * 1e4, num(r.get("excluUseAr")), (r.get("umdNm") or "").split(" ")[-1]
@@ -79,11 +88,13 @@ def group(rows):
         if not name or not area or not dep and not rent or sign in seen or "갱신" in (r.get("contractType") or ""):
             continue   # 갱신 계약은 인상 제한 때문에 시세보다 낮아 새로 구하는 사람에게 맞지 않습니다.
         seen.add(sign)
-        x = g.setdefault((kind, name, dong, round(area)), {"k": kind, "n": name, "d": dong, "r": region(CODES[code], dong), "a": round(area), "y": int(num(r.get("buildYear"))) or None, "j": [], "w": []})
+        x = g.setdefault((kind, name, dong, round(area)), {"k": kind, "n": name, "d": dong, "r": region(code, dong), "a": round(area), "p": is_public(name, r.get("jibun"), area, homes or {}), "y": int(num(r.get("buildYear"))) or None, "j": [], "w": []})
         (x["w"] if rent else x["j"]).append((day, int(dep), int(rent)))
     out = []
     for x in g.values():
         o = {k: x[k] for k in "kndray"}
+        if x["p"]:
+            o["p"] = 1
         for t in "jw":
             v = sorted(x[t], reverse=True)
             if v:
@@ -94,20 +105,20 @@ def group(rows):
     return sorted(out, key=lambda o: (o["r"], o["n"], o["a"]))
 
 
-def update(k, old):
+def update(k, old, homes=None):
     """(새 자료 또는 None, 안내). 종류별로 성공하면 20시간 동안 쉬고, 실패한 종류만 다음 회차에 다시 묻습니다. 실패해도 지난 자료는 남깁니다."""
     fresh = (now() - timedelta(hours=20)).isoformat()
-    need = [x for x in KINDS if not (MEMO.get("시세:" + x, {}).get("at", "") > fresh and any(o["k"] == x for o in old or []))]
+    need = [x for x in KINDS if not (MEMO.get("시세2:" + x, {}).get("at", "") > fresh and any(o["k"] == x for o in old or []))]
     if not need:
         return None, "건너뜀"
     errors = {}
     try:
-        rows = group(fetch(k, errors, need))
+        rows = group(fetch(k, errors, need), homes)
     except Exception as e:
         return None, type(e).__name__ + " " + str(e).replace(k, "***")[:100]
     good = {o["k"] for o in rows} - set(errors)
     for x in good:
-        MEMO["시세:" + x] = {"sig": "성공", "at": now().isoformat(), "used": now().isoformat(), "data": None}
+        MEMO["시세2:" + x] = {"sig": "성공", "at": now().isoformat(), "used": now().isoformat(), "data": None}
     note = ", ".join(f"{x} {sum(o['k'] == x for o in rows)}곳" if x in good else f"{x} 실패({errors.get(x, '받은 계약 없음')})" for x in need)
     if not good:
         return None, note

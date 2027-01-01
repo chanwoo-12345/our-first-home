@@ -3,7 +3,7 @@ import json, os, re
 from datetime import datetime, timedelta
 from urllib.parse import urlsplit
 from .attach import sentences
-from .common import now
+from .common import BOARD_DAYS, now
 from .rules import TIERS, base_title, block_sign, house_type, is_cancelled, is_correction, place_tier, region, vacancy
 from .units import span
 
@@ -28,7 +28,10 @@ def merge(ns):
         elif n["posted"]:
             ks.append(f"{b}|{n['posted']}|정정")
         g = next((alias[k] for k in ks if k in alias), None)
-        sign = block_sign(n["title"])
+        fixed = is_correction(n["title"]) and n["src"] in ("LH 청약플러스", "GH 주택청약센터")
+        sign = block_sign(re.sub(r"[\[(【]?\s*(정정|변경|수정)\s*(공고)?(문)?\s*[\])】]?", "", n["title"], count=1) if fixed else n["title"])
+        if fixed and sign:   # 청약홈에는 정정 표시 없이 하나만 올라옵니다. 정정 전 공고가 아니라 정정공고와 잇습니다.
+            signs[sign] = (g or ks[0], {n["src"]})
         if not g and sign in signs:  # 청약홈과 다른 기관 사이에서만 블록 이름으로 잇습니다(순서 무관).
             sg, srcs = signs[sign]
             if n["src"] not in srcs and "청약홈" in srcs | {n["src"]}:
@@ -269,6 +272,8 @@ def combine(old, fresh, ok_sources, at):
     limit = (now() - timedelta(days=30)).isoformat()
     seen = set().union(*map(links, out)) if out else set()
     for p in prev.values():
+        if p["id"].startswith("LHB-") and (p.get("posted") or "9") < (now() - timedelta(days=BOARD_DAYS - 1)).date().isoformat():
+            continue   # 게시판을 읽는 기간이 지났을 뿐이라 '기관 목록에서 사라진 공고'라고 적지 않습니다.
         if links(p) & seen:   # 기관 장애 때 다른 번호로 잡혔던 같은 공고. 지금 것이 있으니 두 번 보여 주지 않습니다.
             continue
         # 최신 몇 건만 보여 주는 목록(경기포털·게시판)은 빠졌다고 사라진 공고로 보지 않습니다.

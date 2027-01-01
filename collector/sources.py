@@ -2,7 +2,7 @@
 import html, os, re, urllib.parse
 from datetime import date, timedelta
 from . import attach
-from .common import MEMO, each, clean, day, get, get_json, now, number, page as saved, period, tables, won
+from .common import BOARD_DAYS, MEMO, each, clean, day, get, get_json, now, number, page as saved, period, tables, won
 from .rules import is_housing, place_tier
 from .units import rows_to_units, table_units
 from .verify import ranges
@@ -357,7 +357,7 @@ def lh_notice_api():
     """LH 공지사항 공식 API(공공데이터포털 15058222). 활용신청이 되어 있으면 화면 대신 이것을 씁니다."""
     t, rows, page = now().date(), [], 1
     while page <= 5:
-        b = blocks(get_json(LH_API + "lhNoticeInfo1/getNoticeInfo1", {"ServiceKey": key(), "PG_SZ": 100, "PAGE": page, "SCH_ST_DT": (t - timedelta(days=31)).strftime("%Y-%m-%d"), "SCH_ED_DT": t.strftime("%Y-%m-%d")})).get("dsList") or []
+        b = blocks(get_json(LH_API + "lhNoticeInfo1/getNoticeInfo1", {"ServiceKey": key(), "PG_SZ": 100, "PAGE": page, "SCH_ST_DT": (t - timedelta(days=BOARD_DAYS)).strftime("%Y-%m-%d"), "SCH_ED_DT": t.strftime("%Y-%m-%d")})).get("dsList") or []
         rows += [{"id": str(x["BBS_SN"]), "sys": str(x["CCR_CNNT_SYS_DS_CD"]), "type": x.get("AIS_TP_CD_NM") or "", "title": clean(x["BBS_TL"]), "dept": x.get("DEP_NM") or "", "posted": day(x.get("BBS_WOU_DTTM"))} for x in b if x.get("BBS_SN") and x.get("BBS_TL")]
         if len(b) < 100:
             break
@@ -404,7 +404,7 @@ def lh_board():
         if re.search(r"(마감|종료|중단)(함|됨|되었|하였|했|합니다|됩니다)", n["body"]):
             continue
         out.append(n)
-    return out, f"{how} · 최근 한 달 글 {len(rows)}건 확인"
+    return out, f"{how} · 최근 {BOARD_DAYS}일 글 {len(rows)}건 확인"
 
 
 # ================================================================ GH

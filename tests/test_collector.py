@@ -577,7 +577,7 @@ class Chaos(unittest.TestCase):
         with mock.patch.object(trades, "fetch", partial), mock.patch.dict(common.MEMO, {}, clear=True):
             r, note = trades.update("K", old)
             self.assertEqual(sorted(o["n"] for o in r["rows"]), ["나", "새오피스텔"])
-            self.assertEqual([x for x in trades.KINDS if "시세:" + x in common.MEMO], ["offi"])
+            self.assertEqual([x for x in trades.KINDS if "시세2:" + x in common.MEMO], ["offi"])
 
 
 class Guard(unittest.TestCase):
@@ -769,6 +769,40 @@ class OutageTwin(unittest.TestCase):
         new = build.combine(old, [json.loads(json.dumps(ah))], ok, at)
         build.guard(json.loads(json.dumps([ah, twin, other])), new, "2027-01-02T04:00+09:00")
         self.assertEqual(sorted(n["id"] for n in new), ["AH-1", "LH-0000061299"])
+
+
+class SmallThings(unittest.TestCase):
+    """작은 오류로 실제 공고·시세가 틀어졌던 사례들."""
+    def test_renamed_dong_is_dongtan(self):
+        self.assertEqual(rules.place_tier("경기도 화성시 여울동 974"), "dongtan", "2026년에 바뀐 동탄역 쪽 동 이름")
+        self.assertEqual(trades.region("41597", "앞으로생길동"), "dongtan", "동탄구 코드면 모르는 동이어도 동탄")
+        self.assertEqual([trades.region("41590", "여울동"), trades.region("41595", "병점동"), trades.region("41370", "오산동")], ["dongtan", "hwaseong", "osan"])
+
+    def test_public_rent_is_marked_in_prices(self):
+        homes = complexes.lots({"parts": {"info597": {"rows": complexes.pack("info", [{**Complexes.I, "pnu": "4159710100110650002"}])}}})
+        self.assertEqual(homes, {"1065-2": {59.88}})
+        row = lambda name, jibun, area: ("apt", "41597", {"umdNm": "능동", "jibun": jibun, "excluUseAr": area, "deposit": "4,800", "monthlyRent": "33", "dealYear": "2026", "dealMonth": "12", "dealDay": "1"}, name)
+        got = trades.group([row("능동마을", "1065-2", "59.88"), row("민간아파트", "1065-2", "84.9"), row("동탄2LH38단지", "7", "36"), row("푸르지오", "9", "59.88")], homes)
+        self.assertEqual({o["n"]: o.get("p") for o in got}, {"능동마을": 1, "민간아파트": None, "동탄2LH38단지": 1, "푸르지오": None})
+
+    def test_corrected_notice_is_one_with_applyhome(self):
+        mk = lambda src, i, t, u: S.notice(src, "LH", i, t, u, posted="2026-12-10", start="2026-12-16", end="2026-12-18", areaRaw="경기", typeRaw="공공분양")
+        lhf = mk("LH 청약플러스", "LH-2", "[정정공고]의정부법조타운 S3블록 공공분양주택 입주자모집공고", "https://apply.lh.or.kr/x?panId=2")
+        ah = mk("청약홈", "AH-1", "의정부법조타운지구 S3블록 공공분양주택", "https://www.applyhome.co.kr/x?houseManageNo=1")
+        other = mk("청약홈", "AH-9", "의정부법조타운지구 S1블록 공공분양주택", "https://www.applyhome.co.kr/x?houseManageNo=9")
+        self.assertEqual(sorted(n["id"] for n in done(lhf, ah, other)), ["AH-9", "LH-2"])
+        old = mk("LH 청약플러스", "LH-1", "의정부법조타운 S3블록 공공분양주택 입주자모집공고", "https://apply.lh.or.kr/x?panId=1")
+        for order in ((old, lhf, ah), (lhf, old, ah)):
+            g = {n["id"]: n for n in done(*[dict(n, units=[], places=[]) for n in order])}
+            self.assertEqual(sorted(g), ["LH-1", "LH-2"])
+            self.assertIn("청약홈", [s["name"] for s in g["LH-2"]["sources"]])
+
+    def test_old_board_post_is_not_called_gone(self):
+        from datetime import timedelta
+        d = lambda n: (common.now() - timedelta(days=n)).date().isoformat()
+        mk = lambda i, days: dict(done(S.notice("LH 공지사항", "LH", i, "오산 공가 선착순 안내", "https://apply.lh.or.kr/x" + i, posted=d(days), areaRaw="경기", typeRaw="분양주택"))[0], firstSeen="2026-12-01", checked="2026-12-01", listed=True)
+        got = build.combine([mk("LHB-1", 46), mk("LHB-2", 10)], [], {"LH 공지사항"}, common.iso_now())
+        self.assertEqual([(n["id"], n["listed"]) for n in got], [("LHB-2", True)])
 
 
 if __name__ == "__main__":

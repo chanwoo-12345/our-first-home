@@ -489,7 +489,7 @@
     const a = all().filter(n => K.live(S(n).key) && !side(n)).sort((x, y) => !!me.fav[y.id] - !!me.fav[x.id] || TIERS.indexOf(x.tier) - TIERS.indexOf(y.tier));
     if (a.length < 2) return none("비교할 공고");
     const id = k => a.some(n => n.id === (me.cmp || [])[k]) ? me.cmp[k] : null, x = a.find(n => n.id === id(0)) || a[0], y = a.find(n => n.id === id(1) && n !== x) || a.find(n => n !== x);
-    const pick = (k, cur) => `<label class="ctl"><select data-cmp="${k}" aria-label="${k ? "두" : "첫"} 번째 집">${a.map(n => `<option value="${esc(n.id)}"${n === cur ? " selected" : ""}>${me.fav[n.id] ? "♥ " : ""}${esc(place(n))} ${esc(n.title.replace(/^\s*\[[^\]]*\]\s*/, ""))}</option>`).join("")}</select></label>`;
+    const pick = (k, cur) => `<label class="ctl"><select data-cmp="${k}" aria-label="${k ? "두" : "첫"} 번째 집">${a.map(n => `<option value="${esc(n.id)}"${n === cur ? " selected" : ""}>${me.fav[n.id] ? "♥ " : ""}${esc((t => t.includes(place(n)) ? t : place(n) + " " + t)(n.title.replace(/^\s*\[[^\]]*\]\s*/, "")))}</option>`).join("")}</select></label>`;
     const low = (k, f) => { const u = f(x), v = f(y); return u != null && v != null && u !== v && (k ? v < u : u < v); };
     const line = (t, f, num) => { const c = k => { const n = k ? y : x, v = f(n); return `<div${num && isSale(x) === isSale(y) && low(k, num) ? ' class="best"' : ""}>${v || '<span class="sub">미확인</span>'}${num && isSale(x) === isSale(y) && low(k, num) ? "<small>더 적어요</small>" : ""}</div>`; }; return `<h3>${t}</h3><div class="vs">${c(0)}${c(1)}</div>`; };
     const mn = (r0) => r0 ? r0[0] : null;
@@ -521,7 +521,7 @@
     const p = view.price, head = `${BACK}<h1>전월세 시세</h1><p class="sub">최근 4개월 동안 <b>실제로 계약해 신고한 가격</b>이에요. 지금 나온 집은 아니에요.</p>`;
     if (!deals) { if (!dealFail) loadDeals(); return head + (dealFail ? '<div class="note mt"><b>시세를 불러오지 못했어요</b>잠시 후 다시 열어 주세요.</div>' : '<p class="loading">시세를 불러오고 있어요.</p>'); }
     const q = p.q.trim().toLowerCase(), mid = o => p.t === "j" ? o.j.dep[1] : o.w.rent[1];
-    const a = deals.rows.filter(o => o[p.t] && o.r === p.r && (!p.k || o.k === p.k) && (!q || (o.n + " " + o.d).toLowerCase().includes(q))).sort((x, y) => p.s === "low" ? mid(x) - mid(y) : p.s === "many" ? y[p.t].c - x[p.t].c : y[p.t].last.localeCompare(x[p.t].last));
+    const a = deals.rows.filter(o => !o.p && o[p.t] && o.r === p.r && (!p.k || o.k === p.k) && (!q || (o.n + " " + o.d).toLowerCase().includes(q))).sort((x, y) => p.s === "low" ? mid(x) - mid(y) : p.s === "many" ? y[p.t].c - x[p.t].c : y[p.t].last.localeCompare(x[p.t].last));
     const sl = (k, label, o) => `<label class="ctl"><select data-p="${k}" aria-label="${label}">${o.map(x => opt(x[0], x[1], p[k])).join("")}</select></label>`, miss = Object.keys(KIND).filter(k => !deals.rows.some(o => o.k === k));
     const rng = x => x[0] === x[2] ? "" : `${K.won(x[0])} ~ ${K.won(x[2])}`;
     const one = o => { const v = o[p.t], w = rng(p.t === "j" ? v.dep : v.rent); return `<article class="card deal"><h3>${esc(/^\(/.test(o.n) ? o.d + " " + o.n.replace(/[()]/g, "") + "번지" : o.n)}</h3><p class="meta">${esc(o.d)} · ${KIND[o.k]} · 전용 ${o.a}㎡(약 ${Math.round(o.a / 3.3058)}평)${o.y ? ` · ${o.y}년` : ""}</p>
@@ -529,7 +529,7 @@
     return `${head}<div class="filters"><label class="ctl wide"><input data-p="q" type="search" value="${esc(p.q)}" placeholder="단지 이름·동 검색" aria-label="단지 검색" enterkeyhint="search"></label>
       ${sl("r", "지역", Object.entries(AREA))}${sl("t", "전세 월세", [["j", "전세"], ["w", "월세"]])}${sl("k", "집 종류", [["", "모든 종류"], ...Object.entries(KIND)])}${sl("s", "정렬", [["low", "낮은 가격 순"], ["many", "계약 많은 순"], ["new", "최근 계약 순"]])}</div>
       <div id="pres"><p class="sub" style="margin-bottom:10px"><b>${a.length}곳</b> · ${stamp(deals.at)} 조회${miss.length ? `<br>${miss.map(k => KIND[k]).join("·")} 자료는 아직 받지 못했어요. 없다는 뜻이 아니에요.` : ""}</p>${a.length ? paged(a, one) : '<div class="note"><b>조건에 맞는 계약이 없어요</b>다른 조건으로 찾아보세요.</div>'}</div>
-      <details class="mt"><summary>시세 보는 법</summary><div class="in"><p>마음에 드는 집이 이 가격보다 많이 비싸면 깎을 수 있는지 물어보세요.</p><p class="mt8">반대로 훨씬 싸면 허위매물이나 문제가 있는 집일 수 있으니 이유를 꼭 확인하세요.</p><p class="mt8">재계약(갱신)으로 표시된 계약은 보통 더 낮아서 뺐어요. 층과 상태에 따라 가격이 달라요. 자료: 국토교통부 실거래가</p></div></details>`;
+      <details class="mt"><summary>시세 보는 법</summary><div class="in"><p>마음에 드는 집이 이 가격보다 많이 비싸면 깎을 수 있는지 물어보세요.</p><p class="mt8">반대로 훨씬 싸면 허위매물이나 문제가 있는 집일 수 있으니 이유를 꼭 확인하세요.</p><p class="mt8">재계약(갱신)과 공공임대 계약은 보통 더 낮아서 뺐어요. 공공임대는 ‘임대 단지 대기 현황’에서 볼 수 있어요. 층과 상태에 따라 가격이 달라요. 자료: 국토교통부 실거래가</p></div></details>`;
   }
 
   /* ---------- 이미 지어진 공공임대 단지: 대기자 수와 1년 퇴거 건수. 지금 비어 있는 집 목록이 아닙니다. ---------- */
