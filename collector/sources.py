@@ -2,7 +2,7 @@
 import html, os, re, urllib.parse
 from datetime import date, timedelta
 from . import attach
-from .common import each, clean, day, get, get_json, now, number, page as saved, period, tables, won
+from .common import MEMO, each, clean, day, get, get_json, now, number, page as saved, period, tables, won
 from .rules import is_housing, place_tier
 from .units import rows_to_units, table_units
 from .verify import ranges
@@ -174,18 +174,22 @@ def lh_api():
     def past():
         """동탄·병점·화성·오산에서 지난 1년 동안 나왔던 LH 공고. 언제 또 나오는지 가늠하고 문의할 수 있게 기록만 남깁니다(하루 한 번)."""
         def fetch():
-            rows, since = [], (now() - timedelta(days=365)).strftime("%Y.%m.%d")
-            for upp in ("06", "05", "39", "13"):
-                for page in range(1, 11):
-                    b = blocks(get_json(LH_API + "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1", {"ServiceKey": k, "PG_SZ": 100, "PAGE": page, "UPP_AIS_TP_CD": upp, "CNP_CD": "41", "PAN_SS": "접수마감", "PAN_NT_ST_DT": since, "CLSG_DT": f"{y + 1}.12.31"})).get("dsList") or []
-                    rows += [r for r in b if place_tier(r.get("PAN_NM")) in ("dongtan", "near") and is_housing(r["PAN_NM"])]
-                    if len(b) < 100:
+            rows, bad, since = {}, 0, (now() - timedelta(days=365)).strftime("%Y.%m.%d")
+            for upp, word in [(u, w) for w in ("동탄", "화성", "오산", "병점") for u in ("06", "13")]:   # 06 임대주택, 13 매입·전세임대
+                try:
+                    b = blocks(get_json(LH_API + "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1", {"ServiceKey": k, "PG_SZ": 100, "PAGE": 1, "UPP_AIS_TP_CD": upp, "PAN_NM": word, "PAN_SS": "접수마감", "PAN_NT_ST_DT": since, "CLSG_DT": f"{y + 1}.12.31"}, timeout=30)).get("dsList") or []
+                    rows.update({r["PAN_ID"]: r for r in b if place_tier(r.get("PAN_NM")) in ("dongtan", "near") and is_housing(r["PAN_NM"])})
+                except Exception as e:
+                    bad += 1
+                    print("LH 지난 공고 일부를 읽지 못함:", word, type(e).__name__, re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:80], flush=True)
+                    if bad >= 2:
                         break
-            return rows
-        try:
-            rows = saved("LH지난공고", now().date().isoformat(), 24, fetch)
+            print(f"LH 지난 공고 {len(rows)}건", flush=True)
+            return list(rows.values())
+        try:   # 못 읽었으면 여섯 시간 뒤에 다시 시도합니다.
+            rows = saved("LH지난공고2", now().date().isoformat(), 24 if (MEMO.get("LH지난공고2") or {}).get("data") else 6, fetch)
         except Exception as e:
-            print("LH 지난 공고를 읽지 못함:", type(e).__name__, flush=True)
+            print("LH 지난 공고를 읽지 못함:", type(e).__name__, re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:90], flush=True)
             return []
         return [notice("LH 청약플러스", "LH", "LH-" + r["PAN_ID"], r["PAN_NM"], (r.get("DTL_URL") or lh_url(r)).replace("http://", "https://"), typeRaw=r.get("AIS_TP_CD_NM") or "", areaRaw=r.get("CNP_CD_NM") or "",
                        posted=day(r.get("PAN_NT_ST_DT")), end=day(r.get("CLSG_DT")), officialStatus="접수마감", contact="LH 콜센터 1600-1004") for r in rows]
@@ -560,7 +564,7 @@ def applyhome():
         op, r = x
         n = applyhome_notice(r, AH_OPS[op][1])
         where = place_tier(" ".join(n["places"]))
-        if not where or (n["posted"] or "9") < recent and where not in ("dongtan", "near"):
+        if not where or (n["posted"] or "9") < recent and (n["end"] or "9") < now().date().isoformat() and where not in ("dongtan", "near"):
             return None
         if (n["end"] or n["posted"] or "9") < old:
             return n  # 오래전에 마감한 공고는 기록만 남기고 금액은 다시 묻지 않습니다.
