@@ -2,8 +2,19 @@ import base64, io, json, os, sys, unittest, zipfile
 from datetime import datetime
 from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from collector import alarm, attach, build, verify, common, geo, rules, run, trades, sources as S
+from collector import alarm, attach, build, complexes, verify, common, geo, rules, run, trades, sources as S
 from collector.units import table_units
+
+
+
+def setUpModule():
+    """테스트는 인터넷을 쓰지 않습니다. 기관 서버가 느린 날에도 새 공고 반영이 늦어지지 않게 하기 위해서입니다."""
+    def offline(*a, **k):
+        raise OSError("테스트에서는 접속하지 않음")
+    for p in (mock.patch.object(common, "_jar", mock.Mock(open=offline)), mock.patch.object(common.time, "sleep", lambda s: None)):
+        p.start()
+        unittest.addModuleCleanup(p.stop)
+
 
 FX = json.load(open(os.path.join(os.path.dirname(__file__), "fixtures/lh_api_20270101.json"), encoding="utf-8"))
 
@@ -690,6 +701,56 @@ class Flow(unittest.TestCase):
             self.assertEqual(run.main(), 1)
             self.assertEqual(rd(d, "status.json")["state"], "fail")
             self.assertEqual(len(rd(d, "notices.json")["notices"]), 2, "전부 실패해도 지난 공고를 지우지 않는다")
+
+
+class Complexes(unittest.TestCase):
+    """공공임대 단지 대기 현황: 적힌 값만 옮기고, 모르는 것은 0으로 만들지 않습니다."""
+    W = {"rtsInsttNm": "LH경기남부", "rnAdres": "경기도 화성시 동탄구 동탄지성로 150-12", "hsmpSn": 30699875, "hsmpNm": "능동마을 휴먼시아 7-2단지", "suplyTyNm": "국민임대", "styleNm": "59", "drwtUnit": "59", "waitCo": 0, "trmnatCo": 10}
+    I = {"hsmpSn": 30699875, "insttNm": "LH경기남부", "hsmpNm": "능동마을 휴먼시아 7-2단지", "rnAdres": "경기도 화성시 동탄구 동탄지성로 150-12", "competDe": "20080101", "hshldCo": 963, "suplyTyNm": "국민임대", "styleNm": "59", "suplyPrvuseAr": 59.88, "bassRentGtn": 48525000, "bassMtRntchrg": 338240}
+
+    def setUp(self):
+        p = mock.patch.dict(common.MEMO, clear=True)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def reply(self, rows, total=None):
+        return {"response": {"header": {"resultCode": "00"}, "body": {"totalCount": str(len(rows) if total is None else total), "item": rows}}}
+
+    def test_zero_and_unknown_are_different(self):
+        u = complexes.pack("wait", [self.W, {**self.W, "styleNm": "26A", "waitCo": None}])["30699875|국민임대"]["u"]
+        self.assertEqual([x["w"] for x in u], [0, None])
+        u = complexes.pack("info", [self.I, {**self.I, "styleNm": "51", "bassRentGtn": 0}])["30699875|국민임대"]
+        self.assertEqual((u["h"], u["y"], [x["d"] for x in u["u"]]), (963, "2008", [48525000, None]))
+
+    def test_single_homes_are_left_out(self):
+        self.assertEqual(complexes.pack("info", [{**self.I, "hsmpNm": "경기도 화성시", "suplyTyNm": "매입임대", "hshldCo": 1}, {**self.I, "hsmpNm": "경기도 화성시 동탄구"}]), {})
+
+    def test_cut_off_answer_is_a_failure(self):
+        with mock.patch.object(complexes, "get_json", side_effect=[self.reply([self.W], 5), self.reply([], 5)]), self.assertRaises(RuntimeError):
+            complexes.fetch("k", "wait", "597")
+
+    def test_daily_and_keeps_old_on_failure(self):
+        with mock.patch.object(complexes, "get_json", side_effect=lambda u, p: self.reply([self.W if "HWSPR03" in u else self.I])) as g:
+            new, _ = complexes.update("k", {})
+            self.assertEqual((len(new["parts"]), g.call_count), (10, 10))
+            self.assertEqual(complexes.update("k", new), (None, "건너뜀"))
+        common.MEMO.clear()
+        with mock.patch.object(complexes, "get_json", side_effect=RuntimeError("비밀키 정부 API 서버가 응답하지 않음")) as g:
+            got, note = complexes.update("비밀키", new)
+        self.assertIsNone(got)
+        self.assertEqual(g.call_count, 2, "서버가 느리면 더 붙잡지 않는다")
+        self.assertNotIn("비밀키", note)
+
+
+class LhPostApi(unittest.TestCase):
+    def test_body_from_api_then_page(self):
+        n = S.notice("LH 공지사항", "LH", "LHB-1", "오산 공가 선착순", "https://apply.lh.or.kr/x", posted="2026-12-18", contact="LH 경기남부 1600-1004")
+        api = [{"dsList": [{"BBS_DTL_CTS": "- 오산세교 서희스타힐스 : 2호&lt;br&gt; 문의 031-738-4534"}]}]
+        with mock.patch.dict(os.environ, DATA_GO_KR_KEY="k"), mock.patch.object(S, "get_json", return_value=api), mock.patch.object(S, "get", side_effect=AssertionError):
+            S.lh_post_detail(n, S.lh_post_page({"id": "1", "sys": "02"}, "u"))
+        self.assertEqual((n["units"][0]["supply"], n["contact"][-12:]), (2, "031-738-4534"))
+        with mock.patch.dict(os.environ, DATA_GO_KR_KEY="k"), mock.patch.object(S, "get_json", side_effect=RuntimeError), mock.patch.object(S, "get", return_value="화면"):
+            self.assertEqual(S.lh_post_page({"id": "1", "sys": "02"}, "u"), "화면")
 
 
 if __name__ == "__main__":

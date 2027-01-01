@@ -13,7 +13,7 @@ srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, dir
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 U = f"http://127.0.0.1:{srv.server_port}/"
 N = json.load(open(ROOT + "/data/notices.json", encoding="utf-8"))["notices"]
-ROUTES = ["", "price", "vac", "call", "soon", "types", "list", "fav", "cost", "plan", "sites", "alarm"] + ["n/" + n["id"] for n in N[:60]]
+ROUTES = ["", "price", "line", "vac", "call", "soon", "types", "list", "fav", "cost", "plan", "sites", "alarm"] + ["n/" + n["id"] for n in N[:60]]
 bad, ran = [], 0
 OVER = """() => { const W = document.documentElement.clientWidth, o = [];
  if (document.documentElement.scrollWidth > W) o.push('page ' + document.documentElement.scrollWidth);
@@ -123,6 +123,18 @@ with sync_playwright() as p:
     q.goto(U + "#/"); q.wait_for_selector(".menu"); q.click(".quick [data-v=price]"); q.wait_for_selector(".deal"); t = q.inner_text("main")
     check("실거래가 안내", "지금 나온 집은 아니에요" in t and "전세" in t and q.locator(".deal").count() <= 5, t[:300]); q.screenshot(path="/tmp/price390.png", full_page=True)
     q.select_option("[data-p=t]", "w"); q.wait_for_timeout(50); check("월세 시세", "월 " in q.inner_text("#pres")); q.fill("[data-p=q]", "반송동"); check("시세 검색", "반송동" in q.inner_text("#pres .deal >> nth=0"))
+    q.goto(U + "#/vac"); q.wait_for_timeout(80); q.click("[data-act=page][data-v=line]"); q.wait_for_selector(".deal"); t = q.inner_text("main")
+    check("단지 대기 현황 안내", "지금 비어 있는 집 목록은 아니에요" in t and "대기자" in t and "명" in t and "영구임대" not in q.inner_text("#lres .deal >> nth=0") and q.locator(".deal").count() <= 5, t[:300]); q.screenshot(path="/tmp/line390.png", full_page=True)
+    q.fill("[data-l=q]", "능동마을"); check("단지 검색", "능동마을" in q.inner_text("#lres .deal >> nth=0")); q.fill("[data-l=q]", "")
+    for z in ("dongtan", "byeongjeom", "osan", "hwaseong"):
+        q.select_option("[data-l=r]", z); q.select_option("[data-l=m]", "0"); q.wait_for_timeout(40)
+        for w in (320, 360, 412, 1280):
+            q.set_viewport_size({"width": w, "height": 800}); pages = q.locator(".pager [data-act=pg]").evaluate_all("a=>Math.max(1,...a.map(x=>+x.dataset.v))") if q.locator(".pager").count() else 1
+            for k in range(1, pages + 1):
+                if k > 1: q.locator(f".pager [data-v='{k}']").last.click(); q.wait_for_timeout(20)
+                check(f"단지 현황 {z} {w}px {k}쪽", not (o := q.evaluate(OVER)), o)
+            if pages > 1: q.locator(".pager [data-v='1']").first.click(); q.wait_for_timeout(20)
+    q.set_viewport_size({"width": 390, "height": 800})
     q.goto(U + "#/vac"); q.wait_for_timeout(80); q.click("[data-v=pri]"); check("일반 전월세도 한곳에", "네이버 부동산" in q.inner_text("main"))
     q.goto(U + "#/call"); q.wait_for_timeout(100); q.click("[data-act=pastgo]"); q.wait_for_timeout(80); t = q.inner_text("main")
     check("최근 단지와 전화", "지금은 마감" in t and "금강펜테리움" in t and q.locator(".past a[href^='tel:']").count() >= 3)

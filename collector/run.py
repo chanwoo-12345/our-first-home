@@ -15,7 +15,7 @@ def safe(e):
     return re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:120] or type(e).__name__
 
 
-SCREENS = {"gh", "ggportal", "hscity", "hug", "lhboard"}   # API가 없어 공개 화면을 읽는 기관: 서버에 부담을 주지 않도록 한 시간에 한 번만
+SCREENS = {"gh", "ggportal", "hscity", "hug"}   # API가 없어 공개 화면을 읽는 기관: 서버에 부담을 주지 않도록 한 시간에 한 번만
 
 
 def hourly(sid, fn, r):
@@ -68,16 +68,6 @@ def collect(sources=SOURCES):
 def main():
     store = memo_path()
     memo_load(store)
-    from .common import get_json as _g
-    from .sources import LH_API as _L
-    _k = urllib.parse.unquote((os.environ.get("DATA_GO_KR_KEY") or "").strip())
-    for _p in ({"SCH_ST_DT": "2026.12.01", "SCH_ED_DT": "2027.01.02"}, {"SCH_ST_DT": "2026-12-01", "SCH_ED_DT": "2027-01-02"}, {"SCH_ST_DT": "2026.12.01", "SCH_ED_DT": "2027.01.02", "SL_BBS_KD_CD": "01"}, {"SL_BBS_KD_CD": "01"}, {}, {"SCH_ST_DT": "2026.12.01", "SCH_ED_DT": "2027.01.02", "SL_BBS_KD_CD": ""}):
-        for _n in ("PAGE",):
-            try: print("PROBE", _p, json.dumps(_g(_L + "lhNoticeInfo1/getNoticeInfo1", {"ServiceKey": _k, "PG_SZ": 2, _n: 1, **_p}), ensure_ascii=False)[:900], flush=True)
-            except Exception as e: print("PROBE", _p, "ERR", safe(e), flush=True)
-    for _i, _s in (("90000001", "01"), ("15058449", "02")):
-        try: print("PROBE dtl", json.dumps(_g(_L + "lhNoticeDtlInfo1/getNoticeDtlInfo1", {"serviceKey": _k, "CCR_CNNT_SYS_DS_CD": _s, "BBS_SN": _i}), ensure_ascii=False)[:700], flush=True)
-        except Exception as e: print("PROBE dtl ERR", safe(e), flush=True)
     CALLS.clear()
     DOWN.clear()
     raw, report = collect()

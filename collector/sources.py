@@ -2,7 +2,7 @@
 import html, os, re, urllib.parse
 from datetime import date, timedelta
 from . import attach
-from .common import each, clean, day, get, get_json, now, number, page as saved, period, tables, won
+from .common import MEMO, each, clean, day, get, get_json, now, number, page as saved, period, tables, won
 from .rules import is_housing, place_tier
 from .units import rows_to_units, table_units
 from .verify import ranges
@@ -316,13 +316,31 @@ def lh_posts(page):
             yield {"id": m[1], "sys": m[2], "type": c[2], "title": c[3], "dept": c[4], "posted": day(c[6])}
 
 
+FROM_API = "공식 API 본문\n"
+
+
+def lh_post_page(row, url):
+    """글 하나의 내용. 공식 API(15058449)에 먼저 묻고, 답이 없을 때만 공개 화면을 봅니다."""
+    try:
+        b = blocks(get_json(LH_API + "lhNoticeDtlInfo1/getNoticeDtlInfo1", {"serviceKey": key(), "CCR_CNNT_SYS_DS_CD": row["sys"], "BBS_SN": row["id"]}))
+        text = next((x["BBS_DTL_CTS"] for v in b.values() if isinstance(v, list) for x in v if isinstance(x, dict) and (x.get("BBS_DTL_CTS") or "").strip()), "")
+        if text:
+            return FROM_API + text
+    except Exception:
+        pass
+    return get(url)
+
+
 def lh_post_detail(n, page):
     """글 본문에서 남은 집 수, 접수 기간, 전화번호를 적힌 그대로만 옮깁니다."""
-    t = clean(page)
-    m = re.search(r"조회수\s*:?\s*[\d,]+.{0,40}?내용\s*:?\s*(.*?)(?:다운로드|관련사이트|$)", t)
-    if not m:
-        raise RuntimeError("글 본문을 찾지 못함")
-    n["body"] = body = m[1].strip()
+    if page.startswith(FROM_API):
+        body = clean(html.unescape(page[len(FROM_API):])).strip()
+    else:
+        m = re.search(r"조회수\s*:?\s*[\d,]+.{0,40}?내용\s*:?\s*(.*?)(?:다운로드|관련사이트|$)", clean(page))
+        if not m:
+            raise RuntimeError("글 본문을 찾지 못함")
+        body = m[1].strip()
+    n["body"] = body
     for name, num in re.findall(r"[-·•○ㅇ*]\s*([가-힣][가-힣A-Za-z0-9\- ]{2,28}?)\s*[:：]\s*(\d{1,3})\s*(?:호|세대)(?![가-힣])", body):
         n["units"].append({"complex": name.strip(), "supply": int(num)})
     m = re.search(r"(?<!서류)(?<!서류 )(?:접수|신청|청약)\s*(?:기간|일정|일시)\s*[:：]?\s*(.{8,70})", body)
@@ -339,7 +357,7 @@ def lh_notice_api():
     """LH 공지사항 공식 API(공공데이터포털 15058222). 활용신청이 되어 있으면 화면 대신 이것을 씁니다."""
     t, rows, page = now().date(), [], 1
     while page <= 5:
-        b = blocks(get_json(LH_API + "lhNoticeInfo1/getNoticeInfo1", {"ServiceKey": key(), "PG_SZ": 100, "PAGE": page, "SCH_ST_DT": (t - timedelta(days=31)).strftime("%Y.%m.%d"), "SCH_ED_DT": t.strftime("%Y.%m.%d")})).get("dsList") or []
+        b = blocks(get_json(LH_API + "lhNoticeInfo1/getNoticeInfo1", {"ServiceKey": key(), "PG_SZ": 100, "PAGE": page, "SCH_ST_DT": (t - timedelta(days=31)).strftime("%Y-%m-%d"), "SCH_ED_DT": t.strftime("%Y-%m-%d")})).get("dsList") or []
         rows += [{"id": str(x["BBS_SN"]), "sys": str(x["CCR_CNNT_SYS_DS_CD"]), "type": x.get("AIS_TP_CD_NM") or "", "title": clean(x["BBS_TL"]), "dept": x.get("DEP_NM") or "", "posted": day(x.get("BBS_WOU_DTTM"))} for x in b if x.get("BBS_SN") and x.get("BBS_TL")]
         if len(b) < 100:
             break
@@ -354,8 +372,12 @@ def lh_board():
         rows = lh_notice_api()
     except Exception:
         rows = []
-    if not rows:   # 아직 활용신청 전이거나 API 장애
-        how, rows = "공개 목록 화면", list(lh_posts(get(f"{LHN}list.do?mi=1079&listCo=300&currPage=1")))
+    if not rows:   # API 장애: 공개 화면은 서버에 부담을 주지 않도록 한 시간에 한 번만 봅니다.
+        m = MEMO.get("LH공지목록")
+        if not m or m["at"] < (now() - timedelta(minutes=55)).isoformat():
+            m = MEMO["LH공지목록"] = {"sig": "화면", "at": now().isoformat(), "data": list(lh_posts(get(f"{LHN}list.do?mi=1079&listCo=300&currPage=1")))}
+        m["used"] = now().isoformat()
+        how, rows = "공개 목록 화면", m["data"]
     if not rows:
         raise RuntimeError("게시판 구조가 달라져 글을 읽지 못함")
     good = lambda r: re.search(LEFT_POST, r["title"]) and not re.search(NOT_POST, f"{r['title']} {r['type']}") and ("경기" in r["dept"] or place_tier(r["title"]))
@@ -372,7 +394,7 @@ def lh_board():
         if newer:   # 더 새로운 글이 있으면 이 글은 옛 안내입니다.
             n["officialStatus"] = "접수마감"
         try:
-            lh_post_detail(n, saved("LH공지:" + r["id"], r["title"], 3, lambda: get(url)))
+            lh_post_detail(n, saved("LH공지:" + r["id"], r["title"], 3, lambda: lh_post_page(r, url)))
         except Exception as e:
             print("LH 공지 본문을 읽지 못함:", r["id"], type(e).__name__, flush=True)
             n["warn"].append("글 본문을 읽지 못함")

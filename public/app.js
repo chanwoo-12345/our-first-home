@@ -12,7 +12,7 @@
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) { toast("이 브라우저에서는 저장할 수 없어요."); } };
 
   let data = { notices: [], at: null }, st = null, loadFail = false;
-  const view = { price: { r: "dongtan", t: "j", k: "", s: "many", q: "" }, page: 1, tab: {}, more: false, pick: false, at: null, pin: null, list: { q: "", tier: "", type: "", kind: "", status: "live", sort: "near" } };
+  const view = { line: { r: "dongtan", t: "", m: "36", s: "short", q: "" }, price: { r: "dongtan", t: "j", k: "", s: "many", q: "" }, page: 1, tab: {}, more: false, pick: false, at: null, pin: null, list: { q: "", tier: "", type: "", kind: "", status: "live", sort: "near" } };
   const now = () => new Date();
 
   /* ---------- 불러오기 ---------- */
@@ -185,6 +185,7 @@
     const ask = p.filter(x => x.n.type === "private_rent" && x.n.moveIn <= K.kday(new Date(+now() + 180 * 864e5)).slice(0, 7));
     const near = ask.length ? `<h2 class="lab">곧 입주하는 가까운 임대 단지</h2><p class="sub">모집은 끝났지만 계약이 안 된 집이 있을 수 있어요. 남은 집이 있는지 전화로 확인하세요.</p><div class="card">${ask.map(prow).join("")}</div>` : "";
     const now1 = `${v.length ? `<div class="rows">${v.map(vrow).join("")}</div>` : none("모집 중인 공가·남은 집 공고")}${d ? "" : `<p class="sub">동탄에서 모집 중인 공고는 조회한 범위에서 확인되지 않았습니다.${p.length ? " ‘최근 단지’를 보고 전화로 물어보세요." : ""}</p>`}
+      <button class="btn soft full" data-act="page" data-v="line">동탄 임대 단지 대기자 수 보기</button>
       ${near}<div class="btns"><button class="btn soft" data-act="vacmap">지도에서 보기</button><button class="btn ghost" data-act="page" data-v="call">전화로 물어보기</button></div>`;
     return `${BACK}<h1>공가·남은 집</h1><p class="sub">공고에 적힌 말로 찾아요. 실제로 비어 있는지는 꼭 확인하세요.</p>
       ${tabs("vac", [["now", `모집 중 ${v.length}`, now1], ["past", `최근 단지 ${p.length}`, pastBox()], ["etc", `확인 ${o.length}`, o.length ? `<p class="sub">대상이 따로 정해졌거나 끝났을 수 있어 숫자에서 뺐어요.</p><div class="rows">${o.map(vrow).join("")}</div>` : ""], ["pri", "전월세", `<p class="sub">집주인이나 부동산이 내놓은 집은 허용된 자동 연동 방법이 없어 직접 모으지 못해요. 아래에서 ‘동탄’을 검색하세요.</p><button class="btn soft full" data-act="page" data-v="price">먼저 전월세 시세 확인하기</button><div class="lk">${C.links[2][1].map(lk).join("")}</div><div class="card"><h3>계약 전에 꼭 보세요</h3><ul class="mt8"><li>· 등기부등본의 집주인과 계약하는 사람이 같은지</li><li>· 집에 걸린 대출(근저당)이 많지 않은지</li><li>· 전세보증금 반환보증에 가입할 수 있는지</li></ul></div>`]])}`;
@@ -212,7 +213,7 @@
   const prow = ({ k, n, ns }) => { const r = (n.title.match(/\((\d+)(?:회)?차\)/) || [])[1], t = tel(n); return `<div class="past"><div><a href="#/n/${encodeURIComponent(n.id)}">${esc(k)}</a><small>${esc(place(n))} · ${isSale(n) ? "분양(사는\u00a0집)" : "임대"} · ${date(n.end)}\u00a0마감${r ? ` · ${r}차 모집이었어요` : ns.length > 1 ? ` · ${[...new Set(ns.map(x => +x.end.slice(5, 7)))].reverse().join("월, ")}월에 나왔어요` : ""}${n.moveIn && n.moveIn >= ago(0).slice(0, 7) ? ` · ${ym(n.moveIn)} 입주` : ""}</small></div>${t ? `<a class="btn ghost" href="tel:${t.replace(/-/g, "")}" aria-label="${esc(k)}에 전화하기">전화</a>` : ""}</div>`; };
   function pastBox() {
     const p = past(); if (!p.length) return "";
-    return `<p class="sub">동탄·병점·화성·오산에서 모집했고 <b>지금은 마감</b>된 곳이에요. 새 공고가 나오면 ‘모집 중’에 떠요.</p><p class="sub mt8">LH 동탄 임대는 2026년에 국민임대(3월), 행복주택(7월·10월), 10년 임대(9월)를 모집했어요. 계약이 안 된 집이 남아 있거나 또 나오기도 하니 임대부터 전화해 보세요.</p><div class="card">${p.map(prow).join("")}</div>`;
+    return `<p class="sub">동탄·병점·화성·오산에서 모집했고 <b>지금은 마감</b>된 곳이에요. 새 공고가 나오면 ‘모집 중’에 떠요.</p><p class="sub mt8">LH 동탄 임대는 2026년에 국민임대(3월), 행복주택(7월·10월), 10년 임대(9월)를 모집했어요. 계약이 안 된 집이 남아 있거나 또 나오기도 하니 임대부터 전화해 보세요.</p><div class="card">${p.map(prow).join("")}</div><button class="btn soft full" data-act="page" data-v="line">동탄 임대 단지 대기자 수 보기</button>`;
   }
   const why = n => (n.vacancy.words || []).slice(0, 3).join(", ");
   const vrow = n => { const s = S(n), go = s.key === "soon"; return `<a class="row ${go ? "start" : "end"}" href="#/n/${encodeURIComponent(n.id)}"><div class="left"><small>${go ? "시작" : n.end ? "마감" : "접수"}</small><strong>${go ? later(s.d) : n.end ? remain(s.d) : K.first(n) ? "선착순" : "미확인"}</strong></div><div><p class="clamp">${esc(n.title)}</p><small>${esc(place(n))} · ${isSale(n) ? "분양(사는\u00a0집)" : "임대"}${side(n) ? ` · <b class="who">${esc(side(n))}</b>` : V(n) === "pick" ? ` · 가까운 집 ${n.unitCount || ""}채` : why(n) ? ` · “${esc(why(n))}”` : ""}${!side(n) && who(n) ? `<br><b class="who">${esc(who(n))}만 신청</b>` : ""}</small></div></a>`; };
@@ -531,6 +532,47 @@
       <details class="mt"><summary>시세 보는 법</summary><div class="in"><p>마음에 드는 집이 이 가격보다 많이 비싸면 깎을 수 있는지 물어보세요.</p><p class="mt8">반대로 훨씬 싸면 허위매물이나 문제가 있는 집일 수 있으니 이유를 꼭 확인하세요.</p><p class="mt8">재계약(갱신)으로 표시된 계약은 보통 더 낮아서 뺐어요. 층과 상태에 따라 가격이 달라요. 자료: 국토교통부 실거래가</p></div></details>`;
   }
 
+  /* ---------- 이미 지어진 공공임대 단지: 대기자 수와 1년 퇴거 건수. 지금 비어 있는 집 목록이 아닙니다. ---------- */
+  let homes = null, homeFail = false;
+  const ZONES = { dongtan: ["동탄", ["597"]], byeongjeom: ["병점", ["595"]], osan: ["오산", ["370"]], hwaseong: ["봉담·향남·남양", ["593", "591"]] };
+  async function loadHomes() {
+    if (homes) return;
+    try { const x = await fetch(`data/complexes.json?t=${Date.now()}`, { cache: "no-store" }); if (!x.ok) throw 0; homes = await x.json(); homeFail = false; } catch (e) { homeFail = true; }
+    if (last === "line") render();
+  }
+  /* 같은 단지가 여러 번호로 나뉘어 오면 하나로 합치고, 크기별로 묶습니다. 자격마다 줄이 다르면 더하지 않고 범위로 적습니다. */
+  function complexes(zone) {
+    const g = new Map(), P = homes.parts;
+    ZONES[zone][1].forEach(c => ["info", "wait"].forEach(op => Object.values((P[op + c] || { rows: {} }).rows).forEach(x => {
+      const k = [x.n, x.a, x.t].join("|"), o = g.get(k) || { n: x.n, a: x.a, t: x.t, o: x.o, h: 0, y: "", z: new Map() };
+      o.h = Math.max(o.h, x.h || 0); o.y = o.y || x.y || ""; g.set(k, o);
+      x.u.forEach(u => {
+        const m = parseInt(u.s, 10); if (!m) return;
+        const z = o.z.get(m) || { m, d: [], r: [], w: [], x: [] }; o.z.set(m, z);
+        if (op === "info") { if (u.d) z.d.push(u.d); if (u.r) z.r.push(u.r); } else if (u.w != null) { z.w.push(u.w); if (u.x != null) z.x.push(u.x); }
+      });
+    })));
+    return [...g.values()].map(o => Object.assign(o, { z: [...o.z.values()].sort((a, b) => a.m - b.m) }));
+  }
+  const ends = a => a.length ? [Math.min(...a), Math.max(...a)] : null;
+  function line() {
+    const p = view.line, head = `${BACK}<h1>임대 단지 대기 현황</h1><p class="sub">이미 지어진 공공임대 단지의 <b>대기자 수</b>와 <b>1년 동안 나간 집 수</b>예요. 지금 비어 있는 집 목록은 아니에요.</p>`;
+    if (!homes) { if (!homeFail) loadHomes(); return head + (homeFail ? '<div class="note mt"><b>자료를 불러오지 못했어요</b>잠시 후 다시 열어 주세요.</div>' : '<p class="loading">단지 자료를 불러오고 있어요.</p>'); }
+    const q = p.q.trim().toLowerCase(), codes = ZONES[p.r][1], lost = ["wait", "info"].filter(op => codes.some(c => !homes.parts[op + c])), at = codes.flatMap(c => ["wait" + c, "info" + c]).map(k => (homes.parts[k] || {}).at).filter(Boolean).sort()[0];
+    const best = o => o.z.filter(z => z.w.length).map(z => [ends(z.w)[1], -ends(z.x.concat(0))[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0] || [1e6, 0], most = o => Math.max(-1, ...o.z.flatMap(z => z.x)), low = o => Math.min(1e12, ...o.z.flatMap(z => z.d));
+    const a = complexes(p.r).filter(o => (p.t ? o.t === p.t : o.t !== "영구임대") && (!q || (o.n + " " + o.a).toLowerCase().includes(q))).map(o => Object.assign(o, { z: o.z.filter(z => z.m >= +p.m) })).filter(o => o.z.length)
+      .sort((x, y) => p.s === "many" ? most(y) - most(x) : p.s === "low" ? low(x) - low(y) : best(x)[0] - best(y)[0] || best(x)[1] - best(y)[1]);
+    const sl = (k, label, o) => `<label class="ctl"><select data-l="${k}" aria-label="${label}">${o.map(x => opt(x[0], x[1], p[k])).join("")}</select></label>`;
+    const rg = (v, f) => v ? v[0] === v[1] ? f(v[0]) : `${f(v[0])}~<wbr>${f(v[1])}` : "", cnt = (v, u) => `${v[0] === v[1] ? "" : v[0].toLocaleString() + "~<wbr>"}<span class="nw">${v[1].toLocaleString()}${u}</span>`, no = '<span class="sub">미공개</span>', man = v => Math.round(v / 1e4).toLocaleString() + "만", mon = v => (Math.round(v / 1e3) / 10).toLocaleString() + "만";
+    const one = o => `<article class="card deal"><h3>${esc(o.n)}</h3><p class="meta">${esc(o.t)}${o.h > 29 ? ` · ${o.h.toLocaleString()}세대` : ""}${o.y ? ` · ${esc(o.y)}년` : ""}<br>${esc(o.a.replace(/^경기도\s*/, ""))} · ${esc(o.o)}</p>
+      <table class="tbl mt four"><thead><tr><th scope="col">크기</th><th scope="col">보증금<br>월세</th><th scope="col">대기<br>인원</th><th scope="col">1년<br>퇴거</th></tr></thead><tbody>${o.z.map(z => { const w = ends(z.w), x = ends(z.x); return `<tr><th scope="row">${z.m}㎡<br><span class="sub">${Math.round(z.m / 3.3058)}평</span></th><td>${rg(ends(z.d), man) || '<span class="sub">미확인</span>'}${z.r.length ? `<br>월\u00a0${rg(ends(z.r), mon)}` : ""}</td><td>${w ? `<b>${cnt(w, "명")}</b>` : no}</td><td>${w && x ? cnt(x, "건") : no}</td></tr>`; }).join("")}</tbody></table></article>`;
+    return `${head}<div class="filters"><label class="ctl wide"><input data-l="q" type="search" value="${esc(p.q)}" placeholder="단지 이름·도로명 검색" aria-label="단지 검색" enterkeyhint="search"></label>
+      ${sl("r", "지역", Object.entries(ZONES).map(([k, v]) => [k, v[0]]))}${sl("m", "크기", [["36", "36㎡ 이상"], ["46", "46㎡ 이상"], ["59", "59㎡ 이상"], ["0", "모든 크기"]])}${sl("t", "임대 종류", [["", "모든 종류"], ["국민임대", "국민임대"], ["행복주택", "행복주택"], ["10년임대", "10년 임대"], ["영구임대", "영구임대"]])}${sl("s", "정렬", [["short", "대기 적은 순"], ["many", "퇴거 많은 순"], ["low", "보증금 낮은 순"]])}</div>
+      <div id="lres"><p class="sub" style="margin-bottom:10px"><b>${a.length}곳</b>${at ? ` · ${stamp(at)} 조회` : ""}${p.t ? "" : "<br>수급자 등이 대상인 영구임대는 뺐어요. 종류에서 따로 고를 수 있어요."}${lost.length ? `<br>${ZONES[p.r][0]} ${lost.map(x => x === "wait" ? "대기자" : "임대료").join("·")} 자료를 아직 다 받지 못했어요. 없다는 뜻이 아니에요.` : ""}</p>${a.length ? paged(a, one) : '<div class="note"><b>조건에 맞는 단지가 없어요</b>크기나 종류를 바꿔 보세요.</div>'}</div>
+      <div class="lk mt"><a href="tel:16001004">LH에 전화하기<small>1600-1004</small></a><a href="tel:15880466">GH에 전화하기<small>1588-0466</small></a></div>
+      <details class="mt"><summary>이 표 보는 법</summary><div class="in"><p>대기자가 적고 퇴거가 많은 곳일수록 차례가 빨리 올 수 있어요.</p><p class="mt8"><b>대기자가 0명이어도 바로 들어갈 수 있다는 뜻은 아니에요.</b> 새 모집 공고가 나와야 신청할 수 있어요. 남은 집이 있는지는 단지 이름을 말하고 전화로 물어보세요.</p><p class="mt8">‘0~42명’처럼 적힌 곳은 청년, 고령자 같은 자격마다 줄이 따로 있는 곳이에요.</p><p class="mt8">임대료는 기본 금액을 반올림한 거예요. 자격과 계약 시기에 따라 달라요. 자료: 국토교통부 마이홈포털</p></div></details>`;
+  }
+
   /* ---------- 비용 비교 (입력은 만원) ---------- */
   const BLANK = () => ({ cash: me.cash || "", months: 24, a: { name: "전세", deposit: "", rent: "", loan: "", rate: "", method: "bullet", term: "", mgmt: "", fee: "" }, b: { name: "월세", deposit: "", rent: "", loan: "", rate: "", method: "bullet", term: "", mgmt: "", fee: "" } });
   const num = (id, label, v, unit, ph) => `<label class="f"><span>${label}</span><span class="ctl"><input inputmode="decimal" data-c="${id}" value="${esc(v)}" placeholder="${ph || "0"}" autocomplete="off"><i>${unit}</i></span></label>`;
@@ -585,7 +627,7 @@
       <section><div class="card state ${h.k}"><div><h2><span class="dot"></span>${esc(h.t)}</h2><p class="sub">${esc(h.d)}</p></div><button class="btn ghost" data-act="refresh">새로고침</button></div>
       <details class="mt8"><summary>기관별 조회 결과</summary><div class="in">${src.map(s => { const x = s.at ? SN[s.state] : ["조회 전", "mid"]; return `<div class="src"><b>${esc(s.name)}</b><b class="${x[1]}">${x[0]}${s.count != null && s.state !== "fail" ? ` ${s.count}건` : ""}</b><small>${s.at ? stamp(s.at) : "-"} · ${esc(s.note || "이상 없음")}</small></div>`; }).join("") || "기록이 없어요."}</div></details>
       <details><summary>최근 조회 기록</summary><div class="in">${hist.map(x => `<div class="src"><b>${stamp(x.at)}</b><b class="${SN[x.state][1]}">${x.ok}/${x.all}곳</b><small>처음 본 공고 ${x.new}건${x.failed.length ? " · 실패: " + esc(x.failed.join(", ")) : ""}</small></div>`).join("") || '<p class="sub">자동 수집이 시작되면 시간별 기록이 쌓여요.</p>'}</div></details>
-      <details><summary>새로고침은 무엇을 하나요?</summary><div class="in"><p>서버가 기관을 조회해 저장한 결과 중 가장 최근 것을 불러와요. 화면을 열어 두면 2분마다 새 결과가 있는지 확인해요. GH·경기포털·화성시·HUG·LH 공지사항은 한 시간에 한 번만 조회해요. 누를 때마다 기관에 직접 접속하지는 않아요.</p></div></details>
+      <details><summary>새로고침은 무엇을 하나요?</summary><div class="in"><p>서버가 기관을 조회해 저장한 결과 중 가장 최근 것을 불러와요. 화면을 열어 두면 2분마다 새 결과가 있는지 확인해요. GH·경기포털·화성시·HUG는 한 시간에 한 번, 임대 단지 대기자 수는 하루 한 번만 조회해요. 누를 때마다 기관에 직접 접속하지는 않아요.</p></div></details>
       <details><summary>자료 출처와 이용 기준</summary><div class="in"><p>LH, GH, 마이홈, 청약홈, 경기도, 화성시, HUG가 공개한 공고를 출처와 함께 보여줘요. 기관이 자동 접근을 막은 페이지와 파일은 가져오지 않아요.</p><p class="mt8">지도는 카카오맵이에요(안 열릴 때만 OpenStreetMap). 지도를 열면 그쪽 서버에 접속 기록(IP 주소와 보고 있는 지역)이 남을 수 있어요. 공고에 적힌 집 주소로 위치를 찾지만, 내 조건·내 장소·관심 공고는 보내지 않아요.</p><p class="mt8">이 앱은 공공기관이나 부동산 중개업소와 관계가 없고, 신청이나 계약을 대신하지 않아요.</p></div></details></section>
       <section><h2>새 공고 알림</h2><p class="sub">동탄 새 공고와 가까운 공가가 뜨면 휴대폰으로 알려드려요. 앱 설치나 가입은 없어요.</p><button class="btn soft full mt" data-act="page" data-v="alarm">${bell ? "알림 확인하기" : "알림 받기"}</button></section>
       <section><h2>내 정보</h2><p class="sub">예산, 날짜, 관심 공고, 체크리스트는 서버로 보내지 않고 이 브라우저에만 저장해요. 브라우저 기록을 지우면 함께 사라져요.</p><details class="mt"><summary>홈 화면에 추가하기</summary><div class="in"><p>아이폰: Safari 공유 버튼 → 홈 화면에 추가</p><p class="mt8">갤럭시: Chrome 또는 삼성 인터넷 메뉴 → 홈 화면에 추가</p></div></details>${window.top === window ? '<button class="btn ghost full mt" data-act="share">링크 공유하기</button>' : ""}<button class="btn ghost full mt8" data-act="wipe">저장한 내 정보 모두 지우기</button></section>`;
@@ -652,11 +694,11 @@
   function render(stay) {
     const h = location.hash.replace(/^#\/?/, ""), [r, id] = [h.split("/")[0], decodeURIComponent(h.split("/").slice(1).join("/"))];
     if (stay && last === h && (/^(map)$/.test(r) && !$("#sheet").hidden || view.pick)) return;
-    if (stay && last === h && /^(cost|list|price)$/.test(r) && document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName)) return;
+    if (stay && last === h && /^(cost|list|price|line)$/.test(r) && document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName)) return;
     $("#topday").innerHTML = me.move ? `입주 <b>${D(K.dday(me.move, now()))}</b>` : "내 조건";
     if (last !== h && r === "n" && !back) view.tab.d = "when";
-    $("#main").innerHTML = (({ list, fav, cost, plan, sites, vac: vacPage, call: callPage, soon: soonPage, map: mapPage, price, types: typesPage, alarm: alarmPage, n: () => detail(id) }[r] || home)()).replace(/ · /g, "\u00a0· ");
-    $("#tabs").innerHTML = TAB.map(([p, t, i]) => `<a href="#/${p}"${(p === r || p === "sites" && r === "alarm" || p === "" && /^(list|n|vac|call|soon|types|map|price)$/.test(r)) ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg>${t}</a>`).join("");
+    $("#main").innerHTML = (({ list, fav, cost, plan, sites, vac: vacPage, call: callPage, soon: soonPage, map: mapPage, price, line, types: typesPage, alarm: alarmPage, n: () => detail(id) }[r] || home)()).replace(/ · /g, "\u00a0· ");
+    $("#tabs").innerHTML = TAB.map(([p, t, i]) => `<a href="#/${p}"${(p === r || p === "sites" && r === "alarm" || p === "" && /^(list|n|vac|call|soon|types|map|price|line)$/.test(r)) ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg>${t}</a>`).join("");
     if (last !== h) { window.scrollTo(0, pos[h] && back ? pos[h] : 0); if (last !== null) $("#main").focus({ preventScroll: true }); }
     back = false; last = h;
     mountMap();
@@ -677,7 +719,7 @@
     type: b => { if ((C.types[b.dataset.v] || {}).ext) return go("#/sites"); reset({ type: b.dataset.v }); go("#/list"); },
     clear: () => { reset(); render(); },
     doubts: () => { reset({ status: "check" }); render(); scrollTo(0, 0); }, vacmap: () => { reset({ kind: "any" }); go("#/map"); }, tomap: () => { reset(); go("#/map"); },
-    pg: b => { view.page = +b.dataset.v; const y = ($("#res") || $("#pres") || $("main")).getBoundingClientRect().top + scrollY - $(".top").offsetHeight - 12; render(); scrollTo(0, Math.max(0, y)); const c = $('.pager [aria-current]'); c && c.focus({ preventScroll: true }); },
+    pg: b => { view.page = +b.dataset.v; const y = ($("#res") || $("#pres") || $("#lres") || $("main")).getBoundingClientRect().top + scrollY - $(".top").offsetHeight - 12; render(); scrollTo(0, Math.max(0, y)); const c = $('.pager [aria-current]'); c && c.focus({ preventScroll: true }); },
     tab: b => { view.tab[b.dataset.k] = b.dataset.v; const y = scrollY; render(); scrollTo(0, y); const e = $(`.tabbar [data-v="${b.dataset.v}"]`); e && e.focus({ preventScroll: true }); },
     pastgo: () => { view.tab.vac = "past"; go("#/vac"); },
     chip: b => { const k = b.dataset.k, v = b.dataset.v; view.list[k] = view.list[k] === v ? "" : v; view.pin = null; view.at = map ? map.view() : null; render(); const e = $(`.chips [data-v="${v}"]`); e && e.scrollIntoView({ block: "nearest", inline: "center" }); },
@@ -705,6 +747,7 @@
     if (t.dataset.c) { const p = t.dataset.c.split("."), c = me.cost; p[1] ? c[p[0]][p[1]] = t.value : c[p[0]] = t.value; keep(); if (p[1] === "method") { const y = scrollY; render(); scrollTo(0, y); } else $("#costres").innerHTML = costRes(); }
     if (t.dataset.f) { view.list[t.dataset.f] = t.value; view.page = 1; view.pin = null; view.at = null; if (t.dataset.f === "q") $("#res").innerHTML = results(); else { const y = scrollY; render(); scrollTo(0, y); } }
     if (t.dataset.p) { view.price[t.dataset.p] = t.value; view.page = 1; if (t.dataset.p === "q") { const d = document.createElement("div"); d.innerHTML = price(); $("#pres").innerHTML = d.querySelector("#pres").innerHTML; } else { const y = scrollY; render(); scrollTo(0, y); } }
+    if (t.dataset.l) { view.line[t.dataset.l] = t.value; view.page = 1; if (t.dataset.l === "q") { const d = document.createElement("div"); d.innerHTML = line(); $("#lres").innerHTML = d.querySelector("#lres").innerHTML; } else { const y = scrollY; render(); scrollTo(0, y); } }
     if (t.dataset.cmp) { const v = [...document.querySelectorAll("[data-cmp]")].map(e => e.value); if (v[0] === v[1]) { toast("서로 다른 집을 골라 주세요."); render(); return; } me.cmp = v; keep(); const y = scrollY; render(); scrollTo(0, y); }
     if (t.dataset.done) { me.done[t.dataset.done] = t.checked; keep(); const y = scrollY; render(); scrollTo(0, y); }
   });

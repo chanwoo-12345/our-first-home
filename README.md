@@ -15,12 +15,13 @@
 
 1. GitHub에서 **Public** 저장소를 만들고 이 폴더의 파일을 모두 올립니다. `.github` 폴더가 빠지지 않았는지 확인하세요.
 2. 저장소 **Settings → Pages → Source**를 **GitHub Actions**로 바꿉니다.
-3. [공공데이터포털](https://www.data.go.kr)에 가입하고 아래 5개를 활용신청합니다. 무료이며 키 하나를 같이 씁니다.
+3. [공공데이터포털](https://www.data.go.kr)에 가입하고 아래 API를 활용신청합니다. 이용허락범위는 모두 '제한 없음'이고 무료이며 키 하나를 같이 씁니다.
    - [LH 분양임대공고문 조회](https://www.data.go.kr/data/15058530/openapi.do)
    - [LH 공고별 공급정보 조회](https://www.data.go.kr/data/15056765/openapi.do)
    - [LH 공고별 상세정보 조회](https://www.data.go.kr/data/15057999/openapi.do)
    - [마이홈포털 공공주택 모집공고 조회](https://www.data.go.kr/data/15108420/openapi.do)
    - [청약홈 분양정보 조회](https://www.data.go.kr/data/15098547/openapi.do)
+   - 추가로 쓰는 것: [예비입주자 대기현황](https://www.data.go.kr/data/15108378/openapi.do), [공공임대 단지정보](https://www.data.go.kr/data/15110581/openapi.do), [LH 공지사항 목록](https://www.data.go.kr/data/15058222/openapi.do), [LH 공지사항 상세](https://www.data.go.kr/data/15058449/openapi.do)
 4. **Settings → Secrets and variables → Actions → New repository secret**에 이름 `DATA_GO_KR_KEY`, 값에 인증키를 넣습니다. 코드나 채팅에는 적지 마세요.
 5. **Actions → 공고 수집과 배포 → Run workflow**를 누릅니다. 끝나면 Pages 주소가 나옵니다.
 

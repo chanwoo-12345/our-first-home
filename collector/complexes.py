@@ -70,6 +70,8 @@ def update(k, old):
         return None, "건너뜀"
     good, bad = [], []
     for op, c in need:
+        if len(bad) >= 2:   # 서버가 느린 날에는 새 공고 반영을 붙잡지 않고 다음 조회로 미룹니다.
+            break
         at = now().isoformat()
         try:
             parts[op + c] = {"at": now().isoformat(timespec="minutes"), "rows": pack(op, fetch(k, op, c))}
