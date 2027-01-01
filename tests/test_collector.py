@@ -121,11 +121,17 @@ class Pages(unittest.TestCase):
 
     def test_area_rows_need_matching_total(self):
         row = lambda p, c, a, b: f"<tr><td>{p}</td><td>{c}</td><td>지도</td><td>홍보물</td><td>{a}</td><td>{b}</td><td>0</td><td>청약신청전</td></tr>"
-        page = lambda tot: f"<table><tr><th>합계</th><td>{tot}</td><td>230</td><td>0</td></tr></table><table><tr><th>지자체명</th><th>주택정보</th><th>공급호수</th><th>모집인원</th></tr>{row('경기도 화성시', '화성병점', 16, 50)}{row('경기도 수원시', '수원세류', 72, 180)}</table>"
+        empty = "<table><tr><td>경기도 화성시</td><td>화성병점</td><td></td><td>50</td></tr><tr><td>경기도 수원시</td><td>수원세류</td><td></td><td>180</td></tr></table>"
+        page = lambda tot: empty + f"<table><tr><th>합계</th><td>{tot}</td><td>230</td><td>0</td></tr></table><table><tr><th>지자체명</th><th>주택정보</th><th>공급호수</th><th>모집인원</th></tr>{row('경기도 화성시', '화성병점', 16, 50)}{row('경기도 수원시', '수원세류', 72, 180)}</table>"
         for tot, want in ((88, 16), (99, None)):
             n = S.notice("LH 청약플러스", "LH", "LH-1", "[경기남부] 신혼 예비입주자 모집", "")
             S.lh_parse_detail(n, page(tot))
             self.assertEqual(done(n)[0]["unitCount"], want)
+
+    def test_gh_list_with_unclosed_cells(self):
+        h = '<tbody><tr><td>1<td>매입임대<td><a href="#a" data-previewYn="N" data-pbancNo="863" data-pbancKndCd="01" data-bizTyNm="x">신혼 매입임대 모집공고</a><td>경기도<td><td>2026-12-31<td>2027-01-15<td>공고중<td>확인</tr></tbody>'
+        a, r = next(S.gh_parse_list(h))
+        self.assertEqual((a["pbancNo"], r["title"], r["posted"], r["end"], r["status"]), ("863", "신혼 매입임대 모집공고", "2026-12-31", "2027-01-15", "공고중"))
 
     def test_portal(self):
         h = '''<tr><td>LH</td><td>행복주택</td><td>동탄 행복주택 모집공고</td><td>화성시 동탄구</td><td>2026-12-30</td><td>공고중</td><td><a href="javascript:fnLink('https://www.myhome.go.kr/x?pblancId=99&amp;houseSn=1')">바로가기</a></td></tr>'''
@@ -208,6 +214,12 @@ class Flow(unittest.TestCase):
     def test_renumbered_notice_is_not_duplicated(self):
         old = build.combine([], [self.base(id="MH-9", seed=True)], set(), "2027-01-01T10:00+09:00")
         self.assertEqual(len(build.combine(old, [self.base()], set(), "2027-01-01T11:00+09:00")), 1)
+
+    def test_portal_does_not_erase_details(self):
+        old = build.combine([], [self.base()], set(), "2027-01-01T10:00+09:00")
+        thin = self.base(start=None, end=None, units=[], unitCount=None, price=None, sources=[{"name": "경기주거복지포털", "url": "p"}])
+        n = build.combine(old, [thin], set(), "2027-01-01T11:00+09:00")[0]
+        self.assertEqual((n["start"], n["unitCount"], len(n["sources"])), ("2027-01-14T10:00", 54, 2))
 
     def test_failed_source_keeps_notices(self):
         at = common.iso_now()

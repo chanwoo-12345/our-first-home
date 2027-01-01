@@ -135,7 +135,7 @@ def lh_api():
 def lh_parse_list(page):
     for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
         m = re.search(r'data-id1="(\d+)"\s+data-id2="(\d*)"\s+data-id3="(\d*)"\s+data-id4="(\d*)"', tr)
-        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)</td>", tr, re.S | re.I)]
+        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)(?=<td\b|</td>|</tr>|$)", tr, re.S | re.I)]
         if m and len(c) >= 8:
             codes = dict(zip(("PAN_ID", "CCR_CNNT_SYS_DS_CD", "UPP_AIS_TP_CD", "AIS_TP_CD"), m.groups()))
             yield codes, dict(type=c[1], title=re.sub(r"\s*(\d+일전|NEW)\s*$", "", c[2]), area=c[3], posted=day(c[5]), end=day(c[6]), status=c[7])
@@ -146,6 +146,7 @@ LBL = r"(지자체명?|주택정보|공급호수|모집인원|신청건수|인�
 
 def lh_area_rows(tbs):
     """지자체별 공급호수·모집인원. 기관이 적은 합계와 맞을 때만 숫자를 씁니다."""
+    spare = []
     for tb in tbs:
         rows = [[re.sub("^" + LBL + r"\s+(?=\S)", "", c) for c in r] for r in tb["rows"]]
         places = [r for r in rows if r and re.match(r"(경기도|서울|인천)\S*\s+\S+[시군구]$", r[0]) and len(r) > 2]
@@ -167,8 +168,10 @@ def lh_area_rows(tbs):
             elif sure:
                 u.update(supply=g[0], recruit=g[1])
             out.append(u)
-        return out
-    return []
+        if any("supply" in u for u in out):
+            return out
+        spare = spare or out  # 같은 내용의 표가 여러 번 나옵니다. 숫자가 있는 표를 찾을 때까지 봅니다.
+    return spare
 
 
 def lh_parse_detail(n, page):
@@ -249,7 +252,7 @@ GHA = "https://apply.gh.or.kr"
 def gh_parse_list(page):
     for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
         a = {k: (re.search(rf'data-{k}="([^"]*)"', tr, re.I) or [None, ""])[1] for k in ("previewYn", "pbancNo", "pbancKndCd", "bizTyNm")}
-        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)</td>", tr, re.S | re.I)]
+        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)(?=<td\b|</td>|</tr>|$)", tr, re.S | re.I)]
         if a["pbancNo"] and len(c) >= 8:
             ds = [x for x in c[4:] if re.fullmatch(r"20\d\d-\d\d-\d\d", x)]
             st = next((x for x in c[4:] if x in ("공고중", "접수중", "접수마감")), "")
@@ -337,7 +340,7 @@ def links(page, base):
 def gh_board():
     page, out, seen, since = get(GHB + "?articleLimit=50&article.offset=0"), [], 0, (now() - timedelta(days=60)).date().isoformat()
     for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
-        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)</td>", tr, re.S | re.I)]
+        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)(?=<td\b|</td>|</tr>|$)", tr, re.S | re.I)]
         m = re.search(r'href="([^"]*articleNo=(\d+)[^"]*)"', tr)
         if len(c) < 5 or not m:
             continue
@@ -468,7 +471,7 @@ GGP = "https://housing.gg.go.kr/board/20080700000001/list"
 
 def ggportal_parse(page):
     for tr in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
-        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)</td>", tr, re.S | re.I)]
+        c = [clean(x) for x in re.findall(r"<td\b[^>]*>(.*?)(?=<td\b|</td>|</tr>|$)", tr, re.S | re.I)]
         if len(c) < 6 or not day(c[4]):
             continue
         m = re.search(r"fnLink\('([^']+)'\)", html.unescape(tr))

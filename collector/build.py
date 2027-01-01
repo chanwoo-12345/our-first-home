@@ -67,6 +67,16 @@ def finish(n):
     for u in n["units"]:
         u["tier"] = place_tier(" ".join(filter(None, [u.get("address"), u.get("complex")]))) or t
     # 가까운 집부터, 너무 긴 목록은 줄이되 몇 집인지는 남깁니다.
+    seen, uniq = set(), []
+    for u in sorted(n["units"], key=lambda u: -len(u)):  # 같은 집이 여러 표에 반복되면 자세한 줄만 남깁니다.
+        full = " ".join(filter(None, [u.get("address"), u.get("complex")]))
+        bare = not set(u) - {"address", "complex", "place", "tier"}
+        k = re.sub(r"\s", "", u["complex"] if u.get("complex") and u["complex"] in full else full)
+        if bare and k in seen:
+            continue
+        seen.add(k)
+        uniq.append(u)
+    n["units"] = [u for u in n["units"] if any(u is x for x in uniq)]
     units = sorted(n["units"], key=lambda u: TIERS.index(u["tier"]))
     keep = [u for u in units if not u.get("unitNo") or TIERS.index(u["tier"]) <= 2] or units
     near = [u for u in units if u["tier"] == t]
@@ -152,11 +162,21 @@ def combine(old, fresh, ok_sources, at):
         n["seed"] = False
         n["baseline"] = p.get("baseline", False) if p else first_run  # 첫 수집분은 '신규'가 아님
         n["changes"] = list(p.get("changes", [])) if p else []
+        thin = all(s["name"] == "경기주거복지포털" for s in n["sources"])
+        if p and thin:  # 경기포털은 제목과 지역만 줍니다. 더 자세한 기존 공식 정보를 지우지 않습니다.
+            for k, v in p.items():
+                if n.get(k) in (None, "", [], {}) and k not in ("superseded", "goneAt"):
+                    n[k] = v
+            n["url"], have = p["url"], {s["name"] for s in n["sources"]}
+            n["sources"] = n["sources"] + [s for s in p["sources"] if s["name"] not in have]
         if p and not n["cancelled"] and (p.get("end") or "x")[:10] == (n.get("end") or "y")[:10]:
             # 마감일이 그대로면, 이번 화면에 비어 있는 값은 전에 공식 자료에서 확인한 값을 유지합니다.
             if len(p["end"]) > len(n["end"]):
                 n["end"] = p["end"]
             n["start"] = n["start"] or p.get("start")
+            if n["unitCount"] is None and p.get("unitCount"):
+                for k in ("unitCount", "recruit", "units", "unitRows"):
+                    n[k] = p[k]
             if not (n["deposit"] or n["rent"] or n["price"]):
                 for k in ("deposit", "rent", "price", "repPrice"):
                     n[k] = p.get(k)

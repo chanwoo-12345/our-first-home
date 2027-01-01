@@ -156,9 +156,18 @@ class _Tables(HTMLParser):
         elif tag == "caption":
             self.cap = []
         elif tag == "tr" and self.stack:
+            self._close()
             self.stack[-1]["rows"].append([])
         elif tag in ("td", "th") and self.stack:
+            self._close()  # 닫는 태그가 빠진 기관 화면도 읽습니다.
             self.cell = []
+
+    def _close(self):
+        if self.cell is not None and self.stack:
+            if not self.stack[-1]["rows"]:
+                self.stack[-1]["rows"].append([])
+            self.stack[-1]["rows"][-1].append(re.sub(r"\s+", " ", " ".join(self.cell)).strip())
+        self.cell = None
 
     def handle_data(self, d):
         if self.cell is not None:
@@ -167,15 +176,13 @@ class _Tables(HTMLParser):
             self.cap.append(d)
 
     def handle_endtag(self, tag):
-        if tag in ("td", "th") and self.cell is not None and self.stack:
-            if not self.stack[-1]["rows"]:
-                self.stack[-1]["rows"].append([])
-            self.stack[-1]["rows"][-1].append(re.sub(r"\s+", " ", " ".join(self.cell)).strip())
-            self.cell = None
+        if tag in ("td", "th", "tr", "tbody") and self.cell is not None and self.stack:
+            self._close()
         elif tag == "caption" and self.cap is not None and self.stack:
             self.stack[-1]["caption"] = re.sub(r"\s+", " ", " ".join(self.cap)).strip()
             self.cap = None
         elif tag == "table" and self.stack:
+            self._close()
             self.tables.append(self.stack.pop())
 
 
