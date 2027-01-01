@@ -1,4 +1,4 @@
 {
- "at": "2027-01-02T05:02+09:00",
- "note": "apt 1223곳, offi 실패(Remote end closed connection without response)"
+ "at": "2027-01-02T05:20+09:00",
+ "note": "offi 실패(<urlopen error timed out>)"
 }
