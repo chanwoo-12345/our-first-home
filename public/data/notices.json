@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T00:28+09:00",
+ "at": "2027-01-02T00:34+09:00",
  "notices": [
   {
    "id": "LH-2015122300021249",
@@ -179,7 +179,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -302,7 +302,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-29T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -473,7 +473,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-28T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -581,7 +581,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -681,7 +681,8 @@
    ],
    "places": [
     "고양창릉 공공주택지구내 S-2블록",
-    "경기도 고양시 덕양구 도내동"
+    "경기도 고양시 덕양구 도내동",
+    "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록"
    ],
    "attachments": [
     {
@@ -715,6 +716,10 @@
      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061244&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
     },
     {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000656&pblancNo=2026000656"
+    },
+    {
      "name": "마이홈포털",
      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061244&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
     }
@@ -727,13 +732,14 @@
    "superseded": null,
    "checks": [
     "LH 공고 화면",
+    "청약홈",
     "마이홈포털"
    ],
    "conflict": [],
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -886,7 +892,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-14T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -968,7 +974,8 @@
    ],
    "places": [
     "시흥거모지구 내 A-10블록",
-    "경기도 시흥시 거모동"
+    "경기도 시흥시 거모동",
+    "경기도 시흥시 거모동, 군자동 일원 시흥거모 공공주택지구내 A-10블록"
    ],
    "attachments": [
     {
@@ -1006,6 +1013,10 @@
      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061220&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
     },
     {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000644&pblancNo=2026000644"
+    },
+    {
      "name": "마이홈포털",
      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061220&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
     }
@@ -1018,13 +1029,14 @@
    "superseded": "LH-0000061230",
    "checks": [
     "LH 공고 화면",
+    "청약홈",
     "마이홈포털"
    ],
    "conflict": [],
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1112,7 +1124,8 @@
    ],
    "places": [
     "일원 안산신길2 공공주택지구 내 A-1블록",
-    "경기도 안산시 단원구 신길동"
+    "경기도 안산시 단원구 신길동",
+    "경기도 안산시 단원구 신길동 일원 안산신길2 공공주택지구 내 A-1블록"
    ],
    "attachments": [
     {
@@ -1158,6 +1171,10 @@
      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061243&ccrCnntSysDsCd=02&uppAisTpCd=39&aisTpCd=39&mi=1027"
     },
     {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820016&pblancNo=2026820016"
+    },
+    {
      "name": "마이홈포털",
      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061243&ccrCnntSysDsCd=02&uppAisTpCd=39&aisTpCd=39&mi=1027"
     }
@@ -1170,13 +1187,14 @@
    "superseded": null,
    "checks": [
     "LH 공고 화면",
+    "청약홈",
     "마이홈포털"
    ],
    "conflict": [],
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1369,7 +1387,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1514,7 +1532,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1629,7 +1647,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1755,7 +1773,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1895,7 +1913,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2006,7 +2024,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2096,7 +2114,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2186,7 +2204,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2276,7 +2294,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2366,7 +2384,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2456,7 +2474,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2570,7 +2588,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2676,7 +2694,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2766,7 +2784,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2852,7 +2870,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-31T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2924,7 +2942,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3006,7 +3024,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3078,12 +3096,2859 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
    "listed": true,
    "spots": []
+  },
+  {
+   "id": "AH-2026000655-2026000655",
+   "org": "한국토지주택공사 경기북부지역본부",
+   "title": "고양창릉지구 S-2블록 지분적립형 분양주택",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000655&pblancNo=2026000655",
+   "typeRaw": "APT 국민",
+   "posted": "2026-12-30",
+   "start": "2027-01-25",
+   "end": "2027-01-27",
+   "officialStatus": "일반공고",
+   "moveIn": "2030-01",
+   "announce": "2027-02-18",
+   "contractStart": "2027-06-16",
+   "contractEnd": "2027-06-18",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0319432230",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록",
+     "type": "059.9300A",
+     "area": 59.93,
+     "supply": 131,
+     "price": 601910000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록",
+     "type": "059.4100B",
+     "area": 59.41,
+     "supply": 24,
+     "price": 596680000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록",
+     "type": "059.9200C",
+     "area": 59.92,
+     "supply": 75,
+     "price": 601810000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록",
+     "type": "084.9800A",
+     "area": 84.98,
+     "supply": 54,
+     "price": 842080000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 284,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    596680000,
+    842080000
+   ],
+   "places": [
+    "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000655&pblancNo=2026000655"
+    },
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061242&ccrCnntSysDsCd=02&uppAisTpCd=55&aisTpCd=55&mi=1027"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [
+    "마이홈포털"
+   ],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.62669,
+     "lng": 126.86185,
+     "label": "고양시 덕양구 도내동",
+     "level": "dong",
+     "homes": 284
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000647-2026000647",
+   "org": "구리갈매에스원피에프브이 주식회사",
+   "title": "구리갈매역세권 S-1블록 우미 린 더 시그니처",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000647&pblancNo=2026000647",
+   "typeRaw": "APT 민영",
+   "posted": "2026-12-30",
+   "start": "2027-01-11",
+   "end": "2027-01-13",
+   "officialStatus": "",
+   "moveIn": "2029-11",
+   "announce": "2027-01-19",
+   "contractStart": "2027-02-01",
+   "contractEnd": "2027-02-04",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0315281007",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
+     "type": "084.9902A",
+     "area": 84.9902,
+     "supply": 167,
+     "price": 804000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
+     "type": "084.9940B",
+     "area": 84.994,
+     "supply": 145,
+     "price": 804000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
+     "type": "084.9949C",
+     "area": 84.9949,
+     "supply": 55,
+     "price": 795000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
+     "type": "101.9912A",
+     "area": 101.9912,
+     "supply": 198,
+     "price": 905000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
+     "type": "101.9930B",
+     "area": 101.993,
+     "supply": 152,
+     "price": 895000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
+     "type": "111.8262B",
+     "area": 111.8262,
+     "supply": 17,
+     "price": 913000000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 6,
+   "unitCount": 734,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    795000000,
+    913000000
+   ],
+   "places": [
+    "경기도 구리시 구리갈매역세권 공공주택지구 S1BL"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000647&pblancNo=2026000647"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.5943,
+     "lng": 127.1296,
+     "label": "구리시",
+     "level": "city",
+     "homes": 734
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000636-2026000636",
+   "org": "엘지로 지역 주택조합",
+   "title": "진위역 서희스타힐스 더 파크뷰(조합원 취소분)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000636&pblancNo=2026000636",
+   "typeRaw": "APT 민영",
+   "posted": "2026-12-28",
+   "start": "2027-01-07",
+   "end": "2027-01-11",
+   "officialStatus": "",
+   "moveIn": "2027-02",
+   "announce": "2027-01-18",
+   "contractStart": "2027-02-04",
+   "contractEnd": "2027-02-06",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "18006366",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "취소분"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
+     "type": "059.7537A",
+     "area": 59.7537,
+     "supply": 9,
+     "price": 494000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
+     "type": "059.7718B",
+     "area": 59.7718,
+     "supply": 10,
+     "price": 493000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
+     "type": "071.7849A",
+     "area": 71.7849,
+     "supply": 1,
+     "price": 531000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
+     "type": "071.7007B",
+     "area": 71.7007,
+     "supply": 14,
+     "price": 585000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
+     "type": "071.8200C",
+     "area": 71.82,
+     "supply": 2,
+     "price": 586000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
+     "type": "071.4998D",
+     "area": 71.4998,
+     "supply": 3,
+     "price": 578000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
+     "type": "084.8277A",
+     "area": 84.8277,
+     "supply": 4,
+     "price": 641000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
+     "type": "084.7233B",
+     "area": 84.7233,
+     "supply": 8,
+     "price": 660000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
+     "type": "084.7927C",
+     "area": 84.7927,
+     "supply": 1,
+     "price": 627000000,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 9,
+   "unitCount": 52,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    493000000,
+    660000000
+   ],
+   "places": [
+    "경기도 평택시 진위면 갈곶리 239-60번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000636&pblancNo=2026000636"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-28T00:00+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.10887,
+     "lng": 127.08407,
+     "label": "평택시 진위면",
+     "level": "dong",
+     "homes": 52
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000648-2026000648",
+   "org": "한국토지주택공사 경기남부지역본부",
+   "title": "수원당수지구 B-3블록 공공분양주택",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000648&pblancNo=2026000648",
+   "typeRaw": "APT 국민",
+   "posted": "2026-12-18",
+   "start": "2026-12-28",
+   "end": "2026-12-30T17:00",
+   "officialStatus": "",
+   "moveIn": "2029-07",
+   "announce": "2027-01-14",
+   "contractStart": "2027-04-06",
+   "contractEnd": "2027-04-09",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0312975229",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 수원시 권선구 금곡동, 당수동 일원 수원당수 공공주택지구 내 B-3블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 수원시 권선구 금곡동, 당수동 일원 수원당수 공공주택지구 내 B-3블록",
+     "type": "059.0000A",
+     "area": 59,
+     "supply": 146,
+     "price": 508010000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 수원시 권선구 금곡동, 당수동 일원 수원당수 공공주택지구 내 B-3블록",
+     "type": "074.0000A",
+     "area": 74,
+     "supply": 150,
+     "price": 619760000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 수원시 권선구 금곡동, 당수동 일원 수원당수 공공주택지구 내 B-3블록",
+     "type": "084.0000A",
+     "area": 84,
+     "supply": 98,
+     "price": 725150000,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 394,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    508010000,
+    725150000
+   ],
+   "places": [
+    "경기도 수원시 권선구 금곡동, 당수동 일원 수원당수 공공주택지구 내 B-3블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000648&pblancNo=2026000648"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-18T00:00+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.2729,
+     "lng": 126.95214,
+     "label": "수원시 권선구 금곡동",
+     "level": "dong",
+     "homes": 394
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000642-2026000642",
+   "org": "주식회사 신영피에프브이제3호",
+   "title": "지웰 엘리움 양주 덕계역(2회차)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000642&pblancNo=2026000642",
+   "typeRaw": "APT 민영",
+   "posted": "2026-12-18",
+   "start": "2026-12-28",
+   "end": "2026-12-30",
+   "officialStatus": "",
+   "moveIn": "2029-04",
+   "announce": "2027-01-06",
+   "contractStart": "2027-01-18",
+   "contractEnd": "2027-01-20",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "15330554",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 양주시 덕계동 152번지 일원(양주 덕계공업지구 특별계획구역 복합용지2BL)",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 양주시 덕계동 152번지 일원(양주 덕계공업지구 특별계획구역 복합용지2BL)",
+     "type": "049.9922 ",
+     "area": 49.9922,
+     "supply": 240,
+     "price": 351000000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 240,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    351000000,
+    351000000
+   ],
+   "places": [
+    "경기도 양주시 덕계동 152번지 일원(양주 덕계공업지구 특별계획구역 복합용지2BL)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000642&pblancNo=2026000642"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-18T00:00+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.82123,
+     "lng": 127.04627,
+     "label": "양주시 덕계동",
+     "level": "dong",
+     "homes": 240
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000646-2026000646",
+   "org": "한국토지주택공사 경기남부지역본부,현대건설(주),금호건설주식회사,계룡건설산업(주),(주)다원앤컴퍼니,에스씨건설(주)",
+   "title": "힐스테이트 고덕엘리스트 A35BL",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000646&pblancNo=2026000646",
+   "typeRaw": "APT 국민",
+   "posted": "2026-12-17",
+   "start": "2026-12-22",
+   "end": "2026-12-24",
+   "officialStatus": "",
+   "moveIn": "2030-06",
+   "announce": "2027-01-04",
+   "contractStart": "2027-02-15",
+   "contractEnd": "2027-02-18",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "03180299099",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)",
+     "type": "084.9700A",
+     "area": 84.97,
+     "supply": 515,
+     "price": 579360000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)",
+     "type": "084.9700B",
+     "area": 84.97,
+     "supply": 159,
+     "price": 572610000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)",
+     "type": "084.9700C",
+     "area": 84.97,
+     "supply": 79,
+     "price": 572670000,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 753,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    572610000,
+    579360000
+   ],
+   "places": [
+    "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000646&pblancNo=2026000646"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-17T00:00+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.04809,
+     "lng": 127.03636,
+     "label": "평택시 고덕동",
+     "level": "dong",
+     "homes": 753
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000645-2026000645",
+   "org": "한국토지주택공사 경기남부지역본부,현대건설(주),금호건설주식회사,계룡건설산업(주),(주)다원앤컴퍼니,에스씨건설(주)",
+   "title": "힐스테이트 고덕엘리스트 A34BL",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000645&pblancNo=2026000645",
+   "typeRaw": "APT 국민",
+   "posted": "2026-12-17",
+   "start": "2026-12-22",
+   "end": "2026-12-24",
+   "officialStatus": "",
+   "moveIn": "2030-06",
+   "announce": "2027-01-05",
+   "contractStart": "2027-02-15",
+   "contractEnd": "2027-02-18",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "03180299099",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 평택시 고덕동 고덕면 일원(평택고덕구제화계획지구 34BL)",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕구제화계획지구 34BL)",
+     "type": "058.1400A",
+     "area": 58.14,
+     "supply": 446,
+     "price": 453980000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕구제화계획지구 34BL)",
+     "type": "058.4900B",
+     "area": 58.49,
+     "supply": 129,
+     "price": 449890000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕구제화계획지구 34BL)",
+     "type": "058.1600C",
+     "area": 58.16,
+     "supply": 104,
+     "price": 447250000,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 679,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    447250000,
+    453980000
+   ],
+   "places": [
+    "경기도 평택시 고덕동 고덕면 일원(평택고덕구제화계획지구 34BL)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000645&pblancNo=2026000645"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-17T00:00+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.04809,
+     "lng": 127.03636,
+     "label": "평택시 고덕동",
+     "level": "dong",
+     "homes": 679
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000640-2026000640",
+   "org": "한국토지주택공사 경기남부지역본부,현대건설(주),금호건설주식회사,계룡건설산업(주),(주)다원앤컴퍼니,에스씨건설(주)",
+   "title": "힐스테이트 고덕엘리스트 A31BL",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640",
+   "typeRaw": "APT 국민",
+   "posted": "2026-12-17",
+   "start": "2026-12-22",
+   "end": "2026-12-24",
+   "officialStatus": "",
+   "moveIn": "2029-07",
+   "announce": "2027-01-06",
+   "contractStart": "2027-02-15",
+   "contractEnd": "2027-02-18",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "03180299099",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
+     "type": "084.9700A",
+     "area": 84.97,
+     "supply": 462,
+     "price": 571460000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
+     "type": "084.9700B",
+     "area": 84.97,
+     "supply": 153,
+     "price": 565780000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
+     "type": "084.9700C",
+     "area": 84.97,
+     "supply": 75,
+     "price": 566570000,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 690,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    565780000,
+    571460000
+   ],
+   "places": [
+    "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-17T00:00+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.04809,
+     "lng": 127.03636,
+     "label": "평택시 고덕동",
+     "level": "dong",
+     "homes": 690
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000635-2026000635",
+   "org": "신극동아파트 가로주택정비사업조합",
+   "title": "시흥 은계 에피트(조합원 취소분)(2회차)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000635&pblancNo=2026000635",
+   "typeRaw": "APT 민영",
+   "posted": "2026-12-11",
+   "start": "2026-12-21",
+   "end": "2026-12-22",
+   "officialStatus": "",
+   "moveIn": "2027-01",
+   "announce": "2026-12-29",
+   "contractStart": "2027-01-09",
+   "contractEnd": "2027-01-11",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0313184998",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 시흥시 은행동 289-31번지 일원",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "취소분"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 시흥시 은행동 289-31번지 일원",
+     "type": "039.1570 ",
+     "area": 39.157,
+     "supply": 1,
+     "price": 309770000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 시흥시 은행동 289-31번지 일원",
+     "type": "048.8190 ",
+     "area": 48.819,
+     "supply": 1,
+     "price": 365000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 시흥시 은행동 289-31번지 일원",
+     "type": "059.0050B",
+     "area": 59.005,
+     "supply": 1,
+     "price": 446000000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 3,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    309770000,
+    446000000
+   ],
+   "places": [
+    "경기도 시흥시 은행동 289-31번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000635&pblancNo=2026000635"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-11T00:00+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.43347,
+     "lng": 126.80935,
+     "label": "시흥시 은행동",
+     "level": "dong",
+     "homes": 3
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000610-2026000610",
+   "org": "금광동4071번지가로주택정비사업조합",
+   "title": "남한산성입구역 한신더휴 아르크엘",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000610&pblancNo=2026000610",
+   "typeRaw": "APT 민영",
+   "posted": "2026-12-11",
+   "start": "2026-12-21",
+   "end": "2026-12-24",
+   "officialStatus": "",
+   "moveIn": "2030-05",
+   "announce": "2026-12-31",
+   "contractStart": "2027-01-12",
+   "contractEnd": "2027-01-14",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "16441140",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 성남시 중원구 금광동 4071번지 일원",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
+     "type": "015.9900 ",
+     "area": 15.99,
+     "supply": 1,
+     "price": 195400000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
+     "type": "059.9900 ",
+     "area": 59.99,
+     "supply": 21,
+     "price": 1163100000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
+     "type": "075.9900A",
+     "area": 75.99,
+     "supply": 17,
+     "price": 1292700000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
+     "type": "075.9900B",
+     "area": 75.99,
+     "supply": 40,
+     "price": 1267000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
+     "type": "084.9900A",
+     "area": 84.99,
+     "supply": 7,
+     "price": 1383600000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
+     "type": "084.9900B",
+     "area": 84.99,
+     "supply": 38,
+     "price": 1403800000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
+     "type": "104.9900 ",
+     "area": 104.99,
+     "supply": 16,
+     "price": 1493300000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 7,
+   "unitCount": 140,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    195400000,
+    1493300000
+   ],
+   "places": [
+    "경기도 성남시 중원구 금광동 4071번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000610&pblancNo=2026000610"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-11T00:00+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.44731,
+     "lng": 127.16797,
+     "label": "성남시 중원구 금광동",
+     "level": "dong",
+     "homes": 140
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000621-2026000621",
+   "org": "한국토지주택공사 경기북부지역본부",
+   "title": "의정부법조타운지구 S1블록 공공분양주택",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000621&pblancNo=2026000621",
+   "typeRaw": "APT 국민",
+   "posted": "2026-12-04",
+   "start": "2026-12-15",
+   "end": "2026-12-18T17:00",
+   "officialStatus": "",
+   "moveIn": "2030-08",
+   "announce": "2027-01-06",
+   "contractStart": "2027-03-25",
+   "contractEnd": "2027-03-31",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0315282224",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
+     "type": "059.0000A",
+     "area": 59,
+     "supply": 193,
+     "price": 448070000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
+     "type": "059.0000B",
+     "area": 59,
+     "supply": 73,
+     "price": 447700000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
+     "type": "074.0000A",
+     "area": 74,
+     "supply": 38,
+     "price": 542830000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
+     "type": "084.0000A",
+     "area": 84,
+     "supply": 50,
+     "price": 615810000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 354,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    447700000,
+    615810000
+   ],
+   "places": [
+    "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000621&pblancNo=2026000621"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-04T00:00+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.73143,
+     "lng": 127.10433,
+     "label": "의정부시 고산동",
+     "level": "dong",
+     "homes": 354
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000617-2026000617",
+   "org": "한국토지주택공사 경기북부지역본부",
+   "title": "의정부법조타운지구 S3블록 공공분양주택",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000617&pblancNo=2026000617",
+   "typeRaw": "APT 국민",
+   "posted": "2026-12-04",
+   "start": "2026-12-15",
+   "end": "2026-12-18T17:00",
+   "officialStatus": "",
+   "moveIn": "2030-01",
+   "announce": "2027-01-05",
+   "contractStart": "2027-03-25",
+   "contractEnd": "2027-03-31",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0315282224",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록",
+     "type": "059.0000A",
+     "area": 59,
+     "supply": 269,
+     "price": 448310000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록",
+     "type": "059.0000B",
+     "area": 59,
+     "supply": 143,
+     "price": 447940000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록",
+     "type": "081.0000A",
+     "area": 81,
+     "supply": 86,
+     "price": 593520000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록",
+     "type": "081.0000B",
+     "area": 81,
+     "supply": 46,
+     "price": 593740000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 544,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    447940000,
+    593740000
+   ],
+   "places": [
+    "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000617&pblancNo=2026000617"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2026-12-04T00:00+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.73143,
+     "lng": 127.10433,
+     "label": "의정부시 고산동",
+     "level": "dong",
+     "homes": 544
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000595-2026000595",
+   "org": "코리아신탁(주)",
+   "title": "용인반도체클러스터 라온프라이빗 파크원",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000595&pblancNo=2026000595",
+   "typeRaw": "APT 민영",
+   "posted": "2026-12-04",
+   "start": "2026-12-14",
+   "end": "2026-12-17",
+   "officialStatus": "",
+   "moveIn": "2029-08",
+   "announce": "2026-12-23",
+   "contractStart": "2027-01-04",
+   "contractEnd": "2027-01-06",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "15333262",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 용인시 처인구 원삼면 용인반도체클러스터 일반산업단지 D2BL",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 용인시 처인구 원삼면 용인반도체클러스터 일반산업단지 D2BL",
+     "type": "059.9800A",
+     "area": 59.98,
+     "supply": 210,
+     "price": 439500000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 용인시 처인구 원삼면 용인반도체클러스터 일반산업단지 D2BL",
+     "type": "059.9800B",
+     "area": 59.98,
+     "supply": 136,
+     "price": 430000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 용인시 처인구 원삼면 용인반도체클러스터 일반산업단지 D2BL",
+     "type": "084.9800 ",
+     "area": 84.98,
+     "supply": 218,
+     "price": 561300000,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 564,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    430000000,
+    561300000
+   ],
+   "places": [
+    "경기도 용인시 처인구 원삼면 용인반도체클러스터 일반산업단지 D2BL"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000595&pblancNo=2026000595"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.16651,
+     "lng": 127.31338,
+     "label": "용인시 처인구 원삼면",
+     "level": "dong",
+     "homes": 564
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000619-2026000619",
+   "org": "양지지구 2블럭 지역주택조합",
+   "title": "용인 양지 서희스타힐스 하이뷰(조합원취소분)(2회차)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000619&pblancNo=2026000619",
+   "typeRaw": "APT 민영",
+   "posted": "2026-12-03",
+   "start": "2026-12-14",
+   "end": "2026-12-15",
+   "officialStatus": "",
+   "moveIn": "2030-09",
+   "announce": "2026-12-21",
+   "contractStart": "2027-01-04",
+   "contractEnd": "2027-01-06",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "15447885",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "취소분"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+     "type": "059.9671A",
+     "area": 59.9671,
+     "supply": 2,
+     "price": 431000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+     "type": "059.9960B",
+     "area": 59.996,
+     "supply": 1,
+     "price": 419000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+     "type": "069.9865A",
+     "area": 69.9865,
+     "supply": 1,
+     "price": 470000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+     "type": "084.9999A",
+     "area": 84.9999,
+     "supply": 1,
+     "price": 562000000,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 5,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    419000000,
+    562000000
+   ],
+   "places": [
+    "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000619&pblancNo=2026000619"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.23549,
+     "lng": 127.27986,
+     "label": "용인시 처인구 양지읍",
+     "level": "dong",
+     "homes": 5
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000618-2026000618",
+   "org": "우성4차아파트 및 주변가로주택정비사업조합",
+   "title": "의왕역 한신더휴(조합원 취소분)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000618&pblancNo=2026000618",
+   "typeRaw": "APT 민영",
+   "posted": "2026-12-02",
+   "start": "2026-12-14",
+   "end": "2026-12-17",
+   "officialStatus": "",
+   "moveIn": "2029-06",
+   "announce": "2026-12-23",
+   "contractStart": "2027-01-04",
+   "contractEnd": "2027-01-06",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "15660879",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 의왕시 삼동 244-1번지 일원",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "취소분"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 의왕시 삼동 244-1번지 일원",
+     "type": "049.9881 ",
+     "area": 49.9881,
+     "supply": 3,
+     "price": 557000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의왕시 삼동 244-1번지 일원",
+     "type": "059.9942A",
+     "area": 59.9942,
+     "supply": 4,
+     "price": 735000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의왕시 삼동 244-1번지 일원",
+     "type": "074.9930 ",
+     "area": 74.993,
+     "supply": 3,
+     "price": 862000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의왕시 삼동 244-1번지 일원",
+     "type": "084.9956A",
+     "area": 84.9956,
+     "supply": 6,
+     "price": 962000000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 16,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    557000000,
+    962000000
+   ],
+   "places": [
+    "경기도 의왕시 삼동 244-1번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000618&pblancNo=2026000618"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.31948,
+     "lng": 126.95704,
+     "label": "의왕시 삼동",
+     "level": "dong",
+     "homes": 16
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000612-2026000612",
+   "org": "(주)디케이이엔씨",
+   "title": "용인반도체클러스터 동일하이빌 파크밸리 2단지(D1-2블록)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000612&pblancNo=2026000612",
+   "typeRaw": "APT 민영",
+   "posted": "2026-11-27",
+   "start": "2026-12-07",
+   "end": "2026-12-10",
+   "officialStatus": "",
+   "moveIn": "2029-05",
+   "announce": "2026-12-16",
+   "contractStart": "2026-12-28",
+   "contractEnd": "2026-12-30",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "15330589",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 용인시 처인구 원삼면 용인 반도체 클러스터 일반산업단지 D1-2BL",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 용인시 처인구 원삼면 용인 반도체 클러스터 일반산업단지 D1-2BL",
+     "type": "059.9390A",
+     "area": 59.939,
+     "supply": 250,
+     "price": 443000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 용인시 처인구 원삼면 용인 반도체 클러스터 일반산업단지 D1-2BL",
+     "type": "059.8977B",
+     "area": 59.8977,
+     "supply": 119,
+     "price": 432000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 용인시 처인구 원삼면 용인 반도체 클러스터 일반산업단지 D1-2BL",
+     "type": "071.8211B",
+     "area": 71.8211,
+     "supply": 116,
+     "price": 495000000,
+     "tier": "extend"
+    },
+    {
+     "address": "경기도 용인시 처인구 원삼면 용인 반도체 클러스터 일반산업단지 D1-2BL",
+     "type": "084.7577A",
+     "area": 84.7577,
+     "supply": 176,
+     "price": 568000000,
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 661,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    432000000,
+    568000000
+   ],
+   "places": [
+    "경기도 용인시 처인구 원삼면 용인 반도체 클러스터 일반산업단지 D1-2BL"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000612&pblancNo=2026000612"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.16651,
+     "lng": 127.31338,
+     "label": "용인시 처인구 원삼면",
+     "level": "dong",
+     "homes": 661
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000611-2026000611",
+   "org": "한국토지주택공사 경기남부지역본부",
+   "title": "병점복합타운 주복1블록 공공분양",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000611&pblancNo=2026000611",
+   "typeRaw": "APT 국민",
+   "posted": "2026-11-26",
+   "start": "2026-12-07",
+   "end": "2026-12-10",
+   "officialStatus": "",
+   "moveIn": "2030-06",
+   "announce": "2026-12-23",
+   "contractStart": "2027-03-09",
+   "contractEnd": "2027-03-12",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "03180777989",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "near",
+   "basis": "address",
+   "basisText": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
+     "type": "061.9800A",
+     "area": 61.98,
+     "supply": 36,
+     "price": 500890000,
+     "tier": "near"
+    },
+    {
+     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
+     "type": "063.8300A",
+     "area": 63.83,
+     "supply": 54,
+     "price": 515840000,
+     "tier": "near"
+    },
+    {
+     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
+     "type": "065.9900A",
+     "area": 65.99,
+     "supply": 78,
+     "price": 538580000,
+     "tier": "near"
+    },
+    {
+     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
+     "type": "066.9700A",
+     "area": 66.97,
+     "supply": 38,
+     "price": 546570000,
+     "tier": "near"
+    },
+    {
+     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
+     "type": "071.8800A",
+     "area": 71.88,
+     "supply": 119,
+     "price": 586650000,
+     "tier": "near"
+    },
+    {
+     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
+     "type": "072.9800A",
+     "area": 72.98,
+     "supply": 120,
+     "price": 595620000,
+     "tier": "near"
+    },
+    {
+     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
+     "type": "072.9800B",
+     "area": 72.98,
+     "supply": 120,
+     "price": 595620000,
+     "tier": "near"
+    },
+    {
+     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
+     "type": "073.9900A",
+     "area": 73.99,
+     "supply": 119,
+     "price": 603880000,
+     "tier": "near"
+    },
+    {
+     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
+     "type": "084.8100A",
+     "area": 84.81,
+     "supply": 42,
+     "price": 692180000,
+     "tier": "near"
+    }
+   ],
+   "unitRows": 9,
+   "unitCount": 726,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    500890000,
+    692180000
+   ],
+   "places": [
+    "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000611&pblancNo=2026000611"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.20721,
+     "lng": 127.04199,
+     "label": "화성시 병점구 병점동",
+     "level": "dong",
+     "homes": 726
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000591-2026000591",
+   "org": "소사본동277의30번지일원가로주택정비사업조합",
+   "title": "소사 휴먼빌",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000591&pblancNo=2026000591",
+   "typeRaw": "APT 민영",
+   "posted": "2026-11-20",
+   "start": "2026-11-30",
+   "end": "2026-12-02",
+   "officialStatus": "",
+   "moveIn": "2028-05",
+   "announce": "2026-12-08",
+   "contractStart": "2026-12-21",
+   "contractEnd": "2026-12-23",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0326750022",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+     "type": "059.9906A",
+     "area": 59.9906,
+     "supply": 9,
+     "price": 559320000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+     "type": "059.2735B",
+     "area": 59.2735,
+     "supply": 12,
+     "price": 549860000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+     "type": "059.2599C",
+     "area": 59.2599,
+     "supply": 2,
+     "price": 550510000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+     "type": "059.1615D",
+     "area": 59.1615,
+     "supply": 1,
+     "price": 493550000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+     "type": "084.5869A",
+     "area": 84.5869,
+     "supply": 10,
+     "price": 782560000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+     "type": "084.6433B",
+     "area": 84.6433,
+     "supply": 10,
+     "price": 783070000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+     "type": "084.9848C",
+     "area": 84.9848,
+     "supply": 1,
+     "price": 788470000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 7,
+   "unitCount": 45,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    493550000,
+    788470000
+   ],
+   "places": [
+    "경기도 부천시 소사구 소사본동 277-30번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000591&pblancNo=2026000591"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.47341,
+     "lng": 126.79478,
+     "label": "부천시 소사구 소사본동",
+     "level": "dong",
+     "homes": 45
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000585-2026000585",
+   "org": "행신2의1구역재건축정비사업조합",
+   "title": "고양 한신더휴 퍼스트원",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000585&pblancNo=2026000585",
+   "typeRaw": "APT 민영",
+   "posted": "2026-11-19",
+   "start": "2026-11-30",
+   "end": "2026-12-02",
+   "officialStatus": "",
+   "moveIn": "2029-05",
+   "announce": "2026-12-09",
+   "contractStart": "2026-12-21",
+   "contractEnd": "2026-12-23",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0231593428",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 고양시 덕양구 행신동 173-1번지 일원",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 고양시 덕양구 행신동 173-1번지 일원",
+     "type": "059.8728 ",
+     "area": 59.8728,
+     "supply": 26,
+     "price": 644720000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 고양시 덕양구 행신동 173-1번지 일원",
+     "type": "071.9348 ",
+     "area": 71.9348,
+     "supply": 45,
+     "price": 729440000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 고양시 덕양구 행신동 173-1번지 일원",
+     "type": "084.9614 ",
+     "area": 84.9614,
+     "supply": 31,
+     "price": 845790000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 102,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    644720000,
+    845790000
+   ],
+   "places": [
+    "경기도 고양시 덕양구 행신동 173-1번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000585&pblancNo=2026000585"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.61945,
+     "lng": 126.83722,
+     "label": "고양시 덕양구 행신동",
+     "level": "dong",
+     "homes": 102
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000575-2026000575",
+   "org": "한신공영(주)",
+   "title": "왕숙 한신더휴 센텀(남양주 왕숙 A-17BL) 공공분양주택",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000575&pblancNo=2026000575",
+   "typeRaw": "APT 국민",
+   "posted": "2026-11-19",
+   "start": "2026-11-30",
+   "end": "2026-12-02",
+   "officialStatus": "",
+   "moveIn": "2029-07",
+   "announce": "2026-12-08",
+   "contractStart": "2027-02-15",
+   "contractEnd": "2027-02-17",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "18336650",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL",
+     "type": "059.9600A",
+     "area": 59.96,
+     "supply": 241,
+     "price": 607500000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL",
+     "type": "059.7100B",
+     "area": 59.71,
+     "supply": 63,
+     "price": 604960000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL",
+     "type": "059.1400C",
+     "area": 59.14,
+     "supply": 75,
+     "price": 599190000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 379,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    599190000,
+    607500000
+   ],
+   "places": [
+    "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000575&pblancNo=2026000575"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.65753,
+     "lng": 127.17886,
+     "label": "남양주시 진건읍",
+     "level": "dong",
+     "homes": 379
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000576-2026000576",
+   "org": "우리자산신탁 주식회사",
+   "title": "아르뮤제자이",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000576&pblancNo=2026000576",
+   "typeRaw": "APT 민영",
+   "posted": "2026-11-12",
+   "start": "2026-11-23",
+   "end": "2026-11-25",
+   "officialStatus": "",
+   "moveIn": "2031-03",
+   "announce": "2026-12-01",
+   "contractStart": "2026-12-13",
+   "contractEnd": "2026-12-15",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "18333367",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 안산시 상록구 성포동 586번지 일원",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지 일원",
+     "type": "084.8861A",
+     "area": 84.8861,
+     "supply": 180,
+     "price": 1105000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지 일원",
+     "type": "084.9580B",
+     "area": 84.958,
+     "supply": 88,
+     "price": 1105000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지 일원",
+     "type": "084.8700C",
+     "area": 84.87,
+     "supply": 90,
+     "price": 1099000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지 일원",
+     "type": "099.9001A",
+     "area": 99.9001,
+     "supply": 180,
+     "price": 1272000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지 일원",
+     "type": "099.9015B",
+     "area": 99.9015,
+     "supply": 272,
+     "price": 1242000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 안산시 상록구 성포동 586번지 일원",
+     "type": "104.8286 ",
+     "area": 104.8286,
+     "supply": 174,
+     "price": 1408400000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 6,
+   "unitCount": 984,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    1099000000,
+    1408400000
+   ],
+   "places": [
+    "경기도 안산시 상록구 성포동 586번지 일원"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000576&pblancNo=2026000576"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.32169,
+     "lng": 126.84957,
+     "label": "안산시 상록구 성포동",
+     "level": "dong",
+     "homes": 984
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000457-2026000457",
+   "org": "남광토건 주식회사",
+   "title": "부천대장 하우스토리 디센트(부천대장지구 A2BL) 공공분양주택",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000457&pblancNo=2026000457",
+   "typeRaw": "APT 국민",
+   "posted": "2026-11-12",
+   "start": "2026-11-23",
+   "end": "2026-11-25",
+   "officialStatus": "",
+   "moveIn": "2029-06",
+   "announce": "2026-12-01",
+   "contractStart": "2027-01-25",
+   "contractEnd": "2027-01-29",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "0323220548",
+   "prevId": null,
+   "type": "public_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
+     "type": "059.7100A",
+     "area": 59.71,
+     "supply": 242,
+     "price": 613450000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
+     "type": "059.9900B",
+     "area": 59.99,
+     "supply": 126,
+     "price": 615200000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
+     "type": "059.9900C",
+     "area": 59.99,
+     "supply": 14,
+     "price": 615150000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
+     "type": "074.9800A",
+     "area": 74.98,
+     "supply": 50,
+     "price": 754230000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
+     "type": "084.9500A",
+     "area": 84.95,
+     "supply": 116,
+     "price": 854060000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 5,
+   "unitCount": 548,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    613450000,
+    854060000
+   ],
+   "places": [
+    "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000457&pblancNo=2026000457"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.5035,
+     "lng": 126.766,
+     "label": "부천시",
+     "level": "city",
+     "homes": 548
+    }
+   ]
+  },
+  {
+   "id": "AH-2026820015-2026820015",
+   "org": "한국토지주택공사경기남부지역본부",
+   "title": "시흥 거모 아테라(시흥거모 A-6BL) 신혼희망타운(공공분양)(본청약)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820015&pblancNo=2026820015",
+   "typeRaw": "신혼희망타운 국민",
+   "posted": "2026-11-06",
+   "start": "2026-11-16",
+   "end": "2026-11-27",
+   "officialStatus": "",
+   "moveIn": "2029-09",
+   "announce": "2026-12-08",
+   "contractStart": "2027-03-11",
+   "contractEnd": "2027-03-14",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "16615596",
+   "prevId": null,
+   "type": "hope",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 시흥시 거모지구 내 A-6블록",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 시흥시 거모지구 내 A-6블록",
+     "type": "055.0000A",
+     "area": 55,
+     "supply": 277,
+     "price": 433900000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 시흥시 거모지구 내 A-6블록",
+     "type": "059.0000A",
+     "area": 59,
+     "supply": 26,
+     "price": 464360000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 시흥시 거모지구 내 A-6블록",
+     "type": "059.0000B",
+     "area": 59,
+     "supply": 24,
+     "price": 463590000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 시흥시 거모지구 내 A-6블록",
+     "type": "059.0000C",
+     "area": 59,
+     "supply": 29,
+     "price": 463280000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 356,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    433900000,
+    464360000
+   ],
+   "places": [
+    "경기도 시흥시 거모지구 내 A-6블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820015&pblancNo=2026820015"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.38,
+     "lng": 126.8029,
+     "label": "시흥시",
+     "level": "city",
+     "homes": 356
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000557-2026000557",
+   "org": "주식회사 브랜드뉴탄벌",
+   "title": "제일풍경채 광주 포에듀",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000557&pblancNo=2026000557",
+   "typeRaw": "APT 민영",
+   "posted": "2026-11-06",
+   "start": "2026-11-16",
+   "end": "2026-11-18",
+   "officialStatus": "",
+   "moveIn": "2029-11",
+   "announce": "2026-11-24",
+   "contractStart": "2026-12-07",
+   "contractEnd": "2026-12-09",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "15337767",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 광주시 탄벌동 203-4번지 일원 (탄벌A지구 A5블럭)",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 광주시 탄벌동 203-4번지 일원 (탄벌A지구 A5블럭)",
+     "type": "084.9904A",
+     "area": 84.9904,
+     "supply": 419,
+     "price": 691000000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 광주시 탄벌동 203-4번지 일원 (탄벌A지구 A5블럭)",
+     "type": "084.9732B",
+     "area": 84.9732,
+     "supply": 153,
+     "price": 691000000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 572,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    691000000,
+    691000000
+   ],
+   "places": [
+    "경기도 광주시 탄벌동 203-4번지 일원 (탄벌A지구 A5블럭)"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000557&pblancNo=2026000557"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.4319,
+     "lng": 127.22279,
+     "label": "광주시 탄벌동",
+     "level": "dong",
+     "homes": 572
+    }
+   ]
+  },
+  {
+   "id": "AH-2026000553-2026000553",
+   "org": "의정부동지역주택조합,양우건설(주)",
+   "title": "의정부역 펠리스타워 양우내안애",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000553&pblancNo=2026000553",
+   "typeRaw": "APT 민영",
+   "posted": "2026-11-06",
+   "start": "2026-11-16",
+   "end": "2026-11-18",
+   "officialStatus": "",
+   "moveIn": "2031-01",
+   "announce": "2026-11-24",
+   "contractStart": "2026-12-07",
+   "contractEnd": "2026-12-09",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "15773197",
+   "prevId": null,
+   "type": "private_sale",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 의정부시 의정부동 424번지 일원 ",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 의정부시 의정부동 424번지 일원 ",
+     "type": "059.9777 ",
+     "area": 59.9777,
+     "supply": 26,
+     "price": 637200000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의정부시 의정부동 424번지 일원 ",
+     "type": "084.7415A",
+     "area": 84.7415,
+     "supply": 177,
+     "price": 856920000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의정부시 의정부동 424번지 일원 ",
+     "type": "084.8836B",
+     "area": 84.8836,
+     "supply": 123,
+     "price": 836780000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 의정부시 의정부동 424번지 일원 ",
+     "type": "084.9911C",
+     "area": 84.9911,
+     "supply": 88,
+     "price": 863140000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 414,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    637200000,
+    863140000
+   ],
+   "places": [
+    "경기도 의정부시 의정부동 424번지 일원 "
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000553&pblancNo=2026000553"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.73935,
+     "lng": 127.04646,
+     "label": "의정부시 의정부동",
+     "level": "dong",
+     "homes": 414
+    }
+   ]
+  },
+  {
+   "id": "AH-2026820014-2026820014",
+   "org": "한국토지주택공사 경기북부지역본부",
+   "title": "남양주왕숙 A-2블록 신혼희망타운(공공분양) 잔여세대 추가입주자모집공고",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820014&pblancNo=2026820014",
+   "typeRaw": "신혼희망타운 국민",
+   "posted": "2026-11-03",
+   "start": "2026-11-11",
+   "end": "2026-11-12",
+   "officialStatus": "",
+   "moveIn": "2028-08",
+   "announce": "2026-11-19",
+   "contractStart": "2027-02-01",
+   "contractEnd": "2027-02-02",
+   "docStart": null,
+   "docEnd": null,
+   "contact": "16001004",
+   "prevId": null,
+   "type": "hope",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 남양주시 진접읍, 진건읍, 퇴계원읍 일원, 남양주왕숙 공공주택지구 내 A-2블록",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대",
+     "추가입주자"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "address": "경기도 남양주시 진접읍, 진건읍, 퇴계원읍 일원, 남양주왕숙 공공주택지구 내 A-2블록",
+     "type": "046.0000O",
+     "area": 46,
+     "supply": 18,
+     "price": 352760000,
+     "tier": "gyeonggi"
+    },
+    {
+     "address": "경기도 남양주시 진접읍, 진건읍, 퇴계원읍 일원, 남양주왕숙 공공주택지구 내 A-2블록",
+     "type": "055.0000O",
+     "area": 55,
+     "supply": 14,
+     "price": 419080000,
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 2,
+   "unitCount": 32,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": [
+    352760000,
+    419080000
+   ],
+   "places": [
+    "경기도 남양주시 진접읍, 진건읍, 퇴계원읍 일원, 남양주왕숙 공공주택지구 내 A-2블록"
+   ],
+   "attachments": [],
+   "sources": [
+    {
+     "name": "청약홈",
+     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820014&pblancNo=2026820014"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T22:22+09:00",
+   "checked": "2027-01-02T00:34+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.72284,
+     "lng": 127.19764,
+     "label": "남양주시 진접읍",
+     "level": "dong",
+     "homes": 32
+    }
+   ]
   },
   {
    "id": "AH-2026850057-2026850057",
@@ -3191,7 +6056,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3305,7 +6170,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3405,7 +6270,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3512,7 +6377,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3619,7 +6484,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3740,7 +6605,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3840,7 +6705,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3961,7 +6826,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4061,7 +6926,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4189,7 +7054,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4310,7 +7175,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4410,7 +7275,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4517,7 +7382,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4645,7 +7510,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4731,7 +7596,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4845,7 +7710,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4952,7 +7817,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5031,7 +7896,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5145,7 +8010,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5266,7 +8131,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5368,7 +8233,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-21T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -5454,7 +8319,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5548,7 +8413,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5658,7 +8523,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5744,7 +8609,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5838,7 +8703,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5932,7 +8797,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6034,7 +8899,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6136,7 +9001,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6230,7 +9095,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6332,7 +9197,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6427,7 +9292,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6513,7 +9378,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6615,7 +9480,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6725,7 +9590,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6811,7 +9676,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6897,7 +9762,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6983,7 +9848,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7093,7 +9958,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7195,7 +10060,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7297,7 +10162,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7399,7 +10264,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7493,7 +10358,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7587,7 +10452,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7673,7 +10538,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7775,7 +10640,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7861,7 +10726,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7971,7 +10836,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8065,7 +10930,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8175,7 +11040,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8285,7 +11150,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8379,7 +11244,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8473,7 +11338,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8583,7 +11448,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8677,7 +11542,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8763,7 +11628,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8873,7 +11738,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8967,7 +11832,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9077,7 +11942,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9195,7 +12060,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9297,7 +12162,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9391,7 +12256,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9485,7 +12350,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9595,7 +12460,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9705,7 +12570,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9807,7 +12672,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9901,7 +12766,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10004,7 +12869,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10106,7 +12971,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10200,7 +13065,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10302,7 +13167,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10396,7 +13261,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10506,7 +13371,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10600,7 +13465,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10702,7 +13567,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10796,7 +13661,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10890,7 +13755,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11000,7 +13865,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11102,7 +13967,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11252,7 +14117,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11354,7 +14219,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11456,7 +14321,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11550,7 +14415,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11652,7 +14517,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11762,7 +14627,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11856,7 +14721,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11950,7 +14815,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12052,7 +14917,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12162,7 +15027,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12272,7 +15137,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12366,7 +15231,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12468,7 +15333,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12578,7 +15443,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12688,7 +15553,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12774,7 +15639,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12892,7 +15757,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12978,7 +15843,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13064,7 +15929,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13166,7 +16031,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13268,7 +16133,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13370,7 +16235,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13480,7 +16345,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13574,7 +16439,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13668,7 +16533,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13762,7 +16627,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -13904,7 +16769,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14006,7 +16871,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14108,7 +16973,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14194,7 +17059,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14304,7 +17169,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14406,7 +17271,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14516,7 +17381,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14618,7 +17483,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14720,7 +17585,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14806,7 +17671,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -14916,7 +17781,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15018,7 +17883,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15160,7 +18025,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15262,7 +18127,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15396,7 +18261,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15482,7 +18347,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15592,7 +18457,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15686,7 +18551,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15772,7 +18637,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15866,7 +18731,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -15952,7 +18817,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16094,7 +18959,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16196,7 +19061,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16282,7 +19147,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16384,7 +19249,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16518,7 +19383,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16636,7 +19501,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16738,7 +19603,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16824,7 +19689,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -16934,7 +19799,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17020,7 +19885,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17106,7 +19971,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17256,7 +20121,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17350,7 +20215,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17452,7 +20317,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17538,7 +20403,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17632,7 +20497,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17750,7 +20615,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17868,7 +20733,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -17962,7 +20827,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18048,7 +20913,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18134,7 +20999,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18244,7 +21109,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18346,7 +21211,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18432,7 +21297,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18590,7 +21455,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18700,7 +21565,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18802,7 +21667,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18888,7 +21753,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -18990,7 +21855,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19084,7 +21949,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19170,7 +22035,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19264,7 +22129,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19358,7 +22223,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19460,7 +22325,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19562,7 +22427,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19704,7 +22569,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19790,7 +22655,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19876,7 +22741,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -19970,7 +22835,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20056,7 +22921,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20142,7 +23007,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20244,7 +23109,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20330,7 +23195,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20424,7 +23289,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20526,7 +23391,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20628,7 +23493,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20730,7 +23595,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -20822,7 +23687,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -20914,7 +23779,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-11-30T00:00+09:00",
-   "checked": "2027-01-02T00:28+09:00",
+   "checked": "2027-01-02T00:34+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -21006,1888 +23871,9 @@
      "level": "dong",
      "homes": 284
     }
-   ]
-  },
-  {
-   "id": "AH-2026000655-2026000655",
-   "org": "한국토지주택공사 경기북부지역본부",
-   "title": "고양창릉지구 S-2블록 지분적립형 분양주택",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000655&pblancNo=2026000655",
-   "typeRaw": "APT 국민",
-   "posted": "2026-12-30",
-   "start": "2027-01-25",
-   "end": "2027-01-27",
-   "officialStatus": "일반공고",
-   "moveIn": "2030-01",
-   "announce": "2027-02-18",
-   "contractStart": "2027-06-16",
-   "contractEnd": "2027-06-18",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "0319432230",
-   "prevId": null,
-   "type": "public_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록",
-     "type": "059.9300A",
-     "area": 59.93,
-     "supply": 131,
-     "price": 601910000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록",
-     "type": "059.4100B",
-     "area": 59.41,
-     "supply": 24,
-     "price": 596680000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록",
-     "type": "059.9200C",
-     "area": 59.92,
-     "supply": 75,
-     "price": 601810000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록",
-     "type": "084.9800A",
-     "area": 84.98,
-     "supply": 54,
-     "price": 842080000,
-     "tier": "gyeonggi"
-    }
    ],
-   "unitRows": 4,
-   "unitCount": 284,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    596680000,
-    842080000
-   ],
-   "places": [
-    "경기도 고양시 덕양구 도내동 일원 고양창릉 공공주택지구내 S-2블록"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000655&pblancNo=2026000655"
-    },
-    {
-     "name": "마이홈포털",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061242&ccrCnntSysDsCd=02&uppAisTpCd=55&aisTpCd=55&mi=1027"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "마이홈포털"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.62669,
-     "lng": 126.86185,
-     "label": "고양시 덕양구 도내동",
-     "level": "dong",
-     "homes": 284
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000647-2026000647",
-   "org": "구리갈매에스원피에프브이 주식회사",
-   "title": "구리갈매역세권 S-1블록 우미 린 더 시그니처",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000647&pblancNo=2026000647",
-   "typeRaw": "APT 민영",
-   "posted": "2026-12-30",
-   "start": "2027-01-11",
-   "end": "2027-01-13",
-   "officialStatus": "",
-   "moveIn": "2029-11",
-   "announce": "2027-01-19",
-   "contractStart": "2027-02-01",
-   "contractEnd": "2027-02-04",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "0315281007",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
-     "type": "084.9902A",
-     "area": 84.9902,
-     "supply": 167,
-     "price": 804000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
-     "type": "084.9940B",
-     "area": 84.994,
-     "supply": 145,
-     "price": 804000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
-     "type": "084.9949C",
-     "area": 84.9949,
-     "supply": 55,
-     "price": 795000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
-     "type": "101.9912A",
-     "area": 101.9912,
-     "supply": 198,
-     "price": 905000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
-     "type": "101.9930B",
-     "area": 101.993,
-     "supply": 152,
-     "price": 895000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
-     "type": "111.8262B",
-     "area": 111.8262,
-     "supply": 17,
-     "price": 913000000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 6,
-   "unitCount": 734,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    795000000,
-    913000000
-   ],
-   "places": [
-    "경기도 구리시 구리갈매역세권 공공주택지구 S1BL"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000647&pblancNo=2026000647"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.5943,
-     "lng": 127.1296,
-     "label": "구리시",
-     "level": "city",
-     "homes": 734
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000636-2026000636",
-   "org": "엘지로 지역 주택조합",
-   "title": "진위역 서희스타힐스 더 파크뷰(조합원 취소분)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000636&pblancNo=2026000636",
-   "typeRaw": "APT 민영",
-   "posted": "2026-12-28",
-   "start": "2027-01-07",
-   "end": "2027-01-11",
-   "officialStatus": "",
-   "moveIn": "2027-02",
-   "announce": "2027-01-18",
-   "contractStart": "2027-02-04",
-   "contractEnd": "2027-02-06",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "18006366",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "extend",
-   "basis": "address",
-   "basisText": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
-   "vacancy": {
-    "kind": "left",
-    "words": [
-     "취소분"
-    ],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
-     "type": "059.7537A",
-     "area": 59.7537,
-     "supply": 9,
-     "price": 494000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
-     "type": "059.7718B",
-     "area": 59.7718,
-     "supply": 10,
-     "price": 493000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
-     "type": "071.7849A",
-     "area": 71.7849,
-     "supply": 1,
-     "price": 531000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
-     "type": "071.7007B",
-     "area": 71.7007,
-     "supply": 14,
-     "price": 585000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
-     "type": "071.8200C",
-     "area": 71.82,
-     "supply": 2,
-     "price": 586000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
-     "type": "071.4998D",
-     "area": 71.4998,
-     "supply": 3,
-     "price": 578000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
-     "type": "084.8277A",
-     "area": 84.8277,
-     "supply": 4,
-     "price": 641000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
-     "type": "084.7233B",
-     "area": 84.7233,
-     "supply": 8,
-     "price": 660000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 평택시 진위면 갈곶리 239-60번지 일원",
-     "type": "084.7927C",
-     "area": 84.7927,
-     "supply": 1,
-     "price": 627000000,
-     "tier": "extend"
-    }
-   ],
-   "unitRows": 9,
-   "unitCount": 52,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    493000000,
-    660000000
-   ],
-   "places": [
-    "경기도 평택시 진위면 갈곶리 239-60번지 일원"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000636&pblancNo=2026000636"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-28T00:00+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.10887,
-     "lng": 127.08407,
-     "label": "평택시 진위면",
-     "level": "dong",
-     "homes": 52
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000648-2026000648",
-   "org": "한국토지주택공사 경기남부지역본부",
-   "title": "수원당수지구 B-3블록 공공분양주택",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000648&pblancNo=2026000648",
-   "typeRaw": "APT 국민",
-   "posted": "2026-12-18",
-   "start": "2026-12-28",
-   "end": "2026-12-30T17:00",
-   "officialStatus": "",
-   "moveIn": "2029-07",
-   "announce": "2027-01-14",
-   "contractStart": "2027-04-06",
-   "contractEnd": "2027-04-09",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "0312975229",
-   "prevId": null,
-   "type": "public_sale",
-   "tier": "extend",
-   "basis": "address",
-   "basisText": "경기도 수원시 권선구 금곡동, 당수동 일원 수원당수 공공주택지구 내 B-3블록",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 수원시 권선구 금곡동, 당수동 일원 수원당수 공공주택지구 내 B-3블록",
-     "type": "059.0000A",
-     "area": 59,
-     "supply": 146,
-     "price": 508010000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 수원시 권선구 금곡동, 당수동 일원 수원당수 공공주택지구 내 B-3블록",
-     "type": "074.0000A",
-     "area": 74,
-     "supply": 150,
-     "price": 619760000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 수원시 권선구 금곡동, 당수동 일원 수원당수 공공주택지구 내 B-3블록",
-     "type": "084.0000A",
-     "area": 84,
-     "supply": 98,
-     "price": 725150000,
-     "tier": "extend"
-    }
-   ],
-   "unitRows": 3,
-   "unitCount": 394,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    508010000,
-    725150000
-   ],
-   "places": [
-    "경기도 수원시 권선구 금곡동, 당수동 일원 수원당수 공공주택지구 내 B-3블록"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000648&pblancNo=2026000648"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-18T00:00+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.2729,
-     "lng": 126.95214,
-     "label": "수원시 권선구 금곡동",
-     "level": "dong",
-     "homes": 394
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000642-2026000642",
-   "org": "주식회사 신영피에프브이제3호",
-   "title": "지웰 엘리움 양주 덕계역(2회차)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000642&pblancNo=2026000642",
-   "typeRaw": "APT 민영",
-   "posted": "2026-12-18",
-   "start": "2026-12-28",
-   "end": "2026-12-30",
-   "officialStatus": "",
-   "moveIn": "2029-04",
-   "announce": "2027-01-06",
-   "contractStart": "2027-01-18",
-   "contractEnd": "2027-01-20",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "15330554",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 양주시 덕계동 152번지 일원(양주 덕계공업지구 특별계획구역 복합용지2BL)",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 양주시 덕계동 152번지 일원(양주 덕계공업지구 특별계획구역 복합용지2BL)",
-     "type": "049.9922 ",
-     "area": 49.9922,
-     "supply": 240,
-     "price": 351000000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 1,
-   "unitCount": 240,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    351000000,
-    351000000
-   ],
-   "places": [
-    "경기도 양주시 덕계동 152번지 일원(양주 덕계공업지구 특별계획구역 복합용지2BL)"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000642&pblancNo=2026000642"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-18T00:00+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.82123,
-     "lng": 127.04627,
-     "label": "양주시 덕계동",
-     "level": "dong",
-     "homes": 240
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000646-2026000646",
-   "org": "한국토지주택공사 경기남부지역본부,현대건설(주),금호건설주식회사,계룡건설산업(주),(주)다원앤컴퍼니,에스씨건설(주)",
-   "title": "힐스테이트 고덕엘리스트 A35BL",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000646&pblancNo=2026000646",
-   "typeRaw": "APT 국민",
-   "posted": "2026-12-17",
-   "start": "2026-12-22",
-   "end": "2026-12-24",
-   "officialStatus": "",
-   "moveIn": "2030-06",
-   "announce": "2027-01-04",
-   "contractStart": "2027-02-15",
-   "contractEnd": "2027-02-18",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "03180299099",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "extend",
-   "basis": "address",
-   "basisText": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)",
-     "type": "084.9700A",
-     "area": 84.97,
-     "supply": 515,
-     "price": 579360000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)",
-     "type": "084.9700B",
-     "area": 84.97,
-     "supply": 159,
-     "price": 572610000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)",
-     "type": "084.9700C",
-     "area": 84.97,
-     "supply": 79,
-     "price": 572670000,
-     "tier": "extend"
-    }
-   ],
-   "unitRows": 3,
-   "unitCount": 753,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    572610000,
-    579360000
-   ],
-   "places": [
-    "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000646&pblancNo=2026000646"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.04809,
-     "lng": 127.03636,
-     "label": "평택시 고덕동",
-     "level": "dong",
-     "homes": 753
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000645-2026000645",
-   "org": "한국토지주택공사 경기남부지역본부,현대건설(주),금호건설주식회사,계룡건설산업(주),(주)다원앤컴퍼니,에스씨건설(주)",
-   "title": "힐스테이트 고덕엘리스트 A34BL",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000645&pblancNo=2026000645",
-   "typeRaw": "APT 국민",
-   "posted": "2026-12-17",
-   "start": "2026-12-22",
-   "end": "2026-12-24",
-   "officialStatus": "",
-   "moveIn": "2030-06",
-   "announce": "2027-01-05",
-   "contractStart": "2027-02-15",
-   "contractEnd": "2027-02-18",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "03180299099",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "extend",
-   "basis": "address",
-   "basisText": "경기도 평택시 고덕동 고덕면 일원(평택고덕구제화계획지구 34BL)",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕구제화계획지구 34BL)",
-     "type": "058.1400A",
-     "area": 58.14,
-     "supply": 446,
-     "price": 453980000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕구제화계획지구 34BL)",
-     "type": "058.4900B",
-     "area": 58.49,
-     "supply": 129,
-     "price": 449890000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕구제화계획지구 34BL)",
-     "type": "058.1600C",
-     "area": 58.16,
-     "supply": 104,
-     "price": 447250000,
-     "tier": "extend"
-    }
-   ],
-   "unitRows": 3,
-   "unitCount": 679,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    447250000,
-    453980000
-   ],
-   "places": [
-    "경기도 평택시 고덕동 고덕면 일원(평택고덕구제화계획지구 34BL)"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000645&pblancNo=2026000645"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.04809,
-     "lng": 127.03636,
-     "label": "평택시 고덕동",
-     "level": "dong",
-     "homes": 679
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000640-2026000640",
-   "org": "한국토지주택공사 경기남부지역본부,현대건설(주),금호건설주식회사,계룡건설산업(주),(주)다원앤컴퍼니,에스씨건설(주)",
-   "title": "힐스테이트 고덕엘리스트 A31BL",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640",
-   "typeRaw": "APT 국민",
-   "posted": "2026-12-17",
-   "start": "2026-12-22",
-   "end": "2026-12-24",
-   "officialStatus": "",
-   "moveIn": "2029-07",
-   "announce": "2027-01-06",
-   "contractStart": "2027-02-15",
-   "contractEnd": "2027-02-18",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "03180299099",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "extend",
-   "basis": "address",
-   "basisText": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
-     "type": "084.9700A",
-     "area": 84.97,
-     "supply": 462,
-     "price": 571460000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
-     "type": "084.9700B",
-     "area": 84.97,
-     "supply": 153,
-     "price": 565780000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
-     "type": "084.9700C",
-     "area": 84.97,
-     "supply": 75,
-     "price": 566570000,
-     "tier": "extend"
-    }
-   ],
-   "unitRows": 3,
-   "unitCount": 690,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    565780000,
-    571460000
-   ],
-   "places": [
-    "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.04809,
-     "lng": 127.03636,
-     "label": "평택시 고덕동",
-     "level": "dong",
-     "homes": 690
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000635-2026000635",
-   "org": "신극동아파트 가로주택정비사업조합",
-   "title": "시흥 은계 에피트(조합원 취소분)(2회차)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000635&pblancNo=2026000635",
-   "typeRaw": "APT 민영",
-   "posted": "2026-12-11",
-   "start": "2026-12-21",
-   "end": "2026-12-22",
-   "officialStatus": "",
-   "moveIn": "2027-01",
-   "announce": "2026-12-29",
-   "contractStart": "2027-01-09",
-   "contractEnd": "2027-01-11",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "0313184998",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 시흥시 은행동 289-31번지 일원",
-   "vacancy": {
-    "kind": "left",
-    "words": [
-     "취소분"
-    ],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 시흥시 은행동 289-31번지 일원",
-     "type": "039.1570 ",
-     "area": 39.157,
-     "supply": 1,
-     "price": 309770000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 시흥시 은행동 289-31번지 일원",
-     "type": "048.8190 ",
-     "area": 48.819,
-     "supply": 1,
-     "price": 365000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 시흥시 은행동 289-31번지 일원",
-     "type": "059.0050B",
-     "area": 59.005,
-     "supply": 1,
-     "price": 446000000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 3,
-   "unitCount": 3,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    309770000,
-    446000000
-   ],
-   "places": [
-    "경기도 시흥시 은행동 289-31번지 일원"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000635&pblancNo=2026000635"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.43347,
-     "lng": 126.80935,
-     "label": "시흥시 은행동",
-     "level": "dong",
-     "homes": 3
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000610-2026000610",
-   "org": "금광동4071번지가로주택정비사업조합",
-   "title": "남한산성입구역 한신더휴 아르크엘",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000610&pblancNo=2026000610",
-   "typeRaw": "APT 민영",
-   "posted": "2026-12-11",
-   "start": "2026-12-21",
-   "end": "2026-12-24",
-   "officialStatus": "",
-   "moveIn": "2030-05",
-   "announce": "2026-12-31",
-   "contractStart": "2027-01-12",
-   "contractEnd": "2027-01-14",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "16441140",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 성남시 중원구 금광동 4071번지 일원",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
-     "type": "015.9900 ",
-     "area": 15.99,
-     "supply": 1,
-     "price": 195400000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
-     "type": "059.9900 ",
-     "area": 59.99,
-     "supply": 21,
-     "price": 1163100000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
-     "type": "075.9900A",
-     "area": 75.99,
-     "supply": 17,
-     "price": 1292700000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
-     "type": "075.9900B",
-     "area": 75.99,
-     "supply": 40,
-     "price": 1267000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
-     "type": "084.9900A",
-     "area": 84.99,
-     "supply": 7,
-     "price": 1383600000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
-     "type": "084.9900B",
-     "area": 84.99,
-     "supply": 38,
-     "price": 1403800000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 성남시 중원구 금광동 4071번지 일원",
-     "type": "104.9900 ",
-     "area": 104.99,
-     "supply": 16,
-     "price": 1493300000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 7,
-   "unitCount": 140,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    195400000,
-    1493300000
-   ],
-   "places": [
-    "경기도 성남시 중원구 금광동 4071번지 일원"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000610&pblancNo=2026000610"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.44731,
-     "lng": 127.16797,
-     "label": "성남시 중원구 금광동",
-     "level": "dong",
-     "homes": 140
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000621-2026000621",
-   "org": "한국토지주택공사 경기북부지역본부",
-   "title": "의정부법조타운지구 S1블록 공공분양주택",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000621&pblancNo=2026000621",
-   "typeRaw": "APT 국민",
-   "posted": "2026-12-04",
-   "start": "2026-12-15",
-   "end": "2026-12-18T17:00",
-   "officialStatus": "",
-   "moveIn": "2030-08",
-   "announce": "2027-01-06",
-   "contractStart": "2027-03-25",
-   "contractEnd": "2027-03-31",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "0315282224",
-   "prevId": null,
-   "type": "public_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
-     "type": "059.0000A",
-     "area": 59,
-     "supply": 193,
-     "price": 448070000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
-     "type": "059.0000B",
-     "area": 59,
-     "supply": 73,
-     "price": 447700000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
-     "type": "074.0000A",
-     "area": 74,
-     "supply": 38,
-     "price": 542830000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
-     "type": "084.0000A",
-     "area": 84,
-     "supply": 50,
-     "price": 615810000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 4,
-   "unitCount": 354,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    447700000,
-    615810000
-   ],
-   "places": [
-    "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000621&pblancNo=2026000621"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-04T00:00+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.73143,
-     "lng": 127.10433,
-     "label": "의정부시 고산동",
-     "level": "dong",
-     "homes": 354
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000617-2026000617",
-   "org": "한국토지주택공사 경기북부지역본부",
-   "title": "의정부법조타운지구 S3블록 공공분양주택",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000617&pblancNo=2026000617",
-   "typeRaw": "APT 국민",
-   "posted": "2026-12-04",
-   "start": "2026-12-15",
-   "end": "2026-12-18T17:00",
-   "officialStatus": "",
-   "moveIn": "2030-01",
-   "announce": "2027-01-05",
-   "contractStart": "2027-03-25",
-   "contractEnd": "2027-03-31",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "0315282224",
-   "prevId": null,
-   "type": "public_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록",
-     "type": "059.0000A",
-     "area": 59,
-     "supply": 269,
-     "price": 448310000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록",
-     "type": "059.0000B",
-     "area": 59,
-     "supply": 143,
-     "price": 447940000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록",
-     "type": "081.0000A",
-     "area": 81,
-     "supply": 86,
-     "price": 593520000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록",
-     "type": "081.0000B",
-     "area": 81,
-     "supply": 46,
-     "price": 593740000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 4,
-   "unitCount": 544,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    447940000,
-    593740000
-   ],
-   "places": [
-    "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000617&pblancNo=2026000617"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-04T00:00+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.73143,
-     "lng": 127.10433,
-     "label": "의정부시 고산동",
-     "level": "dong",
-     "homes": 544
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000595-2026000595",
-   "org": "코리아신탁(주)",
-   "title": "용인반도체클러스터 라온프라이빗 파크원",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000595&pblancNo=2026000595",
-   "typeRaw": "APT 민영",
-   "posted": "2026-12-04",
-   "start": "2026-12-14",
-   "end": "2026-12-17",
-   "officialStatus": "",
-   "moveIn": "2029-08",
-   "announce": "2026-12-23",
-   "contractStart": "2027-01-04",
-   "contractEnd": "2027-01-06",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "15333262",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "extend",
-   "basis": "address",
-   "basisText": "경기도 용인시 처인구 원삼면 용인반도체클러스터 일반산업단지 D2BL",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 용인시 처인구 원삼면 용인반도체클러스터 일반산업단지 D2BL",
-     "type": "059.9800A",
-     "area": 59.98,
-     "supply": 210,
-     "price": 439500000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 용인시 처인구 원삼면 용인반도체클러스터 일반산업단지 D2BL",
-     "type": "059.9800B",
-     "area": 59.98,
-     "supply": 136,
-     "price": 430000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 용인시 처인구 원삼면 용인반도체클러스터 일반산업단지 D2BL",
-     "type": "084.9800 ",
-     "area": 84.98,
-     "supply": 218,
-     "price": 561300000,
-     "tier": "extend"
-    }
-   ],
-   "unitRows": 3,
-   "unitCount": 564,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    430000000,
-    561300000
-   ],
-   "places": [
-    "경기도 용인시 처인구 원삼면 용인반도체클러스터 일반산업단지 D2BL"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000595&pblancNo=2026000595"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.16651,
-     "lng": 127.31338,
-     "label": "용인시 처인구 원삼면",
-     "level": "dong",
-     "homes": 564
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000619-2026000619",
-   "org": "양지지구 2블럭 지역주택조합",
-   "title": "용인 양지 서희스타힐스 하이뷰(조합원취소분)(2회차)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000619&pblancNo=2026000619",
-   "typeRaw": "APT 민영",
-   "posted": "2026-12-03",
-   "start": "2026-12-14",
-   "end": "2026-12-15",
-   "officialStatus": "",
-   "moveIn": "2030-09",
-   "announce": "2026-12-21",
-   "contractStart": "2027-01-04",
-   "contractEnd": "2027-01-06",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "15447885",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "extend",
-   "basis": "address",
-   "basisText": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
-   "vacancy": {
-    "kind": "left",
-    "words": [
-     "취소분"
-    ],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
-     "type": "059.9671A",
-     "area": 59.9671,
-     "supply": 2,
-     "price": 431000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
-     "type": "059.9960B",
-     "area": 59.996,
-     "supply": 1,
-     "price": 419000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
-     "type": "069.9865A",
-     "area": 69.9865,
-     "supply": 1,
-     "price": 470000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
-     "type": "084.9999A",
-     "area": 84.9999,
-     "supply": 1,
-     "price": 562000000,
-     "tier": "extend"
-    }
-   ],
-   "unitRows": 4,
-   "unitCount": 5,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    419000000,
-    562000000
-   ],
-   "places": [
-    "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000619&pblancNo=2026000619"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.23549,
-     "lng": 127.27986,
-     "label": "용인시 처인구 양지읍",
-     "level": "dong",
-     "homes": 5
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000618-2026000618",
-   "org": "우성4차아파트 및 주변가로주택정비사업조합",
-   "title": "의왕역 한신더휴(조합원 취소분)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000618&pblancNo=2026000618",
-   "typeRaw": "APT 민영",
-   "posted": "2026-12-02",
-   "start": "2026-12-14",
-   "end": "2026-12-17",
-   "officialStatus": "",
-   "moveIn": "2029-06",
-   "announce": "2026-12-23",
-   "contractStart": "2027-01-04",
-   "contractEnd": "2027-01-06",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "15660879",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 의왕시 삼동 244-1번지 일원",
-   "vacancy": {
-    "kind": "left",
-    "words": [
-     "취소분"
-    ],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 의왕시 삼동 244-1번지 일원",
-     "type": "049.9881 ",
-     "area": 49.9881,
-     "supply": 3,
-     "price": 557000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 의왕시 삼동 244-1번지 일원",
-     "type": "059.9942A",
-     "area": 59.9942,
-     "supply": 4,
-     "price": 735000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 의왕시 삼동 244-1번지 일원",
-     "type": "074.9930 ",
-     "area": 74.993,
-     "supply": 3,
-     "price": 862000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 의왕시 삼동 244-1번지 일원",
-     "type": "084.9956A",
-     "area": 84.9956,
-     "supply": 6,
-     "price": 962000000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 4,
-   "unitCount": 16,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    557000000,
-    962000000
-   ],
-   "places": [
-    "경기도 의왕시 삼동 244-1번지 일원"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000618&pblancNo=2026000618"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.31948,
-     "lng": 126.95704,
-     "label": "의왕시 삼동",
-     "level": "dong",
-     "homes": 16
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000612-2026000612",
-   "org": "(주)디케이이엔씨",
-   "title": "용인반도체클러스터 동일하이빌 파크밸리 2단지(D1-2블록)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000612&pblancNo=2026000612",
-   "typeRaw": "APT 민영",
-   "posted": "2026-11-27",
-   "start": "2026-12-07",
-   "end": "2026-12-10",
-   "officialStatus": "",
-   "moveIn": "2029-05",
-   "announce": "2026-12-16",
-   "contractStart": "2026-12-28",
-   "contractEnd": "2026-12-30",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "15330589",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "extend",
-   "basis": "address",
-   "basisText": "경기도 용인시 처인구 원삼면 용인 반도체 클러스터 일반산업단지 D1-2BL",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 용인시 처인구 원삼면 용인 반도체 클러스터 일반산업단지 D1-2BL",
-     "type": "059.9390A",
-     "area": 59.939,
-     "supply": 250,
-     "price": 443000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 용인시 처인구 원삼면 용인 반도체 클러스터 일반산업단지 D1-2BL",
-     "type": "059.8977B",
-     "area": 59.8977,
-     "supply": 119,
-     "price": 432000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 용인시 처인구 원삼면 용인 반도체 클러스터 일반산업단지 D1-2BL",
-     "type": "071.8211B",
-     "area": 71.8211,
-     "supply": 116,
-     "price": 495000000,
-     "tier": "extend"
-    },
-    {
-     "address": "경기도 용인시 처인구 원삼면 용인 반도체 클러스터 일반산업단지 D1-2BL",
-     "type": "084.7577A",
-     "area": 84.7577,
-     "supply": 176,
-     "price": 568000000,
-     "tier": "extend"
-    }
-   ],
-   "unitRows": 4,
-   "unitCount": 661,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    432000000,
-    568000000
-   ],
-   "places": [
-    "경기도 용인시 처인구 원삼면 용인 반도체 클러스터 일반산업단지 D1-2BL"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000612&pblancNo=2026000612"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.16651,
-     "lng": 127.31338,
-     "label": "용인시 처인구 원삼면",
-     "level": "dong",
-     "homes": 661
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000611-2026000611",
-   "org": "한국토지주택공사 경기남부지역본부",
-   "title": "병점복합타운 주복1블록 공공분양",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000611&pblancNo=2026000611",
-   "typeRaw": "APT 국민",
-   "posted": "2026-11-26",
-   "start": "2026-12-07",
-   "end": "2026-12-10",
-   "officialStatus": "",
-   "moveIn": "2030-06",
-   "announce": "2026-12-23",
-   "contractStart": "2027-03-09",
-   "contractEnd": "2027-03-12",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "03180777989",
-   "prevId": null,
-   "type": "public_sale",
-   "tier": "near",
-   "basis": "address",
-   "basisText": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
-     "type": "061.9800A",
-     "area": 61.98,
-     "supply": 36,
-     "price": 500890000,
-     "tier": "near"
-    },
-    {
-     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
-     "type": "063.8300A",
-     "area": 63.83,
-     "supply": 54,
-     "price": 515840000,
-     "tier": "near"
-    },
-    {
-     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
-     "type": "065.9900A",
-     "area": 65.99,
-     "supply": 78,
-     "price": 538580000,
-     "tier": "near"
-    },
-    {
-     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
-     "type": "066.9700A",
-     "area": 66.97,
-     "supply": 38,
-     "price": 546570000,
-     "tier": "near"
-    },
-    {
-     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
-     "type": "071.8800A",
-     "area": 71.88,
-     "supply": 119,
-     "price": 586650000,
-     "tier": "near"
-    },
-    {
-     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
-     "type": "072.9800A",
-     "area": 72.98,
-     "supply": 120,
-     "price": 595620000,
-     "tier": "near"
-    },
-    {
-     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
-     "type": "072.9800B",
-     "area": 72.98,
-     "supply": 120,
-     "price": 595620000,
-     "tier": "near"
-    },
-    {
-     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
-     "type": "073.9900A",
-     "area": 73.99,
-     "supply": 119,
-     "price": 603880000,
-     "tier": "near"
-    },
-    {
-     "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
-     "type": "084.8100A",
-     "area": 84.81,
-     "supply": 42,
-     "price": 692180000,
-     "tier": "near"
-    }
-   ],
-   "unitRows": 9,
-   "unitCount": 726,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    500890000,
-    692180000
-   ],
-   "places": [
-    "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000611&pblancNo=2026000611"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.20721,
-     "lng": 127.04199,
-     "label": "화성시 병점구 병점동",
-     "level": "dong",
-     "homes": 726
-    }
-   ]
+   "miss": 1,
+   "missAt": "2027-01-02T00:34+09:00"
   },
   {
    "id": "AH-2026930052-2026930052",
@@ -25365,972 +26351,6 @@
    "listed": false,
    "spots": [],
    "goneAt": "2027-01-01T22:22+09:00"
-  },
-  {
-   "id": "AH-2026000591-2026000591",
-   "org": "소사본동277의30번지일원가로주택정비사업조합",
-   "title": "소사 휴먼빌",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000591&pblancNo=2026000591",
-   "typeRaw": "APT 민영",
-   "posted": "2026-11-20",
-   "start": "2026-11-30",
-   "end": "2026-12-02",
-   "officialStatus": "",
-   "moveIn": "2028-05",
-   "announce": "2026-12-08",
-   "contractStart": "2026-12-21",
-   "contractEnd": "2026-12-23",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "0326750022",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 부천시 소사구 소사본동 277-30번지 일원",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
-     "type": "059.9906A",
-     "area": 59.9906,
-     "supply": 9,
-     "price": 559320000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
-     "type": "059.2735B",
-     "area": 59.2735,
-     "supply": 12,
-     "price": 549860000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
-     "type": "059.2599C",
-     "area": 59.2599,
-     "supply": 2,
-     "price": 550510000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
-     "type": "059.1615D",
-     "area": 59.1615,
-     "supply": 1,
-     "price": 493550000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
-     "type": "084.5869A",
-     "area": 84.5869,
-     "supply": 10,
-     "price": 782560000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
-     "type": "084.6433B",
-     "area": 84.6433,
-     "supply": 10,
-     "price": 783070000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
-     "type": "084.9848C",
-     "area": 84.9848,
-     "supply": 1,
-     "price": 788470000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 7,
-   "unitCount": 45,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    493550000,
-    788470000
-   ],
-   "places": [
-    "경기도 부천시 소사구 소사본동 277-30번지 일원"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000591&pblancNo=2026000591"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.47341,
-     "lng": 126.79478,
-     "label": "부천시 소사구 소사본동",
-     "level": "dong",
-     "homes": 45
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000585-2026000585",
-   "org": "행신2의1구역재건축정비사업조합",
-   "title": "고양 한신더휴 퍼스트원",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000585&pblancNo=2026000585",
-   "typeRaw": "APT 민영",
-   "posted": "2026-11-19",
-   "start": "2026-11-30",
-   "end": "2026-12-02",
-   "officialStatus": "",
-   "moveIn": "2029-05",
-   "announce": "2026-12-09",
-   "contractStart": "2026-12-21",
-   "contractEnd": "2026-12-23",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "0231593428",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 고양시 덕양구 행신동 173-1번지 일원",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 고양시 덕양구 행신동 173-1번지 일원",
-     "type": "059.8728 ",
-     "area": 59.8728,
-     "supply": 26,
-     "price": 644720000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 고양시 덕양구 행신동 173-1번지 일원",
-     "type": "071.9348 ",
-     "area": 71.9348,
-     "supply": 45,
-     "price": 729440000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 고양시 덕양구 행신동 173-1번지 일원",
-     "type": "084.9614 ",
-     "area": 84.9614,
-     "supply": 31,
-     "price": 845790000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 3,
-   "unitCount": 102,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    644720000,
-    845790000
-   ],
-   "places": [
-    "경기도 고양시 덕양구 행신동 173-1번지 일원"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000585&pblancNo=2026000585"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.61945,
-     "lng": 126.83722,
-     "label": "고양시 덕양구 행신동",
-     "level": "dong",
-     "homes": 102
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000575-2026000575",
-   "org": "한신공영(주)",
-   "title": "왕숙 한신더휴 센텀(남양주 왕숙 A-17BL) 공공분양주택",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000575&pblancNo=2026000575",
-   "typeRaw": "APT 국민",
-   "posted": "2026-11-19",
-   "start": "2026-11-30",
-   "end": "2026-12-02",
-   "officialStatus": "",
-   "moveIn": "2029-07",
-   "announce": "2026-12-08",
-   "contractStart": "2027-02-15",
-   "contractEnd": "2027-02-17",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "18336650",
-   "prevId": null,
-   "type": "public_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL",
-     "type": "059.9600A",
-     "area": 59.96,
-     "supply": 241,
-     "price": 607500000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL",
-     "type": "059.7100B",
-     "area": 59.71,
-     "supply": 63,
-     "price": 604960000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL",
-     "type": "059.1400C",
-     "area": 59.14,
-     "supply": 75,
-     "price": 599190000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 3,
-   "unitCount": 379,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    599190000,
-    607500000
-   ],
-   "places": [
-    "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000575&pblancNo=2026000575"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.65753,
-     "lng": 127.17886,
-     "label": "남양주시 진건읍",
-     "level": "dong",
-     "homes": 379
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000576-2026000576",
-   "org": "우리자산신탁 주식회사",
-   "title": "아르뮤제자이",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000576&pblancNo=2026000576",
-   "typeRaw": "APT 민영",
-   "posted": "2026-11-12",
-   "start": "2026-11-23",
-   "end": "2026-11-25",
-   "officialStatus": "",
-   "moveIn": "2031-03",
-   "announce": "2026-12-01",
-   "contractStart": "2026-12-13",
-   "contractEnd": "2026-12-15",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "18333367",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 안산시 상록구 성포동 586번지 일원",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 안산시 상록구 성포동 586번지 일원",
-     "type": "084.8861A",
-     "area": 84.8861,
-     "supply": 180,
-     "price": 1105000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 안산시 상록구 성포동 586번지 일원",
-     "type": "084.9580B",
-     "area": 84.958,
-     "supply": 88,
-     "price": 1105000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 안산시 상록구 성포동 586번지 일원",
-     "type": "084.8700C",
-     "area": 84.87,
-     "supply": 90,
-     "price": 1099000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 안산시 상록구 성포동 586번지 일원",
-     "type": "099.9001A",
-     "area": 99.9001,
-     "supply": 180,
-     "price": 1272000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 안산시 상록구 성포동 586번지 일원",
-     "type": "099.9015B",
-     "area": 99.9015,
-     "supply": 272,
-     "price": 1242000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 안산시 상록구 성포동 586번지 일원",
-     "type": "104.8286 ",
-     "area": 104.8286,
-     "supply": 174,
-     "price": 1408400000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 6,
-   "unitCount": 984,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    1099000000,
-    1408400000
-   ],
-   "places": [
-    "경기도 안산시 상록구 성포동 586번지 일원"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000576&pblancNo=2026000576"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.32169,
-     "lng": 126.84957,
-     "label": "안산시 상록구 성포동",
-     "level": "dong",
-     "homes": 984
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000457-2026000457",
-   "org": "남광토건 주식회사",
-   "title": "부천대장 하우스토리 디센트(부천대장지구 A2BL) 공공분양주택",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000457&pblancNo=2026000457",
-   "typeRaw": "APT 국민",
-   "posted": "2026-11-12",
-   "start": "2026-11-23",
-   "end": "2026-11-25",
-   "officialStatus": "",
-   "moveIn": "2029-06",
-   "announce": "2026-12-01",
-   "contractStart": "2027-01-25",
-   "contractEnd": "2027-01-29",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "0323220548",
-   "prevId": null,
-   "type": "public_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
-     "type": "059.7100A",
-     "area": 59.71,
-     "supply": 242,
-     "price": 613450000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
-     "type": "059.9900B",
-     "area": 59.99,
-     "supply": 126,
-     "price": 615200000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
-     "type": "059.9900C",
-     "area": 59.99,
-     "supply": 14,
-     "price": 615150000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
-     "type": "074.9800A",
-     "area": 74.98,
-     "supply": 50,
-     "price": 754230000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록",
-     "type": "084.9500A",
-     "area": 84.95,
-     "supply": 116,
-     "price": 854060000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 5,
-   "unitCount": 548,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    613450000,
-    854060000
-   ],
-   "places": [
-    "경기도 부천시 오정구 대장동, 오정동, 원종동, 삼정동 일원 부천대장 공공주택지구 내 A2블록"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000457&pblancNo=2026000457"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.5035,
-     "lng": 126.766,
-     "label": "부천시",
-     "level": "city",
-     "homes": 548
-    }
-   ]
-  },
-  {
-   "id": "AH-2026820015-2026820015",
-   "org": "한국토지주택공사경기남부지역본부",
-   "title": "시흥 거모 아테라(시흥거모 A-6BL) 신혼희망타운(공공분양)(본청약)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820015&pblancNo=2026820015",
-   "typeRaw": "신혼희망타운 국민",
-   "posted": "2026-11-06",
-   "start": "2026-11-16",
-   "end": "2026-11-27",
-   "officialStatus": "",
-   "moveIn": "2029-09",
-   "announce": "2026-12-08",
-   "contractStart": "2027-03-11",
-   "contractEnd": "2027-03-14",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "16615596",
-   "prevId": null,
-   "type": "hope",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 시흥시 거모지구 내 A-6블록",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 시흥시 거모지구 내 A-6블록",
-     "type": "055.0000A",
-     "area": 55,
-     "supply": 277,
-     "price": 433900000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 시흥시 거모지구 내 A-6블록",
-     "type": "059.0000A",
-     "area": 59,
-     "supply": 26,
-     "price": 464360000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 시흥시 거모지구 내 A-6블록",
-     "type": "059.0000B",
-     "area": 59,
-     "supply": 24,
-     "price": 463590000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 시흥시 거모지구 내 A-6블록",
-     "type": "059.0000C",
-     "area": 59,
-     "supply": 29,
-     "price": 463280000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 4,
-   "unitCount": 356,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    433900000,
-    464360000
-   ],
-   "places": [
-    "경기도 시흥시 거모지구 내 A-6블록"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820015&pblancNo=2026820015"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.38,
-     "lng": 126.8029,
-     "label": "시흥시",
-     "level": "city",
-     "homes": 356
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000557-2026000557",
-   "org": "주식회사 브랜드뉴탄벌",
-   "title": "제일풍경채 광주 포에듀",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000557&pblancNo=2026000557",
-   "typeRaw": "APT 민영",
-   "posted": "2026-11-06",
-   "start": "2026-11-16",
-   "end": "2026-11-18",
-   "officialStatus": "",
-   "moveIn": "2029-11",
-   "announce": "2026-11-24",
-   "contractStart": "2026-12-07",
-   "contractEnd": "2026-12-09",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "15337767",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 광주시 탄벌동 203-4번지 일원 (탄벌A지구 A5블럭)",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 광주시 탄벌동 203-4번지 일원 (탄벌A지구 A5블럭)",
-     "type": "084.9904A",
-     "area": 84.9904,
-     "supply": 419,
-     "price": 691000000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 광주시 탄벌동 203-4번지 일원 (탄벌A지구 A5블럭)",
-     "type": "084.9732B",
-     "area": 84.9732,
-     "supply": 153,
-     "price": 691000000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 2,
-   "unitCount": 572,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    691000000,
-    691000000
-   ],
-   "places": [
-    "경기도 광주시 탄벌동 203-4번지 일원 (탄벌A지구 A5블럭)"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000557&pblancNo=2026000557"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.4319,
-     "lng": 127.22279,
-     "label": "광주시 탄벌동",
-     "level": "dong",
-     "homes": 572
-    }
-   ]
-  },
-  {
-   "id": "AH-2026000553-2026000553",
-   "org": "의정부동지역주택조합,양우건설(주)",
-   "title": "의정부역 펠리스타워 양우내안애",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000553&pblancNo=2026000553",
-   "typeRaw": "APT 민영",
-   "posted": "2026-11-06",
-   "start": "2026-11-16",
-   "end": "2026-11-18",
-   "officialStatus": "",
-   "moveIn": "2031-01",
-   "announce": "2026-11-24",
-   "contractStart": "2026-12-07",
-   "contractEnd": "2026-12-09",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "15773197",
-   "prevId": null,
-   "type": "private_sale",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 의정부시 의정부동 424번지 일원 ",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 의정부시 의정부동 424번지 일원 ",
-     "type": "059.9777 ",
-     "area": 59.9777,
-     "supply": 26,
-     "price": 637200000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 의정부시 의정부동 424번지 일원 ",
-     "type": "084.7415A",
-     "area": 84.7415,
-     "supply": 177,
-     "price": 856920000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 의정부시 의정부동 424번지 일원 ",
-     "type": "084.8836B",
-     "area": 84.8836,
-     "supply": 123,
-     "price": 836780000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 의정부시 의정부동 424번지 일원 ",
-     "type": "084.9911C",
-     "area": 84.9911,
-     "supply": 88,
-     "price": 863140000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 4,
-   "unitCount": 414,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    637200000,
-    863140000
-   ],
-   "places": [
-    "경기도 의정부시 의정부동 424번지 일원 "
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000553&pblancNo=2026000553"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.73935,
-     "lng": 127.04646,
-     "label": "의정부시 의정부동",
-     "level": "dong",
-     "homes": 414
-    }
-   ]
-  },
-  {
-   "id": "AH-2026820014-2026820014",
-   "org": "한국토지주택공사 경기북부지역본부",
-   "title": "남양주왕숙 A-2블록 신혼희망타운(공공분양) 잔여세대 추가입주자모집공고",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820014&pblancNo=2026820014",
-   "typeRaw": "신혼희망타운 국민",
-   "posted": "2026-11-03",
-   "start": "2026-11-11",
-   "end": "2026-11-12",
-   "officialStatus": "",
-   "moveIn": "2028-08",
-   "announce": "2026-11-19",
-   "contractStart": "2027-02-01",
-   "contractEnd": "2027-02-02",
-   "docStart": null,
-   "docEnd": null,
-   "contact": "16001004",
-   "prevId": null,
-   "type": "hope",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 남양주시 진접읍, 진건읍, 퇴계원읍 일원, 남양주왕숙 공공주택지구 내 A-2블록",
-   "vacancy": {
-    "kind": "left",
-    "words": [
-     "잔여세대",
-     "추가입주자"
-    ],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "address": "경기도 남양주시 진접읍, 진건읍, 퇴계원읍 일원, 남양주왕숙 공공주택지구 내 A-2블록",
-     "type": "046.0000O",
-     "area": 46,
-     "supply": 18,
-     "price": 352760000,
-     "tier": "gyeonggi"
-    },
-    {
-     "address": "경기도 남양주시 진접읍, 진건읍, 퇴계원읍 일원, 남양주왕숙 공공주택지구 내 A-2블록",
-     "type": "055.0000O",
-     "area": 55,
-     "supply": 14,
-     "price": 419080000,
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 2,
-   "unitCount": 32,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": [
-    352760000,
-    419080000
-   ],
-   "places": [
-    "경기도 남양주시 진접읍, 진건읍, 퇴계원읍 일원, 남양주왕숙 공공주택지구 내 A-2블록"
-   ],
-   "attachments": [],
-   "sources": [
-    {
-     "name": "청약홈",
-     "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820014&pblancNo=2026820014"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-02T00:00+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.72284,
-     "lng": 127.19764,
-     "label": "남양주시 진접읍",
-     "level": "dong",
-     "homes": 32
-    }
-   ]
   },
   {
    "id": "AH-2026910311-2026910311",
