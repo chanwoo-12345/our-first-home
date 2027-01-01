@@ -321,8 +321,6 @@ def lh_post_detail(n, page):
     t = clean(page)
     m = re.search(r"조회수\s*:?\s*[\d,]+.{0,40}?내용\s*:?\s*(.*?)(?:다운로드|관련사이트|$)", t)
     if not m:
-        i = t.find("조회수")
-        print("본문 모양:", t[max(0, i - 80):i + 160], flush=True)
         raise RuntimeError("글 본문을 찾지 못함")
     n["body"] = body = m[1].strip()
     for name, num in re.findall(r"[-·•○ㅇ*]\s*([가-힣][가-힣A-Za-z0-9\- ]{2,28}?)\s*[:：]\s*(\d{1,3})\s*(?:호|세대)(?![가-힣])", body):
@@ -366,11 +364,6 @@ def lh_board():
         if re.search(r"(마감|종료|중단)(함|됨|되었|하였|했|합니다|됩니다)", n["body"]):
             continue
         out.append(n)
-    try:
-        k = get("https://www.kohom.or.kr/web/mainComm/HM001002002.do", tries=1, timeout=30)
-        print("관리공단 시험:", len(k), [clean(x)[:150] for x in re.findall(r"<tr\b.*?</tr>", k, re.S | re.I)][:6], re.findall(r"<a\b[^>]*>", k)[60:64], flush=True)
-    except Exception as e:
-        print("관리공단 시험 실패:", type(e).__name__, str(e)[:80], flush=True)
     return out, f"최근 한 달 글 {len(rows)}건 확인"
 
 

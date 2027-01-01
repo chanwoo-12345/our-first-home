@@ -48,17 +48,17 @@ window.Content = {
     ["서류 준비", ["d1|주민등록등본", "d2|주민등록초본(주소 변동 포함)", "d3|가족관계증명서", "d4|혼인관계증명서 또는 예비신혼부부 확인 서류", "d5|소득 증빙(원천징수영수증·건강보험 자격득실)", "d6|금융정보 제공 동의서", "d7|청약통장 순위확인서"]],
     ["계약·입주", ["visit|집과 주변 직접 확인", "loan|은행에서 대출 가능 금액 상담", "contract|계약서·등기부등본 확인", "move|이사 후 전입신고와 확정일자"]]
   ],
-  vacLinks: [["HUG 든든전세", "집 주소를 보고 골라 신청", "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp"], ["LH 청약플러스", "임대주택 공고문에서 ‘선착순’, ‘잔여’ 검색", "https://apply.lh.or.kr"], ["청약홈", "무순위·임의공급", "https://www.applyhome.co.kr"]],
+  vacLinks: [["HUG 든든전세", "집 주소를 보고 골라 신청", "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp"], ["LH 청약플러스", "임대주택 공고문에서 ‘선착순’, ‘잔여’ 검색", "https://apply.lh.or.kr"], ["청약홈", "무순위·임의공급", "https://www.applyhome.co.kr"], ["빈집애", "집주인이 공개한 빈집 매물", "https://www.binzibe.kr/main/html/sale.html"]],
   links: [
     ["공고 확인", [
       ["LH 청약플러스", "임대·분양·매입임대", "https://apply.lh.or.kr"], ["GH 주택청약센터", "경기행복주택·장기전세", "https://apply.gh.or.kr"],
       ["마이홈포털", "전국 공공임대 통합", "https://www.myhome.go.kr"], ["청약홈", "분양·무순위·임의공급", "https://www.applyhome.co.kr"],
       ["경기주거복지포털", "경기도 공공임대 찾기", "https://housing.gg.go.kr/board/20080700000001/list"], ["화성시 시정알림", "시 주택·지원 공고", "https://www.hscity.go.kr/www/user/bbs/BD_selectBbsList.do?q_bbsCode=1019"],
-      ["HUG 든든전세", "집 주소·보증금 공개 전세", "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp"], ["LH 전세임대포털", "전세임대 가능 매물", "https://jeonse.lh.or.kr"], ["공공데이터포털", "공고 API 제공처", "https://www.data.go.kr"]]],
+      ["HUG 든든전세", "집 주소·보증금 공개 전세", "https://www.khug.or.kr/jeonse/web/s07/s070102.jsp"], ["LH 공지사항", "공가 선착순·잔여세대 안내", "https://apply.lh.or.kr/lhapply/apply/noti/an/list.do?mi=1079"], ["주택관리공단", "임대단지 예비입주자 모집", "https://www.kohom.or.kr/web/mainComm/HM001002002.do"], ["LH 전세임대포털", "전세임대 가능 매물", "https://jeonse.lh.or.kr"], ["공공데이터포털", "공고 API 제공처", "https://www.data.go.kr"]]],
     ["대출·보증", [
       ["신혼부부 전세자금대출", "경기도 안내 페이지", "https://housing.gg.go.kr/html/24205.do"], ["청년 버팀목 전세대출", "경기도 안내 페이지", "https://housing.gg.go.kr/html/24204"],
       ["주택도시기금", "버팀목 금리·한도 원문", "https://nhuf.molit.go.kr"], ["한국주택금융공사", "전세자금보증", "https://www.hf.go.kr"], ["주택도시보증공사", "전세보증금 반환보증", "https://www.khug.or.kr"]]],
     ["민간 전세·월세", [
-      ["네이버 부동산", "아파트·오피스텔", "https://land.naver.com"], ["직방", "원룸·투룸·아파트", "https://www.zigbang.com"], ["다방", "원룸·투룸", "https://www.dabangapp.com"], ["실거래가 공개시스템", "신고된 실제 거래가", "https://rt.molit.go.kr"]]]
+      ["빈집애", "한국부동산원 빈집 매물", "https://www.binzibe.kr/main/html/sale.html"], ["네이버 부동산", "아파트·오피스텔", "https://land.naver.com"], ["직방", "원룸·투룸·아파트", "https://www.zigbang.com"], ["다방", "원룸·투룸", "https://www.dabangapp.com"], ["실거래가 공개시스템", "신고된 실제 거래가", "https://rt.molit.go.kr"]]]
   ]
 };
