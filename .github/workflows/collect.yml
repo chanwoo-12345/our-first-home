@@ -22,6 +22,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # 기다리던 실행도 항상 최신 코드와 최신 공고에서 시작
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -q -r requirements.txt
@@ -39,8 +40,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data
-          git diff --cached --quiet || (git commit -qm "조회 결과 $(TZ=Asia/Seoul date '+%m-%d %H:%M')" && git pull -q --rebase && git push -q)
+          cp -r public/data /tmp/data
+          for i in 1 2 3; do   # 그사이 다른 저장이 있었으면 최신본 위에 이번 결과만 다시 얹습니다.
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/data/*.json public/data/ && git add public/data
+            git diff --cached --quiet && exit 0
+            git commit -qm "조회 결과 $(TZ=Asia/Seoul date '+%m-%d %H:%M')"
+            git push -q && exit 0
+            sleep 5
+          done
+          echo "::warning::결과를 저장소에 기록하지 못했습니다. 화면 배포는 계속합니다."
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }
