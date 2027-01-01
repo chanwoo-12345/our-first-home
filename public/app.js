@@ -436,7 +436,7 @@
     <div class="stack mt">
     ${nu ? `<div class="alert due"><b>정정 전 공고예요</b>내용이 바뀐 새 공고를 확인하세요. <a href="#/n/${encodeURIComponent(nu.id)}">정정 공고 보기</a></div>` : ""}
     ${n.changes.filter(c => /^(start|end)$/.test(c.field) && c.from && String(c.from).slice(0, 10) !== String(c.to || "").slice(0, 10) && now() - new Date(c.at) < 7 * 864e5).map(c => `<div class="alert due"><b>${esc(c.label)} 날짜가 바뀌었어요</b>${chg(c.field, c.from)} → ${chg(c.field, c.to)}<br>공고문에서 다시 확인하세요.</div>`).join("")}
-    ${n.doubt ? `<div class="alert due"><b>접수 기간을 확인하지 못했어요</b>${esc(n.doubt)}. 이미 끝났을 수 있어 모집 중에서 뺐어요. 공식 공고에서 확인하세요.</div>` : ""}
+    ${n.doubt ? `<div class="alert due"><b>접수 기간을 확인하지 못했어요</b>${esc(n.doubt)}. 그래서 모집 중에서 뺐어요. 공식 공고에서 확인하세요.</div>` : ""}
     ${(n.conflict || []).length ? `<div class="alert due"><b>기관 자료끼리 날짜가 달라요</b>${n.conflict.map(esc).join("<br>")}<br>공고문에서 꼭 확인하세요.</div>` : ""}
     ${n.cancelled ? '<div class="alert due"><b>취소된 공고예요</b>원문에서 취소 내용을 확인하세요.</div>' : ""}
     ${n.listed === false ? `<div class="alert due"><b>기관 목록에서 사라진 공고예요</b>${stamp(n.goneAt)} 조회부터 보이지 않았어요.</div>` : ""}

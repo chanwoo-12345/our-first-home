@@ -1,5 +1,5 @@
 """날짜 검증: 공고 화면과 공고문 원문(PDF)을 직접 읽어 접수일이 맞는지 대조하고, 믿기 어려운 날짜는 '모집 중'에서 뺍니다."""
-import html, io, re, urllib.parse
+import html, io, json, os, re, urllib.parse
 from datetime import date
 from .common import MEMO, clean, day, get, iso_now, page as saved
 
@@ -41,18 +41,27 @@ def pdf_text(b, pages=15):
 
 def matches(n, found):
     """공고일과 발표일이 우연히 글에 있다고 맞는 것이 아닙니다. 청약홈은 접수일이 순위별로 나뉘어 있어 시작일과 마감일이 모두 있는지 보고,
-    나머지는 '시작 ~ 마감'이 한 구간으로 적혀 있을 때만 일치로 봅니다."""
+    HUG는 접수 기간이 공식 목록에 따로 적혀 있어 같은 방식으로 보고, 마이홈은 '시작 ~ 마감'이 한 구간으로 적혀 있을 때만 일치로 봅니다."""
     s, e = ((n.get(k) or "")[:10] for k in ("start", "end"))
     if not s or not e:
         return False
-    return s in found["d"] and e in found["d"] if n["id"].startswith("AH-") else [s, e] in found["r"]
+    return s in found["d"] and e in found["d"] if n["id"].startswith(("AH-", "HUG-")) else [s, e] in found["r"]
 
 
 def read(text, posted):
     return {"d": sorted(dates(text, posted)), "r": sorted(map(list, ranges(text, posted)))}
 
 
+def gh_board(n):
+    """GH 첫 화면 '청약공고' 칸의 신청기간. 상세 화면과 따로 적힌 값이라 서로 맞는지 볼 수 있습니다."""
+    t = clean(saved("GH 첫 화면", iso_now()[:13], 1, lambda: get("https://apply.gh.or.kr/co/coa/selectMainView.do", tries=1, timeout=40)))
+    found = {(m[1], m[2]) for m in re.finditer(re.escape(n["title"]) + r"\s*신청기간\s*(20\d\d-\d\d-\d\d)\s*~\s*(20\d\d-\d\d-\d\d)", t)}
+    return {"GH 첫 화면 공고": {"d": [], "r": [list(x) for x in found]}} if found else {}
+
+
 def look(n):
+    if n["id"].startswith("GH-"):
+        return gh_board(n)
     """이 공고를 확인할 수 있는 공식 화면과 공고문을 읽어 {자료 이름: 날짜 목록}으로."""
     got, pdf = {}, next((a["url"] for a in n["attachments"] if a.get("url") and re.search(r"공고문.*\.pdf$", a["name"])), None)
     url = n["url"] if n["id"].startswith("AH-") else MYHOME + n["id"][3:] if n["id"].startswith("MH-") else None
@@ -70,7 +79,7 @@ def look(n):
 
 
 def check(n):
-    name, sig = "대조:" + n["id"], "|".join(str(n.get(k)) for k in ("title", "start", "end"))
+    name, sig = "대조2:" + n["id"], "|".join(str(n.get(k)) for k in ("title", "start", "end"))
 
     def fetch():
         try:
@@ -88,7 +97,7 @@ def check(n):
 def originals(notices, today):
     """아직 아무 자료와도 대조하지 못한, 마감 전 공고만 원문을 찾아 읽습니다."""
     for n in notices:
-        if re.match(r"(AH|MH|HUG)-", n["id"]) and not n["cancelled"] and not n["superseded"] and (n["end"] or "")[:10] >= today and not n["conflict"]:
+        if re.match(r"(AH|MH|HUG|GH)-", n["id"]) and not n["cancelled"] and not n["superseded"] and (n["end"] or "")[:10] >= today and not n["conflict"]:
             check(n)
 
 
@@ -109,9 +118,20 @@ def doubt(n):
     return None
 
 
+def reviewed():
+    """사람이 공식 게시판을 직접 보고 확인한 기록. 기관이 날짜를 바꾸면(start·end가 달라지면) 자동으로 무시합니다."""
+    with open(os.path.join(os.path.dirname(__file__), "reviewed.json"), encoding="utf-8") as f:
+        return {r["id"]: r for r in json.load(f)}
+
+
 def mark(notices):
+    seen = reviewed()
     for n in notices:
-        why = doubt(n)
+        r = seen.get(n["id"])
+        r = r if r and [r["start"], r["end"]] == [(n.get(k) or "")[:10] for k in ("start", "end")] else None
+        why = r["why"] if r and r.get("closed") else doubt(n)
+        if r and not r.get("closed") and r["name"] not in n["checks"]:
+            n["checks"].append(r["name"])
         n.pop("doubt", None)
         if why:
             n["doubt"] = why
