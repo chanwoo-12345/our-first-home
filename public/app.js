@@ -138,7 +138,7 @@
   }
   /* 빈집·남은 집은 지역 선택과 상관없이 항상 맨 위에 */
   function vac(L, h) {
-    const v = L.filter(SEG.left[1]).sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier)), d = v.filter(n => n.tier === "dongtan").length;
+    const v = L.filter(SEG.left[1]).sort((a, b) => !a.end - !b.end || TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier)), d = v.filter(n => n.tier === "dongtan").length;
     const t = h.k === "fail" && !v.length ? "아직 알 수 없어요" : d ? `동탄에 ${d}건 있어요` : v.length ? `가장 가까운 곳은 ${C.tiers[v[0].tier]}이에요` : "조회한 범위에서 확인되지 않았습니다";
     const top = v.slice(0, 3), q = h.k === "fail" && !v.length;
     return `<div class="vacbox"><button class="vac" data-act="kind" data-v="any"><strong>${q ? "?" : v.length}</strong><span><b>공가·남은 집 공고</b><small>${t}</small></span><i aria-hidden="true"></i></button>
