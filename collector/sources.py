@@ -177,8 +177,9 @@ def lh_api():
             rows, bad, since = {}, 0, (now() - timedelta(days=365)).strftime("%Y.%m.%d")
             for upp, word in [(u, w) for w in ("동탄", "화성", "오산", "병점") for u in ("06", "13")]:   # 06 임대주택, 13 매입·전세임대
                 try:
-                    b = blocks(get_json(LH_API + "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1", {"ServiceKey": k, "PG_SZ": 100, "PAGE": 1, "UPP_AIS_TP_CD": upp, "PAN_NM": word, "PAN_SS": "접수마감", "PAN_NT_ST_DT": since, "CLSG_DT": f"{y + 1}.12.31"}, timeout=30)).get("dsList") or []
-                    rows.update({r["PAN_ID"]: r for r in b if place_tier(r.get("PAN_NM")) in ("dongtan", "near") and is_housing(r["PAN_NM"])})
+                    b = blocks(get_json(LH_API + "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1", {"ServiceKey": k, "PG_SZ": 100, "PAGE": 1, "UPP_AIS_TP_CD": upp, "PAN_NM": word, "PAN_NT_ST_DT": since, "CLSG_DT": f"{y + 1}.12.31"}, timeout=30)).get("dsList") or []
+                    print("시험", upp, word, len(b), (b[0].get("ALL_CNT") if b else ""), [(r.get("PAN_NM") or "")[:30] + str(r.get("PAN_NT_ST_DT")) + str(r.get("PAN_SS")) for r in b][:6], flush=True)
+                    rows.update({r["PAN_ID"]: r for r in b if "마감" in (r.get("PAN_SS") or "") and place_tier(r.get("PAN_NM")) in ("dongtan", "near") and is_housing(r["PAN_NM"])})
                 except Exception as e:
                     bad += 1
                     print("LH 지난 공고 일부를 읽지 못함:", word, type(e).__name__, re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:80], flush=True)
@@ -187,7 +188,7 @@ def lh_api():
             print(f"LH 지난 공고 {len(rows)}건", flush=True)
             return list(rows.values())
         try:   # 못 읽었으면 여섯 시간 뒤에 다시 시도합니다.
-            rows = saved("LH지난공고2", now().date().isoformat(), 24 if (MEMO.get("LH지난공고2") or {}).get("data") else 6, fetch)
+            rows = saved("LH지난공고3", now().date().isoformat(), 24 if (MEMO.get("LH지난공고3") or {}).get("data") else 6, fetch)
         except Exception as e:
             print("LH 지난 공고를 읽지 못함:", type(e).__name__, re.sub(r"https?://\S+", "", str(e).replace(k, "***"))[:90], flush=True)
             return []
