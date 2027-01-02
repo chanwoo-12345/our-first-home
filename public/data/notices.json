@@ -1,5 +1,5 @@
 {
- "at": "2027-01-03T01:11+09:00",
+ "at": "2027-01-03T01:15+09:00",
  "notices": [
   {
    "id": "HUG-20261230",
@@ -164,7 +164,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-02T00:56+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -399,7 +399,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -522,7 +522,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-29T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -588,35 +588,31 @@
    },
    "units": [
     {
-     "supply": 60,
-     "total": 540,
      "type": "42.68",
-     "complex": "산본가야2단지 영구임대주택",
      "area": 26.37,
-     "tier": "gyeonggi"
-    },
-    {
-     "supply": 20,
-     "total": 360,
-     "type": "51.14",
-     "complex": "산본가야2단지 영구임대주택",
-     "area": 31.59,
-     "tier": "gyeonggi"
-    },
-    {
+     "total": 540,
      "supply": 60,
-     "total": 745,
-     "type": "41.74",
-     "complex": "산본매화1단지 영구임대주택",
-     "area": 26.37,
      "tier": "gyeonggi"
     },
     {
-     "supply": 30,
-     "total": 595,
+     "type": "51.14",
+     "area": 31.59,
+     "total": 360,
+     "supply": 20,
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "41.74",
+     "area": 26.37,
+     "total": 745,
+     "supply": 60,
+     "tier": "gyeonggi"
+    },
+    {
      "type": "49.19",
-     "complex": "산본매화1단지 영구임대주택",
      "area": 31.32,
+     "total": 595,
+     "supply": 30,
      "tier": "gyeonggi"
     },
     {
@@ -658,11 +654,11 @@
    "attachments": [
     {
      "name": "군포시영구임대예비입주자모집공고문(2026.12.28.).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70145499"
+     "url": null
     },
     {
      "name": "군포시영구임대예비입주자모집공고문(2026.12.28.).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70145500"
+     "url": null
     }
    ],
    "sources": [
@@ -686,14 +682,14 @@
    "cancelled": false,
    "superseded": null,
    "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
+    "마이홈포털",
+    "LH 공고 화면"
    ],
    "conflict": [],
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-28T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -801,7 +797,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -959,7 +955,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1144,7 +1140,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-14T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1283,7 +1279,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1441,7 +1437,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1491,7 +1487,7 @@
    "type": "hope",
    "tier": "extend",
    "basis": "address",
-   "basisText": "수원당수 A-5블록 신혼희망타운 행복주택",
+   "basisText": "경기도 수원시 권선구 당수로 178 ",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -1502,51 +1498,39 @@
    },
    "units": [
     {
-     "supply": 20,
-     "total": 5,
      "type": "46A-s(주거약자용)",
-     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
      "area": 46.9,
+     "supply": 20,
      "tier": "extend"
     },
     {
-     "supply": 10,
-     "total": 6,
      "type": "46B",
-     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
      "area": 46.75,
+     "supply": 10,
      "tier": "extend"
     },
     {
-     "supply": 20,
-     "total": 5,
      "type": "55A-s(주거약자용)",
-     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
      "area": 55.87,
+     "supply": 20,
      "tier": "extend"
     },
     {
-     "supply": 20,
-     "total": 5,
      "type": "55B-s(주거약자용)",
-     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
      "area": 55.91,
-     "tier": "extend"
-    },
-    {
-     "supply": 30,
-     "total": 42,
-     "type": "55D",
-     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
-     "area": 55.75,
-     "tier": "extend"
-    },
-    {
      "supply": 20,
-     "total": 5,
-     "type": "55D-s(주거약자용)",
-     "complex": "수원당수 A-5블록 신혼희망타운 행복주택",
+     "tier": "extend"
+    },
+    {
+     "type": "55D",
      "area": 55.75,
+     "supply": 30,
+     "tier": "extend"
+    },
+    {
+     "type": "55D-s(주거약자용)",
+     "area": 55.75,
+     "supply": 20,
      "tier": "extend"
     },
     {
@@ -1572,38 +1556,37 @@
    ],
    "price": null,
    "places": [
-    "경기도 수원시 권선구 당수동",
-    "388-19",
+    "경기도 수원시 권선구 당수동 388-19",
     "경기 수원시 권선구"
    ],
    "attachments": [
     {
-     "name": "별첨1.(필수)개인정보수집이용및제3자제공동의서등.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70078112"
-    },
-    {
-     "name": "별첨2.예비신혼부부신청확인서,세대구성확인서.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70078113"
-    },
-    {
-     "name": "별첨3.본인행정정보제공요구서.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70078114"
-    },
-    {
-     "name": "별첨4.위임장(양식).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70078115"
-    },
-    {
      "name": "수원당수A-5블록신혼희망타운행복주택예비입주자공고문.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70119375"
+     "url": null
     },
     {
      "name": "수원당수A-5블록신혼희망타운행복주택예비입주자공고문.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70119381"
+     "url": null
     },
     {
      "name": "수원당수A-5블록행복주택_카다로그Fn(웹용).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70078116"
+     "url": null
+    },
+    {
+     "name": "별첨1.(필수)개인정보수집이용및제3자제공동의서등.hwpx",
+     "url": null
+    },
+    {
+     "name": "별첨2.예비신혼부부신청확인서,세대구성확인서.hwpx",
+     "url": null
+    },
+    {
+     "name": "별첨3.본인행정정보제공요구서.hwpx",
+     "url": null
+    },
+    {
+     "name": "별첨4.위임장(양식).hwpx",
+     "url": null
     }
    ],
    "sources": [
@@ -1627,14 +1610,14 @@
    "cancelled": false,
    "superseded": null,
    "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
+    "마이홈포털",
+    "LH 공고 화면"
    ],
    "conflict": [],
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1691,7 +1674,7 @@
    "type": "youth",
    "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 안산(남성)",
+   "basisText": "경기도 군포시",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -1765,7 +1748,9 @@
      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21739"
     }
    ],
-   "warn": [],
+   "warn": [
+    "세부 정보 일부를 읽지 못함"
+   ],
    "quotes": [],
    "conditions": {
     "income": "전년도 도시근로자 가구당 월평균소득 100% 이하인 대학생·대학원생"
@@ -1781,7 +1766,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1823,8 +1808,8 @@
    "prevId": null,
    "type": "youth",
    "tier": "extend",
-   "basis": "address",
-   "basisText": "경기도 수원평동",
+   "basis": "title",
+   "basisText": "[경기남부] 수원시 청년 매입임대주택 예비입주자 모집공고",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -1833,12 +1818,9 @@
    },
    "units": [
     {
-     "complex": "수원평동",
+     "address": "경기도",
      "supply": 168,
-     "place": "경기도",
-     "recruit": 420,
-     "address": "경기도 수원평동",
-     "tier": "extend"
+     "tier": "gyeonggi"
     }
    ],
    "unitRows": 1,
@@ -1852,20 +1834,20 @@
    ],
    "attachments": [
     {
-     "name": "'26년수원시청년매입임대공고주택내역_게시용.xlsx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209227"
-    },
-    {
      "name": "경기남부지역본부수원시청년매입임대주택예비입주자모집공고문.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207829"
+     "url": null
     },
     {
      "name": "경기남부지역본부수원시청년매입임대주택예비입주자모집공고문.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207830"
+     "url": null
+    },
+    {
+     "name": "'26년수원시청년매입임대공고주택내역_게시용.xlsx",
+     "url": null
     },
     {
      "name": "청년매입임대_QnA.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207831"
+     "url": null
     }
    ],
    "sources": [
@@ -1882,10 +1864,13 @@
      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21735"
     }
    ],
-   "warn": [],
+   "warn": [
+    "세부 정보 일부를 읽지 못함",
+    "세부 정보 일부를 읽지 못함"
+   ],
    "quotes": [],
    "conditions": {
-    "income": "전년도 도시근로자 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자 2"
+    "income": "전년도 도시근로자 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자 3"
    },
    "correction": false,
    "cancelled": false,
@@ -1898,7 +1883,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1916,8 +1901,7 @@
      "lat": 37.2636,
      "lng": 127.0286,
      "label": "수원시",
-     "level": "city",
-     "homes": 168
+     "level": "city"
     }
    ]
   },
@@ -1942,7 +1926,7 @@
    "type": "newlywed_buy",
    "tier": "near",
    "basis": "address",
-   "basisText": "경기도 오산시 오산",
+   "basisText": "경기도 오산시",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -1951,17 +1935,13 @@
    },
    "units": [
     {
-     "place": "경기도 오산시",
+     "address": "경기도 오산시",
      "supply": 104,
-     "recruit": 200,
-     "address": "경기도 오산시 오산",
      "tier": "near"
     },
     {
-     "place": "경기도 군포시",
+     "address": "경기도 군포시",
      "supply": 152,
-     "recruit": 300,
-     "address": "경기도 군포시 금정",
      "tier": "gyeonggi"
     }
    ],
@@ -1977,20 +1957,20 @@
    ],
    "attachments": [
     {
-     "name": "(게시용)신혼·신생아Ⅱ주택목록(2026.12.30.공고).xlsx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70222874"
-    },
-    {
      "name": "1.신혼·신생아Ⅱ(전세형)입주자모집공고문(2026.12.30공고).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70222861"
+     "url": null
     },
     {
      "name": "2.신혼·신생아Ⅱ(전세형)입주자모집공고문(2026.12.30공고).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70222865"
+     "url": null
     },
     {
      "name": "3.신혼신생아매입임대Ⅱ(전세형)_QnA.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70222867"
+     "url": null
+    },
+    {
+     "name": "(게시용)신혼·신생아Ⅱ주택목록(2026.12.30.공고).xlsx",
+     "url": null
     }
    ],
    "sources": [
@@ -2007,7 +1987,10 @@
      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21728"
     }
    ],
-   "warn": [],
+   "warn": [
+    "세부 정보 일부를 읽지 못함",
+    "세부 정보 일부를 읽지 못함"
+   ],
    "quotes": [
     "예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람",
     "1순위가 아닌, 미성년 자녀가 있는 신혼부부 및 예비신혼부부, 6세 이하 자녀가 있는 한부모가족",
@@ -2027,7 +2010,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2121,20 +2104,20 @@
    ],
    "attachments": [
     {
-     "name": "(게시용)신혼·신생아Ⅰ주택목록(2026.12.30.공고).xlsx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221995"
-    },
-    {
      "name": "1.신혼·신생아Ⅰ입주자모집공고문(2026.12.30공고).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221982"
+     "url": null
     },
     {
      "name": "2.신혼·신생아Ⅰ입주자모집공고문(2026.12.30공고).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221985"
+     "url": null
     },
     {
      "name": "3.신혼신생아매입임대Ⅰ_QnA.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70222491"
+     "url": null
+    },
+    {
+     "name": "(게시용)신혼·신생아Ⅰ주택목록(2026.12.30.공고).xlsx",
+     "url": null
     }
    ],
    "sources": [
@@ -2151,7 +2134,9 @@
      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21729"
     }
    ],
-   "warn": [],
+   "warn": [
+    "세부 정보 일부를 읽지 못함"
+   ],
    "quotes": [
     "예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람",
     "1순위가 아닌, 미성년 자녀가 있는 신혼부부 및 예비신혼부부, 6세 이하 자녀가 있는 한부모가족",
@@ -2159,7 +2144,7 @@
    ],
    "conditions": {
     "income": "전년도 도시근로자 가구당 월평균소득의 70% 이하(본인 및 배우자 모두 소득 있는 경우 90% 이하)",
-    "asset": "총자산 34,500만원이하, 자동차 4,542만원 이하) 공통신청자격"
+    "asset": "총자산 34,500만원이하, 자동차 4,542만원 이하"
    },
    "correction": false,
    "cancelled": false,
@@ -2172,7 +2157,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2285,7 +2270,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2377,7 +2362,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2469,7 +2454,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2561,7 +2546,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2655,7 +2640,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-02T02:31+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2747,7 +2732,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2839,7 +2824,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -2955,7 +2940,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3063,7 +3048,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3155,7 +3140,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3243,7 +3228,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-31T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3315,7 +3300,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3397,7 +3382,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3469,7 +3454,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3613,7 +3598,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [
@@ -3854,7 +3839,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -4006,7 +3991,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-28T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -4105,7 +4090,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-18T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -4188,7 +4173,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-18T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -4287,7 +4272,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -4386,7 +4371,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -4485,7 +4470,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -4586,7 +4571,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -4717,7 +4702,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -4824,7 +4809,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-04T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -4931,7 +4916,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-04T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -5030,7 +5015,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5139,7 +5124,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5248,7 +5233,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5355,7 +5340,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5502,7 +5487,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5633,7 +5618,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5732,7 +5717,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5831,7 +5816,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5954,7 +5939,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6069,7 +6054,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6176,7 +6161,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6267,7 +6252,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6374,7 +6359,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6461,7 +6446,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -6547,7 +6532,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-21T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -6649,7 +6634,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-18T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -6759,7 +6744,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6845,7 +6830,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6932,7 +6917,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7050,7 +7035,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7160,7 +7145,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7246,7 +7231,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7332,7 +7317,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7419,7 +7404,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7505,7 +7490,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7623,7 +7608,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7717,7 +7702,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7811,7 +7796,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7906,7 +7891,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8001,7 +7986,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8112,7 +8097,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8206,7 +8191,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8308,7 +8293,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8394,7 +8379,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8512,7 +8497,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8607,7 +8592,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8701,7 +8686,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8795,7 +8780,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8902,7 +8887,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8995,7 +8980,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9088,7 +9073,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9181,7 +9166,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9302,7 +9287,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9416,7 +9401,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9523,7 +9508,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9644,7 +9629,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9751,7 +9736,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9858,7 +9843,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9929,7 +9914,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-02T02:59+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9999,7 +9984,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-02T02:59+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10100,7 +10085,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-21T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -10186,7 +10171,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10280,7 +10265,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10390,7 +10375,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10476,7 +10461,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10570,7 +10555,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10664,7 +10649,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10766,7 +10751,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10868,7 +10853,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10962,7 +10947,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11064,7 +11049,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11159,7 +11144,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11245,7 +11230,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11348,7 +11333,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11450,7 +11435,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11600,7 +11585,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11702,7 +11687,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11804,7 +11789,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11898,7 +11883,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -11992,7 +11977,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -12084,7 +12069,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-11-30T00:00+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -12179,7 +12164,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-02T02:31+09:00",
-   "checked": "2027-01-03T01:11+09:00",
+   "checked": "2027-01-03T01:15+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -12287,7 +12272,7 @@
      "homes": 32
     }
    ],
-   "miss": 1,
+   "miss": 2,
    "missAt": "2027-01-03T01:11+09:00"
   },
   {
