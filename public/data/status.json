@@ -1,17 +1,17 @@
 {
- "at": "2027-01-02T15:37+09:00",
- "lastSuccess": "2027-01-02T15:37+09:00",
+ "at": "2027-01-02T15:51+09:00",
+ "lastSuccess": "2027-01-02T15:51+09:00",
  "state": "ok",
  "sources": [
   {
    "id": "lh",
    "name": "LH 청약플러스",
    "url": "https://apply.lh.or.kr",
-   "at": "2027-01-02T15:35+09:00",
+   "at": "2027-01-02T15:50+09:00",
    "count": 19,
-   "note": "공식 API · 세부 정보 7건 미확인",
+   "note": "공식 API · 세부 정보 1건 미확인",
    "state": "partial",
-   "sec": 88.2
+   "sec": 53.4
   },
   {
    "id": "gh",
@@ -27,21 +27,21 @@
    "id": "myhome",
    "name": "마이홈포털",
    "url": "https://www.myhome.go.kr",
-   "at": "2027-01-02T15:35+09:00",
+   "at": "2027-01-02T15:50+09:00",
    "count": 16,
    "note": "",
    "state": "ok",
-   "sec": 3.8
+   "sec": 4.0
   },
   {
    "id": "applyhome",
    "name": "청약홈",
    "url": "https://www.applyhome.co.kr",
-   "at": "2027-01-02T15:35+09:00",
+   "at": "2027-01-02T15:50+09:00",
    "count": 85,
    "note": "공식 API",
    "state": "ok",
-   "sec": 6.4
+   "sec": 6.8
   },
   {
    "id": "ggportal",
@@ -67,11 +67,11 @@
    "id": "lhboard",
    "name": "LH 공지사항",
    "url": "https://apply.lh.or.kr/lhapply/apply/noti/an/list.do?mi=1079",
-   "at": "2027-01-02T15:35+09:00",
+   "at": "2027-01-02T15:50+09:00",
    "count": 1,
    "note": "공식 API · 최근 45일 글 284건 확인",
    "state": "ok",
-   "sec": 6.2
+   "sec": 6.9
   },
   {
    "id": "hug",
@@ -1727,6 +1727,23 @@
     "B552555/lhNoticeInfo1": 3,
     "B552555/lhLeaseNoticeSplInfo1": 16,
     "B552555/lhLeaseNoticeDtlInfo1": 16
+   }
+  },
+  {
+   "at": "2027-01-02T15:51+09:00",
+   "state": "ok",
+   "ok": 8,
+   "all": 8,
+   "new": 0,
+   "failed": [],
+   "calls": {
+    "1613000/HWSPR02": 2,
+    "B552555/lhLeaseNoticeInfo1": 12,
+    "api/ApplyhomeInfoDetailSvc": 7,
+    "B552555/lhNoticeInfo1": 3,
+    "B552555/lhLeaseNoticeSplInfo1": 6,
+    "B552555/lhLeaseNoticeDtlInfo1": 5,
+    "1613000/HWSPR03": 1
    }
   }
  ]
