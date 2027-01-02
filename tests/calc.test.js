@@ -30,7 +30,7 @@ test("오래된 공고는 새 공고가 아님", () => {
 test("대출 기간이 살 기간보다 짧으면 다 갚은 뒤에는 이자가 없음", () => {
   const o = { deposit: 2e8, loan: 24e6, rate: 12, method: "principal", term: 24 };
   const a = C.plan({ ...o, months: 24 }), b = C.plan({ ...o, months: 36 });
-  assert.equal(a.interest, 3000000);
-  assert.equal(b.interest, a.interest);
-  assert.equal(b.loanLeft, 0);
+  A.equal(a.interest, 3000000);
+  A.equal(b.interest, a.interest);
+  A.equal(b.loanLeft, 0);
 });
