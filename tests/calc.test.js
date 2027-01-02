@@ -26,3 +26,11 @@ test("오래된 공고는 새 공고가 아님", () => {
   A.equal(C.fresh({ posted: "2026-12-30", baseline: true }, t("2027-01-01T20:00")), "새 공고"); A.equal(C.fresh({ posted: "2026-12-01", baseline: true, firstSeen: "2027-01-01T09:00+09:00" }, t("2027-01-01T20:00")), "");
   A.equal(C.fresh({ posted: "2026-12-01", firstSeen: "2027-01-01T09:00+09:00" }, t("2027-01-01T20:00")), "새로 확인");
 });
+
+test("대출 기간이 살 기간보다 짧으면 다 갚은 뒤에는 이자가 없음", () => {
+  const o = { deposit: 2e8, loan: 24e6, rate: 12, method: "principal", term: 24 };
+  const a = C.plan({ ...o, months: 24 }), b = C.plan({ ...o, months: 36 });
+  assert.equal(a.interest, 3000000);
+  assert.equal(b.interest, a.interest);
+  assert.equal(b.loanLeft, 0);
+});

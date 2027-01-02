@@ -7,7 +7,7 @@
   function plan(o) {
     const v = k => Math.max(0, Number(o[k]) || 0);
     const months = Math.max(1, Math.floor(v("months"))), loan = v("loan"), r = v("rate") / 1200;
-    const term = Math.max(months, Math.floor(v("term")) || months);
+    const term = Math.floor(v("term")) || months;   // 대출을 살 기간보다 먼저 다 갚으면 그 뒤로는 이자가 없습니다.
     let left = loan, interest = 0, principal = 0, first = 0;
     for (let m = 1; m <= months; m++) {
       const i = left * r;

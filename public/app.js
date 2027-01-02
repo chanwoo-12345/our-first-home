@@ -618,14 +618,18 @@
       <label class="f wide"><span>대출 갚는 방식</span><span class="ctl"><select data-c="${k}.method">${opt("bullet", "이자만 내고 만기에 원금", o.method)}${opt("annuity", "매달 같은 금액", o.method)}${opt("principal", "매달 같은 원금", o.method)}</select></span></label>${o.method === "bullet" ? "" : num(k + ".term", "대출 기간", o.term, "개월", "거주 기간과 같게")}</div></div>`; };
     return `<h1>전세·월세 비교</h1><p class="sub">두 집에 드는 돈을 같은 기간으로 비교해요.</p>
       <div class="card mt cost"><div class="grid2">${num("cash", "지금 쓸 돈", c.cash, "만원")}${num("months", "살 기간", c.months, "개월")}</div></div>
-      <div class="stack cols mt">${side("a")}${side("b")}</div><section id="costres">${costRes()}</section>
+      <div class="stack cols mt">${side("a")}${side("b")}</div><button class="btn full mt" data-act="docost">비교하기</button><section id="costres">${costRes()}</section>
       <section><h2>전세대출 알아보기</h2><p class="sub">대출 가능 여부와 금리는 심사 뒤에 정해져요.</p><div class="lk mt">${C.links[1][1].map(lk).join("")}</div></section>
       <button class="btn ghost full mt" data-act="costreset">입력 지우기</button>`;
   }
-  const f = v => { const n = parseFloat(String(v).replace(/,/g, "")); return isFinite(n) ? n : 0; };
+  /* 만원 단위. "1억 5,000"처럼 적어도 15000으로 읽습니다. */
+  const f = v => { const s = String(v).replace(/[,\s]/g, ""), m = s.match(/^(\d+(?:\.\d+)?)억(\d+(?:\.\d+)?)?/), n = m ? m[1] * 1e4 + +(m[2] || 0) : parseFloat(s); return isFinite(n) && n > 0 ? n : 0; };
+  /* 계산하려면 꼭 있어야 하는데 비어 있는 첫 칸 */
+  const costMiss = () => { const c = me.cost; return f(c.months) < 1 ? "months" : ["a", "b"].filter(k => !f(c[k].deposit) && !f(c[k].rent)).map(k => k + ".deposit")[0]; };
   function costRes() {
     const c = me.cost, mk = o => K.plan({ cash: f(c.cash) * 1e4, months: f(c.months), deposit: f(o.deposit) * 1e4, rent: f(o.rent) * 1e4, loan: f(o.loan) * 1e4, rate: f(o.rate), method: o.method, term: f(o.term), mgmt: f(o.mgmt) * 1e4, fee: f(o.fee) * 1e4 });
-    if (!f(c.a.deposit) && !f(c.a.rent) || !f(c.b.deposit) && !f(c.b.rent)) return '<div class="note"><b>두 집의 금액을 넣어 주세요</b>보증금이나 월세를 입력하면 바로 계산해요.</div>';
+    if (costMiss() === "months") return '<div class="note"><b>살 기간을 넣어 주세요</b>몇 개월 살지 알아야 계산할 수 있어요.</div>';
+    if (costMiss()) return '<div class="note"><b>두 집의 금액을 넣어 주세요</b>보증금이나 월세를 입력하면 바로 계산해요.</div>';
     const A = mk(c.a), B = mk(c.b), err = A.error || B.error;
     if (err) return `<div class="alert due"><b>${err}</b></div>`;
     const diff = Math.abs(A.spent - B.spent), win = A.spent < B.spent ? c.a : c.b;
@@ -768,6 +772,9 @@
     shut: () => { view.pin = null; $("#sheet").hidden = true; paintPins(); },
     ics: () => { const u = URL.createObjectURL(new Blob([ics(agenda())], { type: "text/calendar;charset=utf-8" })), a = document.createElement("a"); a.href = u; a.download = "our-first-home.ics"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 6e4); toast("받은 파일을 열면 캘린더에 추가돼요."); }, back: () => history.length > 1 ? history.back() : go("#/"),
     fav: b => { const id = b.dataset.id, n = all().find(x => x.id === id); if (me.fav[id]) delete me.fav[id]; else me.fav[id] = { id, title: n.title, at: Date.now() }; keep(); document.querySelectorAll(`.heart[data-id="${CSS.escape(id)}"]`).forEach(x => x.setAttribute("aria-pressed", !!me.fav[id])); toast(me.fav[id] ? "관심에 저장했어요. 일정에도 들어가요." : "관심에서 뺐어요."); if (last === "fav") render(); },
+    docost: () => { const miss = costMiss(), e = miss && $(`[data-c="${miss}"]`);
+      if (e) { toast(miss === "months" ? "살 기간을 넣어 주세요." : `${miss[0] === "a" ? "첫" : "두"} 번째 집의 보증금이나 월세를 넣어 주세요.`); e.focus(); return; }
+      if (document.activeElement) document.activeElement.blur(); const r = $("#costres"); r.innerHTML = costRes(); scrollTo(0, Math.max(0, r.getBoundingClientRect().top + scrollY - $(".top").offsetHeight - 8)); },
     tocost: b => { const n = all().find(x => x.id === b.dataset.id), c = me.cost || (me.cost = BLANK()), s = f(c.a.deposit) || f(c.a.rent) ? "b" : "a"; putCost(s, n); go("#/cost"); toast(n.deposit || n.rent ? "가장 낮은 금액을 넣었어요. 집에 맞게 고쳐 주세요." : "금액이 미확인이라 직접 입력해 주세요."); },
     cmp: b => { const g = i => all().find(n => n.id === i); putCost("a", g(b.dataset.a)); putCost("b", g(b.dataset.b)); go("#/cost"); }, cmpgo: () => { view.tab.fav = "cmp"; go("#/fav"); },
     costreset: () => { me.cost = BLANK(); keep(); render(); }, skip: () => { me.asked = true; keep(); $("#dlg").close(); },
