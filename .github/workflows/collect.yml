@@ -52,6 +52,8 @@ jobs:
             sleep 5
           done
           echo "::warning::결과를 저장소에 기록하지 못했습니다. 화면 배포는 계속합니다."
+      - name: 화면 번호 붙이기   # 옛 화면이 남아 있는 브라우저도 바로 새 화면을 받게 합니다.
+        run: python -m collector.stamp public
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }

@@ -867,6 +867,20 @@ class SmallThings(unittest.TestCase):
         self.assertEqual(len(done(mk("청약홈", "1", *main), mk("LH 청약플러스", "3", "화성동탄2 A106블록 공공분양주택 입주자모집공고", *main[1:]))), 1, "같은 모집은 하나로")
         self.assertEqual(len(done(mk("LH 청약플러스", "7", "화성동탄2 A106블록 국민임대 예비입주자 모집", *main[1:]), mk("청약홈", "8", "화성동탄2 A106블록 행복주택 입주자 모집", *main[1:]))), 2, "유형이 다르면 다른 모집")
 
+    def test_screen_number_changes_only_with_the_screen(self):
+        import shutil, tempfile
+        from collector import stamp
+        with tempfile.TemporaryDirectory() as d:
+            for f in ("index.html",) + stamp.FILES:
+                shutil.copy(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public", f), d)
+            a = stamp.stamp(d)
+            self.assertEqual(a, stamp.stamp(d), "내용이 같으면 번호도 같다")
+            html = open(os.path.join(d, "index.html"), encoding="utf-8").read()
+            self.assertEqual(html.count("?v=" + a), 4)
+            with open(os.path.join(d, "app.js"), "a") as f:
+                f.write("\n")
+            self.assertNotEqual(a, stamp.stamp(d))
+
 
 if __name__ == "__main__":
     unittest.main()

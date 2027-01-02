@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  const ME_SRC = (document.currentScript || {}).src || "";
   const C = window.Content, K = window.Calc, $ = s => document.querySelector(s);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const safe = u => /^https?:\/\//.test(u || "") ? esc(u) : "#";
@@ -16,6 +17,16 @@
   const now = () => new Date();
 
   /* ---------- 불러오기 ---------- */
+  /* 카카오톡처럼 옛 화면을 붙들고 있는 앱에서도, 열 때마다 새 화면이 나왔는지 확인하고 있으면 한 번만 다시 엽니다. 저장한 내 정보는 그대로입니다. */
+  const MY = new URLSearchParams((ME_SRC.split("?")[1] || "")).get("v");
+  async function newest() {
+    if (!MY || view.pick || document.querySelector("dialog[open]") || /^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) return false;
+    try {
+      const r = await fetch(`version.json?t=${Date.now()}`, { cache: "no-store" }), v = r.ok && (await r.json()).v;
+      if (!/^\w{6,20}$/.test(v || "") || v === MY || new URLSearchParams(location.search).get("v") === v) return false;
+      location.replace(location.pathname + "?v=" + v + location.hash); return true;
+    } catch (e) { return false; }
+  }
   async function load(manual) {
     const before = st && st.at;
     try {
@@ -783,6 +794,7 @@
   });
   if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { const u = (e.data || {}).go; if (/^#\/[\w%.\-/]*$/.test(u || "")) load().then(() => go(u)); });
   setInterval(() => document.visibilityState === "visible" && load(), 12e4);
-  document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && load());
+  document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && (newest(), load()));
+  newest();
   load().then(() => { if (last === null) render(); if (!me.asked && !location.hash.replace(/^#\/?/, "")) settings(true); });
 })();
