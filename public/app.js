@@ -635,7 +635,7 @@
     const diff = Math.abs(A.spent - B.spent), win = A.spent < B.spent ? c.a : c.b;
     const r = (l, k, cls) => `<tr class="${cls || ""}"><th scope="row">${l}</th><td>${K.won(A[k])}</td><td>${K.won(B[k])}</td></tr>`;
     return `<div class="card"><p class="verdict">${diff ? `${esc(win.name || "한쪽")} 쪽이 ${A.months}개월 동안 ${K.won(diff)} 덜 들어요` : "두 집의 비용이 같아요"}</p>
-      ${[[A, c.a], [B, c.b]].filter(x => x[0].short).map(x => `<p class="alert due mt">${esc(x[1].name)}: 계약할 때 ${K.won(x[0].short)}이 모자라요.</p>`).join("")}
+      ${[[A, c.a], [B, c.b]].filter(x => x[0].short && String(c.cash ?? "").trim()).map(x => `<p class="alert due mt">${esc(x[1].name)}: 계약할 때 ${K.won(x[0].short)}이 모자라요.</p>`).join("")}
       <table class="tbl mt"><thead><tr><th></th><th scope="col">${esc(c.a.name || "첫 번째")}</th><th scope="col">${esc(c.b.name || "두 번째")}</th></tr></thead><tbody>
       ${r("계약 때 내 돈", "initial")}${r("매달 내는 돈", "monthly")}${r("월세 합계", "rentTotal")}${r("관리비 합계", "mgmtTotal")}${r("대출 이자 합계", "interest")}${r("처음 드는 비용", "fee")}${r("없어지는 돈", "spent", "sum")}${r("갚은 원금", "principal", "keep")}${r("돌려받을 보증금", "depositBack", "keep")}${r("대출 갚고 남는 돈", "cashBack", "keep")}</tbody></table>
       <p class="sub mt">초록색은 쓴 돈이 아니라 내 몫으로 남는 돈이에요. 갚은 원금과 보증금은 ‘없어지는 돈’에 넣지 않았어요. 보증금을 은행에 두었을 때의 이자와 금리 변동은 반영하지 않아요.</p></div>`;
@@ -774,7 +774,7 @@
     fav: b => { const id = b.dataset.id, n = all().find(x => x.id === id); if (me.fav[id]) delete me.fav[id]; else me.fav[id] = { id, title: n.title, at: Date.now() }; keep(); document.querySelectorAll(`.heart[data-id="${CSS.escape(id)}"]`).forEach(x => x.setAttribute("aria-pressed", !!me.fav[id])); toast(me.fav[id] ? "관심에 저장했어요. 일정에도 들어가요." : "관심에서 뺐어요."); if (last === "fav") render(); },
     docost: () => { const miss = costMiss(), e = miss && $(`[data-c="${miss}"]`);
       if (e) { toast(miss === "months" ? "살 기간을 넣어 주세요." : `${miss[0] === "a" ? "첫" : "두"} 번째 집의 보증금이나 월세를 넣어 주세요.`); e.focus(); return; }
-      if (document.activeElement) document.activeElement.blur(); const r = $("#costres"); r.innerHTML = costRes(); scrollTo(0, Math.max(0, r.getBoundingClientRect().top + scrollY - $(".top").offsetHeight - 8)); },
+      $("#toast").classList.remove("on"); if (document.activeElement) document.activeElement.blur(); const r = $("#costres"); r.innerHTML = costRes(); scrollTo(0, Math.max(0, r.getBoundingClientRect().top + scrollY - $(".top").offsetHeight - 8)); },
     tocost: b => { const n = all().find(x => x.id === b.dataset.id), c = me.cost || (me.cost = BLANK()), s = f(c.a.deposit) || f(c.a.rent) ? "b" : "a"; putCost(s, n); go("#/cost"); toast(n.deposit || n.rent ? "가장 낮은 금액을 넣었어요. 집에 맞게 고쳐 주세요." : "금액이 미확인이라 직접 입력해 주세요."); },
     cmp: b => { const g = i => all().find(n => n.id === i); putCost("a", g(b.dataset.a)); putCost("b", g(b.dataset.b)); go("#/cost"); }, cmpgo: () => { view.tab.fav = "cmp"; go("#/fav"); },
     costreset: () => { me.cost = BLANK(); keep(); render(); }, skip: () => { me.asked = true; keep(); $("#dlg").close(); },

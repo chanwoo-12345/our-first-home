@@ -104,6 +104,8 @@ with sync_playwright() as p:
     for k, x in {"a.deposit": "2억", "a.loan": "1억 6,000", "a.rate": "3.5", "a.mgmt": "10", "a.fee": "50", "b.deposit": "3000", "b.rent": "70", "b.mgmt": "10"}.items(): q.fill(f"[data-c='{k}']", x)
     q.evaluate("scrollTo(0,0)"); q.click("[data-act=docost]"); q.wait_for_timeout(80); t = q.inner_text("#costres"); y = q.evaluate("document.querySelector('#costres').getBoundingClientRect().top")
     check("비교하기: 결과로 이동", 0 < y < 200 and "510만원 덜" in t and "1,410만원" in t and "1,920만원" in t, (y, t[:300]))
+    check("쓸 돈을 안 적으면 모자란다고 하지 않음", "모자라요" not in t and not q.evaluate("document.querySelector('#toast').classList.contains('on')"))
+    q.fill("[data-c='cash']", "1000"); q.click("[data-act=docost]"); q.wait_for_timeout(60); t = q.inner_text("#costres"); check("쓸 돈을 적으면 모자란 금액 표시", "3,050만원이 모자라요" in t and "2,000만원이 모자라요" in t, t[:200])
     q.fill("[data-c='months']", ""); q.click("[data-act=docost]"); q.wait_for_timeout(60); check("살 기간을 비우면 안내", "살 기간을 넣어" in q.inner_text("#costres")); q.screenshot(path="/tmp/cost390.png", full_page=True); q.click("[data-act=costreset]"); q.wait_for_timeout(60)
     q.goto(U + "#/list"); q.wait_for_timeout(100); q.fill("[data-f=q]", "병점")
     check("주소 검색", q.locator("#res .n").count() == 2, q.locator("#res .n").count())
