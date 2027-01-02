@@ -1,4 +1,4 @@
 {
- "at": "2027-01-03T01:21+09:00",
- "note": "apt 실패(Remote end closed connection without response)"
+ "at": "2027-01-03T01:50+09:00",
+ "note": "apt 실패(Remote end closed connection without response), offi 실패(받은 계약 없음)"
 }
