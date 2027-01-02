@@ -1,5 +1,5 @@
 {
- "at": "2027-01-03T03:20+09:00",
+ "at": "2027-01-03T03:35+09:00",
  "notices": [
   {
    "id": "HUG-20261230",
@@ -164,7 +164,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-02T00:56+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -399,7 +399,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -522,7 +522,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-29T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -693,7 +693,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-28T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -801,7 +801,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -959,7 +959,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1144,7 +1144,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-14T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1283,7 +1283,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1441,7 +1441,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1634,7 +1634,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [
@@ -1667,6 +1667,257 @@
      "lng": 126.94474,
      "label": "수원시 권선구 당수동",
      "level": "dong"
+    }
+   ]
+  },
+  {
+   "id": "LH-2015122300021250",
+   "org": "LH",
+   "title": "[경기남부] 수원시 청년 매입임대주택 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021250&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-30",
+   "start": "2027-01-11T10:00",
+   "end": "2027-01-13T16:10",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": "2027-03-31",
+   "contractStart": "2027-03-31",
+   "contractEnd": "2027-05-31",
+   "docStart": "2027-01-18",
+   "docEnd": "2027-01-20",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "youth",
+   "tier": "extend",
+   "basis": "address",
+   "basisText": "경기도 수원평동",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "complex": "수원평동",
+     "supply": 168,
+     "place": "경기도",
+     "recruit": 420,
+     "address": "경기도 수원평동",
+     "tier": "extend"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 168,
+   "recruit": 420,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 수원시"
+   ],
+   "attachments": [
+    {
+     "name": "'26년수원시청년매입임대공고주택내역_게시용.xlsx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209227"
+    },
+    {
+     "name": "경기남부지역본부수원시청년매입임대주택예비입주자모집공고문.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207829"
+    },
+    {
+     "name": "경기남부지역본부수원시청년매입임대주택예비입주자모집공고문.pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207830"
+    },
+    {
+     "name": "청년매입임대_QnA.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207831"
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021250&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021250&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21735"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {
+    "income": "전년도 도시근로자 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자 2"
+   },
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [
+    "LH 공고 화면",
+    "마이홈포털"
+   ],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": true,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-03T03:35+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [
+    {
+     "at": "2027-01-01T22:22+09:00",
+     "field": "end",
+     "label": "접수 마감",
+     "from": "2027-01-13",
+     "to": "2027-01-13T16:10"
+    }
+   ],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.2636,
+     "lng": 127.0286,
+     "label": "수원시",
+     "level": "city",
+     "homes": 168
+    }
+   ]
+  },
+  {
+   "id": "LH-2015122300021260",
+   "org": "LH",
+   "title": "[경기 군포·안산시] 26년 3차 기숙사형 청년주택 예비입주자 모집공고",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-30",
+   "start": "2027-01-11T10:00",
+   "end": "2027-01-13T16:10",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": "2027-03-19",
+   "contractStart": "2027-03-19",
+   "contractEnd": "2027-09-19",
+   "docStart": "2027-01-18",
+   "docEnd": "2027-01-20",
+   "contact": "LH 콜센터 1600-1004",
+   "prevId": null,
+   "type": "youth",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 안산(남성)",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "complex": "안산(남성)",
+     "supply": 1,
+     "place": "경기도",
+     "recruit": 3,
+     "address": "경기도 안산(남성)",
+     "tier": "gyeonggi"
+    },
+    {
+     "complex": "안산(여성)",
+     "supply": 1,
+     "place": "경기도",
+     "recruit": 3,
+     "address": "경기도 안산(여성)",
+     "tier": "gyeonggi"
+    },
+    {
+     "complex": "군포(한림에스타워)",
+     "supply": 8,
+     "place": "경기도",
+     "recruit": 24,
+     "address": "경기도 군포(한림에스타워)",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 10,
+   "recruit": 30,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 군포·안산시"
+   ],
+   "attachments": [
+    {
+     "name": "26년3차경기남부지역본부기숙사형청년주택예비입주자모집공고문.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209261"
+    },
+    {
+     "name": "26년3차경기남부지역본부기숙사형청년주택예비입주자모집공고문.pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209262"
+    },
+    {
+     "name": "26년3차기숙사형공고주택내역_게시용.xlsx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209319"
+    },
+    {
+     "name": "기숙사형청년주택_QnA.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70205476"
+    }
+   ],
+   "sources": [
+    {
+     "name": "LH 청약플러스",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+     "name": "마이홈포털",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21739"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {
+    "income": "전년도 도시근로자 가구당 월평균소득 100% 이하인 대학생·대학원생"
+   },
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [
+    "LH 공고 화면",
+    "마이홈포털"
+   ],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": true,
+   "firstSeen": "2026-12-30T00:00+09:00",
+   "checked": "2027-01-03T03:35+09:00",
+   "seed": false,
+   "baseline": true,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.3219,
+     "lng": 126.8309,
+     "label": "안산시",
+     "level": "city",
+     "homes": 2
+    },
+    {
+     "lat": 37.3617,
+     "lng": 126.9352,
+     "label": "군포시",
+     "level": "city",
+     "homes": 8
     }
    ]
   },
@@ -1776,7 +2027,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1921,7 +2172,7 @@
    "repPrice": false,
    "listFile": true,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -1958,27 +2209,27 @@
    ]
   },
   {
-   "id": "LH-2015122300021260",
-   "org": "LH",
-   "title": "[경기 군포·안산시] 26년 3차 기숙사형 청년주택 예비입주자 모집공고",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "typeRaw": "매입임대",
-   "posted": "2026-12-30",
-   "start": "2027-01-11T10:00",
-   "end": "2027-01-13T16:10",
-   "officialStatus": "공고중",
-   "moveIn": null,
-   "announce": "2027-03-19",
-   "contractStart": "2027-03-19",
-   "contractEnd": "2027-09-19",
-   "docStart": "2027-01-18",
-   "docEnd": "2027-01-20",
-   "contact": "LH 콜센터 1600-1004",
+   "id": "GH-931",
+   "org": "GH",
+   "title": "[정정공고] e편한세상초지역센트럴포레(59형) 장기전세주택 예비입주자 모집",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
+   "typeRaw": "장기전세",
+   "posted": "2026-12-11",
+   "start": "2026-12-21T10:00",
+   "end": "2026-12-21T16:00",
+   "officialStatus": "접수마감",
+   "moveIn": "2027-04",
+   "announce": "2027-04-23",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
    "prevId": null,
-   "type": "youth",
+   "type": "longjeonse",
    "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 안산(남성)",
+   "basisText": "경기도 안산시 단원구 원곡동 1002 (원곡동, e편한세상 초지역 센트럴포레)",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -1987,131 +2238,274 @@
    },
    "units": [
     {
-     "complex": "안산(남성)",
-     "supply": 1,
-     "place": "경기도",
-     "recruit": 3,
-     "address": "경기도 안산(남성)",
-     "tier": "gyeonggi"
-    },
-    {
-     "complex": "안산(여성)",
-     "supply": 1,
-     "place": "경기도",
-     "recruit": 3,
-     "address": "경기도 안산(여성)",
-     "tier": "gyeonggi"
-    },
-    {
-     "complex": "군포(한림에스타워)",
+     "type": "59형",
+     "area": 59.974,
      "supply": 8,
-     "place": "경기도",
-     "recruit": 24,
-     "address": "경기도 군포(한림에스타워)",
+     "complex": "재건축 매입임대(안산 이편한세상초지역) 49형,59형",
+     "address": "경기도 안산시 단원구 원곡동 1002 (원곡동, e편한세상 초지역 센트럴포레)",
      "tier": "gyeonggi"
     }
    ],
-   "unitRows": 3,
-   "unitCount": 10,
-   "recruit": 30,
+   "unitRows": 1,
+   "unitCount": 8,
+   "recruit": null,
    "deposit": null,
    "rent": null,
    "price": null,
    "places": [
-    "경기 군포·안산시"
+    "경기 안산시",
+    "경기도 안산시 단원구 원곡동 1002 (원곡동, e편한세상 초지역 센트럴포레)"
    ],
    "attachments": [
     {
-     "name": "26년3차경기남부지역본부기숙사형청년주택예비입주자모집공고문.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209261"
+     "name": "(261211)_e편한세상초지역센트럴포레_장기전세주택_예비입주자_모집공고(주택번호부여)_확인.hwp",
+     "url": null
     },
     {
-     "name": "26년3차경기남부지역본부기숙사형청년주택예비입주자모집공고문.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209262"
-    },
-    {
-     "name": "26년3차기숙사형공고주택내역_게시용.xlsx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209319"
-    },
-    {
-     "name": "기숙사형청년주택_QnA.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70205476"
+     "name": "(261211)_e편한세상초지역센트럴포레_장기전세주택_예비입주자_모집공고(주택번호부여)_확인.pdf",
+     "url": null
     }
    ],
    "sources": [
     {
-     "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-     "name": "마이홈포털",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-     "name": "경기주거복지포털",
-     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21739"
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
     }
    ],
    "warn": [],
    "quotes": [],
-   "conditions": {
-    "income": "전년도 도시근로자 가구당 월평균소득 100% 이하인 대학생·대학원생"
-   },
-   "correction": false,
+   "conditions": {},
+   "correction": true,
    "cancelled": false,
    "superseded": null,
    "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
+    "GH 목록과 상세 화면"
    ],
    "conflict": [],
    "repPrice": false,
-   "listFile": true,
-   "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "listFile": false,
+   "firstSeen": "2027-01-01T21:09+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
-   "baseline": true,
+   "baseline": false,
    "changes": [],
    "listed": true,
    "spots": [
     {
-     "lat": 37.3219,
-     "lng": 126.8309,
-     "label": "안산시",
-     "level": "city",
-     "homes": 2
-    },
-    {
-     "lat": 37.3617,
-     "lng": 126.9352,
-     "label": "군포시",
-     "level": "city",
+     "lat": 37.33045,
+     "lng": 126.79591,
+     "label": "안산시 단원구 원곡동",
+     "level": "dong",
      "homes": 8
     }
    ]
   },
   {
-   "id": "LH-2015122300021250",
-   "org": "LH",
-   "title": "[경기남부] 수원시 청년 매입임대주택 예비입주자 모집공고",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021250&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "typeRaw": "매입임대",
-   "posted": "2026-12-30",
-   "start": "2027-01-11T10:00",
-   "end": "2027-01-13T16:10",
-   "officialStatus": "공고중",
+   "id": "GH-930",
+   "org": "GH",
+   "title": "[정정공고] 힐스테이트 구리역(59형) 장기전세주택 입주자 및 예비입주자 모집",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
+   "typeRaw": "장기전세",
+   "posted": "2026-12-11",
+   "start": "2026-12-21T10:00",
+   "end": "2026-12-21T16:00",
+   "officialStatus": "접수마감",
    "moveIn": null,
-   "announce": "2027-03-31",
-   "contractStart": "2027-03-31",
-   "contractEnd": "2027-05-31",
-   "docStart": "2027-01-18",
-   "docEnd": "2027-01-20",
-   "contact": "LH 콜센터 1600-1004",
+   "announce": "2027-04-23",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
    "prevId": null,
-   "type": "youth",
-   "tier": "extend",
+   "type": "longjeonse",
+   "tier": "gyeonggi",
    "basis": "address",
-   "basisText": "경기도 수원평동",
+   "basisText": "경기도 구리시 수택동 890 힐스테이트구리역",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "type": "59B",
+     "area": 59.81,
+     "supply": 14,
+     "complex": "힐스테이트 구리역",
+     "address": "경기도 구리시 수택동 890 힐스테이트구리역",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 14,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 구리시",
+    "경기도 구리시 수택동 890 힐스테이트구리역"
+   ],
+   "attachments": [
+    {
+     "name": "(261211)_힐스테이트_구리역_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여)_확인.hwp",
+     "url": null
+    },
+    {
+     "name": "(261211)_힐스테이트_구리역_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여)_확인.pdf",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": true,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [
+    "GH 목록과 상세 화면"
+   ],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T21:09+09:00",
+   "checked": "2027-01-03T03:35+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.59627,
+     "lng": 127.14198,
+     "label": "구리시 수택동",
+     "level": "dong",
+     "homes": 14
+    }
+   ]
+  },
+  {
+   "id": "GH-929",
+   "org": "GH",
+   "title": "의정부역푸르지오더센트럴(39형) 장기전세주택 입주자 및 예비입주자 모집",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
+   "typeRaw": "장기전세",
+   "posted": "2026-12-11",
+   "start": "2026-12-21T10:00",
+   "end": "2026-12-21T16:00",
+   "officialStatus": "접수마감",
+   "moveIn": null,
+   "announce": "2027-04-23",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
+   "prevId": null,
+   "type": "longjeonse",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 의정부시 의정부동 755 의정부역 푸르지오 더 센트럴 (의정부동)",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "type": "39",
+     "area": 39.67,
+     "supply": 5,
+     "complex": "의정부역푸르지오더센트럴",
+     "address": "경기도 의정부시 의정부동 755 의정부역 푸르지오 더 센트럴 (의정부동)",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 5,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 의정부시",
+    "경기도 의정부시 의정부동 755 의정부역 푸르지오 더 센트럴 (의정부동)"
+   ],
+   "attachments": [
+    {
+     "name": "(261211)_의정부역푸르지오더센트럴(39형)_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여)_확인.hwp",
+     "url": null
+    },
+    {
+     "name": "(261211)_의정부역푸르지오더센트럴(39형)_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여)_확인.pdf",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [
+    "GH 목록과 상세 화면"
+   ],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T21:09+09:00",
+   "checked": "2027-01-03T03:35+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.73935,
+     "lng": 127.04646,
+     "label": "의정부시 의정부동",
+     "level": "dong",
+     "homes": 5
+    }
+   ]
+  },
+  {
+   "id": "GH-928",
+   "org": "GH",
+   "title": "(고양)대곡역 두산위브(34형) 장기전세주택 예비입주자 모집",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
+   "typeRaw": "장기전세",
+   "posted": "2026-12-11",
+   "start": "2026-12-21T10:00",
+   "end": "2026-12-21T16:00",
+   "officialStatus": "접수마감",
+   "moveIn": "2027-04",
+   "announce": "2027-04-23",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
+   "prevId": null,
+   "type": "longjeonse",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 고양시 덕양구 토당동 914 (토당동,대곡역두산위브2단지)",
    "vacancy": {
     "kind": "wait",
     "words": [],
@@ -2120,93 +2514,967 @@
    },
    "units": [
     {
-     "complex": "수원평동",
-     "supply": 168,
-     "place": "경기도",
-     "recruit": 420,
-     "address": "경기도 수원평동",
-     "tier": "extend"
+     "type": "34형",
+     "area": 34.99,
+     "supply": 4,
+     "complex": "재개발 매입임대(고양 대곡역두산위브) 34형",
+     "address": "경기도 고양시 덕양구 토당동 914 (토당동,대곡역두산위브2단지)",
+     "tier": "gyeonggi"
     }
    ],
    "unitRows": 1,
-   "unitCount": 168,
-   "recruit": 420,
+   "unitCount": 4,
+   "recruit": null,
    "deposit": null,
    "rent": null,
    "price": null,
    "places": [
-    "경기 수원시"
+    "경기 고양시",
+    "경기도 고양시 덕양구 토당동 914 (토당동,대곡역두산위브2단지)"
    ],
    "attachments": [
     {
-     "name": "'26년수원시청년매입임대공고주택내역_게시용.xlsx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209227"
+     "name": "(261211)_대곡역두산위브(34형)_장기전세주택_예비입주자_모집공고(주택번호부여)_확인.hwp",
+     "url": null
     },
     {
-     "name": "경기남부지역본부수원시청년매입임대주택예비입주자모집공고문.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207829"
-    },
-    {
-     "name": "경기남부지역본부수원시청년매입임대주택예비입주자모집공고문.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207830"
-    },
-    {
-     "name": "청년매입임대_QnA.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207831"
+     "name": "(261211)_대곡역두산위브(34형)_장기전세주택_예비입주자_모집공고(주택번호부여)_확인.pdf",
+     "url": null
     }
    ],
    "sources": [
     {
-     "name": "LH 청약플러스",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021250&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-     "name": "마이홈포털",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021250&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-     "name": "경기주거복지포털",
-     "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21735"
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
     }
    ],
    "warn": [],
    "quotes": [],
-   "conditions": {
-    "income": "전년도 도시근로자 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자 2"
-   },
+   "conditions": {},
    "correction": false,
    "cancelled": false,
    "superseded": null,
    "checks": [
-    "LH 공고 화면",
-    "마이홈포털"
+    "GH 목록과 상세 화면"
+   ],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T21:09+09:00",
+   "checked": "2027-01-03T03:35+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.62397,
+     "lng": 126.81403,
+     "label": "고양시 덕양구 토당동",
+     "level": "dong",
+     "homes": 4
+    }
+   ]
+  },
+  {
+   "id": "GH-885",
+   "org": "GH",
+   "title": "김포한강 호수마을이편한세상3단지 잔여세대 일반매각 공고",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
+   "typeRaw": "공공임대",
+   "posted": "2026-12-07",
+   "start": "2026-12-15T01:00",
+   "end": "2026-12-15T10:00",
+   "officialStatus": "접수마감",
+   "moveIn": "2027-02",
+   "announce": "2026-12-15",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
+   "prevId": null,
+   "type": "public_rent",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 김포시 구래동 6874-6 호수마을이편한세상 302동, 303동, 301동, 305동, 상가동, 304동",
+   "vacancy": {
+    "kind": "left",
+    "words": [
+     "잔여세대"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "type": "84형",
+     "area": 0,
+     "supply": 3,
+     "complex": "김포한강신도시 AB02",
+     "address": "경기도 김포시 구래동 6874-6 호수마을이편한세상 302동, 303동, 301동, 305동, 상가동, 304동",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 3,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 김포시",
+    "경기도 김포시 구래동 6874-6 호수마을이편한세상 302동, 303동, 301동, 305동, 상가동, 304동"
+   ],
+   "attachments": [
+    {
+     "name": "김포한강 호수마을이편한세상3단지 잔여세대 일반매각 정정공고.hwp",
+     "url": null
+    },
+    {
+     "name": "김포한강 호수마을이편한세상3단지 잔여세대 일반매각 정정공고.pdf",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [
+    "GH 목록과 상세 화면"
+   ],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-02T02:31+09:00",
+   "checked": "2027-01-03T03:35+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.64387,
+     "lng": 126.62905,
+     "label": "김포시 구래동",
+     "level": "dong",
+     "homes": 3
+    }
+   ]
+  },
+  {
+   "id": "GH-864",
+   "org": "GH",
+   "title": "(남양주)남광신우부영7(59형) 장기전세주택 입주자 및 예비입주자 모집",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
+   "typeRaw": "장기전세",
+   "posted": "2026-12-04",
+   "start": "2026-12-14T10:00",
+   "end": "2026-12-14T16:00",
+   "officialStatus": "접수마감",
+   "moveIn": "2027-04",
+   "announce": "2027-04-16",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
+   "prevId": null,
+   "type": "longjeonse",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 남양주시 다산동 4435 부영사랑으로7단지아파트 (다산동)",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "type": "59형",
+     "area": 59.94,
+     "supply": 14,
+     "complex": "재건축 매입임대(남양주 남광신우부영7) 59형",
+     "address": "경기도 남양주시 다산동 4435 부영사랑으로7단지아파트 (다산동)",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 14,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 남양주시",
+    "경기도 남양주시 다산동 4435 부영사랑으로7단지아파트 (다산동)"
+   ],
+   "attachments": [
+    {
+     "name": "(261204)_남광신우부영7_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여).hwp",
+     "url": null
+    },
+    {
+     "name": "(261204)_남광신우부영7_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여).pdf",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [
+    "GH 목록과 상세 화면"
+   ],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T21:09+09:00",
+   "checked": "2027-01-03T03:35+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.61226,
+     "lng": 127.15983,
+     "label": "남양주시 다산동",
+     "level": "dong",
+     "homes": 14
+    }
+   ]
+  },
+  {
+   "id": "GH-844",
+   "org": "GH",
+   "title": "안양냉천 경기행복주택 입주자 모집 공고",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
+   "typeRaw": "행복주택",
+   "posted": "2026-11-25",
+   "start": "2026-12-07T10:00",
+   "end": "2026-12-09T17:00",
+   "officialStatus": "접수마감",
+   "moveIn": "2027-04",
+   "announce": "2027-03-12",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
+   "prevId": null,
+   "type": "happy",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 안양시 만안구 안양동 708-238 안양어반포레자연앤이편한세상 2단지 201동",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "type": "39 대학생,청년,신혼부부, 한부모가족",
+     "area": 39.7926,
+     "supply": 68,
+     "complex": "안양냉천 행복주택",
+     "address": "경기도 안양시 만안구 안양동 708-238 안양어반포레자연앤이편한세상 2단지 201동",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 68,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 안양시",
+    "경기도 안양시 만안구 안양동 708-238 안양어반포레자연앤이편한세상 2단지 201동"
+   ],
+   "attachments": [
+    {
+     "name": "1-1. 안양냉천_모집공고문(공고일_261125).hwp",
+     "url": null
+    },
+    {
+     "name": "1-2. 안양냉천_모집공고문(공고일_261125).pdf",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [
+    "GH 목록과 상세 화면"
+   ],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T21:09+09:00",
+   "checked": "2027-01-03T03:35+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.39769,
+     "lng": 126.92257,
+     "label": "안양시 만안구 안양동",
+     "level": "dong",
+     "homes": 68
+    }
+   ]
+  },
+  {
+   "id": "GH-850",
+   "org": "GH",
+   "title": "다산메트로3단지 국민임대주택 예비입주자 모집공고",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
+   "typeRaw": "국민임대",
+   "posted": "2026-11-13",
+   "start": "2026-11-23T10:00",
+   "end": "2026-11-23T18:00",
+   "officialStatus": "접수마감",
+   "moveIn": "2027-12",
+   "announce": "2027-04-30",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
+   "prevId": null,
+   "type": "kookmin",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 남양주시 다산동 6076 다산 메트로3단지",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "type": "32B",
+     "area": 32.5579,
+     "supply": 40,
+     "complex": "다산 메트로3단지(진건A1) 국민임대주택",
+     "address": "경기도 남양주시 다산동 6076 다산 메트로3단지",
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "34A",
+     "area": 34.9749,
+     "supply": 40,
+     "complex": "다산 메트로3단지(진건A1) 국민임대주택",
+     "address": "경기도 남양주시 다산동 6076 다산 메트로3단지",
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "41A",
+     "area": 41.8732,
+     "supply": 15,
+     "complex": "다산 메트로3단지(진건A1) 국민임대주택",
+     "address": "경기도 남양주시 다산동 6076 다산 메트로3단지",
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "51A",
+     "area": 51.8043,
+     "supply": 25,
+     "complex": "다산 메트로3단지(진건A1) 국민임대주택",
+     "address": "경기도 남양주시 다산동 6076 다산 메트로3단지",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 4,
+   "unitCount": 120,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 남양주시",
+    "경기도 남양주시 다산동 6076 다산 메트로3단지"
+   ],
+   "attachments": [
+    {
+     "name": "다산 메트로3단지 국민임대주택 예비입주자 모집 공고(26.11.13.).hwp",
+     "url": null
+    },
+    {
+     "name": "다산 메트로3단지 국민임대주택 예비입주자 모집 공고(26.11.13.).pdf",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [
+    "GH 목록과 상세 화면"
+   ],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T21:09+09:00",
+   "checked": "2027-01-03T03:35+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.61226,
+     "lng": 127.15983,
+     "label": "남양주시 다산동",
+     "level": "dong",
+     "homes": 120
+    }
+   ]
+  },
+  {
+   "id": "GH-843",
+   "org": "GH",
+   "title": "안성공도 참아름 2단지 국민임대주택 예비입주자 모집공고",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
+   "typeRaw": "국민임대",
+   "posted": "2026-11-09",
+   "start": "2026-11-24T10:00",
+   "end": "2026-11-24T18:00",
+   "officialStatus": "접수마감",
+   "moveIn": "2027-04",
+   "announce": "2027-04-16",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
+   "prevId": null,
+   "type": "kookmin",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 안성시 공도읍 만정리 783-2 경기도시공사참아름",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "type": "39",
+     "area": 39.58,
+     "supply": 60,
+     "complex": "안성공도 국민 참아름 2단지",
+     "address": "경기도 안성시 공도읍 만정리 783-2 경기도시공사참아름",
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "49",
+     "area": 49.52,
+     "supply": 70,
+     "complex": "안성공도 국민 참아름 2단지",
+     "address": "경기도 안성시 공도읍 만정리 783-2 경기도시공사참아름",
+     "tier": "gyeonggi"
+    },
+    {
+     "type": "59",
+     "area": 59.99,
+     "supply": 20,
+     "complex": "안성공도 국민 참아름 2단지",
+     "address": "경기도 안성시 공도읍 만정리 783-2 경기도시공사참아름",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 3,
+   "unitCount": 150,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 안성시",
+    "경기도 안성시 공도읍 만정리 783-2 경기도시공사참아름"
+   ],
+   "attachments": [
+    {
+     "name": "안성공도 참아름 국민임대주택 예비입주자 모집공고문.hwp",
+     "url": null
+    },
+    {
+     "name": "안성공도 참아름 국민임대주택 예비입주자 모집공고문.pdf",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [
+    "GH 목록과 상세 화면"
+   ],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T21:09+09:00",
+   "checked": "2027-01-03T03:35+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 36.9915,
+     "lng": 127.17214,
+     "label": "안성시 공도읍",
+     "level": "dong",
+     "homes": 150
+    }
+   ]
+  },
+  {
+   "id": "GH-845",
+   "org": "GH",
+   "title": "(의정부)탑석센트럴자이(49형) 장기전세주택 입주자 및 예비입주자 모집",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
+   "typeRaw": "장기전세",
+   "posted": "2026-11-06",
+   "start": "2026-11-16T10:00",
+   "end": "2026-11-16T16:00",
+   "officialStatus": "접수마감",
+   "moveIn": "2027-03",
+   "announce": "2027-03-19",
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
+   "prevId": null,
+   "type": "longjeonse",
+   "tier": "gyeonggi",
+   "basis": "address",
+   "basisText": "경기도 의정부시 용현동 567 탑석센트럴자이",
+   "vacancy": {
+    "kind": null,
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [
+    {
+     "type": "49형",
+     "area": 49.93,
+     "supply": 70,
+     "complex": "재건축 매입임대(의정부 송산) 49형",
+     "address": "경기도 의정부시 용현동 567 탑석센트럴자이",
+     "tier": "gyeonggi"
+    }
+   ],
+   "unitRows": 1,
+   "unitCount": 70,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [
+    "경기 의정부시",
+    "경기도 의정부시 용현동 567 탑석센트럴자이"
+   ],
+   "attachments": [
+    {
+     "name": "(261106)_탑석센트럴자이_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여).pdf",
+     "url": null
+    },
+    {
+     "name": "(261106)_탑석센트럴자이_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여).hwp",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [
+    "GH 목록과 상세 화면"
+   ],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T21:09+09:00",
+   "checked": "2027-01-03T03:35+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": [
+    {
+     "lat": 37.73292,
+     "lng": 127.08331,
+     "label": "의정부시 용현동",
+     "level": "dong",
+     "homes": 70
+    }
+   ]
+  },
+  {
+   "id": "GH-863",
+   "org": "GH",
+   "title": "신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-31",
+   "start": "2027-01-14",
+   "end": "2027-01-15",
+   "officialStatus": "공고중",
+   "moveIn": null,
+   "announce": null,
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
+   "prevId": null,
+   "type": "newlywed_buy",
+   "tier": "gyeonggi",
+   "basis": "area",
+   "basisText": "경기 경기도",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [],
+   "unitRows": 0,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [
+    {
+     "name": "26년 신혼·신생아매입임대Ⅱ(전세형)모집공고_공고일_261231.hwp",
+     "url": null
+    },
+    {
+     "name": "26년 신혼·신생아매입임대Ⅱ(전세형)모집공고_공고일_261231.pdf",
+     "url": null
+    },
+    {
+     "name": "신혼신생아매입임대 주택목록_72호_공고일_261231.pdf",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do"
+    },
+    {
+     "name": "경기주거복지포털",
+     "url": "https://apply.gh.or.kr/co/coa/selectMainView.do"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [
+    "GH 청약센터 첫 화면"
    ],
    "conflict": [],
    "repPrice": false,
    "listFile": true,
-   "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "firstSeen": "2026-12-31T00:00+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
-   "changes": [
+   "changes": [],
+   "listed": true,
+   "spots": []
+  },
+  {
+   "id": "GH-949",
+   "org": "GH",
+   "title": "'26년 경기도형 창업특화주택 입주자 추가(2차) 모집 공고(운영기관 : 나눔과미래)",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do",
+   "typeRaw": "매입임대",
+   "posted": "2026-12-24",
+   "start": null,
+   "end": null,
+   "officialStatus": "",
+   "moveIn": null,
+   "announce": null,
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
+   "prevId": null,
+   "type": "buy",
+   "tier": "gyeonggi",
+   "basis": "title",
+   "basisText": "'26년 경기도형 창업특화주택 입주자 추가(2차) 모집 공고(운영기관 : 나눔과미래)",
+   "vacancy": {
+    "kind": "extra",
+    "words": [
+     "추가모집"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [],
+   "unitRows": 0,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [
     {
-     "at": "2027-01-01T22:22+09:00",
-     "field": "end",
-     "label": "접수 마감",
-     "from": "2027-01-13",
-     "to": "2027-01-13T16:10"
+     "name": "수원 창업특화주택 입주자 모집 공고문(2026.12.24. 공고).hwp",
+     "url": null
+    },
+    {
+     "name": "수원 창업특화주택 입주자 모집 공고문(2026.12.24. 공고).pdf",
+     "url": null
     }
    ],
-   "listed": true,
-   "spots": [
+   "sources": [
     {
-     "lat": 37.2636,
-     "lng": 127.0286,
-     "label": "수원시",
-     "level": "city",
-     "homes": 168
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do"
     }
-   ]
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T21:09+09:00",
+   "checked": "2027-01-03T03:35+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": []
+  },
+  {
+   "id": "GH-855",
+   "org": "GH",
+   "title": "26년 2차 청년 매입임대주택 예비입주자 모집공고",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do",
+   "typeRaw": "매입임대",
+   "posted": "2026-11-27",
+   "start": null,
+   "end": "2026-12-11",
+   "officialStatus": "접수마감",
+   "moveIn": null,
+   "announce": null,
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
+   "prevId": null,
+   "type": "youth",
+   "tier": "gyeonggi",
+   "basis": "area",
+   "basisText": "경기 경기도",
+   "vacancy": {
+    "kind": "wait",
+    "words": [],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [],
+   "unitRows": 0,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [
+    {
+     "name": "붙임1 (26.11.27.)청년매입임대 입주자 모집공고문_최종.hwp",
+     "url": null
+    },
+    {
+     "name": "붙임1. (26.11.27.)청년매입임대 입주자 모집공고문_최종.pdf",
+     "url": null
+    },
+    {
+     "name": "붙임2. 청년형 매입임대주택 신청서류(게시용).hwp",
+     "url": null
+    },
+    {
+     "name": "붙임3. 26년_청년매입임대_QnA.hwp",
+     "url": null
+    },
+    {
+     "name": "붙임4. 26년 2차 청년매입임대 입주자 모집 포스터_최종.pdf",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T21:09+09:00",
+   "checked": "2027-01-03T03:35+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": []
+  },
+  {
+   "id": "GH-852",
+   "org": "GH",
+   "title": "'26년 경기도형 창업특화주택 입주자 추가 모집 공고(운영기관 : 나눔과미래)",
+   "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do",
+   "typeRaw": "매입임대",
+   "posted": "2026-11-13",
+   "start": null,
+   "end": null,
+   "officialStatus": "",
+   "moveIn": null,
+   "announce": null,
+   "contractStart": null,
+   "contractEnd": null,
+   "docStart": null,
+   "docEnd": null,
+   "contact": "GH 1588-0466",
+   "prevId": null,
+   "type": "buy",
+   "tier": "gyeonggi",
+   "basis": "title",
+   "basisText": "'26년 경기도형 창업특화주택 입주자 추가 모집 공고(운영기관 : 나눔과미래)",
+   "vacancy": {
+    "kind": "extra",
+    "words": [
+     "추가모집"
+    ],
+    "bodyWords": [],
+    "immediate": false
+   },
+   "units": [],
+   "unitRows": 0,
+   "unitCount": null,
+   "recruit": null,
+   "deposit": null,
+   "rent": null,
+   "price": null,
+   "places": [],
+   "attachments": [
+    {
+     "name": "붙임. 경기도형 청년창업특화주택 입주자 추가 모집 공고문(2026.11.12. 공고).pdf",
+     "url": null
+    },
+    {
+     "name": "붙임. 경기도형 청년창업특화주택 입주자 모집 공고문(2026.11.12. 공고).hwp",
+     "url": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "GH 주택청약센터",
+     "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do"
+    }
+   ],
+   "warn": [],
+   "quotes": [],
+   "conditions": {},
+   "correction": false,
+   "cancelled": false,
+   "superseded": null,
+   "checks": [],
+   "conflict": [],
+   "repPrice": false,
+   "listFile": false,
+   "firstSeen": "2027-01-01T21:09+09:00",
+   "checked": "2027-01-03T03:35+09:00",
+   "seed": false,
+   "baseline": false,
+   "changes": [],
+   "listed": true,
+   "spots": []
   },
   {
    "id": "AH-2026000655-2026000655",
@@ -2345,7 +3613,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [
@@ -2586,7 +3854,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-30T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2738,7 +4006,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-28T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2837,7 +4105,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-18T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -2920,7 +4188,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-18T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3019,7 +4287,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3118,7 +4386,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3217,7 +4485,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-17T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3318,7 +4586,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3449,7 +4717,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-11T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3556,7 +4824,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-04T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3663,7 +4931,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-04T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -3762,7 +5030,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3871,7 +5139,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -3980,7 +5248,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4087,7 +5355,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4234,7 +5502,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4365,7 +5633,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4464,7 +5732,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4563,7 +5831,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4686,7 +5954,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4801,7 +6069,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4908,7 +6176,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -4999,7 +6267,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5106,7 +6374,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5193,7 +6461,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -5279,7 +6547,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-21T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -5381,7 +6649,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-18T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -5491,7 +6759,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5577,7 +6845,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5664,7 +6932,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5782,7 +7050,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5892,7 +7160,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -5978,7 +7246,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6064,7 +7332,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6151,7 +7419,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6237,7 +7505,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6355,7 +7623,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6449,7 +7717,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6543,7 +7811,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6638,7 +7906,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6733,7 +8001,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6844,7 +8112,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -6938,7 +8206,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7040,7 +8308,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7126,7 +8394,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7244,7 +8512,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7339,7 +8607,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7433,7 +8701,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7527,7 +8795,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7634,7 +8902,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7727,7 +8995,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7820,7 +9088,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -7913,7 +9181,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8034,7 +9302,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8148,7 +9416,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8255,7 +9523,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8376,7 +9644,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8483,7 +9751,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8590,7 +9858,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8661,7 +9929,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-02T02:59+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8731,7 +9999,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-02T02:59+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -8832,7 +10100,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2026-12-21T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -8918,7 +10186,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9012,7 +10280,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9122,7 +10390,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9208,7 +10476,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9302,7 +10570,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9396,7 +10664,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9498,7 +10766,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9600,7 +10868,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9694,7 +10962,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9796,7 +11064,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9891,7 +11159,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -9977,7 +11245,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10080,7 +11348,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10182,7 +11450,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10332,7 +11600,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10434,7 +11702,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10536,7 +11804,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10630,7 +11898,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-01T22:22+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10724,7 +11992,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-12-23T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -10816,7 +12084,7 @@
    "repPrice": true,
    "listFile": false,
    "firstSeen": "2026-11-30T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": true,
    "changes": [],
@@ -10911,7 +12179,7 @@
    "repPrice": false,
    "listFile": false,
    "firstSeen": "2027-01-02T02:31+09:00",
-   "checked": "2027-01-03T03:20+09:00",
+   "checked": "2027-01-03T03:35+09:00",
    "seed": false,
    "baseline": false,
    "changes": [],
@@ -10925,1274 +12193,6 @@
      "homes": 2
     }
    ]
-  },
-  {
-   "id": "GH-863",
-   "org": "GH",
-   "title": "신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
-   "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do",
-   "typeRaw": "매입임대",
-   "posted": "2026-12-31",
-   "start": "2027-01-14",
-   "end": "2027-01-15",
-   "officialStatus": "공고중",
-   "moveIn": null,
-   "announce": null,
-   "contractStart": null,
-   "contractEnd": null,
-   "docStart": null,
-   "docEnd": null,
-   "contact": "GH 1588-0466",
-   "prevId": null,
-   "type": "newlywed_buy",
-   "tier": "gyeonggi",
-   "basis": "area",
-   "basisText": "경기 경기도 전체",
-   "vacancy": {
-    "kind": "wait",
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [],
-   "unitRows": 0,
-   "unitCount": null,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [],
-   "attachments": [
-    {
-     "name": "26년 신혼·신생아매입임대Ⅱ(전세형)모집공고_공고일_261231.hwp",
-     "url": null
-    },
-    {
-     "name": "26년 신혼·신생아매입임대Ⅱ(전세형)모집공고_공고일_261231.pdf",
-     "url": null
-    },
-    {
-     "name": "신혼신생아매입임대 주택목록_72호_공고일_261231.pdf",
-     "url": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "경기주거복지포털",
-     "url": "https://apply.gh.or.kr/co/coa/selectMainView.do"
-    },
-    {
-     "name": "GH 주택청약센터",
-     "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "GH 청약센터 첫 화면"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2026-12-31T00:00+09:00",
-   "checked": "2027-01-03T03:20+09:00",
-   "seed": false,
-   "baseline": true,
-   "changes": [],
-   "listed": true,
-   "spots": []
-  },
-  {
-   "id": "GH-931",
-   "org": "GH",
-   "title": "[정정공고] e편한세상초지역센트럴포레(59형) 장기전세주택 예비입주자 모집",
-   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
-   "typeRaw": "장기전세",
-   "posted": "2026-12-11",
-   "start": "2026-12-21T10:00",
-   "end": "2026-12-21T16:00",
-   "officialStatus": "접수마감",
-   "moveIn": "2027-04",
-   "announce": "2027-04-23",
-   "contractStart": null,
-   "contractEnd": null,
-   "docStart": null,
-   "docEnd": null,
-   "contact": "GH 1588-0466",
-   "prevId": null,
-   "type": "longjeonse",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 안산시 단원구 원곡동 1002 (원곡동, e편한세상 초지역 센트럴포레)",
-   "vacancy": {
-    "kind": "wait",
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "type": "59형",
-     "area": 59.974,
-     "supply": 8,
-     "complex": "재건축 매입임대(안산 이편한세상초지역) 49형,59형",
-     "address": "경기도 안산시 단원구 원곡동 1002 (원곡동, e편한세상 초지역 센트럴포레)",
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 1,
-   "unitCount": 8,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [
-    "경기 안산시",
-    "경기도 안산시 단원구 원곡동 1002 (원곡동, e편한세상 초지역 센트럴포레)"
-   ],
-   "attachments": [
-    {
-     "name": "(261211)_e편한세상초지역센트럴포레_장기전세주택_예비입주자_모집공고(주택번호부여)_확인.hwp",
-     "url": null
-    },
-    {
-     "name": "(261211)_e편한세상초지역센트럴포레_장기전세주택_예비입주자_모집공고(주택번호부여)_확인.pdf",
-     "url": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "GH 주택청약센터",
-     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": true,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "GH 목록과 상세 화면"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T02:20+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.33045,
-     "lng": 126.79591,
-     "label": "안산시 단원구 원곡동",
-     "level": "dong",
-     "homes": 8
-    }
-   ]
-  },
-  {
-   "id": "GH-930",
-   "org": "GH",
-   "title": "[정정공고] 힐스테이트 구리역(59형) 장기전세주택 입주자 및 예비입주자 모집",
-   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
-   "typeRaw": "장기전세",
-   "posted": "2026-12-11",
-   "start": "2026-12-21T10:00",
-   "end": "2026-12-21T16:00",
-   "officialStatus": "접수마감",
-   "moveIn": null,
-   "announce": "2027-04-23",
-   "contractStart": null,
-   "contractEnd": null,
-   "docStart": null,
-   "docEnd": null,
-   "contact": "GH 1588-0466",
-   "prevId": null,
-   "type": "longjeonse",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 구리시 수택동 890 힐스테이트구리역",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "type": "59B",
-     "area": 59.81,
-     "supply": 14,
-     "complex": "힐스테이트 구리역",
-     "address": "경기도 구리시 수택동 890 힐스테이트구리역",
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 1,
-   "unitCount": 14,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [
-    "경기 구리시",
-    "경기도 구리시 수택동 890 힐스테이트구리역"
-   ],
-   "attachments": [
-    {
-     "name": "(261211)_힐스테이트_구리역_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여)_확인.hwp",
-     "url": null
-    },
-    {
-     "name": "(261211)_힐스테이트_구리역_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여)_확인.pdf",
-     "url": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "GH 주택청약센터",
-     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": true,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "GH 목록과 상세 화면"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T02:20+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.59627,
-     "lng": 127.14198,
-     "label": "구리시 수택동",
-     "level": "dong",
-     "homes": 14
-    }
-   ]
-  },
-  {
-   "id": "GH-929",
-   "org": "GH",
-   "title": "의정부역푸르지오더센트럴(39형) 장기전세주택 입주자 및 예비입주자 모집",
-   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
-   "typeRaw": "장기전세",
-   "posted": "2026-12-11",
-   "start": "2026-12-21T10:00",
-   "end": "2026-12-21T16:00",
-   "officialStatus": "접수마감",
-   "moveIn": null,
-   "announce": "2027-04-23",
-   "contractStart": null,
-   "contractEnd": null,
-   "docStart": null,
-   "docEnd": null,
-   "contact": "GH 1588-0466",
-   "prevId": null,
-   "type": "longjeonse",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 의정부시 의정부동 755 의정부역 푸르지오 더 센트럴 (의정부동)",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "type": "39",
-     "area": 39.67,
-     "supply": 5,
-     "complex": "의정부역푸르지오더센트럴",
-     "address": "경기도 의정부시 의정부동 755 의정부역 푸르지오 더 센트럴 (의정부동)",
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 1,
-   "unitCount": 5,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [
-    "경기 의정부시",
-    "경기도 의정부시 의정부동 755 의정부역 푸르지오 더 센트럴 (의정부동)"
-   ],
-   "attachments": [
-    {
-     "name": "(261211)_의정부역푸르지오더센트럴(39형)_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여)_확인.hwp",
-     "url": null
-    },
-    {
-     "name": "(261211)_의정부역푸르지오더센트럴(39형)_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여)_확인.pdf",
-     "url": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "GH 주택청약센터",
-     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "GH 목록과 상세 화면"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T02:20+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.73935,
-     "lng": 127.04646,
-     "label": "의정부시 의정부동",
-     "level": "dong",
-     "homes": 5
-    }
-   ]
-  },
-  {
-   "id": "GH-928",
-   "org": "GH",
-   "title": "(고양)대곡역 두산위브(34형) 장기전세주택 예비입주자 모집",
-   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
-   "typeRaw": "장기전세",
-   "posted": "2026-12-11",
-   "start": "2026-12-21T10:00",
-   "end": "2026-12-21T16:00",
-   "officialStatus": "접수마감",
-   "moveIn": "2027-04",
-   "announce": "2027-04-23",
-   "contractStart": null,
-   "contractEnd": null,
-   "docStart": null,
-   "docEnd": null,
-   "contact": "GH 1588-0466",
-   "prevId": null,
-   "type": "longjeonse",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 고양시 덕양구 토당동 914 (토당동,대곡역두산위브2단지)",
-   "vacancy": {
-    "kind": "wait",
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "type": "34형",
-     "area": 34.99,
-     "supply": 4,
-     "complex": "재개발 매입임대(고양 대곡역두산위브) 34형",
-     "address": "경기도 고양시 덕양구 토당동 914 (토당동,대곡역두산위브2단지)",
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 1,
-   "unitCount": 4,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [
-    "경기 고양시",
-    "경기도 고양시 덕양구 토당동 914 (토당동,대곡역두산위브2단지)"
-   ],
-   "attachments": [
-    {
-     "name": "(261211)_대곡역두산위브(34형)_장기전세주택_예비입주자_모집공고(주택번호부여)_확인.hwp",
-     "url": null
-    },
-    {
-     "name": "(261211)_대곡역두산위브(34형)_장기전세주택_예비입주자_모집공고(주택번호부여)_확인.pdf",
-     "url": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "GH 주택청약센터",
-     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "GH 목록과 상세 화면"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T02:20+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.62397,
-     "lng": 126.81403,
-     "label": "고양시 덕양구 토당동",
-     "level": "dong",
-     "homes": 4
-    }
-   ]
-  },
-  {
-   "id": "GH-885",
-   "org": "GH",
-   "title": "김포한강 호수마을이편한세상3단지 잔여세대 일반매각 공고",
-   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
-   "typeRaw": "공공임대",
-   "posted": "2026-12-07",
-   "start": "2026-12-15T01:00",
-   "end": "2026-12-15T10:00",
-   "officialStatus": "접수마감",
-   "moveIn": "2027-02",
-   "announce": "2026-12-15",
-   "contractStart": null,
-   "contractEnd": null,
-   "docStart": null,
-   "docEnd": null,
-   "contact": "GH 1588-0466",
-   "prevId": null,
-   "type": "public_rent",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 김포시 구래동 6874-6 호수마을이편한세상 302동, 303동, 301동, 305동, 상가동, 304동",
-   "vacancy": {
-    "kind": "left",
-    "words": [
-     "잔여세대"
-    ],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "type": "84형",
-     "area": 0,
-     "supply": 3,
-     "complex": "김포한강신도시 AB02",
-     "address": "경기도 김포시 구래동 6874-6 호수마을이편한세상 302동, 303동, 301동, 305동, 상가동, 304동",
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 1,
-   "unitCount": 3,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [
-    "경기 김포시",
-    "경기도 김포시 구래동 6874-6 호수마을이편한세상 302동, 303동, 301동, 305동, 상가동, 304동"
-   ],
-   "attachments": [
-    {
-     "name": "김포한강 호수마을이편한세상3단지 잔여세대 일반매각 정정공고.hwp",
-     "url": null
-    },
-    {
-     "name": "김포한강 호수마을이편한세상3단지 잔여세대 일반매각 정정공고.pdf",
-     "url": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "GH 주택청약센터",
-     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "GH 목록과 상세 화면"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-02T02:31+09:00",
-   "checked": "2027-01-03T02:20+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.64387,
-     "lng": 126.62905,
-     "label": "김포시 구래동",
-     "level": "dong",
-     "homes": 3
-    }
-   ]
-  },
-  {
-   "id": "GH-864",
-   "org": "GH",
-   "title": "(남양주)남광신우부영7(59형) 장기전세주택 입주자 및 예비입주자 모집",
-   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
-   "typeRaw": "장기전세",
-   "posted": "2026-12-04",
-   "start": "2026-12-14T10:00",
-   "end": "2026-12-14T16:00",
-   "officialStatus": "접수마감",
-   "moveIn": "2027-04",
-   "announce": "2027-04-16",
-   "contractStart": null,
-   "contractEnd": null,
-   "docStart": null,
-   "docEnd": null,
-   "contact": "GH 1588-0466",
-   "prevId": null,
-   "type": "longjeonse",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 남양주시 다산동 4435 부영사랑으로7단지아파트 (다산동)",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "type": "59형",
-     "area": 59.94,
-     "supply": 14,
-     "complex": "재건축 매입임대(남양주 남광신우부영7) 59형",
-     "address": "경기도 남양주시 다산동 4435 부영사랑으로7단지아파트 (다산동)",
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 1,
-   "unitCount": 14,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [
-    "경기 남양주시",
-    "경기도 남양주시 다산동 4435 부영사랑으로7단지아파트 (다산동)"
-   ],
-   "attachments": [
-    {
-     "name": "(261204)_남광신우부영7_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여).hwp",
-     "url": null
-    },
-    {
-     "name": "(261204)_남광신우부영7_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여).pdf",
-     "url": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "GH 주택청약센터",
-     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "GH 목록과 상세 화면"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T02:20+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.61226,
-     "lng": 127.15983,
-     "label": "남양주시 다산동",
-     "level": "dong",
-     "homes": 14
-    }
-   ]
-  },
-  {
-   "id": "GH-844",
-   "org": "GH",
-   "title": "안양냉천 경기행복주택 입주자 모집 공고",
-   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
-   "typeRaw": "행복주택",
-   "posted": "2026-11-25",
-   "start": "2026-12-07T10:00",
-   "end": "2026-12-09T17:00",
-   "officialStatus": "접수마감",
-   "moveIn": "2027-04",
-   "announce": "2027-03-12",
-   "contractStart": null,
-   "contractEnd": null,
-   "docStart": null,
-   "docEnd": null,
-   "contact": "GH 1588-0466",
-   "prevId": null,
-   "type": "happy",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 안양시 만안구 안양동 708-238 안양어반포레자연앤이편한세상 2단지 201동",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "type": "39 대학생,청년,신혼부부, 한부모가족",
-     "area": 39.7926,
-     "supply": 68,
-     "complex": "안양냉천 행복주택",
-     "address": "경기도 안양시 만안구 안양동 708-238 안양어반포레자연앤이편한세상 2단지 201동",
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 1,
-   "unitCount": 68,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [
-    "경기 안양시",
-    "경기도 안양시 만안구 안양동 708-238 안양어반포레자연앤이편한세상 2단지 201동"
-   ],
-   "attachments": [
-    {
-     "name": "1-1. 안양냉천_모집공고문(공고일_261125).hwp",
-     "url": null
-    },
-    {
-     "name": "1-2. 안양냉천_모집공고문(공고일_261125).pdf",
-     "url": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "GH 주택청약센터",
-     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "GH 목록과 상세 화면"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T02:20+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.39769,
-     "lng": 126.92257,
-     "label": "안양시 만안구 안양동",
-     "level": "dong",
-     "homes": 68
-    }
-   ]
-  },
-  {
-   "id": "GH-850",
-   "org": "GH",
-   "title": "다산메트로3단지 국민임대주택 예비입주자 모집공고",
-   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
-   "typeRaw": "국민임대",
-   "posted": "2026-11-13",
-   "start": "2026-11-23T10:00",
-   "end": "2026-11-23T18:00",
-   "officialStatus": "접수마감",
-   "moveIn": "2027-12",
-   "announce": "2027-04-30",
-   "contractStart": null,
-   "contractEnd": null,
-   "docStart": null,
-   "docEnd": null,
-   "contact": "GH 1588-0466",
-   "prevId": null,
-   "type": "kookmin",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 남양주시 다산동 6076 다산 메트로3단지",
-   "vacancy": {
-    "kind": "wait",
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "type": "32B",
-     "area": 32.5579,
-     "supply": 40,
-     "complex": "다산 메트로3단지(진건A1) 국민임대주택",
-     "address": "경기도 남양주시 다산동 6076 다산 메트로3단지",
-     "tier": "gyeonggi"
-    },
-    {
-     "type": "34A",
-     "area": 34.9749,
-     "supply": 40,
-     "complex": "다산 메트로3단지(진건A1) 국민임대주택",
-     "address": "경기도 남양주시 다산동 6076 다산 메트로3단지",
-     "tier": "gyeonggi"
-    },
-    {
-     "type": "41A",
-     "area": 41.8732,
-     "supply": 15,
-     "complex": "다산 메트로3단지(진건A1) 국민임대주택",
-     "address": "경기도 남양주시 다산동 6076 다산 메트로3단지",
-     "tier": "gyeonggi"
-    },
-    {
-     "type": "51A",
-     "area": 51.8043,
-     "supply": 25,
-     "complex": "다산 메트로3단지(진건A1) 국민임대주택",
-     "address": "경기도 남양주시 다산동 6076 다산 메트로3단지",
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 4,
-   "unitCount": 120,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [
-    "경기 남양주시",
-    "경기도 남양주시 다산동 6076 다산 메트로3단지"
-   ],
-   "attachments": [
-    {
-     "name": "다산 메트로3단지 국민임대주택 예비입주자 모집 공고(26.11.13.).hwp",
-     "url": null
-    },
-    {
-     "name": "다산 메트로3단지 국민임대주택 예비입주자 모집 공고(26.11.13.).pdf",
-     "url": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "GH 주택청약센터",
-     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "GH 목록과 상세 화면"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T02:20+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.61226,
-     "lng": 127.15983,
-     "label": "남양주시 다산동",
-     "level": "dong",
-     "homes": 120
-    }
-   ]
-  },
-  {
-   "id": "GH-843",
-   "org": "GH",
-   "title": "안성공도 참아름 2단지 국민임대주택 예비입주자 모집공고",
-   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
-   "typeRaw": "국민임대",
-   "posted": "2026-11-09",
-   "start": "2026-11-24T10:00",
-   "end": "2026-11-24T18:00",
-   "officialStatus": "접수마감",
-   "moveIn": "2027-04",
-   "announce": "2027-04-16",
-   "contractStart": null,
-   "contractEnd": null,
-   "docStart": null,
-   "docEnd": null,
-   "contact": "GH 1588-0466",
-   "prevId": null,
-   "type": "kookmin",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 안성시 공도읍 만정리 783-2 경기도시공사참아름",
-   "vacancy": {
-    "kind": "wait",
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "type": "39",
-     "area": 39.58,
-     "supply": 60,
-     "complex": "안성공도 국민 참아름 2단지",
-     "address": "경기도 안성시 공도읍 만정리 783-2 경기도시공사참아름",
-     "tier": "gyeonggi"
-    },
-    {
-     "type": "49",
-     "area": 49.52,
-     "supply": 70,
-     "complex": "안성공도 국민 참아름 2단지",
-     "address": "경기도 안성시 공도읍 만정리 783-2 경기도시공사참아름",
-     "tier": "gyeonggi"
-    },
-    {
-     "type": "59",
-     "area": 59.99,
-     "supply": 20,
-     "complex": "안성공도 국민 참아름 2단지",
-     "address": "경기도 안성시 공도읍 만정리 783-2 경기도시공사참아름",
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 3,
-   "unitCount": 150,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [
-    "경기 안성시",
-    "경기도 안성시 공도읍 만정리 783-2 경기도시공사참아름"
-   ],
-   "attachments": [
-    {
-     "name": "안성공도 참아름 국민임대주택 예비입주자 모집공고문.hwp",
-     "url": null
-    },
-    {
-     "name": "안성공도 참아름 국민임대주택 예비입주자 모집공고문.pdf",
-     "url": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "GH 주택청약센터",
-     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "GH 목록과 상세 화면"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T02:20+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 36.9915,
-     "lng": 127.17214,
-     "label": "안성시 공도읍",
-     "level": "dong",
-     "homes": 150
-    }
-   ]
-  },
-  {
-   "id": "GH-845",
-   "org": "GH",
-   "title": "(의정부)탑석센트럴자이(49형) 장기전세주택 입주자 및 예비입주자 모집",
-   "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do",
-   "typeRaw": "장기전세",
-   "posted": "2026-11-06",
-   "start": "2026-11-16T10:00",
-   "end": "2026-11-16T16:00",
-   "officialStatus": "접수마감",
-   "moveIn": "2027-03",
-   "announce": "2027-03-19",
-   "contractStart": null,
-   "contractEnd": null,
-   "docStart": null,
-   "docEnd": null,
-   "contact": "GH 1588-0466",
-   "prevId": null,
-   "type": "longjeonse",
-   "tier": "gyeonggi",
-   "basis": "address",
-   "basisText": "경기도 의정부시 용현동 567 탑석센트럴자이",
-   "vacancy": {
-    "kind": null,
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [
-    {
-     "type": "49형",
-     "area": 49.93,
-     "supply": 70,
-     "complex": "재건축 매입임대(의정부 송산) 49형",
-     "address": "경기도 의정부시 용현동 567 탑석센트럴자이",
-     "tier": "gyeonggi"
-    }
-   ],
-   "unitRows": 1,
-   "unitCount": 70,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [
-    "경기 의정부시",
-    "경기도 의정부시 용현동 567 탑석센트럴자이"
-   ],
-   "attachments": [
-    {
-     "name": "(261106)_탑석센트럴자이_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여).pdf",
-     "url": null
-    },
-    {
-     "name": "(261106)_탑석센트럴자이_장기전세주택_입주자_및_예비입주자_모집공고(주택번호부여).hwp",
-     "url": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "GH 주택청약센터",
-     "url": "https://apply.gh.or.kr/sb/sr/sr7150/selectPbancRentHouseList.do"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [
-    "GH 목록과 상세 화면"
-   ],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T02:20+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": [
-    {
-     "lat": 37.73292,
-     "lng": 127.08331,
-     "label": "의정부시 용현동",
-     "level": "dong",
-     "homes": 70
-    }
-   ]
-  },
-  {
-   "id": "GH-949",
-   "org": "GH",
-   "title": "'26년 경기도형 창업특화주택 입주자 추가(2차) 모집 공고(운영기관 : 나눔과미래)",
-   "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do",
-   "typeRaw": "매입임대",
-   "posted": "2026-12-24",
-   "start": null,
-   "end": null,
-   "officialStatus": "",
-   "moveIn": null,
-   "announce": null,
-   "contractStart": null,
-   "contractEnd": null,
-   "docStart": null,
-   "docEnd": null,
-   "contact": "GH 1588-0466",
-   "prevId": null,
-   "type": "buy",
-   "tier": "gyeonggi",
-   "basis": "title",
-   "basisText": "'26년 경기도형 창업특화주택 입주자 추가(2차) 모집 공고(운영기관 : 나눔과미래)",
-   "vacancy": {
-    "kind": "extra",
-    "words": [
-     "추가모집"
-    ],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [],
-   "unitRows": 0,
-   "unitCount": null,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [],
-   "attachments": [
-    {
-     "name": "수원 창업특화주택 입주자 모집 공고문(2026.12.24. 공고).hwp",
-     "url": null
-    },
-    {
-     "name": "수원 창업특화주택 입주자 모집 공고문(2026.12.24. 공고).pdf",
-     "url": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "GH 주택청약센터",
-     "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T02:20+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": []
-  },
-  {
-   "id": "GH-855",
-   "org": "GH",
-   "title": "26년 2차 청년 매입임대주택 예비입주자 모집공고",
-   "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do",
-   "typeRaw": "매입임대",
-   "posted": "2026-11-27",
-   "start": null,
-   "end": "2026-12-11",
-   "officialStatus": "접수마감",
-   "moveIn": null,
-   "announce": null,
-   "contractStart": null,
-   "contractEnd": null,
-   "docStart": null,
-   "docEnd": null,
-   "contact": "GH 1588-0466",
-   "prevId": null,
-   "type": "youth",
-   "tier": "gyeonggi",
-   "basis": "area",
-   "basisText": "경기 경기도",
-   "vacancy": {
-    "kind": "wait",
-    "words": [],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [],
-   "unitRows": 0,
-   "unitCount": null,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [],
-   "attachments": [
-    {
-     "name": "붙임1 (26.11.27.)청년매입임대 입주자 모집공고문_최종.hwp",
-     "url": null
-    },
-    {
-     "name": "붙임1. (26.11.27.)청년매입임대 입주자 모집공고문_최종.pdf",
-     "url": null
-    },
-    {
-     "name": "붙임2. 청년형 매입임대주택 신청서류(게시용).hwp",
-     "url": null
-    },
-    {
-     "name": "붙임3. 26년_청년매입임대_QnA.hwp",
-     "url": null
-    },
-    {
-     "name": "붙임4. 26년 2차 청년매입임대 입주자 모집 포스터_최종.pdf",
-     "url": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "GH 주택청약센터",
-     "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T02:20+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": []
-  },
-  {
-   "id": "GH-852",
-   "org": "GH",
-   "title": "'26년 경기도형 창업특화주택 입주자 추가 모집 공고(운영기관 : 나눔과미래)",
-   "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do",
-   "typeRaw": "매입임대",
-   "posted": "2026-11-13",
-   "start": null,
-   "end": null,
-   "officialStatus": "",
-   "moveIn": null,
-   "announce": null,
-   "contractStart": null,
-   "contractEnd": null,
-   "docStart": null,
-   "docEnd": null,
-   "contact": "GH 1588-0466",
-   "prevId": null,
-   "type": "buy",
-   "tier": "gyeonggi",
-   "basis": "title",
-   "basisText": "'26년 경기도형 창업특화주택 입주자 추가 모집 공고(운영기관 : 나눔과미래)",
-   "vacancy": {
-    "kind": "extra",
-    "words": [
-     "추가모집"
-    ],
-    "bodyWords": [],
-    "immediate": false
-   },
-   "units": [],
-   "unitRows": 0,
-   "unitCount": null,
-   "recruit": null,
-   "deposit": null,
-   "rent": null,
-   "price": null,
-   "places": [],
-   "attachments": [
-    {
-     "name": "붙임. 경기도형 청년창업특화주택 입주자 추가 모집 공고문(2026.11.12. 공고).pdf",
-     "url": null
-    },
-    {
-     "name": "붙임. 경기도형 청년창업특화주택 입주자 모집 공고문(2026.11.12. 공고).hwp",
-     "url": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "GH 주택청약센터",
-     "url": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancRentHouseList.do"
-    }
-   ],
-   "warn": [],
-   "quotes": [],
-   "conditions": {},
-   "correction": false,
-   "cancelled": false,
-   "superseded": null,
-   "checks": [],
-   "conflict": [],
-   "repPrice": false,
-   "listFile": false,
-   "firstSeen": "2027-01-01T21:09+09:00",
-   "checked": "2027-01-03T02:20+09:00",
-   "seed": false,
-   "baseline": false,
-   "changes": [],
-   "listed": true,
-   "spots": []
   },
   {
    "id": "LH-0000061218",
