@@ -170,9 +170,9 @@
     const L = lives(), h = health(), un = h.k === "fail" && !L.length, c = f => L.filter(f).length;
     const tile = (k, t, n, a) => `<button data-act="${a[0]}" data-v="${a[1] || ""}"><span class="pic">${ico(k)}${n || un ? `<i class="${k === "vac" ? "hot" : ""}">${un ? "?" : n}<span class="vh">건</span></i>` : ""}</span>${t}</button>`;
     return `<h1 class="vh">우리의 첫 집 홈</h1>
-      <div class="menu">${tile("vac", "공가", c(isLeft), ["page", "vac"])}${tile("fresh", "새 공고", c(isNew), ["kind", "fresh"])}${tile("wait", "예비 모집", c(n => V(n) === "wait"), ["kind", "wait"])}${tile("map", "지도", 0, ["tomap"])}
+      <div class="menu">${tile("vac", "공가", c(isLeft), ["page", "vac"])}${tile("fresh", "전체 공고", lives().length, ["find"])}${tile("wait", "예비 모집", c(n => V(n) === "wait"), ["kind", "wait"])}${tile("map", "지도", 0, ["tomap"])}
         ${tile("newly", "신혼부부", c(n => typeHit(n, "newly")), ["type", "newly"])}${tile("happy", "행복주택", c(n => n.type === "happy"), ["type", "happy"])}${tile("youth", "청년 주택", c(n => n.type === "youth"), ["type", "youth"])}${tile("sale", "분양", c(n => typeHit(n, "sale")), ["type", "sale"])}</div>
-      <div class="head"><h2 class="lab">동탄에서 가까운 순</h2>${un ? "" : `<button class="more" data-act="find">전체 ${lives().length}건 보기</button>`}</div>
+      <h2 class="lab">동탄에서 가까운 순</h2>
       <div class="rail" role="group" aria-label="지역으로 찾기">${TIERS.map(t => `<button data-act="region" data-v="${t}"><b>${un ? "?" : c(n => n.tier === t)}</b><span>${C.tiers[t]}</span></button>`).join("")}</div>
       ${slides()}
       <div class="quick"><button data-act="page" data-v="price">${ico("won")}전월세 시세</button><button data-act="page" data-v="soon">${ico("soon")}마감·시작</button><button data-act="cmpgo">${ico("cmp")}한눈에 비교</button><button data-act="page" data-v="types">${ico("types")}모든 유형</button></div>
@@ -246,7 +246,7 @@
   function list() {
     const f = view.list, t = C.types[f.type], all3 = C.groups.flatMap(g => g[1]).filter(x => !C.types[x].ext).concat("other");
     const more = [f.kind, f.type, f.status !== "live", f.sort !== "near"].filter(Boolean).length;
-    return `${BACK}<h1>${f.kind ? ({ any: "공가·남은 집", fresh: "새 공고" }[f.kind] || C.kinds[f.kind].name) : t ? t.n : TG[f.type] ? TG[f.type][0] : f.tier ? C.tiers[f.tier] : "공고 찾기"}</h1>
+    return `${BACK}<h1>${f.kind ? ({ any: "공가·남은 집", fresh: "새 공고" }[f.kind] || C.kinds[f.kind].name) : t ? t.n : TG[f.type] ? TG[f.type][0] : f.tier ? C.tiers[f.tier] : "전체 공고"}</h1>
       ${t ? `<details class="mt"><summary>${t.s}</summary><div class="in"><p>${t.d || ""}</p><p class="sub mt8">${t.c || ""}</p></div></details>` : ""}
       <div class="filters"><label class="ctl wide"><input data-f="q" type="search" value="${esc(f.q)}" placeholder="단지명·지역·키워드 검색" aria-label="검색어" enterkeyhint="search"></label>
       ${sel("tier", "지역", opt("", "모든 지역", f.tier) + TIERS.map(x => opt(x, C.tiers[x], f.tier)).join(""))}
@@ -258,7 +258,7 @@
   }
   function results() {
     const r = filtered(), f = view.list, cut = f.q.trim() || f.tier || f.type || f.kind || f.status !== "live", sum = lives().length;   /* 골라 본 목록인지, 전체는 몇 건인지 함께 적어 쪽수가 달라져도 헷갈리지 않게 합니다. */
-    return `<div class="head"><p class="sub"><b>${r.length}건</b> · ${!cut ? "모집 중·예정 전체" : f.kind === "fresh" && !f.q.trim() && !f.tier && !f.type ? "3일 안에 올라왔거나 오늘 새로 찾은 공고" : "조건에 맞는 공고만"}</p><span class="acts"><a class="more" href="#/map">지도</a>${cut ? `<button class="more" data-act="clear">전체 ${sum}건 보기</button>` : ""}</span></div>${r.length ? paged(r, card) : none("조건에 맞는 공고", view.list.tier === "dongtan" && past().length ? `<div><button class="btn soft" data-act="pastgo">최근 남은 집이 나왔던 단지 보기</button></div>` : "")}${skipped()}`;
+    return `<div class="head"><p class="sub"><b>${r.length}건</b> · ${!cut ? "모집 중·예정 전체" : f.kind === "fresh" && !f.q.trim() && !f.tier && !f.type ? "3일 안에 올라왔거나 오늘 새로 찾은 공고" : "조건에 맞는 공고만"}</p><span class="acts"><a class="more" href="#/map">지도</a>${cut ? `<button class="more" data-act="clear">전체 ${sum}건 보기</button>` : lives().some(isNew) ? `<button class="more" data-act="kind" data-v="fresh">새 공고 ${lives().filter(isNew).length}건만</button>` : ""}</span></div>${r.length ? paged(r, card) : none("조건에 맞는 공고", view.list.tier === "dongtan" && past().length ? `<div><button class="btn soft" data-act="pastgo">최근 남은 집이 나왔던 단지 보기</button></div>` : "")}${skipped()}`;
   }
   const skipped = () => { const a = all().filter(n => S(n).key === "check"); return a.length && view.list.status === "live" ? `<p class="sub mt">날짜를 믿기 어려워 뺀 공고가 ${a.length}건 있어요. <button class="more" data-act="doubts">보기</button></p>` : ""; };
 
