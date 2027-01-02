@@ -1,17 +1,17 @@
 {
- "at": "2027-01-02T09:07+09:00",
- "lastSuccess": "2027-01-02T09:07+09:00",
- "state": "partial",
+ "at": "2027-01-02T09:20+09:00",
+ "lastSuccess": "2027-01-02T09:20+09:00",
+ "state": "ok",
  "sources": [
   {
    "id": "lh",
    "name": "LH 청약플러스",
    "url": "https://apply.lh.or.kr",
-   "at": "2027-01-02T09:06+09:00",
-   "count": 20,
-   "note": "공개 목록 화면 (API 오류로 대체)",
+   "at": "2027-01-02T09:20+09:00",
+   "count": 19,
+   "note": "공식 API",
    "state": "ok",
-   "sec": 95.3
+   "sec": 5.2
   },
   {
    "id": "gh",
@@ -21,27 +21,27 @@
    "count": 14,
    "note": "",
    "state": "ok",
-   "sec": 8.6
+   "sec": 0.0
   },
   {
    "id": "myhome",
    "name": "마이홈포털",
    "url": "https://www.myhome.go.kr",
-   "at": "2027-01-02T09:06+09:00",
-   "count": null,
-   "note": "정부 API 서버가 응답하지 않음",
-   "state": "fail",
-   "sec": 42.3
+   "at": "2027-01-02T09:20+09:00",
+   "count": 16,
+   "note": "",
+   "state": "ok",
+   "sec": 2.8
   },
   {
    "id": "applyhome",
    "name": "청약홈",
    "url": "https://www.applyhome.co.kr",
-   "at": "2027-01-02T09:06+09:00",
+   "at": "2027-01-02T09:20+09:00",
    "count": 85,
    "note": "공식 API",
    "state": "ok",
-   "sec": 4.8
+   "sec": 6.4
   },
   {
    "id": "ggportal",
@@ -51,7 +51,7 @@
    "count": 10,
    "note": "최신 10건 목록",
    "state": "ok",
-   "sec": 3.9
+   "sec": 0.0
   },
   {
    "id": "hscity",
@@ -61,17 +61,17 @@
    "count": 0,
    "note": "최근 3쪽에서 주택 관련 글만",
    "state": "ok",
-   "sec": 12.7
+   "sec": 0.0
   },
   {
    "id": "lhboard",
    "name": "LH 공지사항",
    "url": "https://apply.lh.or.kr/lhapply/apply/noti/an/list.do?mi=1079",
-   "at": "2027-01-02T09:06+09:00",
+   "at": "2027-01-02T09:20+09:00",
    "count": 1,
-   "note": "공개 목록 화면 · 최근 45일 글 192건 확인",
+   "note": "공식 API · 최근 45일 글 284건 확인",
    "state": "ok",
-   "sec": 45.5
+   "sec": 5.6
   },
   {
    "id": "hug",
@@ -81,7 +81,7 @@
    "count": 1,
    "note": "경기도 142채",
    "state": "ok",
-   "sec": 2.9
+   "sec": 0.0
   }
  ],
  "alarm": {
@@ -1372,6 +1372,21 @@
     "1613000/HWSPR02": 1,
     "api/ApplyhomeInfoDetailSvc": 7,
     "B552555/lhNoticeInfo1": 1
+   }
+  },
+  {
+   "at": "2027-01-02T09:20+09:00",
+   "state": "ok",
+   "ok": 8,
+   "all": 8,
+   "new": 0,
+   "failed": [],
+   "calls": {
+    "1613000/HWSPR02": 2,
+    "B552555/lhNoticeInfo1": 3,
+    "B552555/lhLeaseNoticeInfo1": 12,
+    "api/ApplyhomeInfoDetailSvc": 7,
+    "1613000/HWSPR03": 2
    }
   }
  ]
